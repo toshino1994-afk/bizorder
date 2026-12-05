@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizOrder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work: 業界人が朝に流し読みするニュースアプリ
+   IDEA 業界紙の索引 → 業界(大)・テーマ(中)・トピック(小)の3段タブで絞り込む
+   PICTURE トップ記事の大きなカード+業界色のサムネイル
+   COLOUR 白地、墨色、自動車=青、小売=朱、全体=墨
+   TYPE Noto Sans JP 900 / 400
+   LAYOUT PC:記事一覧+右ランキング / スマホ:1列、タブは横スクロール */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181b,#eceef1);--sub:light-dark(#5d636b,#a3a9b1);--line:light-dark(#e3e5e8,#2a2e33);--soft:light-dark(#f4f5f7,#1b1e22);--ac:#16181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 60%,transparent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font-weight:900;font-size:30px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+@media(max-width:600px){.logo{font-size:26px}}
+.logo i{width:32px;height:32px;border-radius:8px;background:conic-gradient(#0b57d0 0 50%,#d9381e 0);display:block}
+.srch{margin-left:auto;flex:1;max-width:340px;position:relative}
+.srch input{width:100%;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px 0 36px;font-size:16px}
+.srch svg{position:absolute;left:12px;top:12px;width:16px;height:16px;stroke:var(--sub)}
+.savebtn{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);white-space:nowrap;font-size:14px}
+.savebtn[hidden]{display:none}
+.savebtn.acc{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.savebtn.av{width:40px;padding:0;border-radius:50%}
+.savebtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ind{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ind button{flex:none;border:0;padding:9px 20px 8px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);min-height:44px}
+.ind button[aria-selected=true]{background:var(--c);color:#fff}
+.indline{height:4px;background:var(--ac)}
+.mid{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.mid button{flex:none;border:0;background:none;padding:12px 14px;font-size:15px;color:var(--sub);border-bottom:3px solid transparent;min-height:44px;white-space:nowrap}
+.mid button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ac)}
+.subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.subs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
+.subs button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 12%,var(--bg));border-color:var(--ac);color:var(--ac);font-weight:700}
+.subs:empty,.ikw:empty{display:none}
+.isrch{display:flex;align-items:center;gap:10px;padding:0 0 12px;position:relative}
+.isrch[hidden]{display:none}
+.isrch svg{position:absolute;left:12px;top:12px;width:16px;height:16px;stroke:var(--ac)}
+.isrch input{flex:1;max-width:520px;height:40px;border-radius:8px;border:2px solid color-mix(in srgb,var(--ac) 40%,var(--line));background:var(--bg);color:var(--ink);padding:0 12px 0 36px;font-size:16px}
+.isrch span{font-size:13px;color:var(--sub);white-space:nowrap}
+@media(max-width:600px){.isrch span{display:none}}
+.indw{display:flex;align-items:flex-end;gap:4px}
+.indw .ind{flex:1;scroll-behavior:smooth}
+@media(max-width:600px){.bar{flex-wrap:wrap;height:auto;padding-block:8px;gap:8px}.bar .logo{margin-right:auto}.srch{order:3;flex-basis:100%;max-width:none;margin:0}}
+.ind .plus{flex:none;border:1px dashed var(--line);background:var(--bg);color:var(--sub);padding:0 16px;border-radius:10px 10px 0 0;font-size:18px;min-height:44px}
+.arw{flex:none;width:32px;height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px 8px 0 0;font-size:20px;line-height:1}
+@media(max-width:600px){.arw{display:none}}
+.mid .sp{color:var(--ac);font-weight:700}
+.mid .sp::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:2px}
+.mid small,.ikw small,.map small{color:var(--sub);font-size:13px}
+.ikw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px;align-items:center}
+.ikw .lb{flex:none;font-size:13px;color:var(--sub);white-space:nowrap}
+.ikw button{flex:none;border:0;background:var(--soft);border-radius:6px;padding:5px 10px;font-size:14px;min-height:34px;white-space:nowrap;color:var(--ac);font-weight:700}
+.ikw button[aria-pressed=true]{background:var(--ac);color:#fff}
+.ikw button[aria-pressed=true] small{color:#fff}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <div class="logo"><i></i>BizOrder</div>
+    <label class="srch"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" type="search" placeholder="キーワードで探す" aria-label="記事を検索"></label>
+    <button class="savebtn" id="savebtn" aria-pressed="false" hidden>保存 <span id="savecnt">0</span></button><button class="savebtn" id="setbtn">設定</button><button class="savebtn acc" id="accbtn">ログイン</button>
+  </div>
+  <div class="wrap indw"><button class="arw" data-dir="-1" aria-label="前の業界">‹</button><nav class="ind" id="ind" role="tablist" aria-label="業界"></nav><button class="arw" data-dir="1" aria-label="次の業界">›</button></div>
+  <div class="indline"></div>
+  <div class="wrap"><nav class="mid" id="mid" role="tablist" aria-label="テーマ"></nav><div class="subs" id="subs" aria-label="トピック"></div><div class="ikw" id="ikw" aria-label="注目キーワード"></div><label class="isrch" id="isrch" hidden><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="iq" type="search" placeholder="この業界の記事を探す" aria-label="この業界の記事を検索"><span>読みごたえ順で表示</span></label></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
+.crumb{font-size:13px;color:var(--sub);margin:0}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sort{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sort button{border:0;background:var(--bg);padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
+.sort button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.dp{font-weight:700;color:var(--ink);white-space:nowrap}
+.dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.dn{font-weight:900;font-size:30px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.dn small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:4px}
+.ax{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}
+.ax em{font-style:normal;font-size:13px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax b{display:block;height:6px;border-radius:3px;background:var(--line)}
+.ax i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.axis{display:grid;gap:10px;font-size:14px;margin-bottom:24px}
+.axis div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.axis b{font-weight:700}.axis span{color:var(--sub);grid-column:1/-1}
+@media(max-width:600px){.ax{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crumb b{color:var(--ac)}
+.note{font-size:13px;color:var(--sub);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;border:0;background:none;padding:0;text-align:left;width:100%;margin-bottom:8px}
+.hero .th{aspect-ratio:16/10;border-radius:10px}
+.hero h2{font-size:clamp(21px,2.4vw,28px);line-height:1.3;margin:6px 0 10px;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0 0 10px;color:var(--sub);font-size:15px}
+.th{display:block;overflow:hidden;background:var(--soft)}
+.th svg{display:block;width:100%;height:100%}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));padding:2px 8px;border-radius:4px;white-space:nowrap}
+.meta{font-size:13px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pk{color:var(--ink);font-weight:700;white-space:nowrap}
+.pk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;width:100%;border:0;background:none;text-align:left;padding:14px 0}
+.it:hover h3,.hero:hover h2{text-decoration:underline;text-underline-offset:3px}
+.it h3{font-size:17px;line-height:1.45;margin:4px 0 6px;font-weight:700}
+.it .th{aspect-ratio:4/3;border-radius:8px}
+.empty{padding:48px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:10px}.it{grid-template-columns:minmax(0,1fr) 88px;gap:12px}.it h3{font-size:16px}}
+</style>
+<div class="wrap main">
+<section aria-label="記事一覧">
+  <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div></div>
+  <p class="note">最終更新:<span id="upd">読み込み中</span>。朝・昼・晩の1日3回、クロが実在のニュースを集めて要約しています。見出しと要約はクロがまとめ直したもので、詳しくは元記事をご覧ください。</p>
+  <div id="forU"></div>
+  <div id="heroBox"><div class="empty">ニュースを読み込んでいます…</div></div>
+  <ul class="list" id="list"></ul>
+</section>
+
+<style>
+.fu{display:grid;gap:2px;background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.fu b{font-size:15px}
+.fu span{color:var(--sub)}
+.learn .lh{margin:6px 0 10px}
+.learn .lh h3{font-size:20px;margin:18px 0 2px;font-weight:900}
+.learn .lh p{margin:0;color:var(--sub);font-size:14px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.lc{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start;min-height:44px}
+.lc:hover{border-color:var(--ac)}
+.lc .k{font-size:13px;color:#0f766e;font-weight:700}
+.lc[style] .k{color:var(--ac)}
+.lc b{font-size:16px}
+.lc p{margin:0;font-size:14px;color:var(--sub);line-height:1.6}
+.lc .ok{color:#0f766e;font-size:13px;font-weight:700}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0}
+.prog div{background:var(--soft);border-radius:10px;padding:12px 14px;display:grid;gap:4px}
+.prog span{font-size:13px;color:var(--sub)}.prog b{font-size:22px;font-variant-numeric:tabular-nums}
+.prog i{display:block;height:6px;background:var(--line);border-radius:3px}.prog em{display:block;height:100%;background:#0f766e;border-radius:3px}
+.qoff{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin:4px 0 12px;min-height:36px}
+.qoff input{width:20px;height:20px}
+.qz{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;max-width:640px}
+.qz .qt{font-size:18px;font-weight:700;margin:0}
+.qz button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px}
+.qz button.right{border-color:#0f766e;background:color-mix(in srgb,#0f766e 12%,var(--bg));font-weight:700}
+.qz button.wrong{border-color:#c62828;background:color-mix(in srgb,#c62828 10%,var(--bg))}
+.qz button.pri{background:var(--ink);color:var(--bg);text-align:center}
+.qz .qr{margin:0;font-size:15px;line-height:1.7}
+.tn{border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:14px 16px;margin:12px 0 16px}
+.tn h4{margin:0 0 8px;font-size:17px;font-weight:900;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tn h4 small{font-size:13px;color:var(--sub);font-weight:500}
+.pts{margin:0 0 10px;padding-left:1.3em}.pts li{margin-bottom:6px;line-height:1.6}.pts b{display:inline-block;min-width:6.5em;color:var(--c);font-size:14px}
+.tt{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.tt>b{font-size:14px}
+.tm{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:4px 10px;font-size:14px;min-height:32px}
+#tmx{flex-basis:100%}#tmx:empty{display:none}#tmx p{margin:6px 0;font-size:15px;line-height:1.7}
+.fwc{background:var(--soft);border-radius:10px;padding:12px 14px;margin:10px 0;display:grid;gap:4px}
+.fwc .fcat{font-size:13px;color:var(--sub)}.fwc>b{font-size:18px}.fwc p{margin:0;line-height:1.7}.fwc .ap b{color:var(--c);margin-right:6px}
+.fwc .kwq{border:0;background:none;text-align:left;padding:4px 0;color:var(--c);font-weight:700;min-height:36px}
+.qq{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px;line-height:1.7}.qq b{color:var(--c);margin-right:8px}
+.h5{font-size:15px;margin:16px 0 6px}
+.pill{background:var(--soft);border-radius:14px;padding:4px 12px;font-size:14px}
+.dl{margin:0}.dl dt{font-weight:700;margin-top:10px}.dl dd{margin:2px 0 0;color:var(--sub);line-height:1.6}
+#tmx .kwq{border:0;background:none;padding:0;color:var(--c);font-weight:700;min-height:32px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.lr b{display:block;height:6px;border-radius:3px;background:var(--line)}
+.lr i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.lhint{font-size:14px;color:var(--sub);margin:8px 0}
+.lrb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 28px}
+.lrb button{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:6px 12px;font-size:13px;min-height:36px}
+.list .sep{padding:22px 0 8px;font-weight:900;font-size:15px;border-top:3px solid var(--ink)}
+.list .more,.list .end{text-align:center;color:var(--sub);padding:24px 0;font-size:14px}
+.rd h3,.rd h2{color:var(--sub)}
+.side h4{font-size:17px;font-weight:900;margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.rank{list-style:none;padding:0;margin:0 0 28px;counter-reset:r}
+.rank li{border-bottom:1px solid var(--line)}
+.rank button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;width:100%;border:0;background:none;text-align:left;padding:11px 0;font-size:14px;line-height:1.5}
+.rank li button::before{counter-increment:r;content:counter(r);font-weight:900;font-size:22px;line-height:1;color:var(--sub)}
+.rank li:nth-child(-n+3) button::before{color:var(--ac)}
+.map{display:grid;gap:14px}
+.map div{font-size:14px}
+.map b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px;font-weight:500}
+.map button{border:0;background:var(--soft);border-radius:6px;padding:4px 9px;margin:0 4px 6px 0;font-size:13px}
+.map button:hover{background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+.map .indb{border-left:4px solid var(--c);border-radius:4px}
+</style>
+<aside class="side">
+  <div id="lrn"></div>
+  <h4 id="rankh">アクセスランキング</h4>
+  <ol class="rank" id="rank"></ol>
+  <h4 id="maph">業界地図</h4>
+  <div class="map" id="map"></div>
+</aside>
+</div>
+
+<style>
+.foot{background:var(--soft);border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--sub)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(16px,3vw) 28px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.pane .th{aspect-ratio:21/9;border-radius:10px;margin:12px 0 16px}
+.pane h2{font-size:clamp(21px,3vw,26px);line-height:1.35;margin:8px 0 10px;font-weight:900;text-wrap:balance}
+.pane ul{padding-left:1.2em;margin:8px 0 18px}
+.pane ul li{margin-bottom:6px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.acts button{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.acts .btnl{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-size:15px}
+.acts .pri{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.sum{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-left:4px solid var(--c);border-radius:8px;padding:14px 16px;margin:14px 0 4px}
+.sum b{font-size:14px;color:var(--c)}
+.sum p{margin:6px 0 8px;font-size:17px;line-height:1.75}
+.kwc{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px;font-size:14px}
+.kwc span{color:var(--sub);font-size:13px}
+.sum small{font-size:13px;color:var(--sub)}
+.kwl{border:0;background:none;padding:0;font:inherit;color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rel .kwq{color:var(--c);font-weight:700}
+#relk:empty{display:none}
+#relk{margin-bottom:14px}
+.rel h5{font-size:15px;margin:0 0 4px}
+.rel button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;font-size:15px}
+.fm{display:grid;gap:20px}
+.fm h2{margin:0}
+.fm h3{font-size:15px;margin:0 0 8px}
+.fm p.hint{margin:-4px 0 0;font-size:14px;color:var(--sub)}
+.soc{display:grid;gap:8px;margin:6px 0 4px}
+.soc button{height:46px;border:1px solid var(--line);border-radius:23px;background:var(--bg);font-size:15px;font-weight:700}
+.soc .hint{margin:2px 0 0}
+.lb2{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.fm .txt{width:100%;height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.fm select{width:100%;height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two label{font-size:14px;color:var(--sub);display:grid;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:disabled,.chips button:disabled[aria-pressed=true]{opacity:1;background:var(--soft);color:var(--ink);border-color:var(--line);cursor:default}
+.sect{font-size:13px;color:var(--sub);margin:10px 0 6px}
+.why{font-size:13px;font-weight:700;color:var(--bg);background:var(--ink);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.addtab{border:1px dashed var(--ac);color:var(--ac);background:var(--bg);border-radius:18px;padding:6px 14px;font-size:14px;min-height:36px;margin-left:auto}
+.addtab[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:60;display:none}
+</style>
+<footer class="foot"><div class="wrap"><span>BizOrder(ビズオーダー)― あなたの業界・役職・仕事に合わせた、オーダーメイドのビジネスニュース</span><span>朝・昼・晩の1日3回更新</span></div></footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の詳細"><div class="pane" id="pane"></div></div>
+<div class="sheet" id="acc" role="dialog" aria-modal="true" aria-label="アカウント"><div class="pane" id="accp"></div></div>
+<div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const boot=(A,UPD,L)=>{
+// 学びの辞典(learn.json):フレームワーク100個と19業界の基本・用語
+const FW=L.fw,FWN=new Map(FW.map(f=>[f.n,f])),INDB=L.ind,TERMD=new Map(),CATS=[...new Set(FW.map(f=>f.c))];
+for(const k in INDB)for(const [n,d] of INDB[k].t)TERMD.set(n,{d,k});
+const IND=[{k:'all',n:'トップ',c:'#16181b'},{k:'kw',n:'キーワード',c:'#6b3fd4'},{k:'learn',n:'学ぶ',c:'#0f766e'},
+{k:'car',n:'自動車',c:'#0b57d0'},{k:'ret',n:'小売',c:'#d9381e'},{k:'food',n:'食品',c:'#b45309'},{k:'dine',n:'外食',c:'#c0265e'},
+{k:'logi',n:'運輸・物流',c:'#0f7b6c'},{k:'fin',n:'銀行・証券',c:'#1f3a93'},{k:'ins',n:'保険',c:'#4a5bd4'},{k:'est',n:'不動産',c:'#6d4c41'},
+{k:'cons',n:'建設',c:'#8a6d1d'},{k:'semi',n:'電機・半導体',c:'#0e7490'},{k:'it',n:'IT・通信',c:'#4338ca'},{k:'ent',n:'ゲーム・エンタメ',c:'#db2777'},
+{k:'med',n:'医薬・ヘルスケア',c:'#047857'},{k:'mat',n:'化学・素材',c:'#57534e'},{k:'ene',n:'エネルギー',c:'#a16207'},{k:'trade',n:'商社',c:'#334155'},
+{k:'trv',n:'旅行・ホテル',c:'#0891b2'},{k:'ad',n:'広告・メディア',c:'#e11d48'},{k:'hr',n:'人材・教育',c:'#4d7c0f'}];
+const SECT=[['製造',['car','semi','mat','food','med']],['流通・サービス',['ret','dine','trade','trv','hr']],['インフラ・建設',['logi','ene','cons','est']],['金融',['fin','ins']],['IT・メディア',['it','ent','ad']]];
+const MID=['企業・経営','業界動向','テクノロジー','キャリア','ライフスタイル'];
+const COM=[['決算・業績','M&A・再編','人事・組織','投資・新拠点'],['市場・需要','価格・コスト','政策・規制','海外'],['DX・AI','新技術','脱炭素','省人化'],['転職・採用','年収・待遇','働き方','資格・スキル'],['新商品・サービス','消費トレンド','暮らし','話題']];
+const OV={
+car:[['決算・業績','提携・M&A','人事・組織','工場・投資'],['販売台数','サプライチェーン','政策・規制','海外市場'],['EV・電池','自動運転','SDV・ソフトウェア','水素・新燃料'],['転職・採用','年収・待遇','働き方','資格・スキル'],['新型車','カーシェア・サブスク','中古車','モータースポーツ']],
+ret:[['決算・業績','M&A・再編','出店・閉店','PB戦略'],['価格・物価','消費動向','物流','規制・制度'],['DX・省人化','キャッシュレス','リテールメディア','EC・OMO'],['店長・管理職','転職・採用','賃金・人手不足','資格・スキル'],['節約・セール','新商品','店舗体験','食トレンド']]};
+// 業界ならではの中分類(6つ目のタブ)
+const SPEC={car:{n:'販売・ディーラー',s:['ディーラー経営','整備・車検','保険・ローン','販売店DX']},ret:{n:'店舗運営',s:['売場づくり','シフト・人員','ロス対策','防犯・安全']},
+food:{n:'商品・原料',s:['ヒット商品','健康・機能性','原料調達','値上げ・容量']},dine:{n:'店舗・業態',s:['チェーン展開','新業態','客単価','フランチャイズ']},
+logi:{n:'輸送・倉庫',s:['トラック','鉄道・船','倉庫・物流施設','ラストワンマイル']},fin:{n:'金利・マーケット',s:['金利','株式市場','新NISA','地銀再編']},
+ins:{n:'商品・制度',s:['生命保険','損害保険','代理店','保険料']},est:{n:'住宅・オフィス',s:['マンション','オフィス','物流施設','再開発']},
+cons:{n:'工事・受注',s:['公共工事','民間建築','インフラ老朽化','資材価格']},semi:{n:'半導体・デバイス',s:['半導体製造','製造装置','電子部品','家電']},
+it:{n:'AI・クラウド',s:['生成AI','クラウド','セキュリティ','通信・5G']},ent:{n:'コンテンツ',s:['ゲーム','アニメ','音楽・ライブ','配信']},
+med:{n:'医療・介護',s:['新薬','薬価','介護','医療DX']},mat:{n:'素材別',s:['化学','鉄鋼','非鉄','紙・繊維']},
+ene:{n:'電力・燃料',s:['電力','ガス・LNG','石油','再エネ']},trade:{n:'投資・事業',s:['資源','非資源','海外投資','株主還元']},
+trv:{n:'観光・宿泊',s:['ホテル','旅行会社','インバウンド','航空']},ad:{n:'メディア・広告',s:['ネット広告','テレビ・新聞','出版','SNS']},
+hr:{n:'人材サービス',s:['人材派遣','転職市場','教育・研修','リスキリング']}};
+// 業界ならではの注目キーワード
+const IKW={car:['EV','補助金','中国','新車販売','eアクスル','軽EV'],ret:['ファミマ','ドラッグストア','AI','PB','リテールメディア','不正アクセス'],food:['値上げ','コメ','生乳','野菜'],
+dine:['特定技能','新業態','M&A','倒産','スタバ'],logi:['運賃','営業益','トラック','人材'],fin:['利上げ','過去最高','漏えい','AI'],
+ins:['保険業法','週休3日'],est:['マンション','建築費','都心','在庫'],cons:['人手不足','M&A','利益率'],
+semi:['AI','メモリー','材料','NVIDIA'],it:['AIエージェント','Gemini','ChatGPT','OpenAI'],ent:['決算','IP','ガンダム','人件費'],
+med:['薬価','後発品','新薬','レケンビ'],mat:['中国','鉄鋼','半導体材料'],ene:['電気料金','補助','値上がり'],
+trade:['三菱商事','自社株買い','上方修正'],trv:['訪日客','宿泊','地方','AIエージェント'],ad:['生成AI','広告費','リテールメディア'],hr:['年収','転職','AI']};
+// 記事データは news.json(朝・昼・晩の1日3回、クロが更新)
+
+const KWS=[{n:'生成AI・DX',w:['AI','DX','セルフレジ','ソフト','OTA','システム','デジタル']},{n:'人手不足',w:['人手不足','不足','人材','担い手']},{n:'値上げ・物価',w:['値上げ','物価','価格','高騰','料金']},{n:'賃上げ・年収',w:['賃上げ','初任給','時給','年収','給与','賃金']},{n:'キャリア・転職',w:['転職','資格','キャリア','管理職','リスキリング','副業']},{n:'物流',w:['物流','納品','ドライバー','トラック','配送','輸送']},{n:'インバウンド',w:['インバウンド','訪日','観光']},{n:'金利・投資',w:['利上げ','金利','NISA','株主還元','投資']},{n:'再編・M&A',w:['統合','再編','提携']},{n:'EV・電池',w:['EV','電池','電動化']},{n:'脱炭素・エネルギー',w:['水素','脱炭素','再エネ','風力','燃料','省エネ']},{n:'半導体',w:['半導体']},{n:'海外市場',w:['東南アジア','北米','中国','海外','輸出']},{n:'推し活・消費',w:['推し活','消費','節約','まとめ買い']}];
+// 読みごたえ(100点)= 一次情報30+データ25+分析・見通し25+専門性20。クロが元記事の見出しと概要から5段階で判定
+const AX=[['一次情報',6,'公式発表・統計・独自取材にもとづくか'],['データ',5,'数字や比較で裏付けているか'],['分析・見通し',5,'背景と今後の影響まで踏み込んでいるか'],['専門性',4,'業界専門の媒体・書き手か']];
+const DEP=A.map(a=>{const v=a[8];return{v,t:v.reduce((s,x,k)=>s+x*AX[k][1],0)}});
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const days=d=>{if(!d)return 90;const [y,m,dd]=d.split('-').map(Number);return Math.round((TODAY-new Date(y,m-1,dd))/864e5)};
+const txt=a=>a[3]+a[7];
+const kwHit=(a,k)=>KWS[k].w.some(w=>txt(a).includes(w));
+const ROLES=[['exec','経営者・役員'],['mgr','部長・管理職'],['store','店長・現場責任者'],['lead','主任・リーダー'],['staff','一般社員'],['student','学生・就活中']];
+const AGES=[['20','20代以下'],['30','30代'],['40','40代'],['50','50代以上']];
+// 役職・年齢ごとに、どの中分類を優先するか [企業・経営,業界動向,テクノロジー,キャリア,ライフスタイル,業界ならでは]
+const ROLEW={exec:[30,25,10,0,0,20],mgr:[25,25,15,10,0,20],store:[10,15,20,10,5,30],lead:[10,10,15,25,5,25],staff:[5,10,10,30,15,20],student:[25,10,5,30,10,10]};
+const AGEW={'20':[0,0,5,15,15,5],'30':[5,5,5,15,5,5],'40':[15,10,5,5,0,5],'50':[15,15,0,0,5,5]};
+// 担当業務 [id, 名前, 関連する言葉]
+const JOBS=[['plan','経営企画',['経営','戦略','再編','統合','投資','株主','決算','業績']],['sales','営業・販売',['販売','営業','商談','顧客','売上','客数']],['mkt','営業企画・マーケティング',['広告','PB','新商品','ブランド','消費','トレンド','メディア']],['store','店舗運営・現場管理',['店舗','店長','売場','シフト','ロス','防犯','セルフレジ']],['hr','人材育成・人事',['人材','採用','育成','賃金','時給','初任給','働き方','リスキリング','人手不足']],['acct','経理・財務',['決算','業績','金利','コスト','株主','利益']],['buy','購買・調達',['調達','原料','仕入','資材','価格','値上げ']],['scm','物流・生産管理',['物流','配送','納品','倉庫','工場','生産','在庫']],['sys','システム開発・IT',['AI','DX','システム','ソフト','クラウド','データ','セキュリティ','OTA']],['rd','研究開発・技術',['技術','開発','電池','半導体','水素','実証']],['legal','総務・法務',['規制','制度','ルール','政策','法']]];
+let P=null;
+try{P=JSON.parse(localStorage.getItem('hs-prof')||'null')}catch(e){P=null}
+if(P){P.jobs=P.jobs||[];P.sp=P.sp||[]}
+function rec(a,i){
+  const parts=[];
+  if(P){
+    if(a[0]===P.ind)parts.push([40,'あなたの業界:'+IN(a[0]).n]);else if(P.tabs.includes(a[0]))parts.push([15,'フォロー中:'+IN(a[0]).n]);
+    // 役職・年齢は並び順にだけ使い、ラベルには出さない(何の分類か分かりにくいため)
+    parts.push([ROLEW[P.role][a[1]],'']);
+    parts.push([AGEW[P.age][a[1]],'']);
+    for(const k of P.kw)if(kwHit(a,k))parts.push([20,'関心:'+KWS[k].n]);
+    for(const j of P.jobs){const J=JOBS.find(x=>x[0]===j);if(J&&J[2].some(w=>txt(a).includes(w)))parts.push([15,'担当業務:'+J[1]])}
+    for(const w of P.sp)if(txt(a).toLowerCase().includes(w.toLowerCase()))parts.push([25,'専門:'+w]);
+  }
+  // 読んだ記事から学習した関心(最大35点)
+  const L=lscore(a);
+  if(L>0){const top=feats(a).filter(f=>LRN.f[f]&&!f.startsWith('ind')).sort((x,y)=>LRN.f[y]-LRN.f[x])[0]||feats(a)[0];parts.push([60*Math.min(1,LLEN/3)*L/LMAX,'よく読む:'+fLabel(top)])}
+  const rd=READ.has(a[3]);
+  const s=parts.reduce((t,x)=>t+x[0],0)+DEP[i].t*0.2+Math.max(0,10-days(a[5])/6)-(rd?30:0);
+  const top=parts.filter(x=>x[1]).sort((x,y)=>y[0]-x[0])[0];
+  const s2=s+(a[9]&&FWN.has(a[9].f)&&!LB().fw[FWN.get(a[9].f).id]?8:0);
+  const rel=s-DEP[i].t*0.2;
+  return{s:s2,rel,w:rd?'既読':top&&top[0]>0?top[1]:''};
+}
+const S={ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
+// 試作版アカウント:この端末のブラウザ内だけに保存(公開版ではサーバー側のログインに置き換える)
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ACC=ld('bt-acc',null);
+// 記事は見出しで保存(記事の入れ替えに強くする)
+let savedT=ACC?ld('bt-saved-'+ACC.email,[]):[];
+let saved=[];
+function syncSaved(){saved=savedT.map(t=>A.findIndex(a=>a[3]===t)).filter(i=>i>=0)}
+syncSaved();
+// 自動学習:読んだ記事の業界・テーマ・トピック・キーワードを分類して重みを持つ(古い関心は少しずつ薄まる)
+const lkey=()=>'bt-learn-'+(ACC?ACC.email:'guest');
+let LRN=ld(lkey(),{f:{},read:[]});
+const LB=()=>{if(!LRN.lb)LRN.lb={fw:{},tm:{},qz:{}};return LRN.lb};
+function markFw(n){const f=FWN.get(n);if(f&&!LB().fw[f.id]){LB().fw[f.id]=Date.now();sv(lkey(),LRN)}}
+function markTm(n){if(TERMD.has(n)&&!LB().tm[n]){LB().tm[n]=Date.now();sv(lkey(),LRN)}}
+let LLEN=0,READ=new Set(),LMAX=1,RC=new Map(),FEED=[],RS=false,EMPTY='';
+function feats(a){const f=['ind:'+a[0],'mid:'+a[0]+':'+a[1],'sub:'+a[0]+':'+a[1]+':'+a[2]];KWS.forEach((k,j)=>{if(kwHit(a,j))f.push('kw:'+j)});return f}
+function fLabel(f){const p=f.split(':');if(p[0]==='ind')return IN(p[1]).n;if(p[0]==='mid')return IN(p[1]).n+'・'+midN(p[1],+p[2]);if(p[0]==='sub')return IN(p[1]).n+'・'+subsOf(p[1],+p[2])[+p[3]];return '#'+KWS[+p[1]].n}
+function lscore(a){let s=0;for(const f of feats(a))s+=(LRN.f[f]||0)*(f.startsWith('sub')?1.5:1);return s}
+function learn(i,w){const a=A[i];for(const k in LRN.f)LRN.f[k]*=0.97;for(const f of feats(a))LRN.f[f]=(LRN.f[f]||0)+w;if(w===1)LRN.read=[a[3],...LRN.read.filter(t=>t!==a[3])].slice(0,300);sv(lkey(),LRN)}
+function storeSaved(){savedT=saved.map(i=>A[i][3]);if(ACC)sv('bt-saved-'+ACC.email,savedT)}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const IN=k=>IND.find(i=>i.k===k);
+const col=k=>IN(k).c;
+const isInd=k=>k!=='all'&&k!=='kw'&&k!=='learn';
+const ago=d=>{if(!d)return '日付不明';const n=days(d);return n<=0?'今日':n<=6?n+'日前':d.slice(5).replace('-','/')};
+const subsOf=(k,m)=>m===5?SPEC[k].s:(OV[k]&&OV[k][m])||COM[m];
+const midN=(k,m)=>m===5?SPEC[k].n:MID[m];
+const subName=a=>subsOf(a[0],a[1])[a[2]];
+// 業界ごとのオリジナルイラスト(白い図形)。背景の模様は中分類ごとに変える
+const W='#fff';
+const ICON={
+car:c=>`<path d="M40 62 Q40 50 52 48 L62 36 Q65 33 70 33 H92 Q97 33 100 36 L110 48 Q122 50 122 62 V68 H40Z" fill="${W}"/><path d="M66 38 H80 V48 H58Z M84 38 H96 L104 48 H84Z" fill="${c}" opacity=".55"/><circle cx="60" cy="69" r="9" fill="${W}"/><circle cx="60" cy="69" r="4" fill="${c}"/><circle cx="102" cy="69" r="9" fill="${W}"/><circle cx="102" cy="69" r="4" fill="${c}"/>`,
+ret:c=>`<path d="M36 30 H48 L58 62 H108 L116 38 H52" fill="none" stroke="${W}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="56" y="40" width="56" height="18" rx="3" fill="${W}" opacity=".85"/><circle cx="64" cy="73" r="6" fill="${W}"/><circle cx="102" cy="73" r="6" fill="${W}"/>`,
+food:c=>`<path d="M80 24 Q98 24 108 52 Q114 72 80 74 Q46 72 52 52 Q62 24 80 24Z" fill="${W}"/><rect x="64" y="56" width="32" height="18" rx="3" fill="${c}" opacity=".7"/>`,
+dine:c=>`<circle cx="80" cy="52" r="26" fill="${W}"/><circle cx="80" cy="52" r="16" fill="${c}" opacity=".35"/><rect x="40" y="28" width="5" height="48" rx="2.5" fill="${W}"/><path d="M36 28 V42 Q42 48 48 42 V28" fill="none" stroke="${W}" stroke-width="3"/><path d="M118 28 Q126 40 120 54 V76 H115 V28Z" fill="${W}"/>`,
+logi:c=>`<rect x="30" y="34" width="62" height="32" rx="3" fill="${W}"/><path d="M92 42 H112 L124 54 V66 H92Z" fill="${W}"/><path d="M98 46 H110 L118 54 H98Z" fill="${c}" opacity=".55"/><circle cx="50" cy="69" r="8" fill="${W}" stroke="${c}" stroke-width="3"/><circle cx="108" cy="69" r="8" fill="${W}" stroke="${c}" stroke-width="3"/><rect x="38" y="42" width="44" height="4" rx="2" fill="${c}" opacity=".35"/>`,
+fin:c=>`<rect x="40" y="56" width="14" height="18" rx="2" fill="${W}"/><rect x="60" y="44" width="14" height="30" rx="2" fill="${W}"/><rect x="80" y="32" width="14" height="42" rx="2" fill="${W}"/><path d="M38 48 L64 34 L84 40 L116 22" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round"/><circle cx="112" cy="62" r="12" fill="${W}"/><text x="112" y="67" font-size="14" text-anchor="middle" fill="${c}" font-weight="900">¥</text>`,
+ins:c=>`<path d="M40 52 Q80 8 120 52 Q110 46 100 52 Q90 46 80 52 Q70 46 60 52 Q50 46 40 52Z" fill="${W}"/><path d="M80 52 V72 Q80 78 74 78 Q68 78 68 72" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round"/><path d="M80 18 V24" stroke="${W}" stroke-width="4"/>`,
+est:c=>`<rect x="38" y="36" width="26" height="40" fill="${W}"/><rect x="68" y="22" width="30" height="54" fill="${W}"/><rect x="102" y="44" width="22" height="32" fill="${W}" opacity=".85"/>${[0,1,2,3].map(r=>[0,1].map(k=>`<rect x="${74+k*12}" y="${28+r*11}" width="6" height="6" fill="${c}" opacity=".5"/>`).join('')).join('')}${[0,1,2].map(r=>`<rect x="46" y="${42+r*10}" width="10" height="5" fill="${c}" opacity=".5"/>`).join('')}`,
+cons:c=>`<rect x="56" y="22" width="6" height="54" fill="${W}"/><rect x="40" y="22" width="80" height="6" fill="${W}"/><path d="M62 28 L72 22 M62 40 L72 28" stroke="${W}" stroke-width="2"/><path d="M108 28 V44" stroke="${W}" stroke-width="2"/><rect x="100" y="44" width="16" height="12" fill="${W}"/><rect x="44" y="72" width="32" height="6" fill="${W}"/><rect x="40" y="28" width="12" height="8" fill="${c}" opacity=".6"/>`,
+semi:c=>`<rect x="56" y="28" width="48" height="48" rx="5" fill="${W}"/><rect x="66" y="38" width="28" height="28" rx="3" fill="${c}" opacity=".55"/>${[0,1,2,3].map(k=>`<rect x="${60+k*11}" y="20" width="4" height="8" fill="${W}"/><rect x="${60+k*11}" y="76" width="4" height="8" fill="${W}"/><rect x="48" y="${32+k*11}" width="8" height="4" fill="${W}"/><rect x="104" y="${32+k*11}" width="8" height="4" fill="${W}"/>`).join('')}`,
+it:c=>`<path d="M50 66 Q34 66 36 52 Q38 40 52 42 Q56 26 74 26 Q92 26 96 40 Q116 36 120 52 Q122 66 106 66Z" fill="${W}"/><path d="M68 50 L60 56 L68 62 M92 50 L100 56 L92 62 M84 46 L76 66" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ent:c=>`<path d="M44 40 Q44 32 54 32 H106 Q116 32 116 40 L122 64 Q124 74 114 74 Q106 74 100 64 H60 Q54 74 46 74 Q36 74 38 64Z" fill="${W}"/><path d="M58 44 V56 M52 50 H64" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="46" r="4" fill="${c}"/><circle cx="106" cy="54" r="4" fill="${c}" opacity=".6"/>`,
+med:c=>`<rect x="40" y="38" width="52" height="24" rx="12" fill="${W}" transform="rotate(-30 66 50)"/><path d="M53 57 L66 50 L79 43" stroke="${c}" stroke-width="2" opacity=".5"/><rect x="96" y="30" width="12" height="36" rx="2" fill="${W}"/><rect x="84" y="42" width="36" height="12" rx="2" fill="${W}"/>`,
+mat:c=>`<path d="M70 22 H90 V40 L110 72 Q112 78 104 78 H56 Q48 78 50 72 L70 40Z" fill="${W}"/><path d="M60 64 H100 L106 74 Q106 76 102 76 H58 Q54 76 54 74Z" fill="${c}" opacity=".5"/><circle cx="76" cy="56" r="3" fill="${c}" opacity=".6"/><circle cx="86" cy="50" r="2" fill="${c}" opacity=".6"/>`,
+ene:c=>`<path d="M88 18 L58 56 H78 L70 84 L104 42 H84Z" fill="${W}"/>`,
+trade:c=>`<circle cx="80" cy="52" r="28" fill="${W}"/><path d="M52 52 H108 M80 24 Q62 52 80 80 Q98 52 80 24" fill="none" stroke="${c}" stroke-width="2.5" opacity=".6"/><path d="M58 38 H102 M58 66 H102" stroke="${c}" stroke-width="2" opacity=".4"/>`,
+trv:c=>`<path d="M34 56 L112 34 Q124 32 124 40 Q124 46 114 48 L90 56 L74 76 H66 L72 58 L52 62 L44 72 H38 L42 58Z" fill="${W}"/>`,
+ad:c=>`<path d="M42 46 H58 L98 28 V76 L58 58 H42Z" fill="${W}"/><rect x="50" y="58" width="10" height="18" rx="2" fill="${W}"/><path d="M106 40 Q114 52 106 64 M112 34 Q124 52 112 70" fill="none" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/>`,
+hr:c=>`<circle cx="66" cy="38" r="11" fill="${W}"/><path d="M46 76 Q46 54 66 54 Q86 54 86 76Z" fill="${W}"/><circle cx="98" cy="42" r="9" fill="${W}" opacity=".85"/><path d="M82 76 Q84 58 98 58 Q114 58 114 76Z" fill="${W}" opacity=".85"/>`
+};
+function pattern(m,i){
+  const o='opacity=".14" fill="#fff"';
+  if(m===0)return Array.from({length:8},(_,k)=>`<rect x="${k*22-10}" y="0" width="8" height="100" ${o} transform="skewX(-20)"/>`).join('');
+  if(m===1)return Array.from({length:40},(_,k)=>`<circle cx="${(k%10)*17+6}" cy="${Math.floor(k/10)*26+10}" r="2.2" ${o}/>`).join('');
+  if(m===2)return Array.from({length:9},(_,k)=>`<path d="M${k*20} 0 V100" stroke="#fff" stroke-opacity=".12"/>`).join('')+Array.from({length:5},(_,k)=>`<path d="M0 ${k*20+10} H160" stroke="#fff" stroke-opacity=".12"/>`).join('');
+  if(m===3)return `<path d="M0 100 V80 H30 V64 H60 V48 H90 V32 H120 V16 H160 V100Z" ${o}/>`;
+  if(m===4)return [0,1,2].map(k=>`<path d="M0 ${70+k*12} Q40 ${58+k*12} 80 ${70+k*12} T160 ${70+k*12} V100 H0Z" ${o}/>`).join('');
+  return [0,1,2].map(k=>`<circle cx="${130}" cy="${20}" r="${20+k*18}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/>`).join('');
+}
+function thumb(a,i){
+  const c=col(a[0]),f=ICON[a[0]];
+  return `<span class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".78"/></linearGradient></defs><rect width="160" height="100" fill="url(#g${i})"/>${pattern(a[1],i)}<ellipse cx="80" cy="84" rx="44" ry="5" fill="#000" opacity=".12"/>${f?f(c):''}</svg></span>`;
+}
+function filtered(){
+  return A.map((a,i)=>({a,i})).filter(({a,i})=>{
+    if(S.hist)return READ.has(a[3]);
+    if(S.saved)return saved.includes(i);
+    if(S.ind==='kw'){if(!kwHit(a,S.kw))return false}
+    else{
+      if(isInd(S.ind)&&a[0]!==S.ind)return false;
+      if(S.mid>=0&&a[1]!==S.mid)return false;
+      if(isInd(S.ind)&&S.sub>=0&&a[2]!==S.sub)return false;
+      if(S.ik&&!txt(a).includes(S.ik))return false;
+      if(isInd(S.ind)&&S.iq&&!(txt(a)+subName(a)+midN(a[0],a[1])).toLowerCase().includes(S.iq.toLowerCase()))return false;
+    }
+    if(S.q){const t=(txt(a)+subName(a)+midN(a[0],a[1])+IN(a[0]).n).toLowerCase();if(!t.includes(S.q.toLowerCase()))return false}
+    return true;
+  });
+}
+function tagHtml(a){return `<span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}・${esc(subName(a))}</span>`}
+function metaHtml(a,i){return `<span class="meta" style="--c:${col(a[0])}">${tagHtml(a)}<span>${esc(a[4])}</span><span>${ago(a[5])}</span><span class="dp">読みごたえ ${DEP[i].t}</span></span>`}
+function depHtml(a,i){const d=DEP[i];return `<span class="dep" style="--c:${col(a[0])}"><span class="dn">${d.t}<small>/100</small></span><span class="ax">${AX.map((x,k)=>`<span><em>${x[0]}</em><b><i style="width:${d.v[k]*20}%"></i></b></span>`).join('')}</span></span>`}
+function tabList(){
+  const l=IND.filter(i=>!isInd(i.k)||!P||i.k===P.ind||P.tabs.includes(i.k));
+  if(P&&isInd(S.ind)&&!l.some(i=>i.k===S.ind))l.push(IN(S.ind));
+  return l;
+}
+function renderNav(){
+  const c=col(S.ind);document.documentElement.style.setProperty('--ac',S.ind==='all'||(S.saved||S.hist)?'var(--ink)':c);
+  for(const b of $('sort').children)b.setAttribute('aria-pressed',b.dataset.sort===S.sort);
+  $('ind').innerHTML=tabList().map(i=>`<button role="tab" style="--c:${i.k==='all'?'var(--ink)':i.c}" aria-selected="${!(S.saved||S.hist)&&S.ind===i.k}" data-k="${i.k}">${i.k==='all'&&P?'あなたへ':i.n}</button>`).join('')+`<button class="plus" id="plus" aria-label="業界タブを追加">＋</button>`;
+  $('sort').querySelector('[data-sort=rec]').hidden=!(S.ind==='all'&&!(S.saved||S.hist));
+  $('addtab').hidden=!(P&&isInd(S.ind)&&!(S.saved||S.hist)&&S.ind!==P.ind&&!P.tabs.includes(S.ind));
+  const sel=$('ind').querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
+  let mids='';
+  if((S.saved||S.hist))mids='';
+  else if(S.ind==='learn')mids=LSEC().map((n,j)=>`<button role="tab" aria-selected="${S.ls===j}" data-ls="${j}">${n}</button>`).join('');
+  else if(S.ind==='kw')mids=KWS.map((k,j)=>`<button role="tab" aria-selected="${S.kw===j}" data-kw="${j}">${k.n} <small>${A.filter(a=>kwHit(a,j)).length}</small></button>`).join('');
+  else{
+    mids=['すべて',...MID].map((m,j)=>`<button role="tab" aria-selected="${S.mid===j-1}" data-m="${j-1}">${m}</button>`).join('');
+    if(isInd(S.ind))mids+=`<button role="tab" class="sp" aria-selected="${S.mid===5}" data-m="5">${esc(SPEC[S.ind].n)}</button>`;
+  }
+  $('mid').innerHTML=mids;
+  $('subs').innerHTML=(!(S.saved||S.hist)&&isInd(S.ind)&&S.mid>=0)?['すべて',...subsOf(S.ind,S.mid)].map((t,j)=>`<button aria-pressed="${S.sub===j-1}" data-s="${j-1}">${esc(t)}</button>`).join(''):'';
+  if(S.ind==='learn'&&S.ls===0&&!(S.saved||S.hist))$('subs').innerHTML=['すべて',...CATS].map((c,j)=>`<button aria-pressed="${S.lc===j-1}" data-lc="${j-1}">${c}</button>`).join('');
+  if(!(S.saved||S.hist)&&isInd(S.ind)){
+    const pool=A.filter(a=>a[0]===S.ind);
+    const ks=IKW[S.ind].map(w=>[w,pool.filter(a=>txt(a).includes(w)).length]).filter(x=>x[1]>0);
+    $('ikw').innerHTML=ks.length?`<span class="lb">注目キーワード</span>`+ks.map(([w,n])=>`<button aria-pressed="${S.ik===w}" data-ik="${esc(w)}">#${esc(w)} <small>${n}</small></button>`).join(''):'';
+  }else if(!(S.saved||S.hist)&&S.ind==='all'&&P&&P.sp.length){
+    $('ikw').innerHTML=`<span class="lb">あなたの専門キーワード</span>`+P.sp.map(w=>`<button aria-pressed="${S.ik===w}" data-ik="${esc(w)}">#${esc(w)} <small>${A.filter(a=>txt(a).toLowerCase().includes(w.toLowerCase())).length}</small></button>`).join('');
+  }else $('ikw').innerHTML='';
+  const showI=isInd(S.ind)&&!(S.saved||S.hist);$('isrch').hidden=!showI;if(showI){$('iq').placeholder=IN(S.ind).n+'の記事をキーワードで探す';if($('iq').value!==S.iq)$('iq').value=S.iq}
+  $('savebtn').hidden=!ACC;$('savebtn').setAttribute('aria-pressed',S.saved);$('savecnt').textContent=saved.length;
+  const ab=$('accbtn');ab.textContent=ACC?ACC.name.slice(0,1):'ログイン';ab.classList.toggle('av',!!ACC);ab.setAttribute('aria-label',ACC?'アカウント:'+ACC.name:'ログイン・新規登録');
+}
+function renderMain(){
+  if(S.ind==='learn'&&!S.saved&&!S.hist){renderLearnPage();return}
+  $('sort').style.display='';document.querySelector('.note').style.display='';
+  READ=new Set(LRN.read);LLEN=LRN.read.length;LMAX=Math.max(1,...A.map(lscore));
+  RS=S.ind==='all'&&!S.saved&&!S.hist&&(S.sort==='rec'||(S.sort!=='rec'&&(P||LRN.read.length)));
+  RC=new Map(A.map((a,i)=>[i,rec(a,i)]));
+  // 読みごたえ順:「あなたへ」では関係の深さで3段に分け、各段の中を読みごたえの高い順に並べる
+  const tier=i=>{const r=RC.get(i).rel;return READ.has(A[i][3])?-1:r>=45?2:r>=20?1:0};
+  const cmp=(x,y)=>S.sort==='deep'?(RS?tier(y.i)-tier(x.i):0)||DEP[y.i].t-DEP[x.i].t:S.sort==='rec'?RC.get(y.i).s-RC.get(x.i).s:(RS?tier(y.i)-tier(x.i):0)||days(x.a[5])-days(y.a[5])||DEP[y.i].t-DEP[x.i].t;
+  const r=filtered();
+  if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
+  const p=S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ',ROLES.find(r=>r[0]===P.role)[1]+'・'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
+  $('crumb').innerHTML=p.map((x,j)=>j===p.length-1?`<b>${esc(x)}</b>`:esc(x)).join(' › ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+` ・ ${r.length}件`;
+  EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':'条件に合う記事がありません。分類か検索語を変えてみてください。';
+  if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
+  else FEED=r.map(x=>({i:x.i}));
+  // 条件に合う記事を読み終えたら、ほかの記事をおすすめ順で続けて出す(ひたすらスクロールできる)
+  if(!S.saved&&!S.hist&&!S.q&&!S.iq&&S.ind!=='kw'){const inR=new Set(r.map(x=>x.i));const ex=A.map((a,i)=>i).filter(i=>!inR.has(i)&&(S.ind==='all'||A[i][0]===S.ind)).sort((x,y)=>S.sort==='new'?(tier(y)-tier(x))||days(A[x][5])-days(A[y][5]):S.sort==='rec'?RC.get(y).s-RC.get(x).s:(tier(y)-tier(x))||DEP[y].t-DEP[x].t);if(ex.length){FEED.push({sep:S.ind==='all'?(r.length?'ほかにもおすすめの記事':'かわりにおすすめの記事'):IN(S.ind).n+'のほかの記事'});ex.forEach(i=>FEED.push({i,x:1}))}}
+  const fu=S.ind==='all'&&!S.saved&&!S.hist&&!S.q;
+  if(fu){const top=Object.entries(LRN.f).filter(([k])=>!k.startsWith('ind')).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k])=>fLabel(k));
+    $('forU').innerHTML=`<div class="fu"><b>あなたへのおすすめ</b><span>${S.sort==='new'?'関係の深い記事から順に、それぞれ新しい順で並べています。':S.sort==='deep'?'関係の深い記事から順に、それぞれ読みごたえ順で並べています。':''}${LLEN?`読んだ記事${LLEN}件から学習中。最近よく読むテーマ:${top.map(esc).join('、')}`:'まだ読んだ記事がないため、最初に入力したプロフィールからおすすめしています。記事を読むほど、おすすめが合ってきます。'}</span></div>`}
+  else $('forU').innerHTML='';
+  S.n=12;drawList();
+}
+const IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){S.n+=10;drawList()}},{rootMargin:'600px'});
+function drawList(){
+  const dp=S.sort==='deep'&&!S.hist;
+  const wy=e=>{const w=(RS||e.x)&&RC.get(e.i)?RC.get(e.i).w:(READ.has(A[e.i][3])?'既読':'');return w?`<span class="why">${esc(w)}</span> `:''};
+  const feed=FEED.slice();let hero=null;
+  if(!S.hist&&!EMPTY&&feed.length&&!feed[0].sep)hero=feed.shift();
+  if(EMPTY)$('heroBox').innerHTML=`<div class="empty">${EMPTY}</div>`;
+  else if(hero){const i=hero.i,a=A[i];$('heroBox').innerHTML=`<button class="hero${READ.has(a[3])?' rd':''}" data-i="${i}">${thumb(a,i)}<span>${wy(hero)}${metaHtml(a,i)}<h2>${esc(a[3])}</h2><p>${esc(a[7])}</p>${dp?depHtml(a,i):''}</span></button>`}
+  else $('heroBox').innerHTML='';
+  const shown=feed.slice(0,S.n);
+  const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];return `<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
+  const total=feed.filter(e=>!e.sep).length+(hero?1:0);
+  $('list').innerHTML=items+(S.n<feed.length?'<li class="more" id="more">続きを読み込んでいます…</li>':(total?`<li class="end">${total}件の記事をすべて表示しました。公開版では毎日新しい記事が追加されます。</li>`:''));
+  IO.disconnect();const m=$('more');if(m)IO.observe(m);
+}
+function renderSide(){
+  const kw=S.ind==='kw',ind=isInd(S.ind)&&!S.saved;
+  const pool=A.map((a,i)=>({a,i})).filter(({a})=>ind?a[0]===S.ind:true).sort((x,y)=>DEP[y.i].t-DEP[x.i].t).slice(0,7);
+  $('rankh').textContent=ind?IN(S.ind).n+'の読みごたえランキング':'読みごたえランキング';
+  $('rank').innerHTML=pool.map(({a,i})=>`<li><button data-i="${i}">${esc(a[3])}</button></li>`).join('');
+  if(kw){$('maph').textContent='読みごたえの評価軸(100点)';$('map').innerHTML=`<div class="axis">${AX.map(x=>`<div><b>${x[0]}</b><b>${x[1]*5}点</b><span>${x[2]}</span></div>`).join('')}<div><span>クロが元記事の見出しと概要から5段階で判定しています。</span></div></div>`}
+  else if(ind){$('maph').textContent=IN(S.ind).n+'の分類';$('map').innerHTML=[0,1,2,3,4,5].map(j=>`<div><b>${esc(midN(S.ind,j))}${j===5?'(業界ならでは)':''}</b>${subsOf(S.ind,j).map((t,s)=>`<button data-go="${S.ind},${j},${s}">${esc(t)}</button>`).join('')}</div>`).join('')}
+  else{$('maph').textContent='業界地図';$('map').innerHTML=SECT.map(([n,ks])=>`<div><b>${n}</b>${ks.map(k=>`<button class="indb" style="--c:${col(k)}" data-k="${k}">${esc(IN(k).n)} <small>${A.filter(a=>a[0]===k).length}</small></button>`).join('')}</div>`).join('')}
+}
+function renderLearn(){
+  const top=Object.entries(LRN.f).filter(([k])=>!k.startsWith('ind')).sort((x,y)=>y[1]-x[1]).slice(0,6);
+  const mx=top.length?top[0][1]:1;
+  $('lrn').innerHTML=`<h4>あなたの関心(自動で学習)</h4>`+(top.length?top.map(([k,w])=>`<div class="lr"><span>${esc(fLabel(k))}</span><b><i style="width:${Math.max(8,w/mx*100)}%"></i></b></div>`).join(''):'<p class="lhint">記事を開くたびに、業界・テーマ・キーワードを自動で分類して覚えます。覚えた関心は「あなたへ」のおすすめに反映されます。</p>')+`<div class="lrb"><button data-hist="1">読んだ記事 ${LRN.read.length}件</button>${top.length?'<button data-lreset="1">学習をリセット</button>':''}</div>`;
+}
+function render(){renderNav();renderMain();renderSide();renderLearn()}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
+function open(i){
+  if(!$('sheet').classList.contains('on')||$('pane').dataset.i!=String(i)){learn(i,1);renderLearn()}
+  $('pane').dataset.i=i;
+  const a=A[i],c=col(a[0]),on=saved.includes(i);
+  const rel=A.map((b,j)=>({b,j})).filter(({b,j})=>j!==i&&b[0]===a[0]).sort((x,y)=>(y.b[1]===a[1])-(x.b[1]===a[1])).slice(0,3);
+  $('pane').style.setProperty('--c',c);
+  $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(IN(a[0]).n)} › ${esc(midN(a[0],a[1]))}</span><button class="x" id="close" aria-label="閉じる">×</button></div>
+  <h2>${esc(a[3])}</h2>${metaHtml(a,i)}
+  <div class="sum"><b>要約</b><p>${linkify(a[7],i)}</p>${kwChips(a,i)}<small>色の付いた言葉を押すと、関連する記事が出てきます。見出しと要約はクロが元記事をもとにまとめたものです。</small></div>
+  <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="_blank" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button></div>
+  ${noteHtml(a,i)}
+  <div id="relk" class="rel"></div>
+  <p style="margin:6px 0 0"><b>読みごたえ</b></p>${depHtml(a,i)}
+  <ul><li>分類:${esc(IN(a[0]).n)} › ${esc(midN(a[0],a[1]))} › ${esc(subName(a))}</li><li>配信元:${esc(a[4])}・${a[5]?esc(a[5].replace(/-/g,'/')):'日付不明'}</li></ul>
+  <div class="rel"><h5>同じ業界の記事</h5>${rel.map(({b,j})=>`<button data-i="${j}">${esc(b[3])}</button>`).join('')}</div>`
+  if(a[9]){markFw(a[9].f);(a[9].t||[]).forEach(markTm)}
+  $('sheet').classList.add('on');$('close').focus();
+  $('close').onclick=close;
+  $('sv').onclick=()=>{if(!ACC){close();openAcc('save',i);return}const k=saved.indexOf(i);if(k>=0)saved.splice(k,1);else{saved.push(i);learn(i,2);renderLearn()}storeSaved();toast(k>=0?'保存を外しました':'保存しました');open(i);renderNav();if(S.saved)renderMain()};
+}
+// 要約の中の業界キーワードをリンクにする(ほかの記事にも出てくる言葉だけ)
+// 業界用語の辞書(業界キーワード+テーマ+よく出る経営用語)
+const GLOSS=['ドラッグストア','調剤','出店','コスモス薬品','ロボット','省人化','作業時間','PB','リテールメディア','サイネージ','広告','不正アクセス','個人情報','漏えい','サイバー','人手不足','外国人材','特定技能','値上げ','原材料','コスト','運賃','トラック','物流','倉庫','2024年問題','利上げ','金利','日銀','過去最高','上方修正','自社株買い','増益','減益','M&A','再編','統合','倒産','EV','電動車','補助金','中国','ハイブリッド','新車販売','訪日客','インバウンド','宿泊','地方','マンション','建築費','都心','在庫','薬価','新薬','後発品','認知症','半導体','メモリー','材料','AIエージェント','生成AI','電気料金','託送料金','補助','転職','年収','賃上げ','AI','コメ','野菜','生乳','新業態','業界2位','利益率','受注','資材','鉄鋼','脱炭素','IP','決算','セキュリティ','ライブ'];
+const TERMS=[...new Set([...GLOSS,...Object.values(IKW).flat(),...KWS.flatMap(k=>k.w)])].filter(w=>w.length>=2).sort((x,y)=>y.length-x.length);
+function linkify(t,i){
+  const hits=[];
+  for(const w of TERMS){const p=t.indexOf(w);if(p<0)continue;if(hits.some(h=>p<h.e&&p+w.length>h.s))continue;if(!A.some((a,j)=>j!==i&&txt(a).includes(w)))continue;hits.push({s:p,e:p+w.length,w})}
+  hits.sort((x,y)=>x.s-y.s);let o='',c=0;
+  for(const h of hits){o+=esc(t.slice(c,h.s))+`<button class="kwl" data-kwl="${esc(h.w)}">${esc(h.w)}</button>`;c=h.e}
+  return o+esc(t.slice(c));
+}
+function kwChips(a,i){
+  const t=txt(a),out=[];
+  for(const w of TERMS){if(out.length>=6)break;if(!t.includes(w)||out.some(o=>o.includes(w)))continue;if(A.some((b,j)=>j!==i&&txt(b).includes(w)))out.push(w)}
+  return out.length?`<div class="kwc"><span>関連キーワード</span>${out.map(w=>`<button class="kwl" data-kwl="${esc(w)}">#${esc(w)}</button>`).join('')}</div>`:'';
+}
+function showRel(w){
+  const cur=+$('pane').dataset.i;
+  const r=A.map((a,j)=>({a,j})).filter(({a,j})=>j!==cur&&txt(a).includes(w)).sort((x,y)=>DEP[y.j].t-DEP[x.j].t);
+  $('relk').innerHTML=`<h5>「${esc(w)}」の関連記事(${r.length}件・読みごたえ順)</h5>${r.slice(0,6).map(({a,j})=>`<button data-i="${j}"><span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}</span> ${esc(a[3])}</button>`).join('')}<button class="kwq" data-kwq="${esc(w)}">「${esc(w)}」の記事をすべて一覧で見る ›</button>`;
+  $('relk').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function noteHtml(a,i){
+  const n=a[9];if(!n)return '';
+  const f=FWN.get(n.f);
+  return `<div class="tn"><h4>オーダーノート<small>この記事から学べること</small></h4>
+  <ol class="pts"><li><b>何が起きた</b>${esc(a[3])}</li><li><b>なぜ</b>${esc(n.w)}</li><li><b>業界への影響</b>${esc(n.i)}</li></ol>
+  ${(n.t||[]).filter(t=>TERMD.has(t)).length?`<div class="tt"><b>業界用語</b>${n.t.filter(t=>TERMD.has(t)).map(t=>`<button class="tm" data-tm="${esc(t)}">${esc(t)}</button>`).join('')}<div id="tmx"></div></div>`:''}
+  ${f?`<div class="fwc"><span class="fcat">${esc(f.c)}のフレームワーク</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p><p class="ap"><b>この記事では</b>${esc(n.a)}</p><button class="kwq" data-fw="${f.id}">「${esc(f.n)}」をくわしく見る ›</button></div>`:''}
+  <div class="qq"><b>考えてみよう</b>${esc(n.q)}</div></div>`;
+}
+function showTerm(n){const t=TERMD.get(n);if(!t)return;markTm(n);$('tmx').innerHTML=`<p><b>${esc(n)}</b>:${esc(t.d)}</p><button class="kwq" data-ib="${t.k}">${esc(IN(t.k).n)}の基本を見る ›</button>`}
+// 学ぶタブ
+// クイズは基本「表示する」。最初におすすめし、不要を選んだ人・チェックで外した人には出さない
+const quizOn=()=>P?P.quiz!==false:!ld('bt-noquiz',false);
+const LSEC=()=>['フレームワーク','業界の基本','学んだ帳',...(quizOn()?['クイズ']:[])];
+const JOBCAT={plan:['戦略','会計・財務'],sales:['マーケティング','思考・問題解決'],mkt:['マーケティング','戦略'],store:['オペレーション・現場','組織・人材'],hr:['組織・人材','思考・問題解決'],acct:['会計・財務','戦略'],buy:['オペレーション・現場','会計・財務'],scm:['オペレーション・現場','思考・問題解決'],sys:['思考・問題解決','オペレーション・現場'],rd:['戦略','思考・問題解決'],legal:['思考・問題解決','組織・人材']};
+const ROLECAT={exec:['戦略','会計・財務'],mgr:['戦略','組織・人材'],store:['オペレーション・現場','組織・人材'],lead:['組織・人材','思考・問題解決'],staff:['思考・問題解決'],student:['戦略','マーケティング']};
+function recFw(){
+  const cats=P?[...(ROLECAT[P.role]||[]),...P.jobs.flatMap(j=>JOBCAT[j]||[])]:[];
+  const seen=new Map();A.forEach(a=>{if(a[9]&&READ.has(a[3]))seen.set(a[9].f,(seen.get(a[9].f)||0)+1)});
+  return FW.map(f=>({f,sc:(seen.get(f.n)||0)*3+cats.filter(c=>c===f.c).length*2+(LB().fw[f.id]?-6:1)})).sort((x,y)=>y.sc-x.sc||x.f.id-y.f.id).filter((x,_,arr)=>{const c=arr.cnt||(arr.cnt={});c[x.f.c]=(c[x.f.c]||0)+1;return c[x.f.c]<=2}).slice(0,6).map(x=>x.f);
+}
+const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)}</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p>${LB().fw[f.id]?'<span class="ok">✓ 学んだ</span>':''}</button>`;
+function renderLearnPage(){
+  READ=new Set(LRN.read);
+  if(S.ls>=LSEC().length)S.ls=0;
+  $('sort').style.display='none';document.querySelector('.note').style.display='none';$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
+  const lb=LB(),nf=Object.keys(lb.fw).length,nt=Object.keys(lb.tm).length;
+  $('crumb').innerHTML=`学ぶ › <b>${LSEC()[S.ls]}</b>`;
+  let h='';
+  if(S.ls===0){
+    const r=recFw();
+    h+=`<div class="lh"><h3>${P?'あなたにおすすめのフレームワーク':'まず押さえたいフレームワーク'}</h3><p>${P?'役職・担当業務と、読んだ記事から選んでいます。':'記事を読むと、関係するものが上に来ます。'}</p></div><div class="lg">${r.map(fwCard).join('')}</div>`;
+    const list=FW.filter(f=>S.lc<0||f.c===CATS[S.lc]);
+    h+=`<div class="lh"><h3>${S.lc<0?'すべてのフレームワーク':esc(CATS[S.lc])}(${list.length}個)</h3></div><div class="lg">${list.map(fwCard).join('')}</div>`;
+  }else if(S.ls===1){
+    h=`<div class="lh"><h3>業界の基本</h3><p>業界の仕組み・大事な指標・最近の論点・用語をまとめています。</p></div><div class="lg">${IND.filter(i=>isInd(i.k)).map(i=>{const b=INDB[i.k],n=b.t.filter(t=>lb.tm[t[0]]).length;return `<button class="lc" data-ib="${i.k}" style="--ac:${i.c}"><span class="k">${esc(i.n)}</span><p>${esc(b.st)}</p><span class="ok">用語 ${n}/${b.t.length} 学んだ</span></button>`}).join('')}</div>`;
+  }else if(S.ls===2){
+    const fl=FW.filter(f=>lb.fw[f.id]),tl=[...TERMD.keys()].filter(t=>lb.tm[t]);
+    h=`<div class="lh"><h3>学んだ帳</h3><p>記事のノートや辞典で見たものが、自動でたまっていきます。</p></div>
+    <div class="prog"><div><span>フレームワーク</span><b>${nf} / ${FW.length}</b><i><em style="width:${nf/FW.length*100}%"></em></i></div><div><span>業界用語</span><b>${nt} / ${TERMD.size}</b><i><em style="width:${nt/TERMD.size*100}%"></em></i></div></div>
+    <div class="lh"><h3>学んだフレームワーク</h3></div>${fl.length?`<div class="lg">${fl.map(fwCard).join('')}</div>`:'<p class="lhint">まだありません。記事を開くと、オーダーノートのフレームワークがここにたまります。</p>'}
+    <div class="lh"><h3>学んだ業界用語</h3></div>${tl.length?`<div class="chips">${tl.map(t=>`<button data-ib="${TERMD.get(t).k}">${esc(t)}</button>`).join('')}</div>`:'<p class="lhint">まだありません。</p>'}
+    ${quizOn()?'':'<p class="lhint">復習用の3択クイズは表示しない設定です。設定で「クイズを使う」を選ぶと、また表示されます。</p>'}`;
+  }else h=quizHtml();
+  $('heroBox').innerHTML=`<div class="learn">${h}</div>`;
+}
+let QZ=null;
+function nextQ(){
+  const lb=LB(),now=Date.now();
+  const pool=[...FW.filter(f=>lb.fw[f.id]).map(f=>'f'+f.id),...[...TERMD.keys()].filter(t=>lb.tm[t]).map(t=>'t'+t)];
+  const due=pool.filter(k=>!lb.qz[k]||lb.qz[k].n<=now);
+  if(!pool.length)return null;if(!due.length)return {done:true};
+  due.sort((x,y)=>((lb.qz[y]||{}).ng||0)-((lb.qz[x]||{}).ng||0));
+  const key=due[Math.floor(Math.random()*Math.min(due.length,5))];
+  const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  if(key[0]==='f'){const f=FW[+key.slice(1)];const ot=sh(FW.filter(g=>g.c===f.c&&g.id!==f.id)).slice(0,2).map(g=>g.n);return{key,q:f.s,ans:f.n,ch:sh([f.n,...ot]),ex:f.d,kind:'フレームワーク'}}
+  const n=key.slice(1),t=TERMD.get(n);let ot=INDB[t.k].t.map(x=>x[0]).filter(x=>x!==n);ot=sh(ot).slice(0,2);
+  return{key,q:t.d,ans:n,ch:sh([n,...ot]),ex:IN(t.k).n+'の用語。'+t.d,kind:IN(t.k).n+'の用語'};
+}
+function quizHtml(){
+  const off='<label class="qoff"><input type="checkbox" id="qoff"> クイズを表示しない(設定からいつでも戻せます)</label>';
+  if(!QZ||QZ.answered===undefined)QZ=nextQ();
+  if(!QZ)return '<div class="lh"><h3>クイズ</h3></div>'+off+'<p class="lhint">学んだ帳にまだ何もありません。記事を読んでから挑戦してください。</p>';
+  if(QZ.done)return '<div class="lh"><h3>クイズ</h3></div>'+off+'<p class="lhint">今日の復習はすべて終わりました。間違えた問題は翌日、正解した問題は数日後にまた出ます。</p>';
+  return `<div class="lh"><h3>クイズ(${QZ.kind})</h3><p>次の説明に当てはまるものはどれ?</p></div>${off}<div class="qz"><p class="qt">${esc(QZ.q)}</p>${QZ.ch.map((c,j)=>`<button data-qa="${j}" class="${QZ.answered===undefined?'':c===QZ.ans?'right':QZ.answered===j?'wrong':''}" ${QZ.answered===undefined?'':'disabled'}>${esc(c)}</button>`).join('')}
+  ${QZ.answered===undefined?'':`<p class="qr">${QZ.ch[QZ.answered]===QZ.ans?'正解です。':'残念、正解は「'+esc(QZ.ans)+'」です。'}${esc(QZ.ex)}</p><button class="pri" data-qn="1">次の問題へ</button>`}</div>`;
+}
+function answerQ(j){
+  const lb=LB(),ok=QZ.ch[j]===QZ.ans,o=lb.qz[QZ.key]||{};
+  lb.qz[QZ.key]=ok?{n:Date.now()+864e5*((o.ok||0)>0?6:3),ok:(o.ok||0)+1,ng:o.ng||0}:{n:Date.now()+864e5,ok:o.ok||0,ng:(o.ng||0)+1};
+  sv(lkey(),LRN);QZ.answered=j;renderLearnPage();
+}
+function openFw(id){
+  const f=FW[id];markFw(f.n);
+  const arts=A.map((a,i)=>({a,i})).filter(({a})=>a[9]&&a[9].f===f.n).sort((x,y)=>DEP[y.i].t-DEP[x.i].t);
+  $('pane').dataset.i='';$('pane').style.setProperty('--c','#0f766e');
+  $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(f.c)}のフレームワーク</span><button class="x" id="close" aria-label="閉じる">×</button></div><h2>${esc(f.n)}</h2>
+  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>
+  <div class="rel"><h5>この考え方が出てくる記事(${arts.length}件)</h5>${arts.length?arts.slice(0,8).map(({a,i})=>`<button data-i="${i}"><span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}</span> ${esc(a[3])}</button>`).join(''):'<p class="lhint">今はまだありません。記事が増えると、ここに並びます。</p>'}</div>`;
+  $('sheet').classList.add('on');$('close').onclick=close;
+}
+function openIb(k){
+  const b=INDB[k];b.t.forEach(t=>markTm(t[0]));
+  $('pane').dataset.i='';$('pane').style.setProperty('--c',col(k));
+  $('pane').innerHTML=`<div class="ph"><span class="meta">業界の基本</span><button class="x" id="close" aria-label="閉じる">×</button></div><h2>${esc(IN(k).n)}</h2>
+  <div class="sum"><b>業界の仕組み</b><p>${esc(b.st)}</p></div>
+  <h5 class="h5">大事な指標</h5><div class="chips">${b.kpi.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+  <h5 class="h5">最近の論点</h5><ul>${b.is.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h5 class="h5">用語</h5><dl class="dl">${b.t.map(([n,d])=>`<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>
+  <div class="acts"><button class="pri" data-k="${k}">${esc(IN(k).n)}のニュースを見る</button></div>`;
+  $('sheet').classList.add('on');$('close').onclick=close;
+}
+function close(){$('sheet').classList.remove('on')}
+function goInd(k){S.ind=k;S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.k)goInd(d.k);
+  else if(d.kw!==undefined){S.kw=+d.kw;render()}
+  else if(d.sort){S.sort=d.sort;render()}
+  else if(d.m!==undefined){S.mid=+d.m;S.sub=-1;render()}
+  else if(d.s!==undefined){S.sub=+d.s;render()}
+  else if(d.ik!==undefined){S.ik=S.ik===d.ik?'':d.ik;render()}
+  else if(d.go){const [k,m,s]=d.go.split(',');S.ind=k;S.mid=+m;S.sub=+s;S.ik='';S.saved=false;render();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(d.fw!==undefined)openFw(+d.fw);
+  else if(d.ib)openIb(d.ib);
+  else if(d.tm)showTerm(d.tm);
+  else if(d.ls!==undefined){S.ls=+d.ls;QZ=null;render()}
+  else if(d.lc!==undefined){S.lc=+d.lc;render()}
+  else if(d.qa!==undefined)answerQ(+d.qa);
+  else if(d.qn){QZ=null;renderLearnPage()}
+  else if(d.kwl){showRel(d.kwl)}
+  else if(d.kwq){const w=d.kwq;goInd('all');S.q=w;$('q').value=w;render()}
+  else if(d.i!==undefined)open(+d.i);
+  else if(t.id==='savebtn'){S.saved=!S.saved;S.hist=false;render()}
+  else if(d.hist){S.hist=true;S.saved=false;render();window.scrollTo({top:0})}
+  else if(d.lreset==='1'){d.lreset='2';t.textContent='もう一度押すとリセット'}
+  else if(d.lreset==='2'){LRN={f:{},read:[]};sv(lkey(),LRN);render();toast('学習をリセットしました')}
+  else if(d.dir)$('ind').scrollBy({left:+d.dir*320,behavior:'smooth'});
+  else if(t.id==='setbtn'||t.id==='plus')openSet(false);
+  else if(t.id==='accbtn')openAcc(ACC?'menu':'login');
+  else if(t.id==='addtab'){P.tabs.push(S.ind);saveP();render();toast(IN(S.ind).n+'をタブに追加しました')}
+});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let D=null,first=false;
+function saveP(){try{localStorage.setItem('hs-prof',JSON.stringify(P))}catch(e){}}
+function openSet(f){
+  first=f;D=JSON.parse(JSON.stringify(P||{ind:'ret',age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[],quiz:true}));
+  drawSet();$('set').classList.add('on');
+}
+function drawSet(){
+  const opt=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
+  const inds=IND.filter(i=>isInd(i.k)).map(i=>[i.k,i.n]);
+  $('setp').innerHTML=`<div class="fm">
+  <div class="ph"><h2>${first?'はじめに、あなたのことを教えてください':'設定'}</h2>${first?'':'<button class="x" data-sc="1" aria-label="閉じる">×</button>'}</div>
+  ${first?'<p class="hint">入力した内容をもとに「あなたへ」タブの並び順を決めます。あとから設定で変えられます。</p>':''}
+  <div class="two"><label>勤務先の業界<select id="f-ind">${opt(inds,D.ind)}</select></label><label>年齢<select id="f-age">${opt(AGES,D.age)}</select></label></div>
+  <div><h3>役職</h3><div class="chips">${ROLES.map(([k,n])=>`<button data-role="${k}" aria-pressed="${D.role===k}">${n}</button>`).join('')}</div></div>
+  <div><h3>担当業務(2つまで)</h3><div class="chips">${JOBS.map(([k,n])=>`<button data-job="${k}" aria-pressed="${D.jobs.includes(k)}">${esc(n)}</button>`).join('')}</div></div>
+  <div><h3>専門キーワード(任意・5つまで)</h3><p class="hint">担当業務よりさらに詳しい専門分野があれば、読点かスペースで区切って入れてください。例:シフト管理、食品ロス、物流DX</p><input id="f-sp" class="txt" type="text" value="${esc(D.sp.join('、'))}" placeholder="例:シフト管理、食品ロス、物流DX" aria-label="専門キーワード"></div>
+  <div><h3>関心のあるキーワード(3つまで)</h3><div class="chips">${KWS.map((k,j)=>`<button data-pk="${j}" aria-pressed="${D.kw.includes(j)}">${esc(k.n)}</button>`).join('')}</div></div>
+  <div><h3>学んだ帳のクイズ</h3><p class="hint">記事や辞典で学んだ言葉を、3択クイズで復習できます。知識が定着しやすいので、おすすめです。不要なら「使わない」を選んでください。あとから変えられます。</p><div class="chips"><button data-qz="1" aria-pressed="${D.quiz!==false}">クイズを使う(おすすめ)</button><button data-qz="0" aria-pressed="${D.quiz===false}">使わない</button></div></div>
+  <div><h3>タブに表示する業界</h3><p class="hint">勤務先の業界は常に表示されます。ほかに見たい業界を選んでください。</p>
+  ${SECT.map(([n,ks])=>`<div class="sect">${n}</div><div class="chips">${ks.map(k=>k===D.ind?`<button disabled aria-pressed="true">${esc(IN(k).n)}(勤務先)</button>`:`<button data-tab="${k}" aria-pressed="${D.tabs.includes(k)}">${esc(IN(k).n)}</button>`).join('')}</div>`).join('')}</div>
+  <div class="acts"><button class="pri" data-ss="1" style="--c:var(--ink)">${first?'はじめる':'保存する'}</button>${first?'':'<button data-reset="1">入力をやり直す</button>'}</div></div>`;
+}
+$('set').addEventListener('input',e=>{if(e.target.id==='f-sp')D.sp=e.target.value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,5)});
+$('set').addEventListener('change',e=>{if(e.target.id==='f-ind'){D.ind=e.target.value;D.tabs=D.tabs.filter(k=>k!==D.ind);drawSet()}if(e.target.id==='f-age')D.age=e.target.value});
+$('set').addEventListener('click',e=>{
+  if(e.target.id==='set'&&!first){$('set').classList.remove('on');return}
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.role){D.role=d.role;drawSet()}
+  else if(d.qz!==undefined){D.quiz=d.qz==='1';drawSet()}
+  else if(d.job){const x=D.jobs.indexOf(d.job);if(x>=0)D.jobs.splice(x,1);else if(D.jobs.length<2)D.jobs.push(d.job);else toast('担当業務は2つまでです');drawSet()}
+  else if(d.pk!==undefined){const j=+d.pk,x=D.kw.indexOf(j);if(x>=0)D.kw.splice(x,1);else if(D.kw.length<3)D.kw.push(j);else toast('関心キーワードは3つまでです');drawSet()}
+  else if(d.tab){const x=D.tabs.indexOf(d.tab);if(x>=0)D.tabs.splice(x,1);else D.tabs.push(d.tab);drawSet()}
+  else if(d.sc)$('set').classList.remove('on');
+  else if(d.reset){D={ind:D.ind,age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[]};drawSet()}
+  else if(d.ss){P=D;saveP();if(P.quiz!==false)sv('bt-noquiz',false);$('set').classList.remove('on');goInd('all');toast(first?'あなた向けの並びにしました':'設定を保存しました')}
+});
+let accMode='login',pend=-1;
+function openAcc(why,i){pend=i===undefined?-1:i;accMode=why==='menu'?'menu':why==='signup'?'signup':(why==='save'?'signup':'login');drawAcc(why);$('acc').classList.add('on')}
+function drawAcc(why){
+  const note='<p class="hint">試作版:アカウントはこの端末のブラウザ内だけに保存されます。公開版ではパスワードやGoogleでのログインに対応する予定です。</p>';
+  let h='';
+  if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
+  else{
+    const su=accMode==='signup';
+    h=`<div class="ph"><h2>${su?'アカウントを作成':'ログイン'}</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div>
+    ${why==='save'?'<p class="hint">記事の保存にはアカウントが必要です。アカウントがなくても記事はすべて読めます。</p>':''}
+    <div class="soc">${[['google','Googleで続ける'],['x','Xで続ける']].map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}<p class="hint">GoogleとXのログインは公開版で使えるようにします。試作版では、下のメールアドレスで登録してください。</p></div>
+    <div class="chips" style="margin:8px 0 14px"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
+    <form id="accf" class="fm">${su?'<label class="lb2">表示名<input id="a-name" class="txt" required maxlength="20" autocomplete="nickname"></label>':''}
+    <label class="lb2">メールアドレス<input id="a-mail" class="txt" type="email" required autocomplete="email"></label>
+    <p class="hint" id="a-err" style="color:#c62828"></p>
+    <div class="acts"><button class="pri" style="--c:var(--ink)" type="submit">${su?'登録して続ける':'ログイン'}</button></div></form>${note}`;
+  }
+  $('accp').innerHTML=`<div class="fm">${h}</div>`;
+  const f=$('accf');if(f)f.addEventListener('submit',e=>{e.preventDefault();doAcc()});
+}
+function doAcc(){
+  const mail=$('a-mail').value.trim().toLowerCase(),accs=ld('bt-accs',{});
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('a-err').textContent='メールアドレスの形を確認してください。';return}
+  if(accMode==='signup'){const nm=$('a-name').value.trim();if(!nm){$('a-err').textContent='表示名を入れてください。';return}if(accs[mail]){$('a-err').textContent='このメールアドレスは登録済みです。ログインしてください。';return}accs[mail]={name:nm,email:mail};sv('bt-accs',accs);ACC=accs[mail]}
+  else{if(!accs[mail]){$('a-err').textContent='この端末に登録がありません。新規登録してください。';return}ACC=accs[mail]}
+  sv('bt-acc',ACC);savedT=ld('bt-saved-'+ACC.email,[]);syncSaved();{const g=LRN;LRN=ld(lkey(),null)||g;sv(lkey(),LRN)}
+  if(pend>=0&&!saved.includes(pend)){saved.push(pend);storeSaved();toast('ログインして記事を保存しました')}else toast(ACC.name+'さん、ようこそ');
+  $('acc').classList.remove('on');render();
+}
+$('acc').addEventListener('click',e=>{
+  if(e.target.id==='acc'){$('acc').classList.remove('on');return}
+  const so=e.target.closest('[data-soc]');if(so){toast('このログインは公開版で使えるようになります');return}
+  const t=e.target.closest('[data-ac]');if(!t)return;const a=t.dataset.ac;
+  if(a==='close')$('acc').classList.remove('on');
+  else if(a==='tab-signup'){accMode='signup';drawAcc('')}
+  else if(a==='tab-login'){accMode='login';drawAcc('')}
+  else if(a==='out'){ACC=null;sv('bt-acc',null);saved=[];savedT=[];S.saved=false;S.hist=false;LRN=ld(lkey(),{f:{},read:[]});$('acc').classList.remove('on');render();toast('ログアウトしました')}
+  else if(a==='list'){$('acc').classList.remove('on');S.saved=true;S.hist=false;render()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=2;QZ=null;render();toast('クイズを表示しない設定にしました')}});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q)S.sort='deep';render()});
+$('iq').addEventListener('input',e=>{S.iq=e.target.value.trim();if(S.iq)S.sort='deep';render()});
+render();
+if(!P)openSet(true);
+$('upd').textContent=UPD||'';
+};
+const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+Promise.all([gj('news.json'),gj('learn.json')]).then(([d,l])=>boot(d.items,d.updated,l)).catch(()=>{document.getElementById('heroBox').innerHTML='<div class="empty">ニュースを読み込めませんでした。少し時間をおいて開き直してください。</div>'});
+}
+</script>
+</body>
+</html>
