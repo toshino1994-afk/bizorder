@@ -90,6 +90,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
 .crumb{font-size:13px;color:var(--sub);margin:0}
+.fwmore{display:inline-block;margin:6px 0 4px;padding:10px 16px;border-radius:999px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .sort{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .sort button{border:0;background:var(--bg);padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
@@ -635,12 +636,13 @@ function answerQ(j){
   lb.qz[QZ.key]=ok?{n:Date.now()+864e5*((o.ok||0)>0?6:3),ok:(o.ok||0)+1,ng:o.ng||0}:{n:Date.now()+864e5,ok:o.ok||0,ng:(o.ng||0)+1};
   sv(lkey(),LRN);QZ.answered=j;renderLearnPage();
 }
+const FWDONE=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29];
 function openFw(id){
   const f=FW[id];markFw(f.n);
   const arts=A.map((a,i)=>({a,i})).filter(({a})=>a[9]&&a[9].f===f.n).sort((x,y)=>DEP[y.i].t-DEP[x.i].t);
   $('pane').dataset.i='';$('pane').style.setProperty('--c','#0f766e');
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(f.c)}のフレームワーク</span><button class="x" id="close" aria-label="閉じる">×</button></div><h2>${esc(f.n)}</h2>
-  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>
+  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>${FWDONE.includes(f.id)?`<p><a class="fwmore" href="fw/${f.id}.html" target="_blank" rel="noopener">もっと詳しく:使い方の手順と活用例を見る ›</a></p>`:''}
   <div class="rel"><h5>この考え方が出てくる記事(${arts.length}件)</h5>${arts.length?arts.slice(0,8).map(({a,i})=>`<button data-i="${i}"><span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}</span> ${esc(a[3])}</button>`).join(''):'<p class="lhint">今はまだありません。記事が増えると、ここに並びます。</p>'}</div>`;
   $('sheet').classList.add('on');$('close').onclick=close;
 }
