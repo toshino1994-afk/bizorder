@@ -676,20 +676,22 @@ function goInd(k){S.ind=k;S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist
     raf=requestAnimationFrame(loop)};
   const end=()=>{clearTimeout(timer);timer=null;
     if(drag){cancelAnimationFrame(raf);const d=drag;drag=null;d.style.transition='transform .15s ease';d.style.transform='';setTimeout(()=>{d.style.transition='';d.classList.remove('drag')},160);
-      bar.classList.remove('reorder');sv('bt-order',btns().map(b=>b.dataset.k));skipClick=true;setTimeout(()=>skipClick=false,350);toast('タブの並び順を保存しました')}};
+      bar.classList.remove('reorder');bar.style.overflowX='';sv('bt-order',btns().map(b=>b.dataset.k));skipClick=true;setTimeout(()=>skipClick=false,350);toast('タブの並び順を保存しました')}};
   bar.addEventListener('pointerdown',e=>{
     const b=e.target.closest('button[data-k]');if(!b||e.button>0)return;
     sx=e.clientX;sy=e.clientY;px=e.clientX;
-    timer=setTimeout(()=>{timer=null;drag=b;grab=px-b.getBoundingClientRect().left;bar.classList.add('reorder');b.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);place();raf=requestAnimationFrame(loop)},450);
+    timer=setTimeout(()=>{timer=null;drag=b;grab=px-b.getBoundingClientRect().left;bar.style.overflowX='hidden';bar.classList.add('reorder');b.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);place();raf=requestAnimationFrame(loop)},450);
   });
   window.addEventListener('pointermove',e=>{
     px=e.clientX;
     if(!drag){if(timer&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){clearTimeout(timer);timer=null}return}
     e.preventDefault();place();
   },{passive:false});
-  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',e=>{if(drag)end()});
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',()=>{if(!drag){clearTimeout(timer);timer=null}});
+  window.addEventListener('touchend',()=>{if(drag)end()});window.addEventListener('touchcancel',()=>{if(drag)end()});
   bar.addEventListener('contextmenu',e=>{if(e.target.closest('button[data-k]'))e.preventDefault()});
-  window.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+  bar.addEventListener('touchstart',e=>{px=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;px=t.clientX;if(drag){e.preventDefault();place()}else if(timer&&(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)){clearTimeout(timer);timer=null}},{passive:false});
   bar.addEventListener('click',e=>{if(skipClick){e.stopPropagation();e.preventDefault()}},true);
 })();
 document.addEventListener('click',e=>{
