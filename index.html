@@ -132,7 +132,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <div class="wrap main">
 <section aria-label="記事一覧">
   <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div></div>
-  <p class="note">最終更新:<span id="upd">読み込み中</span>。朝・昼・晩の1日3回、クロが実在のニュースを集めて要約しています。見出しと要約はクロがまとめ直したもので、詳しくは元記事をご覧ください。</p>
+  <p class="note">最終更新:<span id="upd">読み込み中</span>。朝・昼・晩の1日3回、BizOrder編集部が実在のニュースを集めて要約しています。見出しと要約は編集部がまとめ直したもので、詳しくは元記事をご覧ください。</p>
   <div id="forU"></div>
   <div id="heroBox"><div class="empty">ニュースを読み込んでいます…</div></div>
   <ul class="list" id="list"></ul>
@@ -511,7 +511,7 @@ function renderSide(){
   const pool=A.map((a,i)=>({a,i})).filter(({a})=>ind?a[0]===S.ind:true).sort((x,y)=>DEP[y.i].t-DEP[x.i].t).slice(0,7);
   $('rankh').textContent=ind?IN(S.ind).n+'の読みごたえランキング':'読みごたえランキング';
   $('rank').innerHTML=pool.map(({a,i})=>`<li><button data-i="${i}">${esc(a[3])}</button></li>`).join('');
-  if(kw){$('maph').textContent='読みごたえの評価軸(100点)';$('map').innerHTML=`<div class="axis">${AX.map(x=>`<div><b>${x[0]}</b><b>${x[1]*5}点</b><span>${x[2]}</span></div>`).join('')}<div><span>クロが元記事の見出しと概要から5段階で判定しています。</span></div></div>`}
+  if(kw){$('maph').textContent='読みごたえの評価軸(100点)';$('map').innerHTML=`<div class="axis">${AX.map(x=>`<div><b>${x[0]}</b><b>${x[1]*5}点</b><span>${x[2]}</span></div>`).join('')}<div><span>編集部が元記事の内容をもとに5段階で判定しています。</span></div></div>`}
   else if(ind){$('maph').textContent=IN(S.ind).n+'の分類';$('map').innerHTML=[0,1,2,3,4,5].map(j=>`<div><b>${esc(midN(S.ind,j))}${j===5?'(業界ならでは)':''}</b>${subsOf(S.ind,j).map((t,s)=>`<button data-go="${S.ind},${j},${s}">${esc(t)}</button>`).join('')}</div>`).join('')}
   else{$('maph').textContent='業界地図';$('map').innerHTML=SECT.map(([n,ks])=>`<div><b>${n}</b>${ks.map(k=>`<button class="indb" style="--c:${col(k)}" data-k="${k}">${esc(IN(k).n)} <small>${A.filter(a=>a[0]===k).length}</small></button>`).join('')}</div>`).join('')}
 }
@@ -530,7 +530,7 @@ function open(i){
   $('pane').style.setProperty('--c',c);
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(IN(a[0]).n)} › ${esc(midN(a[0],a[1]))}</span><button class="x" id="close" aria-label="閉じる">×</button></div>
   <h2>${esc(a[3])}</h2>${metaHtml(a,i)}
-  <div class="sum"><b>要約</b><p>${linkify(a[7],i)}</p>${kwChips(a,i)}<small>色の付いた言葉を押すと、関連する記事が出てきます。見出しと要約はクロが元記事をもとにまとめたものです。</small></div>
+  <div class="sum"><b>要約</b><p>${linkify(a[7],i)}</p>${kwChips(a,i)}<small>色の付いた言葉を押すと、関連する記事が出てきます。見出しと要約は編集部が元記事をもとにまとめたものです。</small></div>
   <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="_blank" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button></div>
   ${noteHtml(a,i)}
   <div id="relk" class="rel"></div>
