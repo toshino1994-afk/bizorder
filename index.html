@@ -43,6 +43,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .ind{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .ind button{flex:none;border:0;padding:9px 20px 8px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);min-height:44px}
 .ind button[aria-selected=true]{background:var(--c);color:#fff}
+.ind button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ind.reorder{overflow-x:visible;touch-action:none}
+.ind.reorder button:not(.plus){animation:wig .3s ease-in-out infinite alternate}
+.ind button.drag{position:relative;z-index:5;transform:scale(1.08);box-shadow:0 6px 16px rgba(0,0,0,.25);animation:none!important;opacity:.95}
+@keyframes wig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .indline{height:4px;background:var(--ac)}
 .mid{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .mid button{flex:none;border:0;background:none;padding:12px 14px;font-size:15px;color:var(--sub);border-bottom:3px solid transparent;min-height:44px;white-space:nowrap}
@@ -430,7 +435,8 @@ function depHtml(a,i){const d=DEP[i];return `<span class="dep" style="--c:${col(
 function tabList(){
   const l=IND.filter(i=>!isInd(i.k)||!P||i.k===P.ind||P.tabs.includes(i.k));
   if(P&&isInd(S.ind)&&!l.some(i=>i.k===S.ind))l.push(IN(S.ind));
-  return l;
+  const o=ld('bt-order',[]);const pos=k=>{const x=o.indexOf(k);return x<0?999:x};
+  return l.map((t,j)=>[t,j]).sort((a,b)=>(pos(a[0].k)-pos(b[0].k))||(a[1]-b[1])).map(x=>x[0]);
 }
 function renderNav(){
   const c=col(S.ind);document.documentElement.style.setProperty('--ac',S.ind==='all'||(S.saved||S.hist)?'var(--ink)':c);
@@ -652,6 +658,34 @@ function openIb(k){
 }
 function close(){$('sheet').classList.remove('on')}
 function goInd(k){S.ind=k;S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
+/* タブの長押しで並べ替え */
+(()=>{
+  const bar=$('ind');let timer=null,drag=null,sx=0,sy=0,moved=false,skipClick=false;
+  const btns=()=>[...bar.querySelectorAll('button[data-k]')];
+  const save=()=>{sv('bt-order',btns().map(b=>b.dataset.k))};
+  const end=()=>{clearTimeout(timer);timer=null;
+    if(drag){drag.classList.remove('drag');bar.classList.remove('reorder');save();drag=null;skipClick=true;setTimeout(()=>skipClick=false,350);toast('タブの並び順を保存しました')}};
+  bar.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button[data-k]');if(!b||e.button>0)return;
+    sx=e.clientX;sy=e.clientY;moved=false;
+    timer=setTimeout(()=>{drag=b;bar.classList.add('reorder');b.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15)},450);
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!drag){if(timer&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){clearTimeout(timer);timer=null}return}
+    e.preventDefault();
+    const x=e.clientX;const r=bar.getBoundingClientRect();
+    if(x<r.left+30)bar.scrollLeft-=12;else if(x>r.right-30)bar.scrollLeft+=12;
+    for(const o of btns()){if(o===drag)continue;const q=o.getBoundingClientRect();
+      if(x>q.left&&x<q.right){const before=x<q.left+q.width/2;
+        if(before&&o.previousElementSibling!==drag)bar.insertBefore(drag,o);
+        else if(!before&&o.nextElementSibling!==drag)bar.insertBefore(drag,o.nextElementSibling);
+        break}}
+  },{passive:false});
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  bar.addEventListener('contextmenu',e=>{if(e.target.closest('button[data-k]'))e.preventDefault()});
+  window.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+  bar.addEventListener('click',e=>{if(skipClick){e.stopPropagation();e.preventDefault()}},true);
+})();
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   const d=t.dataset;
