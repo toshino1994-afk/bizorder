@@ -433,7 +433,7 @@ function tagHtml(a){return `<span class="tag" style="--c:${col(a[0])}">${esc(IN(
 function metaHtml(a,i){return `<span class="meta" style="--c:${col(a[0])}">${tagHtml(a)}<span>${esc(a[4])}</span><span>${ago(a[5])}</span><span class="dp">読みごたえ ${DEP[i].t}</span></span>`}
 function depHtml(a,i){const d=DEP[i];return `<span class="dep" style="--c:${col(a[0])}"><span class="dn">${d.t}<small>/100</small></span><span class="ax">${AX.map((x,k)=>`<span><em>${x[0]}</em><b><i style="width:${d.v[k]*20}%"></i></b></span>`).join('')}</span></span>`}
 function tabList(){
-  const l=IND.filter(i=>!isInd(i.k)||!P||i.k===P.ind||P.tabs.includes(i.k));
+  const l=IND.filter(i=>!isInd(i.k)||!P||(i.k===P.ind&&!P.hideOwn)||P.tabs.includes(i.k));
   if(P&&isInd(S.ind)&&!l.some(i=>i.k===S.ind))l.push(IN(S.ind));
   const o=ld('bt-order',[]);const pos=k=>{const x=o.indexOf(k);return x<0?999:x};
   return l.map((t,j)=>[t,j]).sort((a,b)=>(pos(a[0].k)-pos(b[0].k))||(a[1]-b[1])).map(x=>x[0]);
@@ -443,7 +443,7 @@ function renderNav(){
   for(const b of $('sort').children)b.setAttribute('aria-pressed',b.dataset.sort===S.sort);
   $('ind').innerHTML=tabList().map(i=>`<button role="tab" style="--c:${i.k==='all'?'var(--ink)':i.c}" aria-selected="${!(S.saved||S.hist)&&S.ind===i.k}" data-k="${i.k}">${i.k==='all'&&P?'あなたへ':i.n}</button>`).join('')+`<button class="plus" id="plus" aria-label="業界タブを追加">＋</button>`;
   $('sort').querySelector('[data-sort=rec]').hidden=!(S.ind==='all'&&!(S.saved||S.hist));
-  $('addtab').hidden=!(P&&isInd(S.ind)&&!(S.saved||S.hist)&&S.ind!==P.ind&&!P.tabs.includes(S.ind));
+  $('addtab').hidden=!(P&&isInd(S.ind)&&!(S.saved||S.hist)&&(S.ind!==P.ind||P.hideOwn)&&!P.tabs.includes(S.ind));
   const sel=$('ind').querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
   let mids='';
   if((S.saved||S.hist))mids='';
@@ -713,7 +713,7 @@ document.addEventListener('click',e=>{
   else if(d.dir)$('ind').scrollBy({left:+d.dir*320,behavior:'smooth'});
   else if(t.id==='setbtn'||t.id==='plus')openSet(false);
   else if(t.id==='accbtn')openAcc(ACC?'menu':'login');
-  else if(t.id==='addtab'){P.tabs.push(S.ind);saveP();render();toast(IN(S.ind).n+'をタブに追加しました')}
+  else if(t.id==='addtab'){if(S.ind===P.ind)P.hideOwn=false;else P.tabs.push(S.ind);saveP();render();toast(IN(S.ind).n+'をタブに追加しました')}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -735,8 +735,8 @@ function drawSet(){
   <div><h3>専門キーワード(任意・5つまで)</h3><p class="hint">担当業務よりさらに詳しい専門分野があれば、読点かスペースで区切って入れてください。例:シフト管理、食品ロス、物流DX</p><input id="f-sp" class="txt" type="text" value="${esc(D.sp.join('、'))}" placeholder="例:シフト管理、食品ロス、物流DX" aria-label="専門キーワード"></div>
   <div><h3>関心のあるキーワード(3つまで)</h3><div class="chips">${KWS.map((k,j)=>`<button data-pk="${j}" aria-pressed="${D.kw.includes(j)}">${esc(k.n)}</button>`).join('')}</div></div>
   <div><h3>学んだ帳のクイズ</h3><p class="hint">記事や辞典で学んだ言葉を、3択クイズで復習できます。知識が定着しやすいので、おすすめです。不要なら「使わない」を選んでください。あとから変えられます。</p><div class="chips"><button data-qz="1" aria-pressed="${D.quiz!==false}">クイズを使う(おすすめ)</button><button data-qz="0" aria-pressed="${D.quiz===false}">使わない</button></div></div>
-  <div><h3>タブに表示する業界</h3><p class="hint">勤務先の業界は常に表示されます。ほかに見たい業界を選んでください。</p>
-  ${SECT.map(([n,ks])=>`<div class="sect">${n}</div><div class="chips">${ks.map(k=>k===D.ind?`<button disabled aria-pressed="true">${esc(IN(k).n)}(勤務先)</button>`:`<button data-tab="${k}" aria-pressed="${D.tabs.includes(k)}">${esc(IN(k).n)}</button>`).join('')}</div>`).join('')}</div>
+  <div><h3>タブに表示する業界</h3><p class="hint">タブに出したい業界を選んでください。勤務先の業界も外せます(外しても、おすすめには使います)。タブは長押しで並べ替えられます。</p>
+  ${SECT.map(([n,ks])=>`<div class="sect">${n}</div><div class="chips">${ks.map(k=>k===D.ind?`<button data-own="1" aria-pressed="${!D.hideOwn}">${esc(IN(k).n)}(勤務先)</button>`:`<button data-tab="${k}" aria-pressed="${D.tabs.includes(k)}">${esc(IN(k).n)}</button>`).join('')}</div>`).join('')}</div>
   <div class="acts"><button class="pri" data-ss="1" style="--c:var(--ink)">${first?'はじめる':'保存する'}</button>${first?'':'<button data-reset="1">入力をやり直す</button>'}</div></div>`;
 }
 $('set').addEventListener('input',e=>{if(e.target.id==='f-sp')D.sp=e.target.value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,5)});
@@ -748,6 +748,7 @@ $('set').addEventListener('click',e=>{
   else if(d.qz!==undefined){D.quiz=d.qz==='1';drawSet()}
   else if(d.job){const x=D.jobs.indexOf(d.job);if(x>=0)D.jobs.splice(x,1);else if(D.jobs.length<2)D.jobs.push(d.job);else toast('担当業務は2つまでです');drawSet()}
   else if(d.pk!==undefined){const j=+d.pk,x=D.kw.indexOf(j);if(x>=0)D.kw.splice(x,1);else if(D.kw.length<3)D.kw.push(j);else toast('関心キーワードは3つまでです');drawSet()}
+  else if(d.own){D.hideOwn=!D.hideOwn;drawSet()}
   else if(d.tab){const x=D.tabs.indexOf(d.tab);if(x>=0)D.tabs.splice(x,1);else D.tabs.push(d.tab);drawSet()}
   else if(d.sc)$('set').classList.remove('on');
   else if(d.reset){D={ind:D.ind,age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[]};drawSet()}
