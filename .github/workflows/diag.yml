@@ -11,18 +11,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: run
         run: |
-          sudo apt-get install -y dnsutils >/dev/null 2>&1 || true
           {
-          echo "== date"; date -u
-          echo "== system resolver"; dig bizorder.jp A +short; dig bizorder.jp NS +short; dig www.bizorder.jp +short
-          echo "== parent .jp NS for bizorder.jp"; for s in a.dns.jp b.dns.jp c.dns.jp; do dig @$s bizorder.jp NS +norec +time=5 | grep -A5 'AUTHORITY SECTION'; done
-          echo "== cloudflare NS direct"; for s in hugh.ns.cloudflare.com maxine.ns.cloudflare.com; do dig @$s bizorder.jp A +time=5 +short; done
-          echo "== xdomain NS direct (old)"; for s in ns1.xdomain.ne.jp ns2.xdomain.ne.jp ns3.xdomain.ne.jp; do echo $s; dig @$s bizorder.jp A +time=5 +tries=1 +short; dig @$s bizorder.jp A +tcp +time=5 +tries=1 +short; done
-          echo "== trace"; dig +trace bizorder.jp A | tail -25
-          echo "== health check gem"
-          } > dns-result.txt 2>&1
-          sudo gem install github-pages-health-check --no-document >/dev/null 2>&1
-          ruby -e 'require "github-pages-health-check"; ["bizorder.jp","www.bizorder.jp"].each{|d| c=GitHubPages::HealthCheck::Domain.new(d); begin; c.check!; puts "#{d}: OK"; rescue => e; puts "#{d}: #{e.class} #{e.message}"; end; puts "  dns=#{(c.dns||[]).map(&:to_s).inspect}"; puts "  ns=#{c.send(:nameservers).inspect rescue "?"}"}' >> dns-result.txt 2>&1
-          ruby -e 'require "dnsruby"; r=Dnsruby::Resolver.new; %w[A AAAA CNAME MX].each{|t| begin; m=r.query("bizorder.jp",t); puts "#{t}: #{m.answer.map(&:to_s)}"; rescue => e; puts "#{t}: ERR #{e.class} #{e.message}"; end}' >> dns-result.txt 2>&1
+          date -u
+          dig bizorder.jp A +short; dig www.bizorder.jp A +short
+          echo "== https apex"; curl -sS -o /dev/null -w "%{http_code} %{ssl_verify_result} %{remote_ip}\n" https://bizorder.jp/
+          echo "== https www"; curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.bizorder.jp/
+          echo "== http apex"; curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://bizorder.jp/
+          echo "== cert"; echo | openssl s_client -connect bizorder.jp:443 -servername bizorder.jp 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName
+          echo "== title"; curl -sS https://bizorder.jp/ | grep -o '<title>[^<]*'
+          echo "== news.json"; curl -sS https://bizorder.jp/news.json | head -c 60; echo
+          } > web-result.txt 2>&1
           git config user.name diag; git config user.email diag@users.noreply.github.com
-          git add dns-result.txt; git commit -m "dns result"; git push origin HEAD:diag
+          git add web-result.txt; git commit -m "web result"; git push origin HEAD:diag
