@@ -98,6 +98,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
 .crumb{font-size:13px;color:var(--sub);margin:0}
+.adl{list-style:none}.adl a{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:6px 0;border:1px dashed #c9c9c9;border-radius:12px;color:inherit;text-decoration:none;background:#fafafa}.adl .pr{flex:none;font-size:11px;font-weight:700;color:#777;border:1px solid #bbb;border-radius:4px;padding:1px 5px;margin-top:2px}.adl b{display:block;font-size:15px}.adl small{display:block;color:#666;font-size:13px;margin-top:2px}.adl .go{margin-left:auto;flex:none;align-self:center;color:#0f766e;font-weight:700;font-size:13px}
 .fwmore{display:inline-block;margin:6px 0 4px;padding:10px 16px;border-radius:999px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .sort{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -515,7 +516,7 @@ function drawList(){
   else if(hero){const i=hero.i,a=A[i];$('heroBox').innerHTML=`<button class="hero${READ.has(a[3])?' rd':''}" data-i="${i}">${thumb(a,i)}<span>${wy(hero)}${metaHtml(a,i)}<h2>${esc(a[3])}</h2><p>${esc(a[7])}</p>${dp?depHtml(a,i):''}</span></button>`}
   else $('heroBox').innerHTML='';
   const shown=feed.slice(0,S.n);
-  const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];return `<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
+  let nArt=0;const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];nArt++;return (nArt>1&&nArt%10===1?adHtml(adPick((nArt/10|0)-1)):'')+`<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
   const total=feed.filter(e=>!e.sep).length+(hero?1:0);
   $('list').innerHTML=items+(S.n<feed.length?'<li class="more" id="more">続きを読み込んでいます…</li>':(total?`<li class="end">${total}件の記事をすべて表示しました。公開版では毎日新しい記事が追加されます。</li>`:''));
   IO.disconnect();const m=$('more');if(m)IO.observe(m);
@@ -534,6 +535,13 @@ function renderLearn(){
   const mx=top.length?top[0][1]:1;
   $('lrn').innerHTML=`<h4>あなたの関心(自動で学習)</h4>`+(top.length?top.map(([k,w])=>`<div class="lr"><span>${esc(fLabel(k))}</span><b><i style="width:${Math.max(8,w/mx*100)}%"></i></b></div>`).join(''):'<p class="lhint">記事を開くたびに、業界・テーマ・キーワードを自動で分類して覚えます。覚えた関心は「あなたへ」のおすすめに反映されます。</p>')+`<div class="lrb"><button data-hist="1">読んだ記事 ${LRN.read.length}件</button>${top.length?'<button data-lreset="1">学習をリセット</button>':''}</div>`;
 }
+/* 広告(A8.net、提携が承認されたものだけ)。k:合う業界(空=全業界)、f:フレームワーク・学びの画面にも出す */
+const ADS=[
+ {t:'PLAUD NOTE(AIボイスレコーダー)',d:'会議や商談を録音して、文字起こしと要約まで自動で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+555TWY+5J4W+5YZ76',k:[],f:0},
+ {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1}
+];
+function adPick(n,fw){const l=ADS.filter(a=>(fw?a.f:1)&&(!a.k.length||S.ind==='all'||a.k.includes(S.ind)));return l.length?l[n%l.length]:null}
+function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a></li>`:''}
 function render(){renderNav();renderMain();renderSide();renderLearn()}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
 function open(i){
@@ -656,7 +664,7 @@ function openFw(id){
   const arts=A.map((a,i)=>({a,i})).filter(({a})=>a[9]&&a[9].f===f.n).sort((x,y)=>DEP[y.i].t-DEP[x.i].t);
   $('pane').dataset.i='';$('pane').style.setProperty('--c','#0f766e');
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(f.c)}のフレームワーク</span><button class="x" id="close" aria-label="閉じる">×</button></div><h2>${esc(f.n)}</h2>
-  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>${FWDONE.includes(f.id)?`<p><a class="fwmore" href="fw/${f.id}.html" target="_blank" rel="noopener">もっと詳しく:使い方の手順と活用例を見る ›</a></p>`:''}
+  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>${FWDONE.includes(f.id)?`<p><a class="fwmore" href="fw/${f.id}.html" target="_blank" rel="noopener">もっと詳しく:使い方の手順と活用例を見る ›</a></p>`:''}${(()=>{const a=adPick(0,1);return a?`<ul style="padding:0;margin:14px 0 0">${adHtml(a)}</ul>`:''})()}
   <div class="rel"><h5>この考え方が出てくる記事(${arts.length}件)</h5>${arts.length?arts.slice(0,8).map(({a,i})=>`<button data-i="${i}"><span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}</span> ${esc(a[3])}</button>`).join(''):'<p class="lhint">今はまだありません。記事が増えると、ここに並びます。</p>'}</div>`;
   $('sheet').classList.add('on');$('close').onclick=close;
 }
