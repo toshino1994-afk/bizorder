@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 @media(max-width:600px){.isrch span{display:none}}
 .indw{display:flex;align-items:flex-end;gap:4px}
 .indw .ind{flex:1;scroll-behavior:smooth}
-@media(max-width:600px){.bar{flex-wrap:wrap;height:auto;padding-block:8px;gap:8px}.bar .logo{margin-right:auto}.srch{order:3;flex-basis:100%;max-width:none;margin:0}}
+@media(max-width:600px){.bar{flex-wrap:wrap;height:auto;padding-block:8px;gap:6px}.bar .logo{margin-right:auto;font-size:22px}.bar .logo i{width:26px;height:26px}.srch{order:3;flex-basis:100%;max-width:none;margin:0}.srch input{height:36px}.savebtn{height:34px;padding:0 10px;font-size:13px}.savebtn.av{width:34px;height:34px}}
 .ind .plus{flex:none;border:1px dashed var(--line);background:var(--bg);color:var(--sub);padding:0 16px;border-radius:10px 10px 0 0;font-size:18px;min-height:44px}
 .arw{flex:none;width:32px;height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px 8px 0 0;font-size:20px;line-height:1}
 @media(max-width:600px){.arw{display:none}}
@@ -83,6 +83,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .ikw button{flex:none;border:0;background:var(--soft);border-radius:6px;padding:5px 10px;font-size:14px;min-height:34px;white-space:nowrap;color:var(--ac);font-weight:700}
 .ikw button[aria-pressed=true]{background:var(--ac);color:#fff}
 .ikw button[aria-pressed=true] small{color:#fff}
+.ikw[hidden]{display:none!important}
 </style>
 <header class="top">
   <div class="wrap bar">
@@ -92,7 +93,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
   </div>
   <div class="wrap indw"><button class="arw" data-dir="-1" aria-label="前の業界">‹</button><nav class="ind" id="ind" role="tablist" aria-label="業界"></nav><button class="arw" data-dir="1" aria-label="次の業界">›</button></div>
   <div class="indline"></div>
-  <div class="wrap"><nav class="mid" id="mid" role="tablist" aria-label="テーマ"></nav><div class="subs" id="subs" aria-label="トピック"></div><div class="ikw" id="ikw" aria-label="注目キーワード"></div><label class="isrch" id="isrch" hidden><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="iq" type="search" placeholder="この業界の記事を探す" aria-label="この業界の記事を検索"><span>読みごたえ順で表示</span></label></div>
+  <div class="wrap"><nav class="mid" id="mid" role="tablist" aria-label="テーマ"></nav><div class="subs" id="subs" aria-label="トピック"></div><div class="ikw" id="ikw" aria-label="注目キーワード" hidden></div><label class="isrch" id="isrch" hidden><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="iq" type="search" placeholder="この業界の記事を探す" aria-label="この業界の記事を検索"><span>読みごたえ順で表示</span></label></div>
 </header>
 
 <style>
@@ -141,7 +142,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <div class="wrap main">
 <section aria-label="記事一覧">
   <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div></div>
-  <p class="note">最終更新:<span id="upd">読み込み中</span>。朝・昼・晩の1日3回、BizOrder編集部が実在のニュースを集めて要約しています。見出しと要約は編集部がまとめ直したもので、詳しくは元記事をご覧ください。</p>
   <div id="forU"></div>
   <div id="heroBox"><div class="empty">ニュースを読み込んでいます…</div></div>
   <ul class="list" id="list"></ul>
@@ -272,7 +272,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .addtab[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:60;display:none}
 </style>
-<footer class="foot"><div class="wrap"><span>BizOrder(ビズオーダー)― あなたの業界・役職・仕事に合わせた、オーダーメイドのビジネスニュース</span><span>朝・昼・晩の1日3回更新</span><span><a href="about.html" style="color:inherit">運営者情報・プライバシーポリシー・お問い合わせ</a></span></div></footer>
+<footer class="foot"><div class="wrap"><span>最終更新:<span id="upd">読み込み中</span>。朝・昼・晩の1日3回、BizOrder編集部が実在のニュースを集めて要約しています。見出しと要約は編集部がまとめ直したもので、詳しくは元記事をご覧ください。</span><span>BizOrder(ビズオーダー)― あなたの業界・役職・仕事に合わせた、オーダーメイドのビジネスニュース</span><span>朝・昼・晩の1日3回更新</span><span><a href="about.html" style="color:inherit">運営者情報・プライバシーポリシー・お問い合わせ</a></span></div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の詳細"><div class="pane" id="pane"></div></div>
 <div class="sheet" id="acc" role="dialog" aria-modal="true" aria-label="アカウント"><div class="pane" id="accp"></div></div>
 <div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
@@ -478,13 +478,13 @@ function renderNav(){
   }else if(!(S.saved||S.hist)&&S.ind==='all'&&P&&P.sp.length){
     $('ikw').innerHTML=`<span class="lb">あなたの専門キーワード</span>`+P.sp.map(w=>`<button aria-pressed="${S.ik===w}" data-ik="${esc(w)}">#${esc(w)} <small>${A.filter(a=>txt(a).toLowerCase().includes(w.toLowerCase())).length}</small></button>`).join('');
   }else $('ikw').innerHTML='';
-  const showI=isInd(S.ind)&&!(S.saved||S.hist);$('isrch').hidden=!showI;if(showI){$('iq').placeholder=IN(S.ind).n+'の記事をキーワードで探す';if($('iq').value!==S.iq)$('iq').value=S.iq}
+  const showI=false;$('isrch').hidden=!showI;if(showI){$('iq').placeholder=IN(S.ind).n+'の記事をキーワードで探す';if($('iq').value!==S.iq)$('iq').value=S.iq}
   $('savebtn').hidden=!ACC;$('savebtn').setAttribute('aria-pressed',S.saved);$('savecnt').textContent=saved.length;
   const ab=$('accbtn');ab.textContent=ACC?ACC.name.slice(0,1):'ログイン';ab.classList.toggle('av',!!ACC);ab.setAttribute('aria-label',ACC?'アカウント:'+ACC.name:'ログイン・新規登録');
 }
 function renderMain(){
   if(S.ind==='learn'&&!S.saved&&!S.hist){renderLearnPage();return}
-  $('sort').style.display='';document.querySelector('.note').style.display='';
+  $('sort').style.display='';
   READ=new Set(LRN.read);LLEN=LRN.read.length;LMAX=Math.max(1,...A.map(lscore));
   RS=S.ind==='all'&&!S.saved&&!S.hist&&(S.sort==='rec'||(S.sort!=='rec'&&(P||LRN.read.length)));
   RC=new Map(A.map((a,i)=>[i,rec(a,i)]));
@@ -611,7 +611,7 @@ const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)
 function renderLearnPage(){
   READ=new Set(LRN.read);
   if(S.ls>=LSEC().length)S.ls=0;
-  $('sort').style.display='none';document.querySelector('.note').style.display='none';$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
+  $('sort').style.display='none';$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
   const lb=LB(),nf=Object.keys(lb.fw).length,nt=Object.keys(lb.tm).length;
   $('crumb').innerHTML=`学ぶ › <b>${LSEC()[S.ls]}</b>`;
   let h='';
