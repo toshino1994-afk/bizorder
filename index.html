@@ -277,6 +277,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 const boot=(A,UPD,L)=>{
@@ -357,8 +360,11 @@ function rec(a,i){
 const S={ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
 // 試作版アカウント:この端末のブラウザ内だけに保存(公開版ではサーバー側のログインに置き換える)
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(/^(bt-saved-|bt-learn-|hs-prof)/.test(k))cloudSave()};
 let ACC=ld('bt-acc',null);
+let AUTH=null,DB=null,cloudT=null;
+try{if(window.firebase){firebase.initializeApp({apiKey:"AIzaSyA0Se67ze_WMpYoOhCUUTkwnmf5WIOmjhs",authDomain:"bizorder-dee56.firebaseapp.com",projectId:"bizorder-dee56",storageBucket:"bizorder-dee56.firebasestorage.app",messagingSenderId:"334887627855",appId:"1:334887627855:web:8bda15cb58b5a4191a0e3a"});AUTH=firebase.auth();DB=firebase.firestore()}}catch(e){}
+function cloudSave(){if(!ACC||!ACC.uid||!DB)return;clearTimeout(cloudT);cloudT=setTimeout(()=>{try{DB.collection('users').doc(ACC.uid).set({saved:savedT,learn:LRN,prof:(typeof P!=='undefined'?P:null)||null,at:Date.now()},{merge:true}).catch(()=>{})}catch(e){}},1200)}
 // 記事は見出しで保存(記事の入れ替えに強くする)
 let savedT=ACC?ld('bt-saved-'+ACC.email,[]):[];
 let saved=[];
@@ -776,14 +782,14 @@ $('set').addEventListener('click',e=>{
 let accMode='login',pend=-1;
 function openAcc(why,i){pend=i===undefined?-1:i;accMode=why==='menu'?'menu':why==='signup'?'signup':(why==='save'?'signup':'login');drawAcc(why);$('acc').classList.add('on')}
 function drawAcc(why){
-  const note='<p class="hint">試作版:アカウントはこの端末のブラウザ内だけに保存されます。公開版ではパスワードやGoogleでのログインに対応する予定です。</p>';
+  const note=ACC&&ACC.uid?'<p class="hint">Googleでログイン中:保存した記事・プロフィール・学習の記録は、スマホやパソコンなど別の端末でも同じアカウントで使えます。</p>':'<p class="hint">メールアドレスでの登録は、この端末のブラウザ内だけに保存されます。別の端末でも使うならGoogleでログインしてください。</p>';
   let h='';
-  if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
+  if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}${ACC.uid?'(Googleでログイン)':''}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
   else{
     const su=accMode==='signup';
     h=`<div class="ph"><h2>${su?'アカウントを作成':'ログイン'}</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div>
     ${why==='save'?'<p class="hint">記事の保存にはアカウントが必要です。アカウントがなくても記事はすべて読めます。</p>':''}
-    <div class="soc">${[['google','Googleで続ける'],['x','Xで続ける']].map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}<p class="hint">GoogleとXのログインは公開版で使えるようにします。試作版では、下のメールアドレスで登録してください。</p></div>
+    <div class="soc">${[['google','Googleで続ける'],['x','Xで続ける']].map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}<p class="hint">Googleでログインすると、別の端末でも保存した記事を見られます。Xでのログインは準備中です。</p></div>
     <div class="chips" style="margin:8px 0 14px"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
     <form id="accf" class="fm">${su?'<label class="lb2">表示名<input id="a-name" class="txt" required maxlength="20" autocomplete="nickname"></label>':''}
     <label class="lb2">メールアドレス<input id="a-mail" class="txt" type="email" required autocomplete="email"></label>
@@ -804,13 +810,30 @@ function doAcc(){
 }
 $('acc').addEventListener('click',e=>{
   if(e.target.id==='acc'){$('acc').classList.remove('on');return}
-  const so=e.target.closest('[data-soc]');if(so){toast('このログインは公開版で使えるようになります');return}
+  const so=e.target.closest('[data-soc]');if(so){if(so.dataset.soc==='google')gLogin();else toast('Xでのログインは準備中です。Googleかメールアドレスをお使いください');return}
   const t=e.target.closest('[data-ac]');if(!t)return;const a=t.dataset.ac;
   if(a==='close')$('acc').classList.remove('on');
   else if(a==='tab-signup'){accMode='signup';drawAcc('')}
   else if(a==='tab-login'){accMode='login';drawAcc('')}
-  else if(a==='out'){ACC=null;sv('bt-acc',null);saved=[];savedT=[];S.saved=false;S.hist=false;LRN=ld(lkey(),{f:{},read:[]});$('acc').classList.remove('on');render();toast('ログアウトしました')}
+  else if(a==='out'){if(ACC&&ACC.uid&&AUTH)AUTH.signOut().catch(()=>{});ACC=null;sv('bt-acc',null);saved=[];savedT=[];S.saved=false;S.hist=false;LRN=ld(lkey(),{f:{},read:[]});$('acc').classList.remove('on');render();toast('ログアウトしました')}
   else if(a==='list'){$('acc').classList.remove('on');S.saved=true;S.hist=false;render()}
+});
+/* Googleログイン(Firebase)と端末間の同期 */
+function gLogin(){if(!AUTH){toast('ログインの準備ができませんでした。通信状況を確認してください');return}
+  const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  AUTH.signInWithPopup(pr).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||''))AUTH.signInWithRedirect(pr);else if(!/popup-closed|cancelled-popup/.test(e.code||''))toast('ログインできませんでした('+(e.code||'エラー')+')')})}
+if(AUTH)AUTH.onAuthStateChanged(async u=>{
+  if(!u){if(ACC&&ACC.uid){ACC=null;sv('bt-acc',null);saved=[];savedT=[];LRN=ld(lkey(),{f:{},read:[]});render()}return}
+  const was=ACC&&ACC.uid===u.uid;
+  ACC={name:u.displayName||'ユーザー',email:u.email||'',uid:u.uid};localStorage.setItem('bt-acc',JSON.stringify(ACC));
+  const lk='bt-saved-'+ACC.email;let locS=ld(lk,[]),locL=ld(lkey(),null);
+  try{const d=await DB.collection('users').doc(u.uid).get();const c=d.exists?d.data():{};
+    savedT=[...new Set([...(c.saved||[]),...locS,...(was?[]:savedT)])];
+    LRN=c.learn||locL||LRN;if(!P&&c.prof){P=c.prof;localStorage.setItem('hs-prof',JSON.stringify(P))}
+  }catch(e){savedT=[...new Set([...locS,...savedT])]}
+  localStorage.setItem(lk,JSON.stringify(savedT));localStorage.setItem(lkey(),JSON.stringify(LRN));syncSaved();
+  if(pend>=0&&!saved.includes(pend)){saved.push(pend);storeSaved();pend=-1;toast('ログインして記事を保存しました')}else if(!was)toast(ACC.name+'さん、ようこそ');
+  $('acc').classList.remove('on');cloudSave();render();
 });
 document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=2;QZ=null;render();toast('クイズを表示しない設定にしました')}});
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q)S.sort='deep';render()});
