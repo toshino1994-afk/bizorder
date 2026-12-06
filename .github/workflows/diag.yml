@@ -20,6 +20,7 @@ jobs:
           echo "== cert"; echo | openssl s_client -connect bizorder.jp:443 -servername bizorder.jp 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName
           echo "== title"; curl -sS https://bizorder.jp/ | grep -o '<title>[^<]*'
           echo "== news.json"; curl -sS https://bizorder.jp/news.json | head -c 60; echo
+          echo "== redirect chain www"; curl -sSIL http://www.bizorder.jp/ | grep -iE "^(HTTP|location)"; echo "== redirect http apex"; curl -sSIL http://bizorder.jp/ | grep -iE "^(HTTP|location)"
           } > web-result.txt 2>&1
           git config user.name diag; git config user.email diag@users.noreply.github.com
           git add web-result.txt; git commit -m "web result"; git push origin HEAD:diag
