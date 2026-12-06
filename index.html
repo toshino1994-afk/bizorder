@@ -782,35 +782,39 @@ $('set').addEventListener('click',e=>{
 let accMode='login',pend=-1;
 function openAcc(why,i){pend=i===undefined?-1:i;accMode=why==='menu'?'menu':why==='signup'?'signup':(why==='save'?'signup':'login');drawAcc(why);$('acc').classList.add('on')}
 function drawAcc(why){
-  const note=ACC&&ACC.uid?'<p class="hint">Googleでログイン中:保存した記事・プロフィール・学習の記録は、スマホやパソコンなど別の端末でも同じアカウントで使えます。</p>':'<p class="hint">メールアドレスでの登録は、この端末のブラウザ内だけに保存されます。別の端末でも使うならGoogleでログインしてください。</p>';
+  const note=ACC&&ACC.uid?'<p class="hint">ログイン中:保存した記事・プロフィール・学習の記録は、スマホやパソコンなど別の端末でも同じアカウントで使えます。</p>':'<p class="hint">どの方法でログインしても、保存した記事は別の端末でも同じアカウントで見られます。パスワードは不要です。</p>';
   let h='';
-  if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}${ACC.uid?'(Googleでログイン)':''}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
+  if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}${ACC.via?'('+esc(ACC.via)+'でログイン)':''}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
   else{
     const su=accMode==='signup';
     h=`<div class="ph"><h2>${su?'アカウントを作成':'ログイン'}</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div>
     ${why==='save'?'<p class="hint">記事の保存にはアカウントが必要です。アカウントがなくても記事はすべて読めます。</p>':''}
-    <div class="soc">${[['google','Googleで続ける'],['x','Xで続ける']].map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}<p class="hint">Googleでログインすると、別の端末でも保存した記事を見られます。Xでのログインは準備中です。</p></div>
+    <div class="soc">${[['google','Googleで続ける']].concat(MS_ON?[['ms','Microsoftで続ける']]:[]).map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}</div>
+    <p class="hint" style="margin:10px 0 4px">またはメールアドレスで(パスワード不要。届いたメールのリンクを押すとログインできます)</p>
     <div class="chips" style="margin:8px 0 14px"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
     <form id="accf" class="fm">${su?'<label class="lb2">表示名<input id="a-name" class="txt" required maxlength="20" autocomplete="nickname"></label>':''}
     <label class="lb2">メールアドレス<input id="a-mail" class="txt" type="email" required autocomplete="email"></label>
     <p class="hint" id="a-err" style="color:#c62828"></p>
-    <div class="acts"><button class="pri" style="--c:var(--ink)" type="submit">${su?'登録して続ける':'ログイン'}</button></div></form>${note}`;
+    <div class="acts"><button class="pri" style="--c:var(--ink)" type="submit">ログイン用のメールを送る</button></div></form>${note}`;
   }
   $('accp').innerHTML=`<div class="fm">${h}</div>`;
   const f=$('accf');if(f)f.addEventListener('submit',e=>{e.preventDefault();doAcc()});
 }
 function doAcc(){
-  const mail=$('a-mail').value.trim().toLowerCase(),accs=ld('bt-accs',{});
+  const mail=$('a-mail').value.trim().toLowerCase();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('a-err').textContent='メールアドレスの形を確認してください。';return}
-  if(accMode==='signup'){const nm=$('a-name').value.trim();if(!nm){$('a-err').textContent='表示名を入れてください。';return}if(accs[mail]){$('a-err').textContent='このメールアドレスは登録済みです。ログインしてください。';return}accs[mail]={name:nm,email:mail};sv('bt-accs',accs);ACC=accs[mail]}
-  else{if(!accs[mail]){$('a-err').textContent='この端末に登録がありません。新規登録してください。';return}ACC=accs[mail]}
-  sv('bt-acc',ACC);savedT=ld('bt-saved-'+ACC.email,[]);syncSaved();{const g=LRN;LRN=ld(lkey(),null)||g;sv(lkey(),LRN)}
-  if(pend>=0&&!saved.includes(pend)){saved.push(pend);storeSaved();toast('ログインして記事を保存しました')}else toast(ACC.name+'さん、ようこそ');
-  $('acc').classList.remove('on');render();
+  if(!AUTH){$('a-err').textContent='ログインの準備ができませんでした。通信状況を確認してください。';return}
+  const nm=accMode==='signup'&&$('a-name')?$('a-name').value.trim():'';
+  if(accMode==='signup'&&!nm){$('a-err').textContent='表示名を入れてください。';return}
+  const b=$('accf').querySelector('button[type=submit]');b.disabled=true;b.textContent='送信中…';
+  AUTH.sendSignInLinkToEmail(mail,{url:location.origin+'/?login=mail',handleCodeInApp:true}).then(()=>{
+    localStorage.setItem('bt-mail-login',JSON.stringify({mail,nm,pend}));
+    $('accp').innerHTML=`<div class="fm"><div class="ph"><h2>メールを送りました</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(mail)} に、ログイン用のリンクを送りました。</p><p class="hint">メールのリンクを、この端末で押してください。数分たっても届かないときは、迷惑メールのフォルダも確認してください。</p></div>`;
+  }).catch(e=>{b.disabled=false;b.textContent='ログイン用のメールを送る';$('a-err').textContent='送信できませんでした('+(e.code||'エラー')+')'});
 }
 $('acc').addEventListener('click',e=>{
   if(e.target.id==='acc'){$('acc').classList.remove('on');return}
-  const so=e.target.closest('[data-soc]');if(so){if(so.dataset.soc==='google')gLogin();else toast('Xでのログインは準備中です。Googleかメールアドレスをお使いください');return}
+  const so=e.target.closest('[data-soc]');if(so){oLogin(so.dataset.soc);return}
   const t=e.target.closest('[data-ac]');if(!t)return;const a=t.dataset.ac;
   if(a==='close')$('acc').classList.remove('on');
   else if(a==='tab-signup'){accMode='signup';drawAcc('')}
@@ -819,13 +823,25 @@ $('acc').addEventListener('click',e=>{
   else if(a==='list'){$('acc').classList.remove('on');S.saved=true;S.hist=false;render()}
 });
 /* Googleログイン(Firebase)と端末間の同期 */
-function gLogin(){if(!AUTH){toast('ログインの準備ができませんでした。通信状況を確認してください');return}
-  const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-  AUTH.signInWithPopup(pr).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||''))AUTH.signInWithRedirect(pr);else if(!/popup-closed|cancelled-popup/.test(e.code||''))toast('ログインできませんでした('+(e.code||'エラー')+')')})}
+const MS_ON=false;/* Microsoftログインは設定が終わったらtrueにする */
+function gLogin(){oLogin('google')}
+function oLogin(k){if(!AUTH){toast('ログインの準備ができませんでした。通信状況を確認してください');return}
+  let pr;if(k==='ms'){pr=new firebase.auth.OAuthProvider('microsoft.com');pr.setCustomParameters({prompt:'select_account'})}else{pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'})}
+  AUTH.signInWithPopup(pr).catch(e=>{const c=e.code||'';if(/popup-blocked|operation-not-supported/.test(c))AUTH.signInWithRedirect(pr);else if(/account-exists-with-different-credential/.test(c))toast('このメールアドレスは別の方法で登録済みです。前回と同じ方法でログインしてください');else if(!/popup-closed|cancelled-popup/.test(c))toast('ログインできませんでした('+(c||'エラー')+')')})}
+/* メールのリンクでログイン */
+if(AUTH&&AUTH.isSignInWithEmailLink(location.href)){
+  const ml=ld('bt-mail-login',null);let mail=ml&&ml.mail;
+  if(!mail)mail=(prompt('確認のため、ログインに使ったメールアドレスを入れてください')||'').trim().toLowerCase();
+  if(mail){if(ml&&ml.pend>=0)pend=ml.pend;
+    AUTH.signInWithEmailLink(mail,location.href).then(r=>{const n=ml&&ml.nm;localStorage.removeItem('bt-mail-login');history.replaceState(null,'',location.pathname);
+      if(n&&r.user&&!r.user.displayName)return r.user.updateProfile({displayName:n}).then(()=>{if(ACC){ACC.name=n;localStorage.setItem('bt-acc',JSON.stringify(ACC));render()}})})
+    .catch(e=>{history.replaceState(null,'',location.pathname);toast(/expired|invalid-action/.test(e.code||'')?'リンクの有効期限が切れています。もう一度メールを送ってください':'ログインできませんでした('+(e.code||'エラー')+')')})}
+}
 if(AUTH)AUTH.onAuthStateChanged(async u=>{
   if(!u){if(ACC&&ACC.uid){ACC=null;sv('bt-acc',null);saved=[];savedT=[];LRN=ld(lkey(),{f:{},read:[]});render()}return}
   const was=ACC&&ACC.uid===u.uid;
-  ACC={name:u.displayName||'ユーザー',email:u.email||'',uid:u.uid};localStorage.setItem('bt-acc',JSON.stringify(ACC));
+  const pid=(u.providerData[0]||{}).providerId||'';const ml0=ld('bt-mail-login',null);
+  ACC={name:u.displayName||(ml0&&ml0.nm)||(u.email||'ユーザー').split('@')[0],email:u.email||'',uid:u.uid,via:pid==='google.com'?'Google':pid==='microsoft.com'?'Microsoft':'メール'};localStorage.setItem('bt-acc',JSON.stringify(ACC));
   const lk='bt-saved-'+ACC.email;let locS=ld(lk,[]),locL=ld(lkey(),null);
   try{const d=await DB.collection('users').doc(u.uid).get();const c=d.exists?d.data():{};
     savedT=[...new Set([...(c.saved||[]),...locS,...(was?[]:savedT)])];
