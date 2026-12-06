@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">組織・人材</span></p><h1>X理論・Y理論</h1><p class="lead">人は怠けるか、自ら働くか</p>
 <div class="box"><p>X理論・Y理論は、経営学者ダグラス・マグレガーが提唱した、人の働き方についての2つの見方です。</p><p>X理論は「人は本来、仕事が嫌いで、命令や管理をしないと働かない」という考え方です。Y理論は「人は本来、仕事を通じて成長したいと考えており、目標に納得すれば自ら進んで働く」という考え方です。</p><p>マグレガーは、Y理論に基づいて、目標を共有し任せるマネジメントの方が、人の力を引き出せると主張しました。管理職が自分の部下への見方を振り返るきっかけになります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自分が部下をどう見ているか(X寄りかY寄りか)を振り返る。</li><li>仕事の内容や部下の経験に合わせて、管理の強さを考える。</li><li>Y理論に基づき、目標と理由を共有し、やり方を任せる範囲を決める。</li><li>任せた後は、結果を確認し、成果を認める。</li><li>経験が浅い人には手順を示しつつ、少しずつ任せる範囲を広げる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(店長)</b>細かい指示を出しすぎてスタッフが受け身になっていた。→ 売場の目標だけ共有し、陳列の工夫は任せると、提案が増えた。</div><div class="ex"><b>コールセンター</b>マニュアルの厳しい管理から、顧客満足の目標を共有して対応の裁量を広げた。</div><div class="ex"><b>工場</b>安全のルールは厳しく守らせつつ、改善活動は自主性に任せる使い分けをした。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(店長)</b>細かい指示を出しすぎてスタッフが受け身になっていた。→ 売場の目標だけ共有し、陳列の工夫は任せると、提案が増えた。</div><div class="ex" data-k="hr"><b>コールセンター</b>マニュアルの厳しい管理から、顧客満足の目標を共有して対応の裁量を広げた。</div><div class="ex" data-k="mat"><b>工場</b>安全のルールは厳しく守らせつつ、改善活動は自主性に任せる使い分けをした。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>Y理論を「放任」と誤解する。目標の共有と結果の確認は必要。</li><li>経験の浅い人にいきなりすべて任せる。</li><li>X理論の管理が必要な場面(安全、法令)もある。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="58.html">リーダーシップのSL理論</a><a href="59.html">PM理論</a><a href="67.html">コーチング(GROWモデル)</a></div>
 <div class="nav"><a href="56.html">‹ ハーズバーグの二要因理論</a><a href="58.html">リーダーシップのSL理論 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

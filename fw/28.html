@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>RFM分析</h1><p class="lead">最近・頻度・金額で客を分ける</p>
 <div class="box"><p>RFM分析は、顧客を3つの指標で評価し、グループ分けする手法です。Recency(最後に買ったのはいつか)、Frequency(どれくらいの頻度で買うか)、Monetary(どれくらいの金額を使ったか)の頭文字です。</p><p>3つの指標をそれぞれ数段階で点数化し、組み合わせることで、「最近よく来てたくさん買う優良客」「以前は来ていたが最近来ない離反しかけの客」などを見分けられます。</p><p>顧客ごとに違うアプローチをすることで、販促の効果を高め、ムダなコストを減らせます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>ポイントカードやアプリの購買データを集める。</li><li>顧客ごとに、最終購入日、購入回数、購入金額を集計する。</li><li>3つの指標をそれぞれ5段階などで点数化する。</li><li>点数の組み合わせで顧客をグループに分ける(優良、育成、離反予備軍など)。</li><li>グループごとに施策を決め(優良には特別感、離反予備軍には再来店クーポン)、効果を測る。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>以前は週2回来ていたが1か月来ていない客(Rが低くFが高い)に、好きなカテゴリーのクーポンを送り、3割が再来店した。</div><div class="ex"><b>EC</b>購入金額が多い上位客に新商品の先行案内を送り、売上の安定につなげた。</div><div class="ex"><b>ドラッグストア</b>購入頻度は高いが単価が低い客に、まとめ買い特典を案内して客単価を上げた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>以前は週2回来ていたが1か月来ていない客(Rが低くFが高い)に、好きなカテゴリーのクーポンを送り、3割が再来店した。</div><div class="ex" data-k="ret"><b>EC</b>購入金額が多い上位客に新商品の先行案内を送り、売上の安定につなげた。</div><div class="ex" data-k="ret"><b>ドラッグストア</b>購入頻度は高いが単価が低い客に、まとめ買い特典を案内して客単価を上げた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>3つの指標を同じ重さで扱う必要はない。業態に合わせて重みを変える。</li><li>グループ分けだけして施策を打たない。</li><li>過去の購買だけを見るので、新規客の評価は別に考える。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="27.html">LTV</a><a href="29.html">パレートの法則(80:20)</a><a href="39.html">クロスセル・アップセル</a></div>
 <div class="nav"><a href="27.html">‹ LTV</a><a href="29.html">パレートの法則(80:20) ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

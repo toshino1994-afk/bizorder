@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">オペレーション・現場</span></p><h1>客数×客単価</h1><p class="lead">売上を2つに分けて原因を探す</p>
 <div class="box"><p>客数×客単価は、売上を分解する最も基本的な式です。売上は「客数×客単価」で表され、客単価はさらに「買上点数×1品単価」に分けられます。</p><p>売上が増えた・減ったときに、客数と客単価のどちらが原因かを分けて見ることで、打つべき手が変わります。客数が減っているなら来店のきっかけ作り、客単価が下がっているなら関連陳列や提案の工夫が必要です。</p><p>小売や飲食の現場で、日々の売上を振り返るときにまず使う考え方です。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>売上を、客数と客単価に分けて集計する(レジのデータ)。</li><li>前年や前週と比べて、どちらが変化したかを見る。</li><li>客単価は、買上点数と1品単価に分けて見る。</li><li>時間帯や曜日ごとにも分けて、変化の大きいところを見つける。</li><li>原因に合った対策を打つ(客数:チラシ、イベント、営業時間/点数:関連陳列、まとめ買い/単価:高付加価値商品の提案)。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>売上が前年比3%減。客数は横ばいで、買上点数が減っていた。→ 献立提案の関連陳列を増やし、点数を回復させた。</div><div class="ex"><b>飲食</b>客単価は上がったが客数が減り、値上げで常連が離れたと判断して、ランチの値ごろ感のあるメニューを用意した。</div><div class="ex"><b>EC</b>訪問数(客数)は増えたが購入額が減ったため、送料無料の基準額を設けてまとめ買いを促した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>売上が前年比3%減。客数は横ばいで、買上点数が減っていた。→ 献立提案の関連陳列を増やし、点数を回復させた。</div><div class="ex" data-k="dine"><b>飲食</b>客単価は上がったが客数が減り、値上げで常連が離れたと判断して、ランチの値ごろ感のあるメニューを用意した。</div><div class="ex" data-k="ret"><b>EC</b>訪問数(客数)は増えたが購入額が減ったため、送料無料の基準額を設けてまとめ買いを促した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>売上の合計だけを見て、原因を分けない。</li><li>客単価を上げるための値上げで、客数を大きく減らす。</li><li>平均だけで見ず、客層や時間帯で分ける。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="80.html">KPIツリー</a><a href="39.html">クロスセル・アップセル</a><a href="92.html">人時生産性</a></div>
 <div class="nav"><a href="95.html">‹ 坪効率</a><a href="97.html">棚割り(プラノグラム) ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

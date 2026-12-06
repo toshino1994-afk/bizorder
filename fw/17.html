@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>垂直統合と水平分業</h1><p class="lead">工程を自社で持つか、外に任せるか</p>
 <div class="box"><p>垂直統合は、原料の調達から製造、販売まで、事業の流れ(バリューチェーン)の上流や下流を自社で手がけることです。水平分業は、各工程を得意な企業が分担し、自社は特定の工程に集中するやり方です。</p><p>垂直統合は品質や供給の安定、スピードを高めやすい一方、設備や人員の負担が重くなります。水平分業は身軽で各分野の専門性を生かせますが、他社への依存が高くなります。</p><p>どこまでを自社でやるかは、競争力と収益性を左右する大きな判断です。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自社の事業の流れを上流から下流まで書き出す。</li><li>各工程について、自社でやる場合と外部に任せる場合のコスト・品質・スピード・リスクを比べる。</li><li>競争力の源泉になる工程(コア)を特定する。</li><li>コアは自社で強化し、それ以外は外部の専門企業の活用を検討する。</li><li>取引先への依存リスク(供給停止、値上げ)への備えも決める。</li></ol>
-<h2>活用例</h2><div class="ex"><b>アパレル(SPA)</b>企画・製造委託・販売を一体で管理する垂直統合型で、売れ筋の追加生産を素早く行う。</div><div class="ex"><b>小売(PB開発)</b>スーパーがメーカーと組んでPBを開発するのは、上流への関与を強める動きといえる。</div><div class="ex"><b>半導体</b>設計に集中する会社と、製造を請け負うファウンドリに分かれる水平分業が進んだ業界。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>アパレル(SPA)</b>企画・製造委託・販売を一体で管理する垂直統合型で、売れ筋の追加生産を素早く行う。</div><div class="ex" data-k="ret"><b>小売(PB開発)</b>スーパーがメーカーと組んでPBを開発するのは、上流への関与を強める動きといえる。</div><div class="ex" data-k="semi"><b>半導体</b>設計に集中する会社と、製造を請け負うファウンドリに分かれる水平分業が進んだ業界。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>何でも自社でやろうとして資金と人が分散する。</li><li>外部に任せすぎて、ノウハウが社内に残らなくなる。</li><li>取引先が1社に集中すると、供給リスクが高まる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="5.html">バリューチェーン</a><a href="11.html">コア・コンピタンス</a><a href="99.html">BCP</a></div>
 <div class="nav"><a href="16.html">‹ 規模の経済と範囲の経済</a><a href="18.html">プラットフォーム戦略 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

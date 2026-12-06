@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">組織・人材</span></p><h1>リーダーシップのSL理論</h1><p class="lead">部下の成熟度で関わり方を変える</p>
 <div class="box"><p>SL理論(シチュエーショナル・リーダーシップ理論)は、ポール・ハーシーとケネス・ブランチャードが提唱した、部下の成熟度(能力とやる気)に合わせてリーダーシップの型を変えるべきだという理論です。</p><p>4つの型があります。①指示型(具体的に教え、細かく見守る)、②コーチ型(指示しつつ、意見を聞き励ます)、③援助型(本人に考えさせ、支える)、④委任型(任せる)です。</p><p>同じ部下でも、仕事の内容によって成熟度は変わります。一律のやり方ではなく、相手と状況に合わせることがポイントです。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>部下の、その仕事についての能力とやる気を見極める。</li><li>能力が低くやる気が高い→指示型、能力もやる気も中程度→コーチ型、能力は高いが自信がない→援助型、能力もやる気も高い→委任型を選ぶ。</li><li>選んだ型で関わる。</li><li>部下の成長に合わせて、型を移していく。</li><li>仕事が変わったときは、改めて成熟度を見直す。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(新人のレジ担当)</b>入社直後は手順を一つずつ教える指示型、慣れてきたら疑問を聞くコーチ型、自信がついたら任せる委任型へと移した。</div><div class="ex"><b>ベテラン社員の新業務</b>経験豊富でも新しいシステムの業務では、最初は指示型で丁寧に教えた。</div><div class="ex"><b>プロジェクト</b>能力は高いが失敗を恐れるメンバーには、相談に乗る援助型で関わった。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(新人のレジ担当)</b>入社直後は手順を一つずつ教える指示型、慣れてきたら疑問を聞くコーチ型、自信がついたら任せる委任型へと移した。</div><div class="ex" data-k=""><b>ベテラン社員の新業務</b>経験豊富でも新しいシステムの業務では、最初は指示型で丁寧に教えた。</div><div class="ex" data-k=""><b>プロジェクト</b>能力は高いが失敗を恐れるメンバーには、相談に乗る援助型で関わった。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>自分の得意な型だけで全員に接する。</li><li>一度決めた型を変えない。</li><li>成熟度の判断を思いこみでしない。本人と話して確かめる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="59.html">PM理論</a><a href="57.html">X理論・Y理論</a><a href="67.html">コーチング(GROWモデル)</a></div>
 <div class="nav"><a href="57.html">‹ X理論・Y理論</a><a href="59.html">PM理論 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

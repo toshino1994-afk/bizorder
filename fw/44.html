@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">会計・財務</span></p><h1>ROA</h1><p class="lead">会社の資産全体でどれだけ稼いだか</p>
 <div class="box"><p>ROA(Return On Assets、総資産利益率)は、会社が持つすべての資産(総資産)を使って、どれだけ利益を生んだかを示す指標です。計算式は「利益÷総資産」で、利益には純利益や経常利益などが使われます。</p><p>ROEが株主のお金に対する効率なのに対し、ROAは借入も含めた会社の全資産に対する効率を表します。そのため、借入の多さに左右されずに、事業そのものの効率を見やすい指標です。</p><p>設備や在庫、売掛金などの資産をムダなく使えているかを確かめるのに役立ちます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>決算書から利益と総資産を確認する。</li><li>ROAを計算し、推移と同業他社を比べる。</li><li>「利益率×総資産回転率」に分けて考える。</li><li>在庫、売掛金、使っていない設備など、ムダな資産がないか調べる。</li><li>資産の圧縮(在庫削減、遊休資産の売却)と利益率の改善策を考える。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売</b>在庫回転率を上げて在庫を減らしたことで、総資産が小さくなりROAが改善した。</div><div class="ex"><b>製造</b>稼働率の低い工場を閉鎖・売却し、残りの工場の稼働を上げてROAを高めた。</div><div class="ex"><b>不動産</b>保有物件の利回りを見直し、効率の悪い物件を売却した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売</b>在庫回転率を上げて在庫を減らしたことで、総資産が小さくなりROAが改善した。</div><div class="ex" data-k="mat"><b>製造</b>稼働率の低い工場を閉鎖・売却し、残りの工場の稼働を上げてROAを高めた。</div><div class="ex" data-k="est"><b>不動産</b>保有物件の利回りを見直し、効率の悪い物件を売却した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>業種によって資産の大きさが違う。同業で比べる。</li><li>資産を減らしすぎて、成長に必要な投資まで止めない。</li><li>使う利益の種類を統一して比べる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="43.html">ROE</a><a href="45.html">ROIC</a><a href="54.html">在庫回転率</a></div>
 <div class="nav"><a href="43.html">‹ ROE</a><a href="45.html">ROIC ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

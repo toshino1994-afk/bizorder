@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>プロダクト・ライフサイクル</h1><p class="lead">商品は導入・成長・成熟・衰退をたどる</p>
 <div class="box"><p>プロダクト・ライフサイクルは、製品が市場に登場してから消えるまでを、導入期・成長期・成熟期・衰退期の4つの段階で捉える考え方です。</p><p>段階によって、売上や利益、競合の数、顧客の性質が変わるため、とるべき戦略も変わります。導入期は知ってもらうこと、成長期はシェアの拡大、成熟期は差別化とコスト管理、衰退期は撤退や再活性化の判断が中心になります。</p><p>自社の商品がどの段階にあるかを見極め、投資の強弱や販促の内容を決めるのに使います。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>対象の商品や商品カテゴリーの売上の推移を、市場全体と自社で集める。</li><li>売上の伸び方、競合の数、価格の動きから、今の段階を判断する。</li><li>段階ごとの典型的な戦略と、自社の今の施策を比べる。</li><li>次の段階に移る兆し(伸びの鈍化、値下げ競争の始まり)を確認する。</li><li>段階に合った打ち手(投資の拡大、差別化、終売・入れ替え)を決める。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(売場づくり)</b>成長期の冷凍食品は売場を広げ、成熟期の定番調味料は価格と品ぞろえを絞り、衰退期の商品は終売して棚を空けた。</div><div class="ex"><b>家電</b>成熟期のテレビは大型化と高画質で差別化し、価格競争を避けた。</div><div class="ex"><b>飲料</b>衰退期に入った商品を、パッケージと味を変えて再び成長させた(リニューアル)。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(売場づくり)</b>成長期の冷凍食品は売場を広げ、成熟期の定番調味料は価格と品ぞろえを絞り、衰退期の商品は終売して棚を空けた。</div><div class="ex" data-k="semi"><b>家電</b>成熟期のテレビは大型化と高画質で差別化し、価格競争を避けた。</div><div class="ex" data-k="food"><b>飲料</b>衰退期に入った商品を、パッケージと味を変えて再び成長させた(リニューアル)。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>一時的な売上の落ち込みを衰退と決めつける。</li><li>成熟期に新規開拓の広告を続けてムダが出る。</li><li>市場全体の段階と自社商品の段階を混同しない。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="7.html">PPM</a><a href="31.html">イノベーター理論</a><a href="32.html">キャズム</a></div>
 <div class="nav"><a href="29.html">‹ パレートの法則(80:20)</a><a href="31.html">イノベーター理論 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

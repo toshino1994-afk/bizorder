@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">オペレーション・現場</span></p><h1>BCP</h1><p class="lead">災害や事故でも事業を続けるための計画</p>
 <div class="box"><p>BCP(Business Continuity Plan、事業継続計画)は、地震や水害、感染症、システム障害、サイバー攻撃などの緊急事態が起きたときに、重要な業務を止めない、または早く再開するための計画です。</p><p>どの業務を優先して守るか、どのくらいの時間で再開するか(目標復旧時間)、代わりの手段(代替拠点、代わりの仕入先、手作業の手順)を、前もって決めておきます。</p><p>計画を作るだけでなく、訓練をして実際に動けるかを確かめ、定期的に見直すことが大切です。介護事業者などでは策定が義務化されています。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>起こりうる緊急事態と、その影響を洗い出す。</li><li>止めてはいけない重要業務と、その目標復旧時間を決める。</li><li>重要業務に必要な資源(人、建物、設備、システム、仕入先、資金)と、それが使えない場合の代替策を決める。</li><li>緊急時の連絡体制、役割、判断基準、手順を文書にまとめる。</li><li>訓練を行い、課題を直して、定期的に計画を更新する。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>地震で停電しても営業を続けるため、非常用電源と手書きの会計手順を用意し、地域の生活必需品の供給を優先する計画を作った。</div><div class="ex"><b>製造</b>主要部品の仕入先が被災した場合に備えて、別の地域の仕入先と事前に契約した。</div><div class="ex"><b>IT</b>サイバー攻撃でシステムが止まった場合に、バックアップから復旧する手順を訓練した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>地震で停電しても営業を続けるため、非常用電源と手書きの会計手順を用意し、地域の生活必需品の供給を優先する計画を作った。</div><div class="ex" data-k="mat"><b>製造</b>主要部品の仕入先が被災した場合に備えて、別の地域の仕入先と事前に契約した。</div><div class="ex" data-k="it"><b>IT</b>サイバー攻撃でシステムが止まった場合に、バックアップから復旧する手順を訓練した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>計画を作って棚にしまい、誰も中身を知らない。</li><li>すべての業務を守ろうとして、優先順位がない。</li><li>訓練をせず、いざという時に動けない。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="98.html">SCM</a><a href="19.html">シナリオ・プランニング</a><a href="74.html">なぜなぜ分析</a></div>
 <div class="nav"><a href="98.html">‹ SCM</a><span></span></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

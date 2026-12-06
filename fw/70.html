@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">思考・問題解決</span></p><h1>ロジックツリー</h1><p class="lead">問題を木の枝のように分解する</p>
 <div class="box"><p>ロジックツリーは、ある問題や課題を、木の枝のように要素に分解して整理する思考の道具です。</p><p>目的によって主に3種類があります。原因を探る「Whyツリー」、解決策を探る「Howツリー」、全体を構成要素に分ける「Whatツリー」です。</p><p>分解するときは、MECE(漏れなく、ダブりなく)を意識することで、考え漏れを防ぎ、本当の原因や効果の大きい打ち手にたどり着きやすくなります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>分解する問い(例:なぜ売上が下がったのか)を一番左に書く。</li><li>問いを2〜4つの要素に分ける(例:客数と客単価)。</li><li>それぞれの要素を、さらに具体的な要素に分ける(客数→新規客と既存客など)。</li><li>手を打てるレベルまで具体的になったら、分解を止める。</li><li>データで各要素の大きさを確かめ、影響の大きい枝に絞って対策を考える。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(売上減少)</b>売上=客数×客単価に分け、客数を時間帯別、客単価を買上点数と1品単価に分けた。夕方の客数減が主因と分かり、夕方の総菜を強化した。</div><div class="ex"><b>製造(不良品)</b>不良の原因を、人・設備・材料・方法に分けて調べ、設備の温度管理が原因と特定した。</div><div class="ex"><b>個人(残業を減らす)</b>残業時間を業務ごとに分解し、会議と資料作成の時間が大きいと分かった。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(売上減少)</b>売上=客数×客単価に分け、客数を時間帯別、客単価を買上点数と1品単価に分けた。夕方の客数減が主因と分かり、夕方の総菜を強化した。</div><div class="ex" data-k="mat"><b>製造(不良品)</b>不良の原因を、人・設備・材料・方法に分けて調べ、設備の温度管理が原因と特定した。</div><div class="ex" data-k=""><b>個人(残業を減らす)</b>残業時間を業務ごとに分解し、会議と資料作成の時間が大きいと分かった。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>分け方に漏れやダブりがあると、原因を見落とす。</li><li>細かく分けすぎて、全体が見えなくなる。</li><li>分解だけで満足せず、データで確かめて打ち手につなげる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="71.html">MECE</a><a href="74.html">なぜなぜ分析</a><a href="80.html">KPIツリー</a></div>
 <div class="nav"><a href="69.html">‹ 組織の3要素(バーナード)</a><a href="71.html">MECE ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

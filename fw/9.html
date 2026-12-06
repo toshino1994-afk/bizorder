@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>ポーターの3つの基本戦略</h1><p class="lead">コスト・差別化・集中から勝ち方を選ぶ</p>
 <div class="box"><p>ポーターの3つの基本戦略は、競争に勝つための方向性を「コストリーダーシップ」「差別化」「集中」の3つに分類したものです。</p><p>コストリーダーシップは業界で最も安いコストを実現して勝つ戦略、差別化は品質やブランドなど他社にない価値で選ばれる戦略、集中は特定の顧客層や地域に絞ってコストか差別化で勝つ戦略です。</p><p>ポーターは、どれにも徹しきれない「中途半端」な状態が最も危ないと指摘しています。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自社と競合が、それぞれどの戦略を取っているかを整理する。</li><li>自社の強み(コスト構造、技術、ブランド、顧客との関係)を確かめる。</li><li>3つのうち、自社が勝てる戦略を1つ選ぶ。</li><li>選んだ戦略に合わせて、商品・価格・業務のやり方をそろえる。</li><li>戦略に合わない取り組み(差別化企業の過度な値下げなど)をやめる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売</b>ディスカウントストアはコストリーダーシップ、高級スーパーは差別化、地域密着のスーパーは特定商圏への集中と整理できる。自社がどれかを明確にし、チラシや品ぞろえをそろえる。</div><div class="ex"><b>外食</b>牛丼チェーンはコスト、こだわりの専門店は差別化、ハラル対応店は特定顧客への集中の例。</div><div class="ex"><b>製造業</b>汎用部品は規模でコストを下げ、特殊部品は技術で差別化と、事業ごとに戦略を分けている。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売</b>ディスカウントストアはコストリーダーシップ、高級スーパーは差別化、地域密着のスーパーは特定商圏への集中と整理できる。自社がどれかを明確にし、チラシや品ぞろえをそろえる。</div><div class="ex" data-k="dine"><b>外食</b>牛丼チェーンはコスト、こだわりの専門店は差別化、ハラル対応店は特定顧客への集中の例。</div><div class="ex" data-k="mat"><b>製造業</b>汎用部品は規模でコストを下げ、特殊部品は技術で差別化と、事業ごとに戦略を分けている。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>安さも品質もと欲張って中途半端になる。</li><li>差別化のつもりが、顧客にとって価値のない違いになっている。</li><li>集中戦略で絞った市場が小さすぎないか確かめる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="4.html">5フォース分析</a><a href="10.html">ブルー・オーシャン戦略</a><a href="0.html">3C分析</a></div>
 <div class="nav"><a href="8.html">‹ アンゾフの成長マトリクス</a><a href="10.html">ブルー・オーシャン戦略 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">オペレーション・現場</span></p><h1>カイゼン</h1><p class="lead">現場の小さな改善を積み重ねる</p>
 <div class="box"><p>カイゼン(改善)は、現場の働く人が中心となり、日々の仕事の中の小さな問題を見つけて、少しずつ良くしていく活動です。トヨタ生産方式から生まれ、「KAIZEN」として世界でも使われています。</p><p>大きな投資や改革ではなく、現場の知恵で、作業の手間、ミス、ムダを継続して減らしていくのが特徴です。一つひとつは小さくても、積み重ねることで大きな成果になります。</p><p>改善を提案し実行する文化を作ることで、働く人の主体性や仕事へのやりがいも高まります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>現場で困っていること、面倒なこと、ミスが起きやすいことを書き出す。</li><li>改善の案を出し合う(小さな案でよい)。</li><li>すぐできる案から試してみる。</li><li>効果を確かめ、良ければ標準のやり方にする。</li><li>改善した人を認め、提案と実行を続ける仕組み(提案制度、共有の場)を作る。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(レジ)</b>よく使うレジ袋や小銭の位置を変えるだけで、会計時間が短くなった。パートの提案を全店に広げた。</div><div class="ex"><b>製造</b>部品箱の向きを変えて取りやすくし、1回あたり数秒の作業を減らした。</div><div class="ex"><b>事務</b>よく使う書類の様式を統一し、入力ミスが減った。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(レジ)</b>よく使うレジ袋や小銭の位置を変えるだけで、会計時間が短くなった。パートの提案を全店に広げた。</div><div class="ex" data-k="mat"><b>製造</b>部品箱の向きを変えて取りやすくし、1回あたり数秒の作業を減らした。</div><div class="ex" data-k=""><b>事務</b>よく使う書類の様式を統一し、入力ミスが減った。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>大きな成果ばかりを求め、小さな改善を評価しない。</li><li>提案しても採用されない・返事がないと、提案が止まる。</li><li>改善したやり方を標準にせず、元に戻る。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="87.html">ムリ・ムダ・ムラ</a><a href="86.html">5S</a><a href="92.html">人時生産性</a></div>
 <div class="nav"><a href="88.html">‹ ABC分析</a><a href="90.html">ボトルネック(制約理論TOC) ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

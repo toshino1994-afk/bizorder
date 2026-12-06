@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">オペレーション・現場</span></p><h1>棚割り(プラノグラム)</h1><p class="lead">棚のどこに何を何個置くかの計画</p>
 <div class="box"><p>棚割り(プラノグラム)は、商品を棚のどの段の、どの位置に、何列(フェイス数)並べるかを計画することです。</p><p>棚の目線の高さ(ゴールデンゾーン)は最も売れやすく、売れ筋や利益の高い商品を置きます。売れ行きに合わせてフェイス数を調整することで、欠品を減らし、売場の効率を上げられます。</p><p>メーカーと小売が一緒に棚割りを考える取り組み(カテゴリーマネジメント)も広く行われています。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>カテゴリーの販売データ(売上、粗利、販売数)を集める。</li><li>顧客が商品を選ぶ順番(用途→ブランド→サイズなど)に沿って、商品のまとまりを決める。</li><li>売れ筋・高粗利の商品をゴールデンゾーン(目線から腰の高さ)に置く。</li><li>販売数に合わせてフェイス数を決める(よく売れる商品ほど多く)。</li><li>実施後の売上と欠品を確かめ、定期的に見直す。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパーの調味料)</b>しょうゆ売場を「用途別」に並べ直し、売れ筋の1Lをゴールデンゾーンに移したところ、カテゴリーの売上が伸びた。</div><div class="ex"><b>ドラッグストア</b>売れない商品のフェイスを減らし、新商品を目立つ位置に入れた。</div><div class="ex"><b>コンビニ</b>時間帯で売れ筋が変わるため、朝と夕方で棚の一部を入れ替えた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパーの調味料)</b>しょうゆ売場を「用途別」に並べ直し、売れ筋の1Lをゴールデンゾーンに移したところ、カテゴリーの売上が伸びた。</div><div class="ex" data-k="ret"><b>ドラッグストア</b>売れない商品のフェイスを減らし、新商品を目立つ位置に入れた。</div><div class="ex" data-k="ret"><b>コンビニ</b>時間帯で売れ筋が変わるため、朝と夕方で棚の一部を入れ替えた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>メーカーの要望だけで決め、顧客の選び方を考えない。</li><li>一度作った棚割りを、季節や売れ行きの変化で見直さない。</li><li>フェイスを広げすぎて、品ぞろえの幅が足りなくなる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="95.html">坪効率</a><a href="88.html">ABC分析</a><a href="96.html">客数×客単価</a></div>
 <div class="nav"><a href="96.html">‹ 客数×客単価</a><a href="98.html">SCM ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>7Sフレームワーク</h1><p class="lead">組織を7つの要素で点検する</p>
 <div class="box"><p>7Sフレームワークは、マッキンゼー・アンド・カンパニーが提唱した、組織を7つの要素で捉える考え方です。</p><p>ハードの3S(戦略Strategy、組織構造Structure、仕組みSystems)と、ソフトの4S(共有価値Shared values、経営スタイルStyle、人材Staff、スキルSkills)に分かれます。</p><p>7つの要素は互いに影響し合うため、戦略を変えても仕組みや人材、文化が合っていなければ実行されません。組織改革や合併後の統合で、どこにずれがあるかを見つけるのに役立ちます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>変えたい方向(新しい戦略や目指す姿)を確認する。</li><li>7つの要素それぞれについて、現状を書き出す。</li><li>目指す姿に必要な状態を、7つの要素ごとに書き出す。</li><li>現状とのずれが大きい要素を特定する。</li><li>ハードは比較的早く、ソフトは時間がかかることを前提に、変える順番と期間を計画する。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(チェーンストア)</b>戦略を「地域密着」に変えたが、仕組み(本部一括の発注)と人事評価(売上だけで評価)が合っていなかった。→ 店長の裁量と地域施策を評価に入れた。</div><div class="ex"><b>製造業の合併</b>2社の組織構造は統合できたが、共有価値と経営スタイルがかみ合わず現場が混乱した。→ 共通の行動指針づくりから始めた。</div><div class="ex"><b>IT企業</b>アジャイル開発に移行するため、仕組みだけでなく、失敗を許すスタイルと学ぶスキルを同時に変えた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(チェーンストア)</b>戦略を「地域密着」に変えたが、仕組み(本部一括の発注)と人事評価(売上だけで評価)が合っていなかった。→ 店長の裁量と地域施策を評価に入れた。</div><div class="ex" data-k="mat"><b>製造業の合併</b>2社の組織構造は統合できたが、共有価値と経営スタイルがかみ合わず現場が混乱した。→ 共通の行動指針づくりから始めた。</div><div class="ex" data-k="it"><b>IT企業</b>アジャイル開発に移行するため、仕組みだけでなく、失敗を許すスタイルと学ぶスキルを同時に変えた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>ハードの3Sだけを変えて満足しがち。ソフトの4Sが変わらないと定着しない。</li><li>要素を個別に見てしまう。つながりと整合性を見ることが本質。</li><li>現場の声を聞かずに現状を書くと、ずれを見誤る。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="69.html">組織の3要素(バーナード)</a><a href="66.html">エンゲージメント</a><a href="64.html">ジョブ型とメンバーシップ型</a></div>
 <div class="nav"><a href="12.html">‹ ビジネスモデル・キャンバス</a><a href="14.html">ランチェスター戦略 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">組織・人材</span></p><h1>PM理論</h1><p class="lead">成果を出す力と、集団をまとめる力</p>
 <div class="box"><p>PM理論は、社会心理学者の三隅二不二が提唱した、リーダーシップを2つの機能で捉える理論です。</p><p>P(Performance、目標達成機能)は、計画を立て、指示し、成果を上げるよう働きかける機能です。M(Maintenance、集団維持機能)は、メンバーの気持ちに配慮し、チームのまとまりを保つ機能です。</p><p>両方が強い「PM型」が最も成果を上げやすく、どちらかに偏ると問題が起きやすいとされます。自分のリーダーシップの癖を知るのに役立ちます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自分の行動を、P(成果への働きかけ)とM(チームへの配慮)に分けて振り返る。</li><li>メンバーからの見え方も聞く(アンケートや面談)。</li><li>自分がPM型、P型、M型、pm型のどれに近いかを確かめる。</li><li>弱い方の機能を補う行動を具体的に決める(Mが弱ければ声かけを増やすなど)。</li><li>チームの成果と雰囲気の変化を確かめる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(店長)</b>売上目標の指示は強い(P型)が、スタッフの離職が多かった。→ 毎日の声かけと感謝を伝える時間を増やし、定着率が上がった。</div><div class="ex"><b>営業課長</b>仲は良いが成果が出ないチーム(M型)で、週ごとの目標と進み具合の確認を始めた。</div><div class="ex"><b>プロジェクトリーダー</b>P役とM役をサブリーダーと分担して補い合った。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(店長)</b>売上目標の指示は強い(P型)が、スタッフの離職が多かった。→ 毎日の声かけと感謝を伝える時間を増やし、定着率が上がった。</div><div class="ex" data-k="hr"><b>営業課長</b>仲は良いが成果が出ないチーム(M型)で、週ごとの目標と進み具合の確認を始めた。</div><div class="ex" data-k=""><b>プロジェクトリーダー</b>P役とM役をサブリーダーと分担して補い合った。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>Pだけを強めて、チームが疲れて崩れる。</li><li>Mだけを重視して、目標が達成されない。</li><li>自分の評価だけで判断せず、メンバーの見方を聞く。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="58.html">リーダーシップのSL理論</a><a href="60.html">心理的安全性</a><a href="68.html">タックマンモデル</a></div>
 <div class="nav"><a href="58.html">‹ リーダーシップのSL理論</a><a href="60.html">心理的安全性 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

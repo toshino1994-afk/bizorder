@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">会計・財務</span></p><h1>EBITDA</h1><p class="lead">減価償却前の稼ぐ力</p>
 <div class="box"><p>EBITDA(イービットディーエー)は、利息、税金、減価償却費を差し引く前の利益です。計算は簡易的に「営業利益+減価償却費」で求めることが多いです。</p><p>国や会社によって違う税金、借入の多さ(利息)、設備投資の会計処理(減価償却)の影響を除くため、本業がお金を生む力を比べやすい指標です。</p><p>M&amp;Aで企業の価値を評価するときや、設備投資が大きい業界(通信、物流、半導体など)の比較によく使われます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>営業利益と減価償却費を確認する。</li><li>EBITDAを計算する。</li><li>売上高で割ってEBITDAマージンを出し、同業と比べる。</li><li>企業価値(時価総額+純有利子負債)をEBITDAで割り、割安・割高の目安(EV/EBITDA倍率)を見る。</li><li>設備の更新に必要な投資額も別に確認する。</li></ol>
-<h2>活用例</h2><div class="ex"><b>M&amp;A</b>買収先の価値を、同業のEV/EBITDA倍率を参考に評価した。</div><div class="ex"><b>通信</b>大規模な設備投資で営業利益は小さいが、EBITDAで見ると安定して稼いでいると分かった。</div><div class="ex"><b>融資判断</b>借入金がEBITDAの何年分か(有利子負債÷EBITDA)で返済能力を確かめた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="fin"><b>M&amp;A</b>買収先の価値を、同業のEV/EBITDA倍率を参考に評価した。</div><div class="ex" data-k="it"><b>通信</b>大規模な設備投資で営業利益は小さいが、EBITDAで見ると安定して稼いでいると分かった。</div><div class="ex" data-k="fin"><b>融資判断</b>借入金がEBITDAの何年分か(有利子負債÷EBITDA)で返済能力を確かめた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>減価償却を除くため、設備の更新に必要なお金が見えなくなる。</li><li>EBITDAが黒字でも、利息や投資で現金が足りなくなることがある。</li><li>会計上の利益ではないため、他の指標と合わせて見る。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="46.html">キャッシュフロー計算書</a><a href="42.html">営業利益率</a><a href="53.html">PER・PBR</a></div>
 <div class="nav"><a href="47.html">‹ 運転資本(CCC)</a><a href="49.html">固定費と変動費 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

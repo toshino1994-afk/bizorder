@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>KSF(重要成功要因)</h1><p class="lead">その業界で勝つための決め手</p>
 <div class="box"><p>KSF(Key Success Factor、重要成功要因)は、その業界や事業で成功するために欠かせない、決め手となる条件のことです。</p><p>業界によってKSFは違います。たとえばコンビニなら立地と商品の回転、ゲームならヒットを生む企画力、物流なら積載率と人材確保が挙げられます。</p><p>KSFを正しく見極めれば、限られた資源をどこに集中すべきかが分かります。KPIを設定する前段としても重要です。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>業界で成功している企業と、失敗した企業の違いを調べる。</li><li>顧客がその業界で何を最も重視しているかを確かめる。</li><li>業界の利益の出方(固定費型か変動費型か、規模が効くかなど)を整理する。</li><li>上の分析から、成功の決め手を3つ程度に絞る。</li><li>自社がKSFを満たしているかを評価し、足りない点の強化計画とKPIを作る。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(食品スーパー)</b>KSFを「生鮮の鮮度」「欠品の少なさ」「レジ待ちの短さ」と定義。それぞれ廃棄率、欠品率、ピーク時の待ち時間をKPIにした。</div><div class="ex"><b>外食(ファストフード)</b>提供スピードと立地がKSF。調理工程を見直して提供時間を短縮した。</div><div class="ex"><b>SaaS</b>解約率の低さがKSF。導入後のサポートに人員を集中した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(食品スーパー)</b>KSFを「生鮮の鮮度」「欠品の少なさ」「レジ待ちの短さ」と定義。それぞれ廃棄率、欠品率、ピーク時の待ち時間をKPIにした。</div><div class="ex" data-k="dine"><b>外食(ファストフード)</b>提供スピードと立地がKSF。調理工程を見直して提供時間を短縮した。</div><div class="ex" data-k="it"><b>SaaS</b>解約率の低さがKSF。導入後のサポートに人員を集中した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>自社の強みをKSFだと思いこむ。顧客と業界から考える。</li><li>KSFが多すぎると集中できない。3つ程度に絞る。</li><li>市場の変化でKSFは変わる。定期的に見直す。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="80.html">KPIツリー</a><a href="0.html">3C分析</a><a href="4.html">5フォース分析</a></div>
 <div class="nav"><a href="14.html">‹ ランチェスター戦略</a><a href="16.html">規模の経済と範囲の経済 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

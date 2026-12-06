@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">組織・人材</span></p><h1>コーチング(GROWモデル)</h1><p class="lead">問いかけで相手の答えを引き出す</p>
 <div class="box"><p>コーチングは、答えを教えるのではなく、相手に問いかけて考えを引き出し、自ら答えを見つけて行動できるよう支援する関わり方です。</p><p>GROWモデルは、コーチングの対話を進める代表的な型で、Goal(目標)、Reality(現状)、Options(選択肢)、Will(意思・行動計画)の4段階で質問していきます(現状の後にResource〈資源〉を加えることもあります)。</p><p>部下の主体性を育て、自分で考えて動ける人材を育てるために、1on1などで使われます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>Goal:「どうなりたい?」「何を達成したい?」と目標を聞く。</li><li>Reality:「今はどんな状況?」「何がうまくいっている?」と現状を聞く。</li><li>Options:「どんな方法がありそう?」「他には?」と選択肢を広げる。</li><li>Will:「どれからやる?」「いつまでに?」と行動を決めてもらう。</li><li>次回の面談で、やってみてどうだったかを振り返る。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(パートリーダー)</b>「売場の欠品を減らしたい」という目標に対し、現状と原因を一緒に整理し、本人が「朝の巡回チェックリストを作る」と決めた。</div><div class="ex"><b>営業</b>商談がうまくいかない部下に、上司が答えを言わずに問いかけ、本人が提案の順番を変えると決めた。</div><div class="ex"><b>キャリア面談</b>将来やりたい仕事を目標に、今のスキルとの差と、身につける方法を整理した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(パートリーダー)</b>「売場の欠品を減らしたい」という目標に対し、現状と原因を一緒に整理し、本人が「朝の巡回チェックリストを作る」と決めた。</div><div class="ex" data-k="hr"><b>営業</b>商談がうまくいかない部下に、上司が答えを言わずに問いかけ、本人が提案の順番を変えると決めた。</div><div class="ex" data-k="hr"><b>キャリア面談</b>将来やりたい仕事を目標に、今のスキルとの差と、身につける方法を整理した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>結局、上司が答えを誘導してしまう。</li><li>経験や知識がない人には、まず教える(ティーチング)ことも必要。</li><li>質問攻めにして、相手を追いつめない。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="62.html">1on1ミーティング</a><a href="58.html">リーダーシップのSL理論</a><a href="60.html">心理的安全性</a></div>
 <div class="nav"><a href="66.html">‹ エンゲージメント</a><a href="68.html">タックマンモデル ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

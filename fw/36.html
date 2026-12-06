@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>ファネル分析</h1><p class="lead">購入までの各段階で何割残るかを見る</p>
 <div class="box"><p>ファネル分析は、顧客が商品を知ってから購入に至るまでの段階を、じょうご(ファネル)の形に見立て、各段階で何人が次に進み、何人が離れたかを数字で見る手法です。</p><p>たとえばECでは「サイト訪問→商品ページ閲覧→カートに追加→購入手続き→購入完了」と段階を分け、段階ごとの移行率を計算します。</p><p>最も多くの人が離れている段階を見つけて、そこを集中的に改善することで、効率よく成果を上げられます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>購入までの段階を、測れる行動で定義する。</li><li>各段階の人数をデータで集める。</li><li>段階ごとの移行率(次に進んだ割合)を計算する。</li><li>移行率が特に低い段階(ボトルネック)を特定する。</li><li>その段階の原因を調べて改善し、改善前後の移行率を比べる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>EC</b>カート追加から購入完了の移行率が低く、送料が最後に表示されるのが原因と分かった。→ 送料を最初から表示し、離脱が減った。</div><div class="ex"><b>小売(店舗)</b>来店→売場立ち寄り→手に取る→購入の各段階を観察し、手に取っても買わない客が多い商品で試食を強化した。</div><div class="ex"><b>人材採用</b>応募→面接→内定→入社の段階で、内定辞退が多いと分かり、内定後の面談を増やした。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>EC</b>カート追加から購入完了の移行率が低く、送料が最後に表示されるのが原因と分かった。→ 送料を最初から表示し、離脱が減った。</div><div class="ex" data-k="ret"><b>小売(店舗)</b>来店→売場立ち寄り→手に取る→購入の各段階を観察し、手に取っても買わない客が多い商品で試食を強化した。</div><div class="ex" data-k="hr"><b>人材採用</b>応募→面接→内定→入社の段階で、内定辞退が多いと分かり、内定後の面談を増やした。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>段階の定義があいまいで、数字が比べられない。</li><li>全段階を一度に直そうとする。一番大きな離脱から直す。</li><li>移行率だけでなく、人数の大きさも見て優先度を決める。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="23.html">AIDMA</a><a href="24.html">AISAS</a><a href="25.html">カスタマージャーニー</a></div>
 <div class="nav"><a href="35.html">‹ バリュープロポジション</a><a href="37.html">NPS ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

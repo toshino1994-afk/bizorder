@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>コア・コンピタンス</h1><p class="lead">他社がまねできない中核の力</p>
 <div class="box"><p>コア・コンピタンスは、ゲイリー・ハメルとC・K・プラハラードが提唱した、「顧客に価値をもたらし、競合がまねしにくく、さまざまな製品や市場に応用できる、企業の中核となる能力」のことです。</p><p>製品そのものではなく、その製品を生み出す技術やノウハウ、仕組みを指すのがポイントです。たとえばある企業の小型化技術が、複数の製品分野で強みになるようなものです。</p><p>新規事業をどこに広げるか、何を自社でやり何を外に任せるかを決める軸になります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自社の製品やサービスが選ばれてきた理由を、過去の実績からさかのぼって洗い出す。</li><li>その理由を支えている能力(技術、ノウハウ、仕組み、関係性)を言葉にする。</li><li>3つの条件(顧客価値、模倣困難、応用範囲の広さ)で絞りこむ。</li><li>コア・コンピタンスを生かせる新しい商品・市場を考える。</li><li>コア以外の業務は外部委託や提携も検討し、コアに投資を集中する。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(コンビニ)</b>単品管理と高頻度配送の仕組みがコア。この能力を生かして、総菜やチルド商品、ATMなどのサービスにも広げられた。</div><div class="ex"><b>精密機器メーカー</b>光学と精密加工の技術がコア。カメラから医療機器、半導体製造装置へと応用している。</div><div class="ex"><b>物流会社</b>細かい時間指定に応える配送網と現場運用の力をコアとし、EC事業者向けの倉庫運営に展開した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(コンビニ)</b>単品管理と高頻度配送の仕組みがコア。この能力を生かして、総菜やチルド商品、ATMなどのサービスにも広げられた。</div><div class="ex" data-k="semi"><b>精密機器メーカー</b>光学と精密加工の技術がコア。カメラから医療機器、半導体製造装置へと応用している。</div><div class="ex" data-k="logi"><b>物流会社</b>細かい時間指定に応える配送網と現場運用の力をコアとし、EC事業者向けの倉庫運営に展開した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>「品質が良い」のような曖昧な言葉で終わる。具体的な能力として言い表す。</li><li>過去の強みに固執する。市場の変化で価値がなくなっていないか確かめる。</li><li>コアの見極めにVRIO分析を併用すると精度が上がる。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="6.html">VRIO分析</a><a href="5.html">バリューチェーン</a><a href="8.html">アンゾフの成長マトリクス</a></div>
 <div class="nav"><a href="10.html">‹ ブルー・オーシャン戦略</a><a href="12.html">ビジネスモデル・キャンバス ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

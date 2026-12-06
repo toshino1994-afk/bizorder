@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">組織・人材</span></p><h1>1on1ミーティング</h1><p class="lead">上司と部下の定期的な1対1の対話</p>
 <div class="box"><p>1on1ミーティングは、上司と部下が1対1で定期的に行う対話の時間です。業務の進み具合の確認だけでなく、部下の悩み、キャリア、成長について話し、部下が主役になる時間です。</p><p>週1回〜月1回、15〜30分程度で行うのが一般的です。日々の業務では話しにくいことを話せる場を作ることで、信頼関係が深まり、問題の早期発見や離職の防止、成長の支援につながります。</p><p>上司は話すよりも聞くことを重視し、答えを教えるより、部下が自分で考えられるよう問いかけることが大切です。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>頻度と時間を決め、予定に固定する(仕事が忙しくても中止しない)。</li><li>話すテーマは部下が決める(困りごと、目標、キャリア、体調など)。</li><li>上司は7割聞くつもりで、相手の話を最後まで聞く。</li><li>問いかけで考えを深める(「どうしたいと思う?」「何があれば進む?」)。</li><li>話した内容と、次までにやることを簡単に記録し、次回につなげる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(店長とパート)</b>月1回15分の1on1で、子どもの学校行事でシフトに悩んでいると分かり、早めに調整して離職を防いだ。</div><div class="ex"><b>営業チーム</b>目標未達の部下に、責めるのではなく何が障害かを聞き、商談の準備を一緒に見直した。</div><div class="ex"><b>IT企業</b>キャリアの希望を聞き、やりたい技術の案件に配置したことで、やる気が高まった。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(店長とパート)</b>月1回15分の1on1で、子どもの学校行事でシフトに悩んでいると分かり、早めに調整して離職を防いだ。</div><div class="ex" data-k="hr"><b>営業チーム</b>目標未達の部下に、責めるのではなく何が障害かを聞き、商談の準備を一緒に見直した。</div><div class="ex" data-k="it"><b>IT企業</b>キャリアの希望を聞き、やりたい技術の案件に配置したことで、やる気が高まった。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>上司の説教や業務の進捗確認だけの場になる。</li><li>忙しいと中止して、信頼を失う。</li><li>聞いた内容を本人の同意なく他の人に話す。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="67.html">コーチング(GROWモデル)</a><a href="60.html">心理的安全性</a><a href="58.html">リーダーシップのSL理論</a></div>
 <div class="nav"><a href="61.html">‹ OJTとOff-JT</a><a href="63.html">人的資本経営 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

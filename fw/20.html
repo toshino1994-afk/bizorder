@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>STP</h1><p class="lead">市場を分け、狙いを決め、立ち位置を示す</p>
 <div class="box"><p>STPは、マーケティングの基本的な流れを示す考え方で、フィリップ・コトラーが体系化しました。Segmentation(市場を分ける)、Targeting(狙う市場を選ぶ)、Positioning(立ち位置を決める)の頭文字です。</p><p>すべての人に売ろうとすると、誰にも刺さらない商品になりがちです。STPは、市場を似たニーズを持つ集団に分け、自社が勝てる集団を選び、その人たちから見て競合とどう違うかをはっきりさせる手順です。</p><p>STPで方向を決めたあと、4Pで具体的な施策に落とします。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>S:年齢、家族構成、地域、価値観、利用場面などの切り口で市場を分ける。</li><li>各セグメントの規模、伸び、競合の状況、自社との相性を評価する。</li><li>T:狙うセグメントを1〜2つに絞る。</li><li>P:狙った顧客が重視する2つの軸でポジショニングマップを描き、競合と重ならない位置を決める。</li><li>決めた立ち位置を一言で表し、商品・価格・売り方(4P)をそろえる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(食品スーパー)</b>商圏を「高齢単身」「共働き子育て」「学生」に分け、共働き子育てを主な対象に選んだ。「夕方15分で夕食がそろう店」と立ち位置を決め、総菜と時短食材を強化した。</div><div class="ex"><b>化粧品</b>肌悩みと価格帯で分け、「敏感肌の30代で手ごろな価格」を狙ったブランドを立ち上げた。</div><div class="ex"><b>自動車</b>都市部の高齢者に絞り、運転しやすさと安全装備を前面に出した小型車を企画した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(食品スーパー)</b>商圏を「高齢単身」「共働き子育て」「学生」に分け、共働き子育てを主な対象に選んだ。「夕方15分で夕食がそろう店」と立ち位置を決め、総菜と時短食材を強化した。</div><div class="ex" data-k=""><b>化粧品</b>肌悩みと価格帯で分け、「敏感肌の30代で手ごろな価格」を狙ったブランドを立ち上げた。</div><div class="ex" data-k="car"><b>自動車</b>都市部の高齢者に絞り、運転しやすさと安全装備を前面に出した小型車を企画した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>分け方が細かすぎて、狙う市場が小さくなりすぎる。</li><li>ターゲットを絞ったのに、広告や品ぞろえが万人向けのまま。</li><li>ポジショニングの軸が、顧客が重視していない項目になっている。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="21.html">4P</a><a href="34.html">ポジショニングマップ</a><a href="26.html">ペルソナ</a></div>
 <div class="nav"><a href="19.html">‹ シナリオ・プランニング</a><a href="21.html">4P ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

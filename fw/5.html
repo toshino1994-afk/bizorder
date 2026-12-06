@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>バリューチェーン</h1><p class="lead">事業を工程に分け、価値を生む場所を探す</p>
 <div class="box"><p>バリューチェーン(価値連鎖)は、企業の活動を「調達・製造・物流・販売・サービス」といった主活動と、それを支える人事や技術開発などの支援活動に分け、どこで価値(利益)が生まれているかを分析する考え方です。ポーターが提唱しました。</p><p>活動ごとにコストと顧客にとっての価値を比べることで、強みの源泉や、ムダが多い工程が見えてきます。</p><p>競合と比べてどの活動で差がついているかを見ることで、差別化やコスト削減の打ち所が分かります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>自社の事業の流れを、仕入れから顧客へのアフターサービスまで順に書き出す。</li><li>支援活動(人事、IT、技術開発、調達、全般管理)も書き出す。</li><li>各活動のコストと、顧客が価値を感じる点を整理する。</li><li>競合と比べて、強い活動と弱い活動を見つける。</li><li>強い活動に資源を集め、弱い活動は改善・外部委託・提携を検討する。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>調達→物流センター→店舗加工→販売→ポイントサービスと整理。店内加工の総菜が利益の源泉で、物流費が重いと判明。→ 物流は共同配送に切り替え、総菜の人員を厚くした。</div><div class="ex"><b>アパレル(SPA)</b>企画から製造、販売までを自社で持つことで、売れ行きを見て素早く追加生産できる点が強みだと明確になった。</div><div class="ex"><b>家電メーカー</b>製造は海外委託に任せ、自社は商品企画とアフターサービスに集中する判断をした。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>調達→物流センター→店舗加工→販売→ポイントサービスと整理。店内加工の総菜が利益の源泉で、物流費が重いと判明。→ 物流は共同配送に切り替え、総菜の人員を厚くした。</div><div class="ex" data-k="ret"><b>アパレル(SPA)</b>企画から製造、販売までを自社で持つことで、売れ行きを見て素早く追加生産できる点が強みだと明確になった。</div><div class="ex" data-k="semi"><b>家電メーカー</b>製造は海外委託に任せ、自社は商品企画とアフターサービスに集中する判断をした。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>活動を細かく分けすぎて全体像を見失う。最初は大まかでよい。</li><li>コストだけを見て、顧客にとっての価値を見落とす。</li><li>自社だけで完結させず、取引先を含めた流れで考えることも大切。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="6.html">VRIO分析</a><a href="0.html">3C分析</a><a href="17.html">垂直統合と水平分業</a></div>
 <div class="nav"><a href="4.html">‹ 5フォース分析</a><a href="6.html">VRIO分析 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

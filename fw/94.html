@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">オペレーション・現場</span></p><h1>定量発注と定期発注</h1><p class="lead">決まった量を頼むか、決まった日に頼むか</p>
 <div class="box"><p>定量発注方式は、在庫が発注点まで減ったら、毎回決まった量を発注する方法です。定期発注方式は、決まった間隔(毎週月曜など)で、その都度必要な量を計算して発注する方法です。</p><p>定量発注は管理が簡単で、売れ行きが安定した安い商品に向いています。定期発注は手間がかかりますが、売れ行きの変化に合わせて量を調整できるため、金額の大きい商品や、需要の変動が大きい商品に向いています。</p><p>商品の性質に合わせて、2つの方式を使い分けることがポイントです。ABC分析と組み合わせると、どの商品にどちらを使うか決めやすくなります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>ABC分析などで、商品を重要度で分ける。</li><li>需要が安定していて単価の安い商品(Cランクなど)は定量発注にする。</li><li>金額が大きく、需要の変動が大きい商品(Aランクなど)は定期発注にする。</li><li>定期発注では、次の納品までに売れる量を予測し、在庫を差し引いて発注量を決める。</li><li>欠品と在庫の状況を見て、方式や量を見直す。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>乾物や調味料は定量発注で自動化し、生鮮や特売品は毎日の定期発注で、天気や曜日を見て担当者が量を決めた。</div><div class="ex"><b>ドラッグストア</b>季節で売れ行きが変わる風邪薬や花粉症薬は定期発注で調整した。</div><div class="ex"><b>製造</b>高額な原料は毎週の定期発注、安い消耗品は定量発注に分けた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>乾物や調味料は定量発注で自動化し、生鮮や特売品は毎日の定期発注で、天気や曜日を見て担当者が量を決めた。</div><div class="ex" data-k="ret"><b>ドラッグストア</b>季節で売れ行きが変わる風邪薬や花粉症薬は定期発注で調整した。</div><div class="ex" data-k="mat"><b>製造</b>高額な原料は毎週の定期発注、安い消耗品は定量発注に分けた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>すべての商品を同じ方式で管理する。</li><li>定期発注で予測を担当者の勘だけに頼る。</li><li>発注の間隔や量を、状況の変化に合わせて見直さない。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="93.html">発注点方式</a><a href="88.html">ABC分析</a><a href="54.html">在庫回転率</a></div>
 <div class="nav"><a href="93.html">‹ 発注点方式</a><a href="95.html">坪効率 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

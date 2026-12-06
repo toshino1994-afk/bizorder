@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">会計・財務</span></p><h1>営業利益率</h1><p class="lead">本業でどれだけ稼げているか</p>
 <div class="box"><p>営業利益率は、売上高に対する営業利益の割合です。営業利益は、粗利から人件費、家賃、広告費などの販売費・一般管理費を引いた、本業で稼いだ利益です。</p><p>営業利益率は、会社が本業でどれだけ効率よく稼いでいるかを示します。業種によって水準が大きく違い、小売業では数%、IT企業などでは20%を超えることもあります。</p><p>同業他社や過去の自社と比べることで、収益力の強さや改善の進み具合を確かめられます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>損益計算書から売上高と営業利益を確認する。</li><li>営業利益率を計算し、過去数年の推移を見る。</li><li>同業他社の水準と比べる。</li><li>粗利率と、販管費の売上に対する割合(販管費率)に分けて、どちらが変化の原因かを調べる。</li><li>販管費の中で大きな項目(人件費、物流費、広告費)の改善策を考える。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売</b>営業利益率が下がった原因を調べると、粗利率は横ばいで、人件費率の上昇が原因だった。→ セルフレジと作業の見直しで人時生産性を上げた。</div><div class="ex"><b>物流</b>運賃の適正化で粗利が改善し、営業利益率が大きく上がった。</div><div class="ex"><b>IT</b>広告費をかけて売上は伸びたが営業利益率が下がったため、顧客獲得の効率を見直した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売</b>営業利益率が下がった原因を調べると、粗利率は横ばいで、人件費率の上昇が原因だった。→ セルフレジと作業の見直しで人時生産性を上げた。</div><div class="ex" data-k="logi"><b>物流</b>運賃の適正化で粗利が改善し、営業利益率が大きく上がった。</div><div class="ex" data-k="it"><b>IT</b>広告費をかけて売上は伸びたが営業利益率が下がったため、顧客獲得の効率を見直した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>業種の違う会社と単純に比べる。</li><li>一時的な費用(移転、システム更新)で下がった年を過大に評価する。</li><li>利益率だけでなく利益額も見る。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="41.html">粗利(売上総利益)</a><a href="43.html">ROE</a><a href="49.html">固定費と変動費</a></div>
 <div class="nav"><a href="41.html">‹ 粗利(売上総利益)</a><a href="43.html">ROE ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

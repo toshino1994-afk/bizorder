@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>ポジショニングマップ</h1><p class="lead">2つの軸で競合との位置を比べる</p>
 <div class="box"><p>ポジショニングマップは、顧客が商品を選ぶときに重視する2つの軸で図を作り、自社と競合の位置を書きこんで、立ち位置を目で見て比べる手法です。STPのポジショニングを考えるときによく使われます。</p><p>たとえば「価格(高い・安い)」と「品ぞろえ(専門的・幅広い)」の2軸で、周辺の店を配置します。競合が集中している場所と、空いている場所が一目で分かります。</p><p>空いている場所が、すべて狙うべき場所とは限りません。顧客のニーズがあるかを確かめることが大切です。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>顧客が選ぶときに重視する要素をアンケートや声から集める。</li><li>その中から、互いに関係が薄い2つを軸に選ぶ。</li><li>自社と主な競合を、事実をもとに図に配置する。</li><li>競合が少なく、顧客ニーズがある位置を探す。</li><li>選んだ位置に合わせて、商品・価格・売り方をそろえる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(スーパー)</b>「価格」と「生鮮の品質」の軸で周辺店を配置すると、手ごろな価格で生鮮が良い店が空いていた。→ 地元産の生鮮を手ごろに出す方向にした。</div><div class="ex"><b>カフェ</b>「滞在しやすさ」と「価格」の軸で、安くて長く過ごせる店が少ないと分かり、電源と広い席を増やした。</div><div class="ex"><b>家電</b>「機能の多さ」と「使いやすさ」で、シンプルで使いやすい高齢者向け製品の位置を見つけた。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(スーパー)</b>「価格」と「生鮮の品質」の軸で周辺店を配置すると、手ごろな価格で生鮮が良い店が空いていた。→ 地元産の生鮮を手ごろに出す方向にした。</div><div class="ex" data-k="dine"><b>カフェ</b>「滞在しやすさ」と「価格」の軸で、安くて長く過ごせる店が少ないと分かり、電源と広い席を増やした。</div><div class="ex" data-k="semi"><b>家電</b>「機能の多さ」と「使いやすさ」で、シンプルで使いやすい高齢者向け製品の位置を見つけた。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>価格と品質のように相関が強い2軸を選ぶと、斜めに並ぶだけで差が見えない。</li><li>社内の思い込みで配置する。顧客の評価で配置する。</li><li>空いている場所に顧客がいない場合もある。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="20.html">STP</a><a href="9.html">ポーターの3つの基本戦略</a><a href="10.html">ブルー・オーシャン戦略</a></div>
 <div class="nav"><a href="33.html">‹ ブランド・エクイティ</a><a href="35.html">バリュープロポジション ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

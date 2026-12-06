@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>4P</h1><p class="lead">商品・価格・流通・販促の4つで売り方を組む</p>
 <div class="box"><p>4Pは、マーケティング施策を考えるときの4つの要素で、Product(製品)、Price(価格)、Place(流通・売り場)、Promotion(販売促進)の頭文字です。ジェローム・マッカーシーが提唱しました。</p><p>4つはばらばらに考えるのではなく、STPで決めたターゲットと立ち位置に合わせて一貫させることが大切です。この組み合わせを「マーケティング・ミックス」と呼びます。</p><p>売り手の視点の枠組みなので、買い手の視点の4Cと合わせて確認すると抜け漏れが減ります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>STPで決めたターゲットと立ち位置を確認する。</li><li>Product:機能、品質、デザイン、容量、ブランドを決める。</li><li>Price:顧客が払ってよいと思う価格、競合価格、原価から価格を決める。</li><li>Place:どこで、どう売るか(店舗、EC、売場の位置、配送)を決める。</li><li>Promotion:どう知らせ、買う気にさせるか(チラシ、SNS、試食、ポイント)を決め、4つの整合を確かめる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(新しい総菜)</b>Product:野菜たっぷりの一汁三菜セット、Price:598円、Place:夕方の入口付近の平台、Promotion:アプリのプッシュ通知と試食。共働き世帯という狙いに4つをそろえた。</div><div class="ex"><b>飲料メーカー</b>高価格の健康飲料を、ドラッグストア中心に置き、医師監修を前面に出す一貫性のある施策をとった。</div><div class="ex"><b>B2Bサービス</b>中小企業向けに機能を絞り、月額で安く、オンラインで申し込み、ウェビナーで集客した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(新しい総菜)</b>Product:野菜たっぷりの一汁三菜セット、Price:598円、Place:夕方の入口付近の平台、Promotion:アプリのプッシュ通知と試食。共働き世帯という狙いに4つをそろえた。</div><div class="ex" data-k="food"><b>飲料メーカー</b>高価格の健康飲料を、ドラッグストア中心に置き、医師監修を前面に出す一貫性のある施策をとった。</div><div class="ex" data-k=""><b>B2Bサービス</b>中小企業向けに機能を絞り、月額で安く、オンラインで申し込み、ウェビナーで集客した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>4つの間で矛盾が起きる(高級品なのに安売り店に置くなど)。</li><li>価格だけで勝負しようとして利益を失う。</li><li>売り手目線に偏る。4Cで顧客から見直す。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="22.html">4C</a><a href="20.html">STP</a><a href="38.html">プライシング戦略</a></div>
 <div class="nav"><a href="20.html">‹ STP</a><a href="22.html">4C ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

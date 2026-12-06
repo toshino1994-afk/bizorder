@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">戦略</span></p><h1>PEST分析</h1><p class="lead">政治・経済・社会・技術の外部環境を見る</p>
 <div class="box"><p>PEST分析は、自社ではコントロールできない外部環境(マクロ環境)を、Politics(政治)、Economy(経済)、Society(社会)、Technology(技術)の4つの視点で洗い出す手法です。</p><p>法改正、景気や物価、人口構成や価値観、新技術といった大きな変化は、数年単位で業界の前提を変えます。PESTは、その変化を見落とさずに、事業への影響を先回りして考えるために使います。</p><p>SWOT分析の「機会」と「脅威」を考える前段としてもよく使われます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>対象の業界と、見る期間(例:今後3〜5年)を決める。</li><li>P:法律・規制・税制・補助金・政策の動きを集める。</li><li>E:景気、物価、金利、為替、賃金、消費動向を集める。</li><li>S:人口構成、世帯、ライフスタイル、価値観の変化を集める。</li><li>T:新技術や普及しつつある仕組みを集め、4つそれぞれについて「自社への影響(プラス・マイナス)」と「対応」を書く。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(食品スーパー)</b>P:最低賃金の引き上げ、E:物価高と節約志向、S:単身・共働き世帯の増加、T:セルフレジとキャッシュレスの普及。→ 人件費増を省人化で吸収しつつ、少量パックと総菜を強化する。</div><div class="ex"><b>運輸・物流</b>P:ドライバーの時間外労働規制、E:燃料費高、S:EC拡大で小口配送増、T:自動倉庫やAI配車。→ 共同配送と運賃の適正化を急ぐ。</div><div class="ex"><b>不動産</b>E:金利上昇、S:都心回帰と在宅勤務、T:オンライン内見。→ 駅近の中小型物件に集中する判断材料にした。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(食品スーパー)</b>P:最低賃金の引き上げ、E:物価高と節約志向、S:単身・共働き世帯の増加、T:セルフレジとキャッシュレスの普及。→ 人件費増を省人化で吸収しつつ、少量パックと総菜を強化する。</div><div class="ex" data-k="logi"><b>運輸・物流</b>P:ドライバーの時間外労働規制、E:燃料費高、S:EC拡大で小口配送増、T:自動倉庫やAI配車。→ 共同配送と運賃の適正化を急ぐ。</div><div class="ex" data-k="est"><b>不動産</b>E:金利上昇、S:都心回帰と在宅勤務、T:オンライン内見。→ 駅近の中小型物件に集中する判断材料にした。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>一般論を並べるだけになる。「自社にとって何を意味するか」まで書く。</li><li>短期のニュースに引きずられる。数年続く大きな流れかを見極める。</li><li>4つの分類に迷いすぎない。漏れなく集めることが目的。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="1.html">SWOT分析</a><a href="4.html">5フォース分析</a><a href="19.html">シナリオ・プランニング</a></div>
 <div class="nav"><a href="2.html">‹ クロスSWOT</a><a href="4.html">5フォース分析 ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

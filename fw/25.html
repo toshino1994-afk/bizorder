@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">マーケティング</span></p><h1>カスタマージャーニー</h1><p class="lead">客が買うまでの道のりを描く</p>
 <div class="box"><p>カスタマージャーニーは、顧客が商品やサービスを知り、検討し、購入し、使い、また利用するまでの一連の体験を「旅」に見立てて時系列で描く手法です。図にしたものを「カスタマージャーニーマップ」と呼びます。</p><p>各段階で顧客がどんな行動をし、どこで何を感じ(うれしい・不満)、どの接点(店舗、アプリ、電話)に触れるかを整理します。</p><p>社内の部門ごとにばらばらだった顧客対応を、顧客の目線でつなげて見直すのに役立ちます。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>対象の顧客像(ペルソナ)を1人決める。</li><li>段階(認知→検討→購入→利用→継続・紹介)を横軸に並べる。</li><li>各段階の行動、接点、気持ち、困りごとを書き込む。</li><li>気持ちが下がる場面(不満の山)を見つける。</li><li>不満を解消する打ち手と担当部門を決め、優先順位をつける。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売(ネットスーパー)</b>注文時は便利だが、配送時間の枠が埋まっていて不満が大きいと分かった。→ 店頭受け取りの選択肢を追加した。</div><div class="ex"><b>銀行</b>口座開設の書類が多く、途中で離脱する人が多い段階を特定し、アプリで完結する手続きに変えた。</div><div class="ex"><b>ホテル</b>チェックイン待ちが最大の不満と分かり、事前のオンライン手続きを導入した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売(ネットスーパー)</b>注文時は便利だが、配送時間の枠が埋まっていて不満が大きいと分かった。→ 店頭受け取りの選択肢を追加した。</div><div class="ex" data-k="fin"><b>銀行</b>口座開設の書類が多く、途中で離脱する人が多い段階を特定し、アプリで完結する手続きに変えた。</div><div class="ex" data-k="trv"><b>ホテル</b>チェックイン待ちが最大の不満と分かり、事前のオンライン手続きを導入した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>社内の想像だけで作る。実際の顧客の声や行動データで確かめる。</li><li>顧客像があいまいで、誰の旅か分からなくなる。</li><li>描いて満足しない。不満の解消まで実行する。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="26.html">ペルソナ</a><a href="22.html">4C</a><a href="36.html">ファネル分析</a></div>
 <div class="nav"><a href="24.html">‹ AISAS</a><a href="26.html">ペルソナ ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>

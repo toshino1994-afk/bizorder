@@ -9,15 +9,17 @@ h1{font-size:26px;line-height:1.35;margin:10px 0 6px}.lead{font-size:17px;font-w
 h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #0f766e}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px}
 ol,ul{padding-left:1.4em}li{margin:6px 0}.ex{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:12px 0}
-.ex b{display:block;color:#0f766e;margin-bottom:4px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
+.ex b{display:block;color:#0f766e;margin-bottom:4px}.mine{display:inline-block;background:#d9381e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}.rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;text-decoration:none;font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;font-size:14px}.small{font-size:13px;color:#6b7280;margin-top:30px}</style></head><body><div class="wrap">
 <a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">フレームワーク一覧</a>
 <p><span class="cat">会計・財務</span></p><h1>キャッシュフロー計算書</h1><p class="lead">お金の出入りを3つに分けて見る</p>
 <div class="box"><p>キャッシュフロー計算書は、一定期間に会社のお金(現金)がどう増えて、どう減ったかを示す決算書です。損益計算書、貸借対照表と並ぶ「財務三表」の1つです。</p><p>3つの区分に分かれます。営業キャッシュフロー(本業で稼いだお金)、投資キャッシュフロー(設備投資や売却などのお金)、財務キャッシュフロー(借入や返済、配当などのお金)です。</p><p>利益が出ていても、売掛金の回収が遅れたり在庫が増えたりすると、手元のお金が足りなくなる「黒字倒産」の危険があります。お金の流れを見ることで、会社の本当の体力が分かります。</p></div>
 <h2>使い方の手順</h2><ol class="box"><li>3つの区分の合計がプラスかマイナスかを確認する。</li><li>営業キャッシュフローが、継続してプラスになっているかを見る。</li><li>営業キャッシュフローと純利益を比べ、大きな差の理由(在庫、売掛金の増減)を調べる。</li><li>投資キャッシュフローで、成長のための投資をしているかを見る。</li><li>フリーキャッシュフロー(営業+投資)が、借入の返済や配当をまかなえているか確かめる。</li></ol>
-<h2>活用例</h2><div class="ex"><b>小売</b>売上は伸びたが在庫が積み上がり、営業キャッシュフローが減っていた。→ 発注の見直しで在庫を減らした。</div><div class="ex"><b>成長企業</b>営業キャッシュフローはプラスで、それを上回る設備投資を借入でまかなっている段階と読めた。</div><div class="ex"><b>中小企業</b>利益は出ていたが取引先の支払いが遅く資金が不足し、回収条件を交渉した。</div>
+<h2>活用例</h2><div id="exs"><div class="ex" data-k="ret"><b>小売</b>売上は伸びたが在庫が積み上がり、営業キャッシュフローが減っていた。→ 発注の見直しで在庫を減らした。</div><div class="ex" data-k=""><b>成長企業</b>営業キャッシュフローはプラスで、それを上回る設備投資を借入でまかなっている段階と読めた。</div><div class="ex" data-k=""><b>中小企業</b>利益は出ていたが取引先の支払いが遅く資金が不足し、回収条件を交渉した。</div></div>
 <h2>よくある失敗と注意点</h2><ul class="box"><li>利益だけを見て、お金の流れを見落とす。</li><li>一時的な資産売却によるプラスを、本業の強さと勘違いする。</li><li>投資キャッシュフローのマイナスは、必ずしも悪いことではない(成長投資の場合)。</li></ul>
 <h2>あわせて学びたいフレームワーク</h2><div class="rel"><a href="47.html">運転資本(CCC)</a><a href="48.html">EBITDA</a><a href="41.html">粗利(売上総利益)</a></div>
 <div class="nav"><a href="45.html">‹ ROIC</a><a href="47.html">運転資本(CCC) ›</a></div>
 <p class="small">BizOrder(ビズオーダー)の「学ぶ」で、このフレームワークが出てくるニュースを読めます。運営:やまさん</p>
-</div></body></html>
+</div><script>(function(){try{var P=JSON.parse(localStorage.getItem('hs-prof')||'null');if(!P)return;var own=P.ind,fol=(P.tabs||[]);var box=document.getElementById('exs');var ex=[].slice.call(box.children);
+function sc(el){var k=(el.dataset.k||'').split(' ');return k.indexOf(own)>=0?2:(k.some(function(x){return fol.indexOf(x)>=0})?1:0)}
+ex.map(function(el,i){return [el,sc(el),i]}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2]}).forEach(function(x){if(x[1]){var t=document.createElement('span');t.className='mine';t.textContent=x[1]==2?'あなたの業界':'フォロー中の業界';x[0].insertBefore(t,x[0].firstChild)}box.appendChild(x[0])})}catch(e){}})();</script></body></html>
