@@ -1,0 +1,33 @@
+Sun Dec  6 05:58:58 UTC 2026
+104.21.16.1
+104.21.32.1
+104.21.32.1
+104.21.16.1
+== https apex
+200 0 104.21.32.1
+== https www
+301 http://bizorder.jp/
+== http apex
+301 https://bizorder.jp/
+== cert
+subject=CN=bizorder.jp
+issuer=C=US, O=Let's Encrypt, CN=YE2
+X509v3 Subject Alternative Name: 
+    DNS:*.bizorder.jp, DNS:bizorder.jp
+== title
+<title>BizOrder(ビズオーダー)|業界・仕事に合わせたビジネスニュース
+== news.json
+{"updated":"2026-12-06 13:04","format":"[業界,中分類,�curl: (23) Failure writing output to destination, passed 2810 returned 0
+
+== redirect chain www
+HTTP/1.1 301 Moved Permanently
+Location: https://www.bizorder.jp/
+HTTP/2 301 
+location: http://bizorder.jp/
+HTTP/1.1 301 Moved Permanently
+Location: https://bizorder.jp/
+HTTP/2 200 
+== redirect http apex
+HTTP/1.1 301 Moved Permanently
+Location: https://bizorder.jp/
+HTTP/2 200 
