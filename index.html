@@ -870,6 +870,15 @@ $('upd').textContent=UPD||'';
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 Promise.all([gj('news.json'),gj('learn.json')]).then(([d,l])=>boot(d.items,d.updated,l)).catch(()=>{document.getElementById('heroBox').innerHTML='<div class="empty">ニュースを読み込めませんでした。少し時間をおいて開き直してください。</div>'});
 }
+
+/* 記事エリアを左右にスワイプすると隣の業界タブへ */
+(()=>{let sx=0,sy=0,st=0,ok=false;const M=document.querySelector('.main');if(!M)return;
+M.addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&!e.target.closest('input,textarea,select,.chips,.subs,.mid,.ind,[contenteditable]');sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+M.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-st>700)return;
+  const bs=[...document.getElementById('ind').querySelectorAll('[data-k]')];let i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  const n=i+(dx<0?1:-1);if(i<0||n<0||n>=bs.length)return;bs[n].click();bs[n].scrollIntoView({inline:'center',block:'nearest'})},{passive:true});
+})();
 </script>
 </body>
 </html>
