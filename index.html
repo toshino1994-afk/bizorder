@@ -51,6 +51,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .ind{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .ind button{flex:none;border:0;padding:9px 20px 8px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);min-height:44px}
 .ind button[aria-selected=true]{background:var(--c);color:#fff}
+.ind button[data-k=all][aria-selected=true]{color:var(--bg)}
 .ind button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ind.reorder{scroll-behavior:auto;touch-action:none}
 .ind.reorder button:not(.drag){opacity:.75}
@@ -84,6 +85,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .ikw button[aria-pressed=true]{background:var(--ac);color:#fff}
 .ikw button[aria-pressed=true] small{color:#fff}
 .ikw[hidden]{display:none!important}
+.noimg .it .th,.noimg .hero .th{display:none}.noimg .it{grid-template-columns:minmax(0,1fr)!important}
+.nodim .rd h3,.nodim .rd h2{color:inherit}
+.nomo *,.nomo *::before,.nomo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.ls{margin:4px 0 0;color:var(--sub);font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stabs{display:flex;gap:6px;margin:4px 0 14px;border-bottom:1px solid var(--line)}.stabs{overflow-x:auto}.stabs button{white-space:nowrap;flex:none;border:0;background:none;padding:10px 12px;font-size:15px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent}.stabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.srow>span{font-weight:700}.srow small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.srow button{flex:none;white-space:nowrap;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.slinks a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 </style>
 <header class="top">
   <div class="wrap bar">
@@ -284,6 +293,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
+/* 表示の設定(この端末に保存。設定画面の「表示・通知」) */
+const UIDEF={fs:'m',theme:'auto',img:1,sum:0,dim:1,start:'you',blank:1,newn:1,notif:0,motion:1};
+let UI=(()=>{try{return Object.assign({},UIDEF,JSON.parse(localStorage.getItem('bt-ui')||'{}'))}catch(e){return Object.assign({},UIDEF)}})();
+function applyUI(){const r=document.documentElement,b=document.body;r.style.colorScheme=UI.theme==='light'?'light':UI.theme==='dark'?'dark':'light dark';
+  if(b){b.style.zoom={s:.9,m:1,l:1.15,xl:1.3}[UI.fs]||1;b.classList.toggle('noimg',!UI.img);b.classList.toggle('nodim',!UI.dim);b.classList.toggle('nomo',!UI.motion)}}
+function saveUI(){try{localStorage.setItem('bt-ui',JSON.stringify(UI))}catch(e){}applyUI()}
+applyUI();document.addEventListener('DOMContentLoaded',applyUI);
+let notifT=null;function notifLoop(upd){clearInterval(notifT);if(!(UI.notif&&'Notification' in window&&Notification.permission==='granted'))return;let last=upd;
+  notifT=setInterval(()=>fetch('news.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.updated!==last){last=d.updated;try{new Notification('BizOrderに新しい記事が入りました',{body:'最終更新 '+d.updated+'。開いて確認してください。',icon:'icons/icon-192.png'})}catch(e){}}}).catch(()=>{}),30*60*1000)}
 const boot=(A,UPD,L)=>{
 // 学びの辞典(learn.json):フレームワーク100個と19業界の基本・用語
 const FW=L.fw,FWN=new Map(FW.map(f=>[f.n,f])),INDB=L.ind,TERMD=new Map(),CATS=[...new Set(FW.map(f=>f.c))];
@@ -517,7 +535,7 @@ function drawList(){
   else if(hero){const i=hero.i,a=A[i];$('heroBox').innerHTML=`<button class="hero${READ.has(a[3])?' rd':''}" data-i="${i}">${thumb(a,i)}<span>${wy(hero)}${metaHtml(a,i)}<h2>${esc(a[3])}</h2><p>${esc(a[7])}</p>${dp?depHtml(a,i):''}</span></button>`}
   else $('heroBox').innerHTML='';
   const shown=feed.slice(0,S.n);
-  let nArt=0;const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];nArt++;return (nArt>1&&nArt%10===1?adHtml(adPick((nArt/10|0)-1)):'')+`<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
+  let nArt=0;const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];nArt++;return (nArt>1&&nArt%10===1?adHtml(adPick((nArt/10|0)-1)):'')+`<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${UI.sum?`<p class="ls">${esc(a[7])}</p>`:''}${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
   const total=feed.filter(e=>!e.sep).length+(hero?1:0);
   $('list').innerHTML=items+(S.n<feed.length?'<li class="more" id="more">続きを読み込んでいます…</li>':(total?`<li class="end">${total}件の記事をすべて表示しました。公開版では毎日新しい記事が追加されます。</li>`:''));
   IO.disconnect();const m=$('more');if(m)IO.observe(m);
@@ -554,7 +572,7 @@ function open(i){
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(IN(a[0]).n)} › ${esc(midN(a[0],a[1]))}</span><button class="x" id="close" aria-label="閉じる">×</button></div>
   <h2>${esc(a[3])}</h2>${metaHtml(a,i)}
   <div class="sum"><b>要約</b><p>${linkify(a[7],i)}</p>${kwChips(a,i)}<small>色の付いた言葉を押すと、関連する記事が出てきます。見出しと要約は編集部が元記事をもとにまとめたものです。</small></div>
-  <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="_blank" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button></div>
+  <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="${UI.blank?'_blank':'_self'}" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button></div>
   ${noteHtml(a,i)}
   <div id="relk" class="rel"></div>
   <p style="margin:6px 0 0"><b>読みごたえ</b></p>${depHtml(a,i)}
@@ -681,7 +699,8 @@ function openIb(k){
   $('sheet').classList.add('on');$('close').onclick=close;
 }
 function close(){$('sheet').classList.remove('on')}
-function goInd(k){S.ind=k;S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
+window.__goInd=k=>goInd(k);window.__isInd=k=>isInd(k)||k==='kw'||k==='learn';
+function goInd(k){S.ind=k;try{localStorage.setItem('bt-lastind',k)}catch(e){};S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
 new MutationObserver(()=>{$('pane').scrollTop=0}).observe($('pane'),{childList:true});
 /* タブの長押しで並べ替え(指に追従・端で自動スクロール) */
 (()=>{
@@ -753,15 +772,17 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 let D=null,first=false;
 function saveP(){try{localStorage.setItem('hs-prof',JSON.stringify(P))}catch(e){}}
-function openSet(f){
+function openSet(f){setTab='me';
   first=f;D=JSON.parse(JSON.stringify(P||{ind:'ret',age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[],quiz:true}));
   drawSet();$('set').classList.add('on');
 }
+let setTab='me';
 function drawSet(){
+  if(!first&&setTab!=='me'){drawSet2();return}
   const opt=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
   const inds=IND.filter(i=>isInd(i.k)).map(i=>[i.k,i.n]);
   $('setp').innerHTML=`<div class="fm">
-  <div class="ph"><h2>${first?'はじめに、あなたのことを教えてください':'設定'}</h2>${first?'':'<button class="x" data-sc="1" aria-label="閉じる">×</button>'}</div>
+  <div class="ph"><h2>${first?'はじめに、あなたのことを教えてください':'設定'}</h2>${first?'':'<button class="x" data-sc="1" aria-label="閉じる">×</button>'}</div>${first?'':setTabs()}
   ${first?'<p class="hint">入力した内容をもとに「あなたへ」タブの並び順を決めます。あとから設定で変えられます。</p>':''}
   <div class="two"><label>勤務先の業界<select id="f-ind">${opt(inds,D.ind)}</select></label><label>年齢<select id="f-age">${opt(AGES,D.age)}</select></label></div>
   <div><h3>役職</h3><div class="chips">${ROLES.map(([k,n])=>`<button data-role="${k}" aria-pressed="${D.role===k}">${n}</button>`).join('')}</div></div>
@@ -773,11 +794,46 @@ function drawSet(){
   ${SECT.map(([n,ks])=>`<div class="sect">${n}</div><div class="chips">${ks.map(k=>k===D.ind?`<button data-own="1" aria-pressed="${!D.hideOwn}">${esc(IN(k).n)}(勤務先)</button>`:`<button data-tab="${k}" aria-pressed="${D.tabs.includes(k)}">${esc(IN(k).n)}</button>`).join('')}</div>`).join('')}</div>
   <div class="acts"><button class="pri" data-ss="1" style="--c:var(--ink)">${first?'はじめる':'保存する'}</button>${first?'':'<button data-reset="1">入力をやり直す</button>'}</div></div>`;
 }
+function setTabs(){return `<div class="stabs">${[['me','あなた'],['view','表示'],['notice','お知らせ'],['data','その他']].map(([k,n])=>`<button data-stab="${k}" aria-pressed="${setTab===k}">${n}</button>`).join('')}</div>`}
+function seg(key,list){return `<div class="chips">${list.map(([v,n])=>`<button data-ui="${key}" data-uv="${v}" aria-pressed="${String(UI[key])===String(v)}">${n}</button>`).join('')}</div>`}
+function srow(t,h,key,list){return `<div class="srow"><span>${t}${h?`<small>${h}</small>`:''}</span></div>${seg(key,list)}`}
+function drawSet2(){
+  let h='';
+  if(setTab==='view')h=srow('文字の大きさ','ページ全体の文字と画面の大きさを変えます。','fs',[['s','小'],['m','標準'],['l','大'],['xl','特大']])
+    +srow('画面の色','「自動」はスマホやパソコンの設定に合わせます。','theme',[['auto','自動'],['light','ライト'],['dark','ダーク']])
+    +srow('記事一覧の画像','画像を消すと、1画面に多くの見出しが並びます。','img',[[1,'表示する'],[0,'表示しない']])
+    +srow('記事一覧の要約','見出しの下に要約を3行まで出します。','sum',[[0,'見出しだけ'],[1,'要約も出す']])
+    +srow('読んだ記事','読んだ記事の見出しを薄い色にします。','dim',[[1,'薄くする'],[0,'そのまま']])
+    +srow('開いたときのタブ','','start',[['you','あなたへ'],['last','前回見ていたタブ']])
+    +srow('元記事の開き方','','blank',[[1,'新しいタブで開く'],[0,'同じタブで開く']])
+    +srow('画面の動き','切り替えのアニメーションを止めると、動きが少なくなります。','motion',[[1,'標準'],[0,'少なくする']]);
+  else if(setTab==='notice'){const ok='Notification' in window,perm=ok?Notification.permission:'unsupported';
+    h=srow('新着のお知らせ','サイトを開いたとき、前回見てから増えた記事の数をお知らせします。','newn',[[1,'お知らせする'],[0,'しない']])
+    +`<div class="srow"><span>ブラウザの通知<small>${ok?'このページを開いている間(ほかのタブを見ているときも)、記事が更新されたら通知します。ページを閉じているときは届きません。':'お使いのブラウザは通知に対応していません。'}${perm==='denied'?'<br>通知がブラウザでブロックされています。ブラウザの設定で bizorder.jp の通知を許可してください。':''}</small></span></div>`
+    +(ok?`<div class="chips"><button data-notif="1" aria-pressed="${!!UI.notif&&perm==='granted'}">通知する</button><button data-notif="0" aria-pressed="${!(UI.notif&&perm==='granted')}">通知しない</button></div>`:'')
+    +`<div class="srow"><span>更新の時間<small>記事は毎日 朝・昼・晩の3回(6時半ごろ・11時半ごろ・17時半ごろ)更新しています。</small></span></div>`;}
+  else if(setTab==='data')h=`<div class="srow"><span>アカウント<small>${ACC?esc(ACC.name)+'さんでログイン中'+(ACC.uid?'(保存した記事は別の端末とも同期されます)':''):'ログインしていません'}</small></span><button data-dact="acc">${ACC?'アカウント':'ログイン'}</button></div>
+    <div class="srow"><span>読んだ記事の履歴<small>「既読」の印と、読んだ記事の一覧を消します。</small></span><button data-dact="read">消す</button></div>
+    <div class="srow"><span>関心の学習<small>記事を開いて覚えた関心を消して、おすすめをやり直します。</small></span><button data-dact="learn">リセット</button></div>
+    <div class="srow"><span>この端末のデータ<small>設定・保存した記事・履歴など、この端末に保存した情報をすべて消します(ログイン中の保存記事はアカウントに残ります)。</small></span><button data-dact="all">すべて消す</button></div>
+    <h3>BizOrderについて</h3><div class="slinks"><a href="about.html" target="_blank" rel="noopener">運営者情報</a><a href="about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="about.html#ads" target="_blank" rel="noopener">広告について</a><a href="about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
+    <p class="hint">記事の最終更新:${esc(UPD||'')}</p>`;
+  $('setp').innerHTML=`<div class="fm"><div class="ph"><h2>設定</h2><button class="x" data-sc="1" aria-label="閉じる">×</button></div>${setTabs()}${h}<p class="hint" style="margin-top:14px">表示とお知らせの設定は、この端末にすぐ反映・保存されます。</p></div>`;
+}
 $('set').addEventListener('input',e=>{if(e.target.id==='f-sp')D.sp=e.target.value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,5)});
 $('set').addEventListener('change',e=>{if(e.target.id==='f-ind'){D.ind=e.target.value;D.tabs=D.tabs.filter(k=>k!==D.ind);drawSet()}if(e.target.id==='f-age')D.age=e.target.value});
 $('set').addEventListener('click',e=>{
   if(e.target.id==='set'&&!first){$('set').classList.remove('on');return}
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.stab){setTab=d.stab;drawSet();return}
+  if(d.ui){const v=d.uv;UI[d.ui]=/^\d$/.test(v)?+v:v;saveUI();if(d.ui==='sum'||d.ui==='blank'||d.ui==='img')render();drawSet();return}
+  if(d.notif!==undefined){if(d.notif==='1'){Notification.requestPermission().then(p=>{UI.notif=p==='granted'?1:0;saveUI();notifLoop(UPD);toast(p==='granted'?'通知をオンにしました':'通知が許可されませんでした');drawSet()})}else{UI.notif=0;saveUI();notifLoop(UPD);drawSet()}return}
+  if(d.dact){const a=d.dact;
+    if(a==='acc'){$('set').classList.remove('on');openAcc(ACC?'menu':'login')}
+    else if(a==='read'){if(confirm('読んだ記事の履歴を消しますか?')){LRN.read=[];sv(lkey(),LRN);render();toast('読んだ記事の履歴を消しました')}}
+    else if(a==='learn'){if(confirm('学習した関心をリセットしますか?')){LRN={f:{},read:LRN.read||[]};sv(lkey(),LRN);render();toast('関心の学習をリセットしました')}}
+    else if(a==='all'){if(confirm('この端末に保存したBizOrderのデータをすべて消します。よろしいですか?')){try{Object.keys(localStorage).filter(k=>/^(bt-|hs-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}}
+    return}
   if(d.role){D.role=d.role;drawSet()}
   else if(d.qz!==undefined){D.quiz=d.qz==='1';drawSet()}
   else if(d.job){const x=D.jobs.indexOf(d.job);if(x>=0)D.jobs.splice(x,1);else if(D.jobs.length<2)D.jobs.push(d.job);else toast('担当業務は2つまでです');drawSet()}
@@ -868,7 +924,12 @@ if(!P)openSet(true);
 $('upd').textContent=UPD||'';
 };
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-Promise.all([gj('news.json'),gj('learn.json')]).then(([d,l])=>boot(d.items,d.updated,l)).catch(()=>{document.getElementById('heroBox').innerHTML='<div class="empty">ニュースを読み込めませんでした。少し時間をおいて開き直してください。</div>'});
+Promise.all([gj('news.json'),gj('learn.json')]).then(([d,l])=>{boot(d.items,d.updated,l);
+  try{if(UI.start==='last'){const k=localStorage.getItem('bt-lastind');if(k&&k!=='all'&&window.__isInd&&window.__isInd(k)&&document.querySelector('#ind [data-k="'+k+'"]'))window.__goInd(k)}}catch(e){}
+  try{const seen=JSON.parse(localStorage.getItem('bt-seen')||'null'),urls=d.items.map(x=>x[6]);
+    if(UI.newn&&seen&&seen.u!==d.updated){const old=new Set(seen.l||[]);const n=urls.filter(u=>!old.has(u)).length;if(n>0)setTimeout(()=>{const t=document.getElementById('toast');if(t){t.textContent='前回から新しい記事が'+n+'件増えました';t.style.display='block';setTimeout(()=>t.style.display='none',3500)}},800)}
+    localStorage.setItem('bt-seen',JSON.stringify({u:d.updated,l:urls}))}catch(e){}
+  notifLoop(d.updated)}).catch(()=>{document.getElementById('heroBox').innerHTML='<div class="empty">ニュースを読み込めませんでした。少し時間をおいて開き直してください。</div>'});
 }
 
 /* 記事エリアを左右にスワイプすると隣の業界タブへ */
