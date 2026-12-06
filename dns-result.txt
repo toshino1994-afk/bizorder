@@ -1,0 +1,108 @@
+== date
+Sun Dec  6 05:46:46 UTC 2026
+== system resolver
+185.199.110.153
+185.199.111.153
+185.199.108.153
+185.199.109.153
+maxine.ns.cloudflare.com.
+hugh.ns.cloudflare.com.
+toshino1994-afk.github.io.
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+== parent .jp NS for bizorder.jp
+;; AUTHORITY SECTION:
+bizorder.jp.		86400	IN	NS	hugh.ns.cloudflare.com.
+bizorder.jp.		86400	IN	NS	maxine.ns.cloudflare.com.
+
+;; Query time: 135 msec
+;; SERVER: 203.119.1.1#53(a.dns.jp) (UDP)
+;; AUTHORITY SECTION:
+bizorder.jp.		86400	IN	NS	maxine.ns.cloudflare.com.
+bizorder.jp.		86400	IN	NS	hugh.ns.cloudflare.com.
+
+;; Query time: 135 msec
+;; SERVER: 202.12.30.131#53(b.dns.jp) (UDP)
+;; AUTHORITY SECTION:
+bizorder.jp.		86400	IN	NS	hugh.ns.cloudflare.com.
+bizorder.jp.		86400	IN	NS	maxine.ns.cloudflare.com.
+
+;; Query time: 14 msec
+;; SERVER: 156.154.100.5#53(c.dns.jp) (UDP)
+== cloudflare NS direct
+185.199.108.153
+185.199.111.153
+185.199.109.153
+185.199.110.153
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+== xdomain NS direct (old)
+ns1.xdomain.ne.jp
+185.199.109.153
+185.199.108.153
+185.199.111.153
+185.199.110.153
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+ns2.xdomain.ne.jp
+185.199.111.153
+185.199.108.153
+185.199.110.153
+185.199.109.153
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+ns3.xdomain.ne.jp
+185.199.110.153
+185.199.109.153
+185.199.111.153
+185.199.108.153
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+== trace
+;; no servers could be reached
+;; UDP setup with 2001:502:ad09::5#53(2001:502:ad09::5) for bizorder.jp failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 2001:502:ad09::5#53(2001:502:ad09::5) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2001:2f8:0:100::153#53(2001:2f8:0:100::153) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2001:200:c000::35#53(2001:200:c000::35) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2001:502:ad09::5#53(2001:502:ad09::5) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2001:2f8:0:100::153#53(2001:2f8:0:100::153) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2001:200:c000::35#53(2001:200:c000::35) for bizorder.jp failed: network unreachable.
+bizorder.jp.		86400	IN	NS	hugh.ns.cloudflare.com.
+bizorder.jp.		86400	IN	NS	maxine.ns.cloudflare.com.
+B9CCVLLHT15JM5HET57BQ8MLBAAKPI82.jp. 900 IN NSEC3 1 1 0 - B9GCLVHJOFB3318PIQ42MAJLDH459SFM NS SOA RRSIG DNSKEY NSEC3PARAM
+B9CCVLLHT15JM5HET57BQ8MLBAAKPI82.jp. 900 IN RRSIG NSEC3 8 2 900 20270104174504 20261205174504 64890 jp. QFpduV0t+gBaeRlpeS5rtAXa0+xQ1yYAaypbqlV3queVuxxF+iVfOPkr aUyg9Mht0tQa+4cc3JhGiS9z7OR2bmdSUz8d8x071O44GrxvCWV/aA/d fvCGneGODz4KmyKgSDNqw4NNko3UAPih4f/+KbXipOeKNWmwNqv6J/D5 0ww=
+6T5MOEUEH50SV55TQGAHI74RQ72HNVKI.jp. 900 IN NSEC3 1 1 0 - 6TAVDIPDP4EOBGTVE1FBK5SHEOCTSAD4 NS DS RRSIG
+6T5MOEUEH50SV55TQGAHI74RQ72HNVKI.jp. 900 IN RRSIG NSEC3 8 2 900 20270104174504 20261205174504 64890 jp. ev78EVnT0/39DPhpNbSVSMc3IkjOaUtYzbBMNltYlCkGJDno0O+gCsQv CWW1oz9B+EPd8PpqP+exRBifOz5OWa5IUcCaf72n+VK+fjlP1kk+XUvr 83hqR1WTyz+gXyJKh3KEaOcn3AWzJDHK0PLFsVJLqKvrfD8OWCn7aFr1 q+8=
+;; Received 608 bytes from 202.12.30.131#53(b.dns.jp) in 136 ms
+
+;; UDP setup with 2a06:98c1:50::ac40:22b3#53(2a06:98c1:50::ac40:22b3) for bizorder.jp failed: network unreachable.
+;; UDP setup with 2803:f800:50::6ca2:c175#53(2803:f800:50::6ca2:c175) for bizorder.jp failed: network unreachable.
+bizorder.jp.		300	IN	A	185.199.111.153
+bizorder.jp.		300	IN	A	185.199.110.153
+bizorder.jp.		300	IN	A	185.199.109.153
+bizorder.jp.		300	IN	A	185.199.108.153
+;; Received 104 bytes from 162.159.38.179#53(maxine.ns.cloudflare.com) in 8 ms
+
+== health check gem
+To use retry middleware with Faraday v2.0+, install `faraday-retry` gem
+bizorder.jp: OK
+  dns=["bizorder.jp.\t289\tIN\tA\t185.199.109.153", "bizorder.jp.\t289\tIN\tA\t185.199.110.153", "bizorder.jp.\t289\tIN\tA\t185.199.108.153", "bizorder.jp.\t289\tIN\tA\t185.199.111.153", "bizorder.jp.\t567\tIN\tNS\thugh.ns.cloudflare.com.", "bizorder.jp.\t567\tIN\tNS\tmaxine.ns.cloudflare.com.", "bizorder.jp.\t1800\tIN\tSOA\thugh.ns.cloudflare.com. dns.cloudflare.com. 2422018301 10000 2400 604800 1800"]
+  ns=:default
+www.bizorder.jp: OK
+  dns=["www.bizorder.jp.\t289\tIN\tCNAME\ttoshino1994-afk.github.io.", "toshino1994-afk.github.io.\t289\tIN\tA\t185.199.109.153", "toshino1994-afk.github.io.\t289\tIN\tA\t185.199.111.153", "toshino1994-afk.github.io.\t289\tIN\tA\t185.199.108.153", "toshino1994-afk.github.io.\t289\tIN\tA\t185.199.110.153", "toshino1994-afk.github.io.\t1800\tIN\tAAAA\t2606:50C0:8000::153", "toshino1994-afk.github.io.\t1800\tIN\tAAAA\t2606:50C0:8001::153", "toshino1994-afk.github.io.\t1800\tIN\tAAAA\t2606:50C0:8002::153", "toshino1994-afk.github.io.\t1800\tIN\tAAAA\t2606:50C0:8003::153"]
+  ns=:default
+A: ["bizorder.jp.\t289\tIN\tA\t185.199.109.153", "bizorder.jp.\t289\tIN\tA\t185.199.108.153", "bizorder.jp.\t289\tIN\tA\t185.199.110.153", "bizorder.jp.\t289\tIN\tA\t185.199.111.153"]
+AAAA: []
+CNAME: []
+MX: []
