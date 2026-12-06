@@ -297,7 +297,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 const UIDEF={fs:'m',theme:'auto',img:1,sum:0,dim:1,start:'you',blank:1,newn:1,notif:0,motion:1};
 let UI=(()=>{try{return Object.assign({},UIDEF,JSON.parse(localStorage.getItem('bt-ui')||'{}'))}catch(e){return Object.assign({},UIDEF)}})();
 function applyUI(){const r=document.documentElement,b=document.body;r.style.colorScheme=UI.theme==='light'?'light':UI.theme==='dark'?'dark':'light dark';
-  if(b){b.style.zoom={s:.9,m:1,l:1.15,xl:1.3}[UI.fs]||1;b.classList.toggle('noimg',!UI.img);b.classList.toggle('nodim',!UI.dim);b.classList.toggle('nomo',!UI.motion)}}
+  if(b){b.style.zoom={s:.9,m:1,l:1.15,xl:1.3}[UI.fs]||1;b.classList.add('noimg');b.classList.toggle('nodim',!UI.dim);b.classList.toggle('nomo',!UI.motion)}}
 function saveUI(){try{localStorage.setItem('bt-ui',JSON.stringify(UI))}catch(e){}applyUI()}
 applyUI();document.addEventListener('DOMContentLoaded',applyUI);
 let notifT=null;function notifLoop(upd){clearInterval(notifT);if(!(UI.notif&&'Notification' in window&&Notification.permission==='granted'))return;let last=upd;
@@ -801,7 +801,6 @@ function drawSet2(){
   let h='';
   if(setTab==='view')h=srow('文字の大きさ','ページ全体の文字と画面の大きさを変えます。','fs',[['s','小'],['m','標準'],['l','大'],['xl','特大']])
     +srow('画面の色','「自動」はスマホやパソコンの設定に合わせます。','theme',[['auto','自動'],['light','ライト'],['dark','ダーク']])
-    +srow('記事一覧の画像','画像を消すと、1画面に多くの見出しが並びます。','img',[[1,'表示する'],[0,'表示しない']])
     +srow('記事一覧の要約','見出しの下に要約を3行まで出します。','sum',[[0,'見出しだけ'],[1,'要約も出す']])
     +srow('読んだ記事','読んだ記事の見出しを薄い色にします。','dim',[[1,'薄くする'],[0,'そのまま']])
     +srow('開いたときのタブ','','start',[['you','あなたへ'],['last','前回見ていたタブ']])
