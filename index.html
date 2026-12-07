@@ -32,6 +32,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// アクセス解析(GA4)。GA_IDが空のあいだは何も読み込まない。広告のクリックは「ad_click」として数える(2026-12-07 150行)
+(function(){var GA_ID='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+if(GA_ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',GA_ID)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;
+var place=a.closest('.list')?'list':(a.closest('#fwp,.fw,.fwd')?'framework':'other');
+if(GA_ID)gtag('event','ad_click',{ad_name:a.dataset.ad||a.textContent.trim().slice(0,40),ad_place:place,transport_type:'beacon'})},true)})();
+</script>
 </head>
 <body>
 
@@ -116,6 +124,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 .sort button{border:0;background:var(--bg);padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
 .sort button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .dp{font-weight:700;color:var(--ink);white-space:nowrap}
+.gd{font-weight:700;color:#c0392b;white-space:nowrap}
+.onlyg{border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
+.onlyg[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:700}
 .dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .dn{font-weight:900;font-size:30px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
 .dn small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:4px}
@@ -151,7 +162,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 </style>
 <div class="wrap main">
 <section aria-label="記事一覧">
-  <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div></div>
+  <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div><button class="onlyg" id="onlyg" aria-pressed="false" title="読みごたえ◎(16点以上)の記事だけを表示">◎だけ</button></div>
   <div id="forU"></div>
   <div id="heroBox"><div class="empty">ニュースを読み込んでいます…</div></div>
   <ul class="list" id="list"></ul>
@@ -295,7 +306,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <script>
 {
 /* 表示の設定(この端末に保存。設定画面の「表示・通知」) */
-const UIDEF={fs:'m',theme:'auto',img:1,sum:0,dim:1,start:'you',blank:1,newn:1,notif:0,motion:1};
+const UIDEF={fs:'m',theme:'auto',img:1,sum:0,dim:1,start:'you',only:0,blank:1,newn:1,notif:0,motion:1};
 let UI=(()=>{try{return Object.assign({},UIDEF,JSON.parse(localStorage.getItem('bt-ui')||'{}'))}catch(e){return Object.assign({},UIDEF)}})();
 function applyUI(){const r=document.documentElement,b=document.body;r.style.colorScheme=UI.theme==='light'?'light':UI.theme==='dark'?'dark':'light dark';
   if(b){b.style.zoom={s:.9,m:1,l:1.15,xl:1.3}[UI.fs]||1;b.classList.add('noimg');b.classList.toggle('nodim',!UI.dim);b.classList.toggle('nomo',!UI.motion)}}
@@ -342,6 +353,8 @@ trade:['三菱商事','自社株買い','上方修正'],trv:['訪日客','宿泊
 const KWS=[{n:'生成AI・DX',w:['AI','DX','セルフレジ','ソフト','OTA','システム','デジタル']},{n:'人手不足',w:['人手不足','不足','人材','担い手']},{n:'値上げ・物価',w:['値上げ','物価','価格','高騰','料金']},{n:'賃上げ・年収',w:['賃上げ','初任給','時給','年収','給与','賃金']},{n:'キャリア・転職',w:['転職','資格','キャリア','管理職','リスキリング','副業']},{n:'物流',w:['物流','納品','ドライバー','トラック','配送','輸送']},{n:'インバウンド',w:['インバウンド','訪日','観光']},{n:'金利・投資',w:['利上げ','金利','NISA','株主還元','投資']},{n:'再編・M&A',w:['統合','再編','提携']},{n:'EV・電池',w:['EV','電池','電動化']},{n:'脱炭素・エネルギー',w:['水素','脱炭素','再エネ','風力','燃料','省エネ']},{n:'半導体',w:['半導体']},{n:'海外市場',w:['東南アジア','北米','中国','海外','輸出']},{n:'推し活・消費',w:['推し活','消費','節約','まとめ買い']}];
 // 読みごたえ(100点)= 一次情報30+データ25+分析・見通し25+専門性20。クロが元記事の見出しと概要から5段階で判定
 const AX=[['一次情報',6,'公式発表・統計・独自取材にもとづくか'],['データ',5,'数字や比較で裏付けているか'],['分析・見通し',5,'背景と今後の影響まで踏み込んでいるか'],['専門性',4,'業界専門の媒体・書き手か']];
+// 読みごたえ◎:4つの評価(各5段階)の合計が16点以上(2026-12-07 タカさん決定・A案)
+const GOODMIN=16,RAW=A.map(a=>a[8].reduce((s,x)=>s+x,0)),GOOD=i=>RAW[i]>=GOODMIN;
 const DEP=A.map(a=>{const v=a[8];return{v,t:v.reduce((s,x,k)=>s+x*AX[k][1],0)}});
 const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const days=d=>{if(!d)return 90;const [y,m,dd]=d.split('-').map(Number);return Math.round((TODAY-new Date(y,m-1,dd))/864e5)};
@@ -378,7 +391,7 @@ function rec(a,i){
   const rel=s-DEP[i].t*0.2;
   return{s:s2,rel,w:rd?'既読':top&&top[0]>0?top[1]:''};
 }
-const S={ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
+const S={only:!!UI.only,ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
 // 試作版アカウント:この端末のブラウザ内だけに保存(公開版ではサーバー側のログインに置き換える)
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(/^(bt-saved-|bt-learn-|hs-prof)/.test(k))cloudSave()};
@@ -452,6 +465,7 @@ function filtered(){
   return A.map((a,i)=>({a,i})).filter(({a,i})=>{
     if(S.hist)return READ.has(a[3]);
     if(S.saved)return saved.includes(i);
+    if(S.only&&!GOOD(i))return false;
     if(S.ind==='kw'){if(!kwHit(a,S.kw))return false}
     else{
       if(isInd(S.ind)&&a[0]!==S.ind)return false;
@@ -465,7 +479,7 @@ function filtered(){
   });
 }
 function tagHtml(a){return `<span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}・${esc(subName(a))}</span>`}
-function metaHtml(a,i){return `<span class="meta" style="--c:${col(a[0])}">${tagHtml(a)}<span>${esc(a[4])}</span><span>${ago(a[5])}</span><span class="dp">読みごたえ ${DEP[i].t}</span></span>`}
+function metaHtml(a,i){return `<span class="meta" style="--c:${col(a[0])}">${tagHtml(a)}<span>${esc(a[4])}</span><span>${ago(a[5])}</span><span class="dp">読みごたえ ${DEP[i].t}</span>${GOOD(i)?'<span class="gd">読みごたえ◎</span>':''}</span>`}
 function depHtml(a,i){const d=DEP[i];return `<span class="dep" style="--c:${col(a[0])}"><span class="dn">${d.t}<small>/100</small></span><span class="ax">${AX.map((x,k)=>`<span><em>${x[0]}</em><b><i style="width:${d.v[k]*20}%"></i></b></span>`).join('')}</span></span>`}
 function tabList(){
   const l=IND.filter(i=>!isInd(i.k)||!P||(i.k===P.ind&&!P.hideOwn)||P.tabs.includes(i.k));
@@ -476,6 +490,7 @@ function tabList(){
 function renderNav(){
   const c=col(S.ind);document.documentElement.style.setProperty('--ac',S.ind==='all'||(S.saved||S.hist)?'var(--ink)':c);
   for(const b of $('sort').children)b.setAttribute('aria-pressed',b.dataset.sort===S.sort);
+  $('onlyg').setAttribute('aria-pressed',S.only);$('onlyg').hidden=S.saved||S.hist;
   $('ind').innerHTML=tabList().map(i=>`<button role="tab" style="--c:${i.k==='all'?'var(--ink)':i.c}" aria-selected="${!(S.saved||S.hist)&&S.ind===i.k}" data-k="${i.k}">${i.k==='all'&&P?'あなたへ':i.n}</button>`).join('')+`<button class="plus" id="plus" aria-label="業界タブを追加">＋</button>`;
   $('sort').querySelector('[data-sort=rec]').hidden=!(S.ind==='all'&&!(S.saved||S.hist));
   $('addtab').hidden=!(P&&isInd(S.ind)&&!(S.saved||S.hist)&&(S.ind!==P.ind||P.hideOwn)&&!P.tabs.includes(S.ind));
@@ -519,7 +534,7 @@ function renderMain(){
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
   else FEED=r.map(x=>({i:x.i}));
   // 条件に合う記事を読み終えたら、ほかの記事をおすすめ順で続けて出す(ひたすらスクロールできる)
-  if(!S.saved&&!S.hist&&!S.q&&!S.iq&&S.ind!=='kw'){const inR=new Set(r.map(x=>x.i));const ex=A.map((a,i)=>i).filter(i=>!inR.has(i)&&(S.ind==='all'||A[i][0]===S.ind)).sort((x,y)=>S.sort==='new'?(tier(y)-tier(x))||days(A[x][5])-days(A[y][5]):S.sort==='rec'?RC.get(y).s-RC.get(x).s:(tier(y)-tier(x))||DEP[y].t-DEP[x].t);if(ex.length){FEED.push({sep:S.ind==='all'?(r.length?'ほかにもおすすめの記事':'かわりにおすすめの記事'):IN(S.ind).n+'のほかの記事'});ex.forEach(i=>FEED.push({i,x:1}))}}
+  if(!S.saved&&!S.hist&&!S.q&&!S.iq&&S.ind!=='kw'){const inR=new Set(r.map(x=>x.i));const ex=A.map((a,i)=>i).filter(i=>!inR.has(i)&&(!S.only||GOOD(i))&&(S.ind==='all'||A[i][0]===S.ind)).sort((x,y)=>S.sort==='new'?(tier(y)-tier(x))||days(A[x][5])-days(A[y][5]):S.sort==='rec'?RC.get(y).s-RC.get(x).s:(tier(y)-tier(x))||DEP[y].t-DEP[x].t);if(ex.length){FEED.push({sep:S.ind==='all'?(r.length?'ほかにもおすすめの記事':'かわりにおすすめの記事'):IN(S.ind).n+'のほかの記事'});ex.forEach(i=>FEED.push({i,x:1}))}}
   const fu=S.ind==='all'&&!S.saved&&!S.hist&&!S.q;
   if(fu){const top=Object.entries(LRN.f).filter(([k])=>!k.startsWith('ind')).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k])=>fLabel(k));
     $('forU').innerHTML=`<div class="fu"><b>あなたへのおすすめ</b><span>${S.sort==='new'?'関係の深い記事から順に、それぞれ新しい順で並べています。':S.sort==='deep'?'関係の深い記事から順に、それぞれ読みごたえ順で並べています。':''}${LLEN?`読んだ記事${LLEN}件から学習中。最近よく読むテーマ:${top.map(esc).join('、')}`:'まだ読んだ記事がないため、最初に入力したプロフィールからおすすめしています。記事を読むほど、おすすめが合ってきます。'}</span></div>`}
@@ -561,7 +576,7 @@ const ADS=[
  {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1}
 ];
 function adPick(n,fw){const l=ADS.filter(a=>(fw?a.f:1)&&(!a.k.length||S.ind==='all'||a.k.includes(S.ind)));return l.length?l[n%l.length]:null}
-function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a></li>`:''}
+function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(a.t)}"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a></li>`:''}
 function render(){renderNav();renderMain();renderSide();renderLearn()}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
 function open(i){
@@ -631,7 +646,7 @@ const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)
 function renderLearnPage(){
   READ=new Set(LRN.read);
   if(S.ls>=LSEC().length)S.ls=0;
-  $('sort').style.display='none';$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
+  $('sort').style.display='none';$('onlyg').hidden=true;$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
   const lb=LB(),nf=Object.keys(lb.fw).length,nt=Object.keys(lb.tm).length;
   $('crumb').innerHTML=`学ぶ › <b>${LSEC()[S.ls]}</b>`;
   let h='';
@@ -700,7 +715,7 @@ function openIb(k){
   $('sheet').classList.add('on');$('close').onclick=close;
 }
 function close(){$('sheet').classList.remove('on')}
-window.__goInd=k=>goInd(k);window.__isInd=k=>isInd(k)||k==='kw'||k==='learn';
+window.__goInd=k=>goInd(k);$('onlyg').addEventListener('click',()=>{S.only=!S.only;render();window.scrollTo({top:0})});window.__isInd=k=>isInd(k)||k==='kw'||k==='learn';
 function goInd(k){S.ind=k;try{localStorage.setItem('bt-lastind',k)}catch(e){};S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
 new MutationObserver(()=>{$('pane').scrollTop=0}).observe($('pane'),{childList:true});
 /* タブの長押しで並べ替え(指に追従・端で自動スクロール) */
@@ -804,6 +819,7 @@ function drawSet2(){
     +srow('画面の色','「自動」はスマホやパソコンの設定に合わせます。','theme',[['auto','自動'],['light','ライト'],['dark','ダーク']])
     +srow('記事一覧の要約','見出しの下に要約を3行まで出します。','sum',[[0,'見出しだけ'],[1,'要約も出す']])
     +srow('読んだ記事','読んだ記事の見出しを薄い色にします。','dim',[[1,'薄くする'],[0,'そのまま']])
+    +srow('記事一覧の最初の表示','「◎だけ」にすると、読みごたえ◎(評価の合計16点以上)の記事だけを最初から表示します。一覧の上の「◎だけ」ボタンでいつでも切り替えられます。','only',[[0,'すべて'],[1,'◎だけ']])
     +srow('開いたときのタブ','','start',[['you','あなたへ'],['last','前回見ていたタブ']])
     +srow('元記事の開き方','','blank',[[1,'新しいタブで開く'],[0,'同じタブで開く']])
     +srow('画面の動き','切り替えのアニメーションを止めると、動きが少なくなります。','motion',[[1,'標準'],[0,'少なくする']]);
@@ -826,7 +842,7 @@ $('set').addEventListener('click',e=>{
   if(e.target.id==='set'&&!first){$('set').classList.remove('on');return}
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.stab){setTab=d.stab;drawSet();return}
-  if(d.ui){const v=d.uv;UI[d.ui]=/^\d$/.test(v)?+v:v;saveUI();if(d.ui==='sum'||d.ui==='blank'||d.ui==='img')render();drawSet();return}
+  if(d.ui){const v=d.uv;UI[d.ui]=/^\d$/.test(v)?+v:v;saveUI();if(d.ui==='only')S.only=!!UI.only;if(d.ui==='sum'||d.ui==='blank'||d.ui==='img'||d.ui==='only')render();drawSet();return}
   if(d.notif!==undefined){if(d.notif==='1'){Notification.requestPermission().then(p=>{UI.notif=p==='granted'?1:0;saveUI();notifLoop(UPD);toast(p==='granted'?'通知をオンにしました':'通知が許可されませんでした');drawSet()})}else{UI.notif=0;saveUI();notifLoop(UPD);drawSet()}return}
   if(d.dact){const a=d.dact;
     if(a==='acc'){$('set').classList.remove('on');openAcc(ACC?'menu':'login')}
