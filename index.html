@@ -573,9 +573,15 @@ function renderLearn(){
 /* 広告(A8.net、提携が承認されたものだけ)。k:合う業界(空=全業界)、f:フレームワーク・学びの画面にも出す */
 const ADS=[
  {t:'PLAUD NOTE(AIボイスレコーダー)',d:'会議や商談を録音して、文字起こしと要約まで自動で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+555TWY+5J4W+5YZ76',k:[],f:0},
- {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1}
+ {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1},
+ {t:'audiobook.jp(オーディオブック)',d:'ビジネス書などを、耳で聴いて読めるサービス。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4MPE5U+3CJQ+64RJ6',k:[],f:1},
+ {t:'Bizmates(ビジネス英会話)',d:'ビジネスに特化したオンライン英会話。無料体験レッスンあり。',u:'https://px.a8.net/svt/ejp?a8mat=4BIMKT+DW44XE+2QEI+691UQ',k:[],f:1},
+ {t:'スタディサプリEnglish ビジネス英語コース',d:'スマホで学べるビジネス英語の講座。',u:'https://px.a8.net/svt/ejp?a8mat=4BIMKT+DWPKJ6+3AQG+TVJ4Y',k:[],f:0},
+ {t:'RSG不動産転職(不動産業界専門の転職支援)',d:'不動産業界専門の転職エージェント。まずは無料で転職相談。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4J4SJ6+4PCE+NTJWY',k:['est'],f:0},
+ {t:'RSG建設転職(建設業界専門の転職支援)',d:'建設業界専門の転職エージェント。まずは無料で転職相談。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+42GNLE+4PCE+5YJRM',k:['cons'],f:0}
 ];
-function adPick(n,fw){const l=ADS.filter(a=>(fw?a.f:1)&&(!a.k.length||S.ind==='all'||a.k.includes(S.ind)));return l.length?l[n%l.length]:null}
+/* 業界別の広告(k)はその業界のタブだけに出し、そのタブでは先に出す(2026-12-09) */
+function adPick(n,fw){const ok=a=>fw?a.f:1;const m=ADS.filter(a=>ok(a)&&a.k.length&&a.k.includes(S.ind)),g=ADS.filter(a=>ok(a)&&!a.k.length),l=m.concat(g);return l.length?l[n%l.length]:null}
 function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(a.t)}"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a></li>`:''}
 function render(){renderNav();renderMain();renderSide();renderLearn()}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
