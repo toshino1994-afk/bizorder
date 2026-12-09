@@ -38,7 +38,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 if(GA_ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',GA_ID)}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;
 var place=a.closest('.list')?'list':(a.closest('#fwp,.fw,.fwd')?'framework':'other');
-if(GA_ID)gtag('event','ad_click',{ad_name:a.dataset.ad||a.textContent.trim().slice(0,40),ad_place:place,transport_type:'beacon'})},true)})();
+if(GA_ID)gtag('event','ad_click',{ad_name:a.dataset.ad||a.textContent.trim().slice(0,40),ad_place:place,transport_type:'beacon'})},true)
+// タブ切替・記事クリックの計測(2026-12-09 108行・D-047)。tab_select=業界タブ/theme_select=テーマ/article_open=記事を開いた/article_outbound=元記事へ
+document.addEventListener('click',function(e){if(!GA_ID||!e.target.closest)return;try{
+var b=e.target.closest('button'),o=e.target.closest('a.btnl'),tx=function(el){return (el.textContent||'').trim().replace(/\s+/g,' ').slice(0,60)};
+if(o){var pn=document.getElementById('pane'),h=pn.querySelector('h2'),mt=pn.querySelector('.meta');gtag('event','article_outbound',{industry:mt?tx(mt).split(' › ')[0]:'',article_title:h?tx(h):'',link_domain:o.hostname,transport_type:'beacon'});return}
+if(!b)return;var d=b.dataset;
+if(d.k&&b.closest('#ind'))gtag('event','tab_select',{tab_key:d.k,tab_name:tx(b)});
+else if(d.m!==undefined&&b.closest('#mid'))gtag('event','theme_select',{theme_name:tx(b)});
+else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.tag'),rp=b.closest('#pane'),mm=rp&&rp.querySelector('.meta');gtag('event','article_open',{industry:tg?tx(tg):(mm?tx(mm).split(' › ')[0]:''),article_title:hh?tx(hh):tx(b),from:rp?'related':'list'})}
+}catch(err){}},true)})();
 </script>
 </head>
 <body>
@@ -572,17 +581,17 @@ function renderLearn(){
 }
 /* 広告(A8.net、提携が承認されたものだけ)。k:合う業界(空=全業界)、f:フレームワーク・学びの画面にも出す */
 const ADS=[
- {t:'PLAUD NOTE(AIボイスレコーダー)',d:'会議や商談を録音して、文字起こしと要約まで自動で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+555TWY+5J4W+5YZ76',k:[],f:0},
- {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1},
+ {t:'PLAUD NOTE(AIボイスレコーダー)',d:'会議や商談を録音して、文字起こしと要約まで自動で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+555TWY+5J4W+5YZ76',g:'https://www15.a8.net/0.gif?a8mat=4BIK89+555TWY+5J4W+5YZ76',k:[],f:0},
+ {t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',g:'https://www18.a8.net/0.gif?a8mat=4BIK89+4UG10Y+408S+60OXE',k:[],f:1},
  {t:'audiobook.jp(オーディオブック)',d:'ビジネス書などを、耳で聴いて読めるサービス。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4MPE5U+3CJQ+64RJ6',k:[],f:1},
  {t:'Bizmates(ビジネス英会話)',d:'ビジネスに特化したオンライン英会話。無料体験レッスンあり。',u:'https://px.a8.net/svt/ejp?a8mat=4BIMKT+DW44XE+2QEI+691UQ',k:[],f:1},
  {t:'スタディサプリEnglish ビジネス英語コース',d:'スマホで学べるビジネス英語の講座。',u:'https://px.a8.net/svt/ejp?a8mat=4BIMKT+DWPKJ6+3AQG+TVJ4Y',k:[],f:0},
- {t:'RSG不動産転職(不動産業界専門の転職支援)',d:'不動産業界専門の転職エージェント。まずは無料で転職相談。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4J4SJ6+4PCE+NTJWY',k:['est'],f:0},
- {t:'RSG建設転職(建設業界専門の転職支援)',d:'建設業界専門の転職エージェント。まずは無料で転職相談。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+42GNLE+4PCE+5YJRM',k:['cons'],f:0}
+ {t:'RSG不動産転職(不動産業界専門の転職支援)',d:'不動産業界専門の転職エージェント。まずは無料で転職相談。対象地域・年齢は公式サイトで確認を。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4J4SJ6+4PCE+NTJWY',k:['est'],f:0},
+ {t:'RSG建設転職(建設業界専門の転職支援)',d:'建設業界専門の転職エージェント。まずは無料で転職相談。対象地域・年齢は公式サイトで確認を。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+42GNLE+4PCE+5YJRM',k:['cons'],f:0}
 ];
 /* 業界別の広告(k)はその業界のタブだけに出し、そのタブでは先に出す(2026-12-09) */
 function adPick(n,fw){const ok=a=>fw?a.f:1;const m=ADS.filter(a=>ok(a)&&a.k.length&&a.k.includes(S.ind)),g=ADS.filter(a=>ok(a)&&!a.k.length),l=m.concat(g);return l.length?l[n%l.length]:null}
-function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(a.t)}"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a></li>`:''}
+function adHtml(a){return a?`<li class="adl"><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(a.t)}"><span class="pr">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a>${a.g?`<img src="${a.g}" width="1" height="1" alt="" style="position:absolute;border:0;opacity:0" loading="lazy">`:''}</li>`:''}
 function render(){renderNav();renderMain();renderSide();renderLearn()}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
 function open(i){
