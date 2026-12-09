@@ -1,0 +1,428 @@
+[
+ {
+  "name": "LNEWS",
+  "ind": "logi",
+  "site": "https://www.lnews.jp/",
+  "feed": ""
+ },
+ {
+  "name": "LOGISTICS TODAY",
+  "ind": "logi",
+  "site": "https://www.logi-today.com/",
+  "feed": ""
+ },
+ {
+  "name": "カーゴニュース",
+  "ind": "logi",
+  "site": "https://www.cargo-news.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "トラックニュース",
+  "ind": "logi",
+  "site": "https://www.trucknews.biz/",
+  "feed": ""
+ },
+ {
+  "name": "物流ウィークリー",
+  "ind": "logi",
+  "site": "https://weekly-net.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ニュースイッチ",
+  "ind": "all",
+  "site": "https://newswitch.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ITmedia NEWS",
+  "ind": "it",
+  "site": "https://www.itmedia.co.jp/news/",
+  "feed": ""
+ },
+ {
+  "name": "ITmedia ビジネスオンライン",
+  "ind": "all",
+  "site": "https://www.itmedia.co.jp/business/",
+  "feed": ""
+ },
+ {
+  "name": "MONOist",
+  "ind": "semi,mat,car",
+  "site": "https://monoist.itmedia.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "EE Times Japan",
+  "ind": "semi",
+  "site": "https://eetimes.itmedia.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "スマートジャパン",
+  "ind": "ene",
+  "site": "https://www.itmedia.co.jp/smartjapan/",
+  "feed": ""
+ },
+ {
+  "name": "BUILT",
+  "ind": "cons",
+  "site": "https://built.itmedia.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "TECH+(マイナビニュース)",
+  "ind": "semi,it",
+  "site": "https://news.mynavi.jp/techplus/",
+  "feed": ""
+ },
+ {
+  "name": "Car Watch",
+  "ind": "car",
+  "site": "https://car.watch.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "レスポンス",
+  "ind": "car",
+  "site": "https://response.jp/",
+  "feed": ""
+ },
+ {
+  "name": "トラベル Watch",
+  "ind": "trv",
+  "site": "https://travel.watch.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "クラウド Watch",
+  "ind": "it",
+  "site": "https://cloud.watch.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "INTERNET Watch",
+  "ind": "it",
+  "site": "https://internet.watch.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "Web担当者Forum",
+  "ind": "ad",
+  "site": "https://webtan.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "GameBusiness.jp",
+  "ind": "ent",
+  "site": "https://www.gamebusiness.jp/",
+  "feed": ""
+ },
+ {
+  "name": "AUTOMATON",
+  "ind": "ent",
+  "site": "https://automaton-media.com/",
+  "feed": ""
+ },
+ {
+  "name": "gamebiz",
+  "ind": "ent",
+  "site": "https://gamebiz.jp/",
+  "feed": ""
+ },
+ {
+  "name": "MarkeZine",
+  "ind": "ad",
+  "site": "https://markezine.jp/",
+  "feed": ""
+ },
+ {
+  "name": "アドタイ(宣伝会議)",
+  "ind": "ad",
+  "site": "https://www.advertimes.com/",
+  "feed": ""
+ },
+ {
+  "name": "Media Innovation",
+  "ind": "ad",
+  "site": "https://media-innovation.jp/",
+  "feed": ""
+ },
+ {
+  "name": "流通ニュース",
+  "ind": "ret,dine",
+  "site": "https://www.ryutsuu.biz/",
+  "feed": ""
+ },
+ {
+  "name": "食品産業新聞社",
+  "ind": "food,ret,dine",
+  "site": "https://www.ssnp.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "食品新聞",
+  "ind": "food",
+  "site": "https://shokuhin.net/",
+  "feed": ""
+ },
+ {
+  "name": "日本食糧新聞",
+  "ind": "food",
+  "site": "https://news.nissyoku.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "フードリンクニュース",
+  "ind": "dine",
+  "site": "https://www.foodrink.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "外食.biz",
+  "ind": "dine",
+  "site": "https://gaisyoku.biz/",
+  "feed": ""
+ },
+ {
+  "name": "日本インタビュ新聞",
+  "ind": "dine,all",
+  "site": "https://www.media-ir.com/news/",
+  "feed": ""
+ },
+ {
+  "name": "AnswersNews",
+  "ind": "med",
+  "site": "https://answers.and-pro.jp/pharmanews/",
+  "feed": ""
+ },
+ {
+  "name": "薬事日報",
+  "ind": "med",
+  "site": "https://www.yakuji.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ミクスOnline",
+  "ind": "med",
+  "site": "https://www.mixonline.jp/",
+  "feed": ""
+ },
+ {
+  "name": "健美家",
+  "ind": "est",
+  "site": "https://www.kenbiya.com/",
+  "feed": ""
+ },
+ {
+  "name": "R.E.port",
+  "ind": "est",
+  "site": "https://www.re-port.net/",
+  "feed": ""
+ },
+ {
+  "name": "新建ハウジング",
+  "ind": "est,cons",
+  "site": "https://www.s-housing.jp/",
+  "feed": ""
+ },
+ {
+  "name": "日刊建設工業新聞",
+  "ind": "cons",
+  "site": "https://www.decn.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "建設通信新聞",
+  "ind": "cons",
+  "site": "https://www.kensetsunews.com/",
+  "feed": ""
+ },
+ {
+  "name": "訪日ラボ",
+  "ind": "trv",
+  "site": "https://honichi.com/",
+  "feed": ""
+ },
+ {
+  "name": "トラベルボイス",
+  "ind": "trv",
+  "site": "https://www.travelvoice.jp/",
+  "feed": ""
+ },
+ {
+  "name": "観光経済新聞",
+  "ind": "trv",
+  "site": "https://www.kankokeizai.com/",
+  "feed": ""
+ },
+ {
+  "name": "Aviation Wire",
+  "ind": "trv",
+  "site": "https://www.aviationwire.jp/",
+  "feed": ""
+ },
+ {
+  "name": "HotelBank",
+  "ind": "trv",
+  "site": "https://hotelbank.jp/",
+  "feed": ""
+ },
+ {
+  "name": "セレクトラ",
+  "ind": "ene",
+  "site": "https://selectra.jp/",
+  "feed": ""
+ },
+ {
+  "name": "環境ビジネス",
+  "ind": "ene",
+  "site": "https://www.kankyo-business.jp/",
+  "feed": ""
+ },
+ {
+  "name": "HRプロ",
+  "ind": "hr",
+  "site": "https://www.hrpro.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "日本の人事部",
+  "ind": "hr",
+  "site": "https://jinjibu.jp/",
+  "feed": ""
+ },
+ {
+  "name": "リセマム",
+  "ind": "hr",
+  "site": "https://resemom.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ReseEd(リシード)",
+  "ind": "hr",
+  "site": "https://reseed.resemom.jp/",
+  "feed": ""
+ },
+ {
+  "name": "EdTechZine",
+  "ind": "hr",
+  "site": "https://edtechzine.jp/",
+  "feed": ""
+ },
+ {
+  "name": "東洋経済オンライン",
+  "ind": "all",
+  "site": "https://toyokeizai.net/",
+  "feed": ""
+ },
+ {
+  "name": "ダイヤモンド・オンライン",
+  "ind": "all",
+  "site": "https://diamond.jp/",
+  "feed": ""
+ },
+ {
+  "name": "PRESIDENT Online",
+  "ind": "all",
+  "site": "https://president.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ビジネス+IT",
+  "ind": "all",
+  "site": "https://www.sbbit.jp/",
+  "feed": ""
+ },
+ {
+  "name": "財経新聞",
+  "ind": "fin,all",
+  "site": "https://www.zaikei.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "LIMO",
+  "ind": "fin",
+  "site": "https://limo.media/",
+  "feed": ""
+ },
+ {
+  "name": "金融庁",
+  "ind": "fin,ins",
+  "site": "https://www.fsa.go.jp/",
+  "feed": ""
+ },
+ {
+  "name": "日本銀行",
+  "ind": "fin",
+  "site": "https://www.boj.or.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ジェトロ",
+  "ind": "trade",
+  "site": "https://www.jetro.go.jp/biznews/",
+  "feed": ""
+ },
+ {
+  "name": "三菱商事",
+  "ind": "trade",
+  "site": "https://www.mitsubishicorp.com/jp/ja/",
+  "feed": ""
+ },
+ {
+  "name": "三井物産",
+  "ind": "trade",
+  "site": "https://www.mitsui.com/jp/ja/",
+  "feed": ""
+ },
+ {
+  "name": "伊藤忠商事",
+  "ind": "trade",
+  "site": "https://www.itochu.co.jp/ja/",
+  "feed": ""
+ },
+ {
+  "name": "丸紅",
+  "ind": "trade",
+  "site": "https://www.marubeni.com/jp/",
+  "feed": ""
+ },
+ {
+  "name": "豊田通商",
+  "ind": "trade",
+  "site": "https://www.toyota-tsusho.com/",
+  "feed": ""
+ },
+ {
+  "name": "双日",
+  "ind": "trade",
+  "site": "https://www.sojitz.com/jp/",
+  "feed": ""
+ },
+ {
+  "name": "日本損害保険協会",
+  "ind": "ins",
+  "site": "https://www.sonpo.or.jp/",
+  "feed": ""
+ },
+ {
+  "name": "生命保険協会",
+  "ind": "ins",
+  "site": "https://www.seiho.or.jp/",
+  "feed": ""
+ },
+ {
+  "name": "保険毎日新聞",
+  "ind": "ins",
+  "site": "https://www.homai.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "新日本保険新聞",
+  "ind": "ins",
+  "site": "https://www.shinnihon-ins.co.jp/",
+  "feed": ""
+ }
+]

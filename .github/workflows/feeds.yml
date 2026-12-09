@@ -1,0 +1,31 @@
+name: ニュース候補の収集
+# 各媒体のRSSから見出し・URL・日付だけを集め、ブランチ feeds の candidates.json に置く。
+# クロのニュース更新(6:37・11:37・17:37 JST)の少し前に動く。公開リポジトリなので無料。
+on:
+  schedule:
+    - cron: "5 21,2,8 * * *"   # JST 6:05 / 11:05 / 17:05
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: collect
+        run: python3 .github/feeds/collect.py .github/feeds/sources.json news.json /tmp/candidates.json
+      - name: publish to feeds branch
+        run: |
+          mkdir /tmp/out && cd /tmp/out
+          git init -q -b feeds
+          cp /tmp/candidates.json .
+          git add candidates.json
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "candidates $(TZ=Asia/Tokyo date '+%F %H:%M')"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" feeds
