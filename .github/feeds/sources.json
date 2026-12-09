@@ -9,7 +9,7 @@
   "name": "LOGISTICS TODAY",
   "ind": "logi",
   "site": "https://www.logi-today.com/",
-  "feed": ""
+  "feed": "https://www.logi-today.com/feed/"
  },
  {
   "name": "カーゴニュース",
@@ -33,13 +33,13 @@
   "name": "ニュースイッチ",
   "ind": "all",
   "site": "https://newswitch.jp/",
-  "feed": ""
+  "feed": "https://newswitch.jp/rss"
  },
  {
   "name": "ITmedia NEWS",
   "ind": "it",
   "site": "https://www.itmedia.co.jp/news/",
-  "feed": ""
+  "feed": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"
  },
  {
   "name": "ITmedia ビジネスオンライン",
@@ -75,7 +75,7 @@
   "name": "TECH+(マイナビニュース)",
   "ind": "semi,it",
   "site": "https://news.mynavi.jp/techplus/",
-  "feed": ""
+  "feed": "https://news.mynavi.jp/rss/techplus"
  },
  {
   "name": "Car Watch",
@@ -309,13 +309,13 @@
   "name": "EdTechZine",
   "ind": "hr",
   "site": "https://edtechzine.jp/",
-  "feed": ""
+  "feed": "https://edtechzine.jp/rss/new/20/index.xml"
  },
  {
   "name": "東洋経済オンライン",
   "ind": "all",
   "site": "https://toyokeizai.net/",
-  "feed": ""
+  "feed": "https://toyokeizai.net/list/feed/rss"
  },
  {
   "name": "ダイヤモンド・オンライン",
@@ -351,13 +351,13 @@
   "name": "金融庁",
   "ind": "fin,ins",
   "site": "https://www.fsa.go.jp/",
-  "feed": ""
+  "feed": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml"
  },
  {
   "name": "日本銀行",
   "ind": "fin",
   "site": "https://www.boj.or.jp/",
-  "feed": ""
+  "feed": "https://www.boj.or.jp/rss/whatsnew.xml"
  },
  {
   "name": "ジェトロ",
@@ -424,5 +424,11 @@
   "ind": "ins",
   "site": "https://www.shinnihon-ins.co.jp/",
   "feed": ""
+ },
+ {
+  "name": "ITmedia AI+",
+  "ind": "it",
+  "site": "https://www.itmedia.co.jp/aiplus/",
+  "feed": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
  }
 ]
