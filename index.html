@@ -406,7 +406,7 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}ca
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(/^(bt-saved-|bt-learn-|hs-prof)/.test(k))cloudSave()};
 let ACC=ld('bt-acc',null);
 let AUTH=null,DB=null,cloudT=null;
-try{if(window.firebase){firebase.initializeApp({apiKey:"AIzaSyA0Se67ze_WMpYoOhCUUTkwnmf5WIOmjhs",authDomain:"bizorder-dee56.firebaseapp.com",projectId:"bizorder-dee56",storageBucket:"bizorder-dee56.firebasestorage.app",messagingSenderId:"334887627855",appId:"1:334887627855:web:8bda15cb58b5a4191a0e3a"});AUTH=firebase.auth();DB=firebase.firestore()}}catch(e){}
+try{if(window.firebase){firebase.initializeApp({apiKey:"AIzaSyA0Se67ze_WMpYoOhCUUTkwnmf5WIOmjhs",authDomain:"bizorder-dee56.firebaseapp.com",projectId:"bizorder-dee56",storageBucket:"bizorder-dee56.firebasestorage.app",messagingSenderId:"334887627855",appId:"1:334887627855:web:8bda15cb58b5a4191a0e3a"});AUTH=firebase.auth();AUTH.languageCode='ja';DB=firebase.firestore()}}catch(e){}
 function cloudSave(){if(!ACC||!ACC.uid||!DB)return;clearTimeout(cloudT);cloudT=setTimeout(()=>{try{DB.collection('users').doc(ACC.uid).set({saved:savedT,learn:LRN,prof:(typeof P!=='undefined'?P:null)||null,at:Date.now()},{merge:true}).catch(()=>{})}catch(e){}},1200)}
 // 記事は見出しで保存(記事の入れ替えに強くする)
 let savedT=ACC?ld('bt-saved-'+ACC.email,[]):[];
@@ -544,6 +544,8 @@ function renderMain(){
   else FEED=r.map(x=>({i:x.i}));
   // 条件に合う記事を読み終えたら、ほかの記事をおすすめ順で続けて出す(ひたすらスクロールできる)
   if(!S.saved&&!S.hist&&!S.q&&!S.iq&&S.ind!=='kw'){const inR=new Set(r.map(x=>x.i));const ex=A.map((a,i)=>i).filter(i=>!inR.has(i)&&(!S.only||GOOD(i))&&(S.ind==='all'||A[i][0]===S.ind)).sort((x,y)=>S.sort==='new'?(tier(y)-tier(x))||days(A[x][5])-days(A[y][5]):S.sort==='rec'?RC.get(y).s-RC.get(x).s:(tier(y)-tier(x))||DEP[y].t-DEP[x].t);if(ex.length){FEED.push({sep:S.ind==='all'?(r.length?'ほかにもおすすめの記事':'かわりにおすすめの記事'):IN(S.ind).n+'のほかの記事'});ex.forEach(i=>FEED.push({i,x:1}))}}
+  // 全業界の表示では、同じURLの記事(複数業界に掲載)は最初の1本だけ出す。中身が空になった区切りも消す
+  if(S.ind==='all'&&!S.saved&&!S.hist){const su=new Set();FEED=FEED.filter(e=>{if(e.sep)return true;const u=A[e.i][6];if(!u)return true;if(su.has(u))return false;su.add(u);return true});FEED=FEED.filter((e,k)=>!e.sep||(FEED[k+1]&&!FEED[k+1].sep))}
   const fu=S.ind==='all'&&!S.saved&&!S.hist&&!S.q;
   if(fu){const top=Object.entries(LRN.f).filter(([k])=>!k.startsWith('ind')).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k])=>fLabel(k));
     $('forU').innerHTML=`<div class="fu"><b>あなたへのおすすめ</b><span>${S.sort==='new'?'関係の深い記事から順に、それぞれ新しい順で並べています。':S.sort==='deep'?'関係の深い記事から順に、それぞれ読みごたえ順で並べています。':''}${LLEN?`読んだ記事${LLEN}件から学習中。最近よく読むテーマ:${top.map(esc).join('、')}`:'まだ読んだ記事がないため、最初に入力したプロフィールからおすすめしています。記事を読むほど、おすすめが合ってきます。'}</span></div>`}
@@ -875,23 +877,27 @@ $('set').addEventListener('click',e=>{
   else if(d.reset){D={ind:D.ind,age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[]};drawSet()}
   else if(d.ss){P=D;saveP();if(P.quiz!==false)sv('bt-noquiz',false);$('set').classList.remove('on');goInd('all');toast(first?'あなた向けの並びにしました':'設定を保存しました')}
 });
-let accMode='login',pend=-1;
+let accMode='login',accWay='pw',pend=-1;
 function openAcc(why,i){pend=i===undefined?-1:i;accMode=why==='menu'?'menu':why==='signup'?'signup':(why==='save'?'signup':'login');drawAcc(why);$('acc').classList.add('on')}
 function drawAcc(why){
-  const note=ACC&&ACC.uid?'<p class="hint">ログイン中:保存した記事・プロフィール・学習の記録は、スマホやパソコンなど別の端末でも同じアカウントで使えます。</p>':'<p class="hint">どの方法でログインしても、保存した記事は別の端末でも同じアカウントで見られます。パスワードは不要です。</p>';
+  const note=ACC&&ACC.uid?'<p class="hint">ログイン中:保存した記事・プロフィール・学習の記録は、スマホやパソコンなど別の端末でも同じアカウントで使えます。</p>':'<p class="hint">どの方法でログインしても、保存した記事は別の端末でも同じアカウントで見られます。</p>';
   let h='';
   if(accMode==='menu'){h=`<div class="ph"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}${ACC.via?'('+esc(ACC.via)+'でログイン)':''}</p><p>保存した記事:${saved.length}件</p><div class="acts"><button class="pri" style="--c:var(--ink)" data-ac="list">保存した記事を見る</button><button data-ac="out">ログアウト</button></div>${note}`}
   else{
-    const su=accMode==='signup';
+    const su=accMode==='signup',pw=accWay==='pw';
     h=`<div class="ph"><h2>${su?'アカウントを作成':'ログイン'}</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div>
     ${why==='save'?'<p class="hint">記事の保存にはアカウントが必要です。アカウントがなくても記事はすべて読めます。</p>':''}
     <div class="soc">${[['google','Googleで続ける']].concat(MS_ON?[['ms','Microsoftで続ける']]:[]).map(([k,n])=>`<button type="button" data-soc="${k}">${n}</button>`).join('')}</div>
-    <p class="hint" style="margin:10px 0 4px">またはメールアドレスで(パスワード不要。届いたメールのリンクを押すとログインできます)</p>
-    <div class="chips" style="margin:8px 0 14px"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
+    <p class="hint" style="margin:10px 0 4px">またはメールアドレスで</p>
+    <div class="chips" style="margin:8px 0 6px"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
+    <div class="chips" style="margin:0 0 6px"><button data-ac="way-pw" aria-pressed="${pw}">パスワードで</button><button data-ac="way-link" aria-pressed="${!pw}">メールのリンクで</button></div>
+    <p class="hint" style="margin:0 0 10px">${pw?'メールアドレスとパスワードでログインします。':'パスワード不要。届いたメールのリンクを押すとログインできます。'}</p>
     <form id="accf" class="fm">${su?'<label class="lb2">表示名<input id="a-name" class="txt" required maxlength="20" autocomplete="nickname"></label>':''}
     <label class="lb2">メールアドレス<input id="a-mail" class="txt" type="email" required autocomplete="email"></label>
+    ${pw?`<label class="lb2">パスワード${su?'(8文字以上)':''}<input id="a-pw" class="txt" type="password" required minlength="${su?8:1}" autocomplete="${su?'new-password':'current-password'}"></label>`:''}
     <p class="hint" id="a-err" style="color:#c62828"></p>
-    <div class="acts"><button class="pri" style="--c:var(--ink)" type="submit">ログイン用のメールを送る</button></div></form>${note}`;
+    <div class="acts"><button class="pri" style="--c:var(--ink)" type="submit">${pw?(su?'アカウントを作成':'ログイン'):'ログイン用のメールを送る'}</button></div>
+    ${pw&&!su?'<p class="hint"><button type="button" class="lnk" data-ac="pw-reset" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer">パスワードを忘れたとき</button></p>':''}</form>${note}`;
   }
   $('accp').innerHTML=`<div class="fm">${h}</div>`;
   const f=$('accf');if(f)f.addEventListener('submit',e=>{e.preventDefault();doAcc()});
@@ -902,11 +908,32 @@ function doAcc(){
   if(!AUTH){$('a-err').textContent='ログインの準備ができませんでした。通信状況を確認してください。';return}
   const nm=accMode==='signup'&&$('a-name')?$('a-name').value.trim():'';
   if(accMode==='signup'&&!nm){$('a-err').textContent='表示名を入れてください。';return}
+  if(accWay==='pw'){pwAcc(mail,nm);return}
   const b=$('accf').querySelector('button[type=submit]');b.disabled=true;b.textContent='送信中…';
   AUTH.sendSignInLinkToEmail(mail,{url:location.origin+'/?login=mail',handleCodeInApp:true}).then(()=>{
     localStorage.setItem('bt-mail-login',JSON.stringify({mail,nm,pend}));
     $('accp').innerHTML=`<div class="fm"><div class="ph"><h2>メールを送りました</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(mail)} に、ログイン用のリンクを送りました。</p><p class="hint">メールのリンクを、この端末で押してください。数分たっても届かないときは、迷惑メールのフォルダも確認してください。</p></div>`;
   }).catch(e=>{b.disabled=false;b.textContent='ログイン用のメールを送る';$('a-err').textContent='送信できませんでした('+(e.code||'エラー')+')'});
+}
+/* メールアドレス+パスワード(新規登録・ログイン・再設定)。エラーは日本語で出す */
+function pwMsg(c){c=c||'';return /email-already-in-use/.test(c)?'このメールアドレスは登録済みです。「ログイン」から入るか、「メールのリンクで」を使ってください。':/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'メールアドレスかパスワードが違います。パスワードを忘れたときは、下の「パスワードを忘れたとき」から再設定できます。':/weak-password|password-does-not-meet/.test(c)?'パスワードは8文字以上にしてください。':/too-many-requests/.test(c)?'何度も失敗したため、しばらく使えません。時間をおくか、パスワードを再設定してください。':/invalid-email/.test(c)?'メールアドレスの形を確認してください。':/operation-not-allowed/.test(c)?'この方法は準備中です。Googleかメールのリンクでログインしてください。':/network/.test(c)?'通信できませんでした。通信状況を確認してください。':'できませんでした('+(c||'エラー')+')'}
+function pwAcc(mail,nm){
+  const pwd=$('a-pw')?$('a-pw').value:'';const su=accMode==='signup';
+  if(su&&pwd.length<8){$('a-err').textContent='パスワードは8文字以上にしてください。';return}
+  if(!pwd){$('a-err').textContent='パスワードを入れてください。';return}
+  const b=$('accf').querySelector('button[type=submit]');const bt=b.textContent;b.disabled=true;b.textContent=su?'作成中…':'ログイン中…';
+  const done=()=>{b.disabled=false;b.textContent=bt};
+  if(su){localStorage.setItem('bt-mail-login',JSON.stringify({mail,nm,pend}));
+    AUTH.createUserWithEmailAndPassword(mail,pwd).then(r=>r.user.updateProfile({displayName:nm}).then(()=>{if(ACC){ACC.name=nm;localStorage.setItem('bt-acc',JSON.stringify(ACC));render()}return r.user.sendEmailVerification().catch(()=>{})}).then(()=>{localStorage.removeItem('bt-mail-login');toast('アカウントを作成しました。確認のメールを送りました')}))
+    .catch(e=>{localStorage.removeItem('bt-mail-login');done();$('a-err').textContent=pwMsg(e.code)})}
+  else AUTH.signInWithEmailAndPassword(mail,pwd).catch(e=>{done();$('a-err').textContent=pwMsg(e.code)})
+}
+function pwReset(){
+  const mail=($('a-mail')?$('a-mail').value:'').trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('a-err').textContent='先にメールアドレスを入れてから押してください。';return}
+  if(!AUTH){$('a-err').textContent='ログインの準備ができませんでした。通信状況を確認してください。';return}
+  AUTH.sendPasswordResetEmail(mail,{url:location.origin+'/'}).then(()=>{$('a-err').style.color='';$('a-err').textContent=mail+' に、パスワード再設定のメールを送りました(登録がある場合)。迷惑メールのフォルダも確認してください。'})
+  .catch(e=>{$('a-err').textContent=pwMsg(e.code)})
 }
 $('acc').addEventListener('click',e=>{
   if(e.target.id==='acc'){$('acc').classList.remove('on');return}
@@ -915,6 +942,9 @@ $('acc').addEventListener('click',e=>{
   if(a==='close')$('acc').classList.remove('on');
   else if(a==='tab-signup'){accMode='signup';drawAcc('')}
   else if(a==='tab-login'){accMode='login';drawAcc('')}
+  else if(a==='way-pw'){accWay='pw';drawAcc('')}
+  else if(a==='way-link'){accWay='link';drawAcc('')}
+  else if(a==='pw-reset')pwReset();
   else if(a==='out'){if(ACC&&ACC.uid&&AUTH)AUTH.signOut().catch(()=>{});ACC=null;sv('bt-acc',null);saved=[];savedT=[];S.saved=false;S.hist=false;LRN=ld(lkey(),{f:{},read:[]});$('acc').classList.remove('on');render();toast('ログアウトしました')}
   else if(a==='list'){$('acc').classList.remove('on');S.saved=true;S.hist=false;render()}
 });
