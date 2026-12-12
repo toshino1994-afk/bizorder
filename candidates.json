@@ -1,0 +1,6420 @@
+{
+"generated": "2026-12-12 17:57",
+"days": 3,
+"ok": 51,
+"total": 72,
+"feeds": [
+{
+"name": "LNEWS",
+"feed": "https://www.lnews.jp/feed/atom",
+"new": 13,
+"err": ""
+},
+{
+"name": "LOGISTICS TODAY",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "カーゴニュース",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "トラックニュース",
+"feed": "https://www.trucknews.biz/feed",
+"new": 10,
+"err": ""
+},
+{
+"name": "物流ウィークリー",
+"feed": "https://weekly-net.co.jp/feed",
+"new": 5,
+"err": ""
+},
+{
+"name": "ニュースイッチ",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "ITmedia NEWS",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+"new": 34,
+"err": ""
+},
+{
+"name": "ITmedia ビジネスオンライン",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
+"new": 19,
+"err": ""
+},
+{
+"name": "MONOist",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/monoist.xml",
+"new": 30,
+"err": ""
+},
+{
+"name": "EE Times Japan",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/eetimes.xml",
+"new": 9,
+"err": ""
+},
+{
+"name": "スマートジャパン",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/smartjapan.xml",
+"new": 1,
+"err": ""
+},
+{
+"name": "BUILT",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/sj_built.xml",
+"new": 11,
+"err": ""
+},
+{
+"name": "TECH+(マイナビニュース)",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "Car Watch",
+"feed": "https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf",
+"new": 26,
+"err": ""
+},
+{
+"name": "レスポンス",
+"feed": "https://response.jp/rss20/index.rdf",
+"new": 40,
+"err": ""
+},
+{
+"name": "トラベル Watch",
+"feed": "https://travel.watch.impress.co.jp/data/rss/1.0/trw/feed.rdf",
+"new": 14,
+"err": ""
+},
+{
+"name": "クラウド Watch",
+"feed": "https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf",
+"new": 13,
+"err": ""
+},
+{
+"name": "INTERNET Watch",
+"feed": "https://internet.watch.impress.co.jp/data/rss/1.0/iw/feed.rdf",
+"new": 18,
+"err": ""
+},
+{
+"name": "Web担当者Forum",
+"feed": "https://webtan.impress.co.jp/rss.xml",
+"new": 14,
+"err": ""
+},
+{
+"name": "GameBusiness.jp",
+"feed": "https://www.gamebusiness.jp/rss20/index.rdf",
+"new": 40,
+"err": ""
+},
+{
+"name": "AUTOMATON",
+"feed": "https://automaton-media.com/feed/",
+"new": 40,
+"err": ""
+},
+{
+"name": "gamebiz",
+"feed": "https://gamebiz.jp/feed.rss",
+"new": 20,
+"err": ""
+},
+{
+"name": "MarkeZine",
+"feed": "https://markezine.jp/rss/new/20/index.xml",
+"new": 22,
+"err": ""
+},
+{
+"name": "アドタイ(宣伝会議)",
+"feed": "https://www.advertimes.com/feed/",
+"new": 22,
+"err": ""
+},
+{
+"name": "Media Innovation",
+"feed": "https://media-innovation.jp/rss20/index.rdf",
+"new": 12,
+"err": ""
+},
+{
+"name": "流通ニュース",
+"feed": "https://www.ryutsuu.biz/feed",
+"new": 37,
+"err": ""
+},
+{
+"name": "食品産業新聞社",
+"feed": "https://www.ssnp.co.jp/feed/",
+"new": 30,
+"err": ""
+},
+{
+"name": "食品新聞",
+"feed": "https://shokuhin.net/feed/",
+"new": 13,
+"err": ""
+},
+{
+"name": "日本食糧新聞",
+"feed": "https://news.nissyoku.co.jp/archives/news-cat/001/feed",
+"new": 10,
+"err": ""
+},
+{
+"name": "フードリンクニュース",
+"feed": "https://www.foodrink.co.jp/rss.xml",
+"new": 13,
+"err": ""
+},
+{
+"name": "外食.biz",
+"feed": "",
+"new": 0,
+"err": "ParseError:mismatched tag: line 31, column 2"
+},
+{
+"name": "日本インタビュ新聞",
+"feed": "https://www.media-ir.com/news/?feed=atom",
+"new": 16,
+"err": ""
+},
+{
+"name": "AnswersNews",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 403: Forbidden"
+},
+{
+"name": "薬事日報",
+"feed": "https://www.yakuji.co.jp/feed",
+"new": 22,
+"err": ""
+},
+{
+"name": "ミクスOnline",
+"feed": "https://www.mixonline.jp/DesktopModules/MixOnline_Rss/MixOnlinerss.aspx?rssmode=3",
+"new": 17,
+"err": ""
+},
+{
+"name": "健美家",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "R.E.port",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "新建ハウジング",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 403: Forbidden"
+},
+{
+"name": "日刊建設工業新聞",
+"feed": "https://www.decn.co.jp/feed",
+"new": 1,
+"err": ""
+},
+{
+"name": "建設通信新聞",
+"feed": "https://www.kensetsunews.com/feed",
+"new": 7,
+"err": ""
+},
+{
+"name": "訪日ラボ",
+"feed": "https://honichi.com/feed",
+"new": 6,
+"err": ""
+},
+{
+"name": "トラベルボイス",
+"feed": "https://www.travelvoice.jp/feed",
+"new": 7,
+"err": ""
+},
+{
+"name": "観光経済新聞",
+"feed": "https://www.kankokeizai.com/feed",
+"new": 19,
+"err": ""
+},
+{
+"name": "Aviation Wire",
+"feed": "https://www.aviationwire.jp/feed",
+"new": 10,
+"err": ""
+},
+{
+"name": "HotelBank",
+"feed": "https://hotelbank.jp/feed",
+"new": 10,
+"err": ""
+},
+{
+"name": "セレクトラ",
+"feed": "https://selectra.jp/news/rss.xml",
+"new": 38,
+"err": ""
+},
+{
+"name": "環境ビジネス",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "HRプロ",
+"feed": "",
+"new": 0,
+"err": "ParseError:no element found: line 1, column 0"
+},
+{
+"name": "日本の人事部",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "リセマム",
+"feed": "https://resemom.jp/rss20/index.rdf",
+"new": 35,
+"err": ""
+},
+{
+"name": "ReseEd(リシード)",
+"feed": "https://reseed.resemom.jp/rss20/index.rdf",
+"new": 21,
+"err": ""
+},
+{
+"name": "EdTechZine",
+"feed": "",
+"new": 0,
+"err": "ParseError:mismatched tag: line 152, column 2"
+},
+{
+"name": "東洋経済オンライン",
+"feed": "https://toyokeizai.net/list/feed/rss",
+"new": 20,
+"err": ""
+},
+{
+"name": "ダイヤモンド・オンライン",
+"feed": "https://diamond.jp/list/feed/rss/dol",
+"new": 25,
+"err": ""
+},
+{
+"name": "PRESIDENT Online",
+"feed": "https://president.jp/list/rss",
+"new": 20,
+"err": ""
+},
+{
+"name": "ビジネス+IT",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 403: Forbidden"
+},
+{
+"name": "財経新聞",
+"feed": "https://www.zaikei.co.jp/rss/main.xml",
+"new": 20,
+"err": ""
+},
+{
+"name": "LIMO",
+"feed": "https://limo.media/list/feed/rss",
+"new": 20,
+"err": ""
+},
+{
+"name": "金融庁",
+"feed": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml",
+"new": 10,
+"err": ""
+},
+{
+"name": "日本銀行",
+"feed": "https://www.boj.or.jp/rss/whatsnew.xml",
+"new": 5,
+"err": ""
+},
+{
+"name": "ジェトロ",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 403: Forbidden"
+},
+{
+"name": "三菱商事",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 403: Forbidden"
+},
+{
+"name": "三井物産",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "伊藤忠商事",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "丸紅",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "豊田通商",
+"feed": "https://www.toyota-tsusho.com/rss.xml",
+"new": 0,
+"err": ""
+},
+{
+"name": "双日",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "日本損害保険協会",
+"feed": "",
+"new": 0,
+"err": "HTTPError:HTTP Error 404: Not Found"
+},
+{
+"name": "生命保険協会",
+"feed": "https://www.seiho.or.jp/atom.xml",
+"new": 0,
+"err": ""
+},
+{
+"name": "保険毎日新聞",
+"feed": "https://www.homai.co.jp/feed",
+"new": 0,
+"err": ""
+},
+{
+"name": "新日本保険新聞",
+"feed": "https://www.shinnihon-ins.co.jp/feed",
+"new": 0,
+"err": ""
+},
+{
+"name": "ITmedia AI+",
+"feed": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+"new": 9,
+"err": ""
+}
+],
+"items": [
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【カルディ】年始のプチギフトの正解はこれ！2027年のひつじ柄「干支アイテム」はお茶も珈琲も200円台で買える縁起物",
+"u": "https://limo.media/articles/-/151682",
+"d": "2026-12-12 17:45"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『ポケモン』の対戦AIを“予測上手”に改良したら、「逆に勝率が落ちた」研究事例。機械学習は活かし方も肝心そう",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484499/",
+"d": "2026-12-12 17:37"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "千葉県茂原市にヤングタイマー専門店「ムスビベース」オープン…『パオ』など30台を展示",
+"u": "https://response.jp/article/2026/12/12/420137.html",
+"d": "2026-12-12 17:30"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "「寒い日に活躍する暖かさ」の声も！GU〈男女兼用スウェットパンツ〉が1000円引きの1990円【2026年12月17日までの期間限定値下げ！】",
+"u": "https://limo.media/articles/-/152408",
+"d": "2026-12-12 17:30"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "女性の地方公務員、50代後半の給料月額は平均39万2737円　民間の正社員女性との差は？",
+"u": "https://limo.media/articles/-/151753",
+"d": "2026-12-12 17:29"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "kudesi、見下ろし視点のアクションRPG『Hell of Stars』をSteamで発売",
+"u": "https://gamebiz.jp/news/436708",
+"d": "2026-12-12 17:28"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "色の違う2匹の猫が眠る姿は「陰陽太極図」にそっくり…まるい段ボールの中の形に見とれる",
+"u": "https://limo.media/articles/-/149548",
+"d": "2026-12-12 17:28"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【海外口座を持つ人は増えている】前の事務年度より約29万件増。2026年12月31日までに、2025年末時点で暗号資産交換業者を使う人は届出書の提出が必要",
+"u": "https://limo.media/articles/-/150111",
+"d": "2026-12-12 17:17"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "GRINDING GEAR GAMES、『Path of Exile 2』の正式版を基本プレイ無料でリリース",
+"u": "https://gamebiz.jp/news/436707",
+"d": "2026-12-12 17:16"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "泣きながらドアをたたいた男の子の愛犬、診察すると脚が…　「信じてくれた」",
+"u": "https://limo.media/articles/-/151877",
+"d": "2026-12-12 17:11"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【値上げ】山崎製パンが2027年1月1日出荷分から食パン・菓子パン・和洋菓子の出荷価格を平均4.7％値上げ。食パンは平均6.2％、理由は輸入小麦の政府売渡価格の12％引き上げ",
+"u": "https://limo.media/articles/-/152641",
+"d": "2026-12-12 17:09"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "「出汁が効いてうまみがすごい」フランス出身の男性、日本に染まったらパスタもお箸ですする派に",
+"u": "https://limo.media/articles/-/151474",
+"d": "2026-12-12 17:07"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "セリアの毛糸「プリンセスモール」で作るドリンクホルダー！プラスチックキャンバスに刺して、タンブラーがすっぽり",
+"u": "https://limo.media/articles/-/152135",
+"d": "2026-12-12 17:04"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "日本銀行の銀行券製造費、令和7年度は「581億3389万円」。令和8年度予算は製造原価の上昇で657億7410万円に",
+"u": "https://limo.media/articles/-/148431",
+"d": "2026-12-12 17:03"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【家計調査】年代別「40歳未満・40代・50代・60歳以上」の家計収支、毎月黒字？",
+"u": "https://limo.media/articles/-/152340",
+"d": "2026-12-12 17:02"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "冬の玄関の寄せ植えに「花と銀色の葉」3選　シロタエギク・ガーデンシクラメンほか",
+"u": "https://limo.media/articles/-/151262",
+"d": "2026-12-12 17:02"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "【キャデラック ヴィスティック 新型試乗】電動版エスカレード？ 極上の乗り心地に「もっと乗ってみたい」…中村孝仁",
+"u": "https://response.jp/article/2026/12/12/420136.html",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "構図は帰ってから決めればいい。Osmo 360 IIと約2か月、旅と日常を撮ってみた",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164295.html",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【学術×現場45】ＡＩは「水」を出し、　人は「白湯」を差し出す　福島規子",
+"u": "https://www.kankokeizai.com/2612121700kks/",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "観光経済新聞チャンネル【アーカイブ動画】",
+"u": "https://www.kankokeizai.com/2611011800kks-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2/",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "｢それでしたら他社の製品のほうが合っています｣最近の家電量販店の販売員が｢急に正直｣になったワケ",
+"u": "https://president.jp/articles/-/123809",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "やっぱり家康は強運だった…｢伊賀越え｣で別ルートを選んだ武将は討たれ､家康一行は無事帰還できたワケ【家康の実像3選】",
+"u": "https://president.jp/articles/-/122336",
+"d": "2026-12-12 17:00"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【生活保護を受けていて指定難病の人へ】医療費の助成は申請が必要で、対象は「348疾病」。助成は申請日から1か月さかのぼる",
+"u": "https://limo.media/articles/-/149474",
+"d": "2026-12-12 16:48"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【ワークマン】「この値段でこの性能」の声！断熱β入り「ネックウォーマー」2種は各980円、かぶるだけで首元を防寒",
+"u": "https://limo.media/articles/-/151216",
+"d": "2026-12-12 16:45"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "毎年春から初夏に〈白い花〉が咲く〈低木〉3選。雪のような小花が咲く木や甘く香る花が美しい！プラスして庭の主役になる木も紹介",
+"u": "https://limo.media/articles/-/151973",
+"d": "2026-12-12 16:30"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【2025年・都道府県別】県職員と民間の月給（残業代込み）の差、山形県は「11万9891円」で最大、東京都は2万2336円",
+"u": "https://limo.media/articles/-/151177",
+"d": "2026-12-12 16:30"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "PCゲーム販売サイト「GOG.com」日本円での価格表示に正式対応。“往年の人気作復刻”も押し出す老舗サイトがより利用しやすく",
+"u": "https://automaton-media.com/articles/newsjp/20261212-484683/",
+"d": "2026-12-12 16:20"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "東京海上HD株を2024年1月に新NISAで100株、1回の配当は6250円から1万2250円に。分割で1500株になった今の評価額は87万5400円",
+"u": "https://limo.media/articles/-/152471",
+"d": "2026-12-12 16:20"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【お正月飾りをハンドメイド】セリアの材料3つを挿して曲げるだけ！造花の先端がそのままフックになる「しめ縄飾り」がおしゃれ",
+"u": "https://limo.media/articles/-/150729",
+"d": "2026-12-12 16:17"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "クセとの付き合い方を相談した女性　あご上のボブ寄りが“前髪が厚めの束感ショートボブ”に「いいですね」「この辺凄くいいです」",
+"u": "https://limo.media/articles/-/151372",
+"d": "2026-12-12 16:11"
+},
+{
+"m": "LIMO",
+"ind": "fin",
+"t": "【家計調査】10月の消費支出は31万784円。実質は1.4％減で、1月から10月まですべて前年を下回る",
+"u": "https://limo.media/articles/-/152640",
+"d": "2026-12-12 16:09"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "往年の『インプレッサ』＆『レガシィ』の乗り心地を復活！ テイン、純正互換ショック「エンデュラプロ・プラス」発売",
+"u": "https://response.jp/article/2026/12/12/420135.html",
+"d": "2026-12-12 16:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "日銀の運命を決めた10分間の会談､白川総裁はなぜ自民党に出向いたのか　2％物価目標への道① | 政治・経済・投資 | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967101?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 16:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "イケメン悪魔調教ゲーム『Obey Me! Sinner’s Choice: Mammon』発表、2027年夏リリースへ。『Obey Me!』新シリーズ第二弾は、“強欲の悪魔”マモンとの欲望の物語",
+"u": "https://automaton-media.com/articles/newsjp/20261212-484676/",
+"d": "2026-12-12 15:28"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "神戸・小野柄通のホテル計画は223室・12階、2027年7月竣工予定｜1km圏+3.3%・必要ADR1.7万円〜",
+"u": "https://hotelbank.jp/investment/kobe-onoedori-5chome-hotel-plan-223-rooms-2027-sannomiya-1km-stock-required-adr/",
+"d": "2026-12-12 15:17"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "注目の歴史4Xストラテジー『HUMANKIND 2』来年3月16日早期アクセス開始へ。気候変動で「バイオームも変化」、時代に適応しつつ文明を発展",
+"u": "https://automaton-media.com/articles/newsjp/20261212-484669/",
+"d": "2026-12-12 15:01"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "パシフィコ横浜のケータリング手配先 — ノースは指定9社から1社、他4施設はインターコンチネンタル",
+"u": "https://hotelbank.jp/area-analysis/pacifico-yokohama-catering-north-9-partners-intercontinental-1km-rooms-2026/",
+"d": "2026-12-12 15:01"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "限定2台、3800万円のレンジローバー「ビスポーク SV パティーナエディション」受注開始",
+"u": "https://response.jp/article/2026/12/12/420134.html",
+"d": "2026-12-12 15:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【観光トピック】那須町観光協会　観光客向け「会員パス」をリリース　再訪や町内周遊促進狙う",
+"u": "https://www.kankokeizai.com/2612121500kks/",
+"d": "2026-12-12 15:00"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "ゴールドマン、若手バンカー採用を10%以上削減検討―AI起因の米人員削減は前年比2.6倍に",
+"u": "http://www.zaikei.co.jp/article/20261212/881953.html",
+"d": "2026-12-12 14:50"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "スタジオ白猫斎、天下統一を目指すターン制の国盗りシミュレーションゲーム『Kingdom Chronicle: Dominion』のSteamストアページを公開",
+"u": "https://gamebiz.jp/news/436706",
+"d": "2026-12-12 14:45"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "アンソロピック、AI研究自動化の破局的リスク評価を「不確実」に引き上げ―アモデイCEOはフアン氏とザッカーバーグ氏を批判",
+"u": "http://www.zaikei.co.jp/article/20261212/881951.html",
+"d": "2026-12-12 14:44"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "人気美少女プラモデルシリーズが原作のTVアニメ『アルカナディア』が2027年1月9日より放送開始…OP/EDテーマ、追加キャストが公開に",
+"u": "https://gamebiz.jp/news/436705",
+"d": "2026-12-12 14:28"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "人気爆発中・美少女悪魔飲みサバイバル『PUKEY GODDESS SHOT TRICK』アプデ配信、一部画面でトリックや手札の確認がより簡単に、ちょっと遊びやすく",
+"u": "https://automaton-media.com/articles/newsjp/20261212-484661/",
+"d": "2026-12-12 14:21"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "Gモード、ボールペンイラストで描かれた世界が特徴のポイント&クリックADV『ハートレジャー ステラージャーニー』をSwitch向けにリリース",
+"u": "https://gamebiz.jp/news/436704",
+"d": "2026-12-12 14:01"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "ファミリーカーでもここまで高音質に！ ステップワゴンの床下に隠された本格カーオーディオ【Pro Shop インストール・レビュー】by Warps 前編",
+"u": "https://response.jp/article/2026/12/12/420133.html",
+"d": "2026-12-12 14:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "美青年アンドロイドと“一緒に治療に臨む”育成ADV『Cyber Paranoia』来年1月8日発売へ。閉鎖病棟で20日間のふれあい、治療次第で“純愛”さえも操れる",
+"u": "https://automaton-media.com/articles/newsjp/cyber-paranoia-20261212-484654/",
+"d": "2026-12-12 14:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "Z Creative Partners、GEO評価技術を他業界に開放　朝日新聞グループの4Xは広告商品化",
+"u": "https://media-innovation.jp/article/2026/12/12/144183.html",
+"d": "2026-12-12 14:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【1/28 無料オンラインセミナー】投資物件を通じた 観光地活性の可能性～当ファンド事例を通じて～  檜垣克己氏（地域創生ソリューション株式会社　代表取締役社長）",
+"u": "https://www.kankokeizai.com/2610071430kks-2-2-2-2-2-2-2-3-2-2-2-3-2-2-2-2/",
+"d": "2026-12-12 14:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "ＪＲ東日本、山手線と上越新幹線にドライバレス運転導入へ",
+"u": "https://www.kankokeizai.com/2612141400ks/",
+"d": "2026-12-12 14:00"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ANA、マイル会員サイトに不具合　特典航空券予約できず",
+"u": "https://www.aviationwire.jp/archives/356323",
+"d": "2026-12-12 13:04"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "トラスト50周年記念、セイコー製クロノグラフ「TRUST 50th記念ウオッチ」555本を限定発売",
+"u": "https://response.jp/article/2026/12/12/420132.html",
+"d": "2026-12-12 13:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『A列車で行こう9 PRIME LINE』初心者攻略、電車運行編。正面衝突を防ぐコツと、街を育てる資材輸送の基本",
+"u": "https://automaton-media.com/articles/guide/a-tarin-20261212-484643/",
+"d": "2026-12-12 12:51"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ANA 777-300初号機退役、ZIPAIR新造787-8登録　国交省航空機登録26年11月分",
+"u": "https://www.aviationwire.jp/archives/356319",
+"d": "2026-12-12 12:43"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "【週刊Cygames】NHNテコラス不正アクセス痕跡の影響で『ウマ娘』『プリコネR』『グラブル』など緊急メンテ、早期復旧のため5タイトルの運用環境をAWSに移行する方針など（26年12月5日～11日）",
+"u": "https://gamebiz.jp/news/436589",
+"d": "2026-12-12 12:31"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "手ごろで多機能なキャンピングカー『Beat』…11月の新型車記事ベスト3",
+"u": "https://response.jp/article/2026/12/12/420131.html",
+"d": "2026-12-12 12:30"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "佐賀県のホテル新規開業2026は18軒242室 — 看板替え126室を除くと17軒116室、唐津に10軒",
+"u": "https://hotelbank.jp/investment/saga-hotel-new-openings-2026-18-hotels-242-rooms-excluding-rebrand-17-hotels-116-rooms/",
+"d": "2026-12-12 12:23"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "Valve新作MOBAシューター『Deadlock』には、悪質プレイヤーがクリスマスイベント報酬をもらえない“お仕置き”がある。サンタが来るのは「いい子」のところだけ",
+"u": "https://automaton-media.com/articles/newsjp/20261212-484636/",
+"d": "2026-12-12 12:07"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "小学生の息子とバイクで並走できる！ ヤマハの親子バイク教室“サーキット編”に参加してみたら、やっぱりエモかった件",
+"u": "https://response.jp/article/2026/12/12/420130.html",
+"d": "2026-12-12 12:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "エイチ・アイ・エス、10月の国内取扱高は354億8,982万円で7.0%増 アジア方面は韓国135.6%・マレーシア147.9%と急伸",
+"u": "https://www.kankokeizai.com/2612121200kks/",
+"d": "2026-12-12 12:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "コンソメも市販ルーも不要！《黄金比率》で失敗知らず､感動の口どけ…白ワインと相性抜群｢絶品チキングラタン｣の極意 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967100?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 12:00"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "1981年10月:ロッテ「雪見だいふく」誕生　後発メーカーの技術革新と「こたつでアイス」が変えた日本の冬【食品産業あの日あの時】",
+"u": "https://www.ssnp.co.jp/snack/714944/",
+"d": "2026-12-12 11:47"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "「ライブドアマンガ寮」1期生4作品がピッコマ・Kindleで配信開始　やしろあずき氏のサンカクケイが編集支援",
+"u": "https://media-innovation.jp/article/2026/12/12/144182.html",
+"d": "2026-12-12 11:30"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "「新旧ドクターイエローを同時に」変なホテル小松駅前が「メモリアルドクターイエロールーム」発売、23,200円から",
+"u": "https://www.kankokeizai.com/2612051900kks/",
+"d": "2026-12-12 11:30"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "防衛費70兆～80兆円を求める｢借金軍拡派｣の危うい論理､国家財政を弱め自衛隊をも疲弊させる｢総額ありき｣の弊害 | 政治・経済・投資 | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967220?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 11:30"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "【週刊ブシロード】TOKYO MX特別番組「会社考察バラエティ 田村淳の御社へGO！」、『アワーノーツ』で「ルミエール・ド・ノエルガチャ」など（26年12月5日～11日）",
+"u": "https://gamebiz.jp/news/436587",
+"d": "2026-12-12 11:24"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "春日部駅ホテル投資｜1km圏は2022年に42→391室、100室新築の必要ADRは9,300円〜",
+"u": "https://hotelbank.jp/investment/kasukabe-station-hotel-investment-1km-391-rooms-railway-elevation-required-adr-2026/",
+"d": "2026-12-12 11:19"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "「ホンダS」一筋50年、ホンダツインカムクラブが記念イベント…発足は「パーツ供給の交渉」が理由だった",
+"u": "https://response.jp/article/2026/12/12/420129.html",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "注目のミステリーアクションRPG『白銀の城』の街を歩くと、“ただの散歩”じゃすまない。ボス戦も「怪事件」も始まる濃密バトル推理都市、ひと足早く遊んできた",
+"u": "https://automaton-media.com/articles/reportjp/20261212-484611/",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "ミステリーアクションRPG『白銀の城』の幻想都市は、かなり「腹黒い」。推理を間違えると“偽エンディング”、推理もバトルもてんこ盛りな注目作の全貌を訊いてきた",
+"u": "https://automaton-media.com/articles/reportjp/20261212-484595/",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【体験型観光が日本を変える469】スマホの弊害から脱却するために　藤澤安良",
+"u": "https://www.kankokeizai.com/2612121100kks/",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "菜の花に合うのは｢キハ37か国鉄色か｣久留里線と木次線が語るローカル線愛　人口620万人の千葉を走る路線はなぜ廃止に？ | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966900?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "インドネシアが日本製の中古電車を「買う」と決定→わずか1カ月半で撤回した「まさかの理由」〈2026年9位〉 - DOL人気記事ランキング",
+"u": "https://diamond.jp/articles/-/405388",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "引退後も手放さない…車いすテニス界のレジェンド・国枝慎吾を奮い立たせる「最強の言葉」 - DOL>連載>INTERVIEW「新しい時代」の生き方、働き方",
+"u": "https://diamond.jp/articles/-/404810",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "生活保護世帯の子どもが大学に行くのは「ぜいたく」なのか？10代の若者に課される“過酷な負担” - ニュースな本",
+"u": "https://diamond.jp/articles/-/404301",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "高市首相の｢防衛費66兆円｣には死角がある…過去最大の増額でも後回しにされかねない｢重要な装備｣の名前",
+"u": "https://president.jp/articles/-/124319",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "｢のどが渇いたら飲む｣では遅い…1万人超を25年追跡してわかった\"老化と水分不足\"の知られざる関係",
+"u": "https://president.jp/articles/-/123949",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "付き合いの長さなんて関係ない…悩み相談に1000件以上答えた作家が断言する｢もう友達じゃない人｣の3条件",
+"u": "https://president.jp/articles/-/123917",
+"d": "2026-12-12 11:00"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "銀座コージーコーナーがディズニーデザインのお正月限定焼菓子ギフトを発売",
+"u": "https://www.ssnp.co.jp/snack/715889/",
+"d": "2026-12-12 10:49"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ANA、ポケモンジェット青が国内線就航　初便は能登行き",
+"u": "https://www.aviationwire.jp/archives/356254",
+"d": "2026-12-12 10:49"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "【サイゼリヤ】200円台から幸せになれる…！2026年に食べて大正解だった「ご褒美スイーツ」5選 - 今日のリーマンめし!!",
+"u": "https://diamond.jp/articles/-/405694",
+"d": "2026-12-12 10:31"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "「ラジウム泉」と「トリウム泉」を擁する国登録有形文化財の宿、コアグローバルマネジメントが三朝温泉「旅館大橋」の運営を開始",
+"u": "https://www.kankokeizai.com/2612121030kks/",
+"d": "2026-12-12 10:30"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "紫式部が日記で清少納言を｢得意顔でとんでもない人｣と酷評した本当の理由とは？　学者の父に嘆かれた才女の悔しい過去 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966521?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 10:30"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "大和財託ホテル&リゾートが2026年11月1日設立｜須賀谷温泉21室と長浜市の旅館ADR1.87万円",
+"u": "https://hotelbank.jp/industry-trends/yamato-zaitaku-hotel-and-resort-established-2026-11-sugatani-onsen-nagahama-ryokan-adr/",
+"d": "2026-12-12 10:26"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "【今日は何の日？】ポケモン、「合同会社ポケパーク・カントー」を設立…よみうりランド、読売新聞東京本社と共同でエンタメ事業「ポケパーク カントー」を実施（2023年12月12日）",
+"u": "https://gamebiz.jp/news/436509",
+"d": "2026-12-12 10:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【中学受験2027】人気校の併願先は…四谷大塚「第6回合不合判定テスト」結果",
+"u": "https://resemom.jp/article/2026/12/12/88652.html",
+"d": "2026-12-12 10:15"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "西鉄久留米駅1km圏のホテル客室、9年で32%増の1,603室｜2019年292室・2025年85室を施設別に特定",
+"u": "https://hotelbank.jp/investment/nishitetsu-kurume-station-1km-hotel-rooms-9-year-trend-1630-rooms-2019-2025-openings-2026/",
+"d": "2026-12-12 10:10"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "由布市の年末年始、大晦日98.7%・1月3日70.5% — 28pt差を埋める残り3週間の逆算カレンダー",
+"u": "https://hotelbank.jp/revenue-management/yufu-new-year-booking-curve-2026-2027/",
+"d": "2026-12-12 10:03"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "Wシリーズの入門車、レトロスタイルのカワサキ『W230』2027年モデル発売、66万5500円",
+"u": "https://response.jp/article/2026/12/12/420128.html",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "東急電鉄、東横線「5050系」リニューアル車両が12月28日から営業運転開始 「車両が微笑んでいるようなイメージ」の新デザイン",
+"u": "https://www.kankokeizai.com/2612121000kks/",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "ジャンプフェスタ2027と幕張のホテル料金｜前回の土曜は前週比0.93倍、動いたのは前日金曜",
+"u": "https://hotelbank.jp/seasonal-events/jump-festa-2027-makuhari-3km-hotel-prices-saturday-flat-friday-up/",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "訪日スペイン人2025年は24.6万人・+34.7%で過去最高 — スペイン語口コミ13.8万件の評価軸と聖週間2027",
+"u": "https://hotelbank.jp/inbound/spain-inbound-2025-245k-record-spanish-reviews-semana-santa-2027-adr/",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "｢秀長は\"温厚な人\"だった｣の通説とは違う？江戸の小説で描かれた秀長の｢ちょっと意外な一面｣ | キャリア・教育 | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/965509?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "カードや診察券が100枚入った…！しまむら×サンリオの「お財布がわりになるポーチ」小銭が取り出しやすくて感動！《購入レビュー》 - これ、買ってよかった！",
+"u": "https://diamond.jp/articles/-/405282",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "平日にほとんど体を動かせなくても大丈夫…35万人の追跡研究でわかった｢週末だけ運動｣の\"確かな価値\"",
+"u": "https://president.jp/articles/-/124379",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "平日にほとんど体を動かせなくても大丈夫…35万人の追跡研究でわかった｢週末だけ運動｣の\"確かな価値\"",
+"u": "https://president.jp/articles/-/123977",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "｢小学校低学年に塾はいらない｣…筑駒･開成･渋幕に教え子を送り出す塾代表が説く｢塾との正しい付き合い方｣",
+"u": "https://president.jp/articles/-/123929",
+"d": "2026-12-12 10:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "もう普通のニットに戻れない！無印良品の「伸びるカーディガン」1枚でオシャレだし、着心地が楽ちんすぎる！《購入レビュー》 - 明日なに着てく？",
+"u": "https://diamond.jp/articles/-/405274",
+"d": "2026-12-12 09:31"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "｢定番の手みやげはもうひとつの名刺｣と語るギフトのプロが絶対の信頼を寄せる《手みやげ》の気になる中身とは | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966823?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 09:30"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【日本の技術、世界の主役へ】第８回　ＮＴＴの光電融合、ＡＩ時代の電力制約に挑む日本の光技術",
+"u": "https://www.media-ir.com/news/?p=191199",
+"d": "2026-12-12 09:18"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "不確定な値上りに比べ配当狙いは利回り確定の妙味＝犬丸正寛の相場格言",
+"u": "https://www.media-ir.com/news/?p=191196",
+"d": "2026-12-12 09:13"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "ＳＡＫＩＧＡＫＥホールディングス、魁力屋で「京都漆黒醤油ラーメン」を限定販売",
+"u": "https://www.media-ir.com/news/?p=191190",
+"d": "2026-12-12 09:07"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "松屋フーズＨＤ、クリスマス向け「うまトマバジルチキン」を発売",
+"u": "https://www.media-ir.com/news/?p=191187",
+"d": "2026-12-12 09:05"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "ＪＢイレブン、創業５５周年感謝祭、一刻魁堂全４４店で割引クーポン",
+"u": "https://www.media-ir.com/news/?p=191184",
+"d": "2026-12-12 09:02"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "ＩＢＪ、４０代・５０代向けクルーズ婚活を開催、過去６回で累計６００人以上",
+"u": "https://www.media-ir.com/news/?p=191181",
+"d": "2026-12-12 09:01"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "トヨタのミッドシップスポーツ『MR2』復活に動き？…土曜ニュースランキング",
+"u": "https://response.jp/article/2026/12/12/420127.html",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "AIを使うほど、人間の監督と信頼が問われる【今週のメディアニュースレターひとまとめ】12/12号",
+"u": "https://media-innovation.jp/article/2026/12/12/144181.html",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "ＭＩＣＥでの利用拡大へ　トヨタアリーナ東京が見学会",
+"u": "https://www.kankokeizai.com/2612120900kks/",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "編集部厳選､注目の経済ニュース！【12月12日】 今週のトピックス＆来週のスケジュール | ビジネス | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967412?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "Suica新キャラ｢毒うさぎ｣なぜ逆転した？　166万票で選ばれた紫のうさぎの｢余白｣効果《卒業するペンギンはどこへ？》 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967091?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "1泊分の荷物がまるっと入った！モンベルの「1500円トートバッグ」重い物をガンガン入れても安心感すごい…！《購入レビュー》 - これ、買ってよかった！",
+"u": "https://diamond.jp/articles/-/405606",
+"d": "2026-12-12 09:00"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "バンダイナムコ、「テイルズ　オブ　ジ　アビス リプライズ」を２０２７年発売、人気ＲＰＧを全面刷新",
+"u": "https://www.media-ir.com/news/?p=191178",
+"d": "2026-12-12 08:58"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "セブン－イレブン、沖縄出店７周年記念の泡盛「残波」を数量限定発売、比嘉酒造と共同企画",
+"u": "https://www.media-ir.com/news/?p=191175",
+"d": "2026-12-12 08:56"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【円安時代の海外旅行、近場アジアに人気】ＨＩＳは今期２４％営業増益へ、大韓航空との協業で地方需要を開拓",
+"u": "https://www.media-ir.com/news/?p=191172",
+"d": "2026-12-12 08:48"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "荒らしがDiscord上で“児童ポルノ”にあたる画像を貼って自ら通報か…『ニディガ』にゃるら氏のディスコサーバー削除で約2万人の参加者にメッセージ制限かかる",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29126.html",
+"d": "2026-12-12 08:45"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【宇宙ビジネス、受注と収益化の距離】アストロスケール、内定・想定案件含む受注残高４１４億円超、赤字脱却への課題",
+"u": "https://www.media-ir.com/news/?p=191169",
+"d": "2026-12-12 08:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "楽天証券が情報漏洩で2,000円を支払い　マネックス証券の5,000円と補償を比較",
+"u": "https://selectra.jp/money/news/rakuten-securities-mimaikin-monex-comparison-2026",
+"d": "2026-12-12 08:45"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "50代以上女性の《推し活》､一緒に楽しむ相手2位は｢知人｣､3位｢推し仲間｣､1位は意外にも…？ \"年平均11万円\"の最新事情 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966918?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 08:45"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "【精神科医が教える】傷つくのが怖い…人間関係の不安を消す対処法・ナンバー1 - 精神科医Tomyが教える　１秒で不安が吹き飛ぶ言葉",
+"u": "https://diamond.jp/articles/-/400341",
+"d": "2026-12-12 08:35"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "「クリエイターとプレイヤーが意見を表明する権利を尊重する」マイクロソフト『Big Walk』開発者のTGAでの「XBOXボイコット」呼びかけに声明―イスラエル国防省への一部サービス停止に言及",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29125.html",
+"d": "2026-12-12 08:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "ワイモバイルの認定中古iPhone 13が機種変更でも14,800円に｜iPhone 14も乗り換えで23,040円に値下げ",
+"u": "https://selectra.jp/telecom/news/ymobile-certified-used-iphone13-model-change-14800-december-2026",
+"d": "2026-12-12 08:30"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "《木村カエラ》結婚･育児で\"空っぽ\"に…仕事に100％向き合えなくなった4年を越え｢自分を取り戻した､欲だらけ｣の42歳 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967040?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 08:30"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "【大掃除】これ?! 捨てるだけで、ものすごく開運するものベスト1 - 旬のカレンダー",
+"u": "https://diamond.jp/articles/-/405560",
+"d": "2026-12-12 08:30"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「失敗したら終わり」と思う人が、見落としていること・ベスト1 - 「世界一夢がかなう街の人たち」に学んだ 夢がかなう66の習慣",
+"u": "https://diamond.jp/articles/-/405625",
+"d": "2026-12-12 08:25"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【コメ価格下落でもパックごはんに逆風】サトウ食品の中間営業利益７６．１％減、約８０億円の新工場が稼働",
+"u": "https://www.media-ir.com/news/?p=191166",
+"d": "2026-12-12 08:23"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "年をとるほど「人付き合いが楽しくなる人」が、友達に求めなくなったこと - 君が一番売らなければいけないものは。",
+"u": "https://diamond.jp/articles/-/405580",
+"d": "2026-12-12 08:20"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "「長らく住みなれた携帯ゲーム機のスクリーンから飛び出して...」巧舟氏『逆転裁判』新作の意気込みを語る。成歩堂龍一などのキャストも判明",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29124.html",
+"d": "2026-12-12 08:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "iPhone Duo、100万回折りたたんでも画面は壊れず｜米CNETの耐久テスト、ヒンジは約40万回でゆるみ",
+"u": "https://selectra.jp/telecom/news/iphone-duo-1-million-folds-cnet-durability-test",
+"d": "2026-12-12 08:15"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "腎臓専門医が警鐘《隠れ塩分》たっぷりの食品とは　｢腎臓の大敵＝塩分｣は味付けだけに使われているのではない!  | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/965337?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 08:15"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "あなたが企業の採用担当者なら、どちらを採用する？ 早慶卒とFラン大卒の評価から考える学歴社会の本質 - 17歳のときに知りたかった受験のこと、人生のこと。",
+"u": "https://diamond.jp/articles/-/405587",
+"d": "2026-12-12 08:15"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "老後に「もっと早くやればよかった」と後悔する人が、先延ばしにしていること - あなたにしか作れないけれど、世界に通用してしまう 脚本の教室",
+"u": "https://diamond.jp/articles/-/405666",
+"d": "2026-12-12 08:10"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「会社員って、損ばかりしてませんか？」年収が上がっても“高くて家を買えない”本当の理由 - インフレ時代は家を買え",
+"u": "https://diamond.jp/articles/-/405655",
+"d": "2026-12-12 08:05"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "ガルウイングドア採用のマセラティ、『トリデンテ』世界初公開…新デザイン「エモーショナル・モダニティ」を体現",
+"u": "https://response.jp/article/2026/12/12/420126.html",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "【旅レポ】160万年前のマグマが生んだ“柱状節理”が圧巻の採石場跡地、玄武洞公園へ。神鍋高原で地球の神秘に触れた2泊3日",
+"u": "https://travel.watch.impress.co.jp/docs/news/tabirepo/2164221.html",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "メディア総接触時間766分、スマホ最長も「テレビコンテンツ」は171分で圧倒―博報堂が20年ぶり調査刷新",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29123.html",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "イスラエルはエネルギー自給できる国？天然ガスの発見で変わった発電事情、中東情勢の影響は",
+"u": "https://selectra.jp/energy/news/israel-energy-self-sufficiency-natural-gas",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "大河｢豊臣兄弟!｣の主人公･秀長の城下町は\"金魚まみれ\"だった…改札にも市役所にも金魚､奈良･大和郡山の\"ジョーシキ\" | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966848?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "奈良の鹿､1年で222頭増え生駒山越え…｢鹿しかいない｣と言われた古都に出戻ってわかった｢夜9時に眠る街｣の\"真実\" | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966847?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「その手があったか！」クリスマスプレゼントでこどもの言葉と心を育てる親のひと工夫 - こども言語化大全",
+"u": "https://diamond.jp/articles/-/405628",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "三流は｢がんばります｣､二流は｢気をつけます｣と返して信用を失う…ミスを指摘されたときに一流が伝えること",
+"u": "https://president.jp/articles/-/123948",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "命の炎が消えかけている――『白目むきながら心理カウンセラーが泣いた日　希死念慮の患者様』第2話 - コミック『白目むきながら心理カウンセラーが泣いた日 希死念慮の患者様』",
+"u": "https://president.jp/articles/-/123476",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "財団の真の目的は日本の財界の乗っ取りだった!アメリカの船団が北上する中､日本では東京湾を海上封鎖するため少年たちが集結する! - コミック『男一匹ガキ大将』",
+"u": "https://president.jp/articles/-/123256",
+"d": "2026-12-12 08:00"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "【モンゴルの世界史】街を破壊した征服者ティムールが、なぜ美しい都を築いたのか？ - 地図で学ぶ「深読み」世界史",
+"u": "https://diamond.jp/articles/-/405645",
+"d": "2026-12-12 07:55"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「で、自社はどうしたいの？」と聞かれて、答えられますか。 - 人事の全景",
+"u": "https://diamond.jp/articles/-/405659",
+"d": "2026-12-12 07:50"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【楽天証券の情報漏えい問題】約２７１万件に２０００円相当、集団訴訟へ向けた動きも、楽天銀行は最大約５４億円の特別損失",
+"u": "https://www.media-ir.com/news/?p=191163",
+"d": "2026-12-12 07:48"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "先回りして提案するAIエージェント「Claude Duet」が日本を含む153か国で提供開始、Pro以上のプランに追加料金なし",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29122.html",
+"d": "2026-12-12 07:45"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "あの宇多田ヒカルが初めて他の歌手に曲を書いた…SixTONESと有能ソニー裏方陣が6年かけて築いた｢考察される宣伝｣の威力 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967131?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 07:45"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "AIの答えをそのまま信じる人が、知らないうちに手放しているもの - 運命の本。",
+"u": "https://diamond.jp/articles/-/405658",
+"d": "2026-12-12 07:45"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「友達はほしいけれど、人付き合いは面倒くさい」という人へ - 人生は気づかぬうちにすぎるから。「自分第一」で生きるための時間術",
+"u": "https://diamond.jp/articles/-/405563",
+"d": "2026-12-12 07:40"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "人生後半で「幸せになる人」が静かに“広げている”もの・ベスト1 - 幸せの人類史",
+"u": "https://diamond.jp/articles/-/405522",
+"d": "2026-12-12 07:35"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": ".NET Frameworkの脆弱性「NemesIIS」が国内でも被害報告、認証なしでコード実行　マイクロソフトはIISの別の脆弱性にも定例外パッチ",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29121.html",
+"d": "2026-12-12 07:30"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【人事】東武トップツアーズ（1月1日付）",
+"u": "https://www.kankokeizai.com/2612120730kks/",
+"d": "2026-12-12 07:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "【12月】ホームルーター・WiMAXのキャンペーンまとめ、GMO WiMAXは12月16日まで51,000円還元｜モバレコAirは値上げ分を割引",
+"u": "https://selectra.jp/telecom/news/home-router-wimax-campaign-december-2026",
+"d": "2026-12-12 07:30"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "《名探偵津田》に｢VIVANT｣｢サンモニ｣｢笑ってはいけない｣まで織り込む…藤井健太郎の演出の根底にあるもの | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967326?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 07:30"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "AIが「正解」を教えてくれる時代に、人間の上司にしかできないこと - 育てる。",
+"u": "https://diamond.jp/articles/-/405646",
+"d": "2026-12-12 07:30"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「いつも部下の尻拭いばかりで本当に疲れた」という人が、手放したら人生が楽になったもの - 野性の仕事術",
+"u": "https://diamond.jp/articles/-/405572",
+"d": "2026-12-12 07:25"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "老後になって「もっと早くしておけばよかった」と後悔すること・ワースト1 - がんばり方がわかりません…でした。",
+"u": "https://diamond.jp/articles/-/405286",
+"d": "2026-12-12 07:20"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "AIエージェントの利用専用プリペイドカード「ワンバンク AIカード」提供開始、入金は最大10万円で1回ごとの上限も設定可能",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29120.html",
+"d": "2026-12-12 07:15"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "TBSに起きている異変…｢VIVANT｣｢名探偵津田｣と大ヒット続々　フジや日テレに大きく差をつけた《一人勝ちのワケ》 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/967413?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 07:15"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「なぜかチャンスを掴む人」がよく使う言葉とは？ 【世界一流の口癖＃18】 - その仕事、スケールするの？",
+"u": "https://diamond.jp/articles/-/403475",
+"d": "2026-12-12 07:15"
+},
+{
+"m": "ダイヤモンド・オンライン",
+"ind": "all",
+"t": "「検討します」が口癖になっている人に知ってもらいたいこと - 世界の役員が教えてくれたこと",
+"u": "https://diamond.jp/articles/-/405387",
+"d": "2026-12-12 07:10"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "「防キズ」スマホコーティング剤に1億6166万円の課徴金、消費者庁が根拠を認めず｜SB C&SのINVOL 4商品",
+"u": "https://selectra.jp/telecom/news/smartphone-coating-surcharge-sbcs-december-2026",
+"d": "2026-12-12 07:01"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "「監督なんて偉くない」　中日新監督・工藤公康氏が語る、勝ち続ける組織のつくり方",
+"u": "https://www.itmedia.co.jp/business/articles/2612/12/news004.html",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "他社が値上げ・改悪に走るなか、なぜ「11万円のブラックカード」が一番売れるのか？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/12/news015.html",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "スーパーカブから電動化まで――ホンダ社長交代で振り返る歴代9人の舵取り",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/12/news009.html",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "三菱『eKワゴン』など22万台にリコール…エンジン停止のおそれ",
+"u": "https://response.jp/article/2026/12/12/420125.html",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "どうなるAIエージェントのコンテキスト共有：OpenAIなど4社が標準化を表明もObsidianは反対、GoogleとAnthropicは不参加",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29119.html",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "ホットドッグ姿の社員を大真面目に紹介…会社説明会が\"笑ってはいけない\"状態に 漫画｢クールなふたりは見かけによらない｣ | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966912?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "｢社会不適合者だし…｣陰気な芸人志望が周囲をドン引きさせたワケ 漫画｢夢なし先生の進路指導｣（第9集 第77話） | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/965705?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "やっぱり｢嫌な奴ほど出世する｣は本当だった…人望でもカリスマでもない｢最後に権限が集まる上司｣の4条件",
+"u": "https://president.jp/articles/-/123644",
+"d": "2026-12-12 07:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "auのサブスク付きプラン20種が12月23日で新規受付終了、DAZNを見る人は駆け込みで月1,230円おトク",
+"u": "https://selectra.jp/telecom/news/au-subscription-plans-new-application-end-december-2026",
+"d": "2026-12-12 06:46"
+},
+{
+"m": "東洋経済オンライン",
+"ind": "all",
+"t": "｢死に場所難民｣47万人時代､82歳の父を自宅で看取った娘が｢火葬後も不思議と涙が出なかった｣理由 | ライフ | 東洋経済オンライン",
+"u": "https://toyokeizai.net/articles/-/966227?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+"d": "2026-12-12 06:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "楽天モバイルはRakuten Linkなら通話無料って知ってた？iPhoneのデフォルト通話アプリに設定可能に",
+"u": "https://selectra.jp/telecom/news/rakuten-link-iphone-default-call-app-december-2026",
+"d": "2026-12-12 06:31"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "カインズ次世代店舗、IT活用で接客「年8000時間」節約　店内はどう変わる？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/12/news003.html",
+"d": "2026-12-12 06:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "AIが推論中に使う一時データを高価なメモリーからSSDへ、容量単価は約99％減―MiniMaxが基盤ソフト「MFlashKV」を公開",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29117.html",
+"d": "2026-12-12 06:30"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "北海道旅行業協同組合　施設88社とマッチング商談会　参加人数が過去最多　旅行業ならではの役割強調",
+"u": "https://www.kankokeizai.com/2612120630kks/",
+"d": "2026-12-12 06:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "クリスマスにスマホを買い替えたいあなたへ｜iPhone 17eもPixel 10aも月1円　楽天・UQ・ワイモバイル・IIJmio、損しない年末セールの選び方",
+"u": "https://selectra.jp/telecom/news/christmas-smartphone-sale-rakuten-uq-ymobile-iijmio-december-2026",
+"d": "2026-12-12 06:16"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "楽天証券、KARTEへの不正アクセスで顧客の年代や性別など最大約156.8万件が漏えい",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29116.html",
+"d": "2026-12-12 06:15"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "あおぞら銀行「決済機能ない」ネット預金で100万件口座目指す　大見社長が語る狙い",
+"u": "https://www.itmedia.co.jp/business/articles/2612/12/news012.html",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "愛車をいたわるつもりが逆効果？ 冬の長時間暖機やアイドリング充電を見直そう～カスタムHOW TO～",
+"u": "https://response.jp/article/2026/12/12/420124.html",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "GitHubが5月の社内リポジトリ流出の最終報告、VS Code拡張機能で社員のトークンを盗んでリポジトリ約4300件複製",
+"u": "https://www.gamebusiness.jp/article/2026/12/12/29115.html",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "楽天ゴールドカードの年会費2,200円が実質無料に！楽天モバイル契約が条件、既存会員は年100万円利用",
+"u": "https://selectra.jp/money/news/rakuten-gold-card-annual-fee-mobile-2026",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "男系を守るはずが逆効果に…島田裕巳｢今年を\"愛子天皇元年\"にした皇室典範改正という保守派の大誤算｣",
+"u": "https://president.jp/articles/-/124317",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "男系を守るはずが逆効果に…島田裕巳｢今年を\"愛子天皇元年\"にした皇室典範改正という保守派の大誤算｣",
+"u": "https://president.jp/articles/-/124230",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "戦争のたびに朝日新聞の部数は伸びた…中国の都市が落ちる前に｢陥落｣ポスターを配った販売部の\"4文字の標語\"",
+"u": "https://president.jp/articles/-/123694",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "だから秀吉軍は柴田勝家より先に京都に戻れた…NHK大河ではチョイ役でも秀吉の天下獲りにおける｢影のMVP武将｣【歴史の逸話の新事実3選】",
+"u": "https://president.jp/articles/-/122337",
+"d": "2026-12-12 06:00"
+},
+{
+"m": "HotelBank",
+"ind": "trv",
+"t": "京王プレッソインは12月1日に予約再開｜営業9店の1月料金は2名1泊1万4,400円から",
+"u": "https://hotelbank.jp/lifestyle/keio-presso-inn-booking-resume-price-2027-01/",
+"d": "2026-12-12 05:59"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "IEA、10〜12月期の世界石油需要は前年比日量270万バレル減―中東・ロシアの攻撃で供給も減少",
+"u": "http://www.zaikei.co.jp/article/20261212/881930.html",
+"d": "2026-12-12 00:18"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "トランプ氏、ネタニヤフ氏退陣に「潮時だった」―アイゼンコット新首相をホワイトハウスに招待",
+"u": "http://www.zaikei.co.jp/article/20261212/881928.html",
+"d": "2026-12-12 00:14"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "米下院、イラン戦争終結求める決議を可決―213対208、共和党4人が賛成",
+"u": "http://www.zaikei.co.jp/article/20261212/881926.html",
+"d": "2026-12-12 00:09"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "スターフライヤー、地上係員を中途採用　羽田・北九州で",
+"u": "https://www.aviationwire.jp/archives/356251",
+"d": "2026-12-11 23:59"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "23年前の傑作美少女SRPGがリブート、『永遠のアセリア：Re -The Spirit of Eternity Sword-』Steamにてお披露目。開発会社はすでに解散、当時のスタッフが集結して蘇る",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484587/",
+"d": "2026-12-11 23:54"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "AI悪用のサイバー侵入、7月から100倍近くに急増―米セキュリティー各社が人手不足に",
+"u": "http://www.zaikei.co.jp/article/20261211/881922.html",
+"d": "2026-12-11 23:41"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ANA、777-300が1/13全機退役　国内線最後の500席級",
+"u": "https://www.aviationwire.jp/archives/356248",
+"d": "2026-12-11 23:38"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "原油急落、ブレント5%安―ネタニヤフ氏退陣と米下院のイラン戦争停止決議で",
+"u": "http://www.zaikei.co.jp/article/20261211/881920.html",
+"d": "2026-12-11 23:32"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "AIブーム崩壊ならドル安はITバブル後より急速に―ドイツ銀行が警告",
+"u": "http://www.zaikei.co.jp/article/20261211/881919.html",
+"d": "2026-12-11 23:31"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "エヌビディア、最新AIシステムの所有権を保持へ―対中流出防止で供給方式を刷新",
+"u": "http://www.zaikei.co.jp/article/20261211/881918.html",
+"d": "2026-12-11 23:25"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "「ODN Webメール」がサービス終了、利用者は早めに確認しバックアップを",
+"u": "https://internet.watch.impress.co.jp/docs/news/2164272.html",
+"d": "2026-12-11 23:05"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "なぜ楽天証券は「2000円相当」の支払いを決めたのか？　資産情報など271万件漏えいの代償",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news093.html",
+"d": "2026-12-11 22:15"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "HIS、今年も大型セール「初夢フェア2027」、サハラ砂漠の流星群やエジプトの皆既日食など体験型ツアー、ソウル3日間2万4800円から",
+"u": "https://www.travelvoice.jp/20261211-161008",
+"d": "2026-12-11 21:50"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "アーマード・コア新作！逆転裁判新作！ペルソナ６ティーザー！「The Game Awards 2026」発表内容ひとまとめ",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29114.html",
+"d": "2026-12-11 21:15"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "協力3人マルチ恐竜シューター『Turok: Origins』は「1人買えばあと2人は無料」で遊べる。みんなで仲良く“人間やめる”、DNA吸収ぶちのめしアクション",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484578/",
+"d": "2026-12-11 21:02"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『モンハンワイルズ：アセンダンス』ベータテスト参加ページ公開！",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29113.html",
+"d": "2026-12-11 20:45"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『Slay the Spire 2』フール弱体化から一転、大強化のベータアプデ到来。「安定したカデンツ」は”旋律取り消し”効果に大幅リワーク、コンボの夢広がる",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484559/",
+"d": "2026-12-11 20:30"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "コード決済「teppay（テッペイ）」20％ポイント還元が早期終了。12月13日まで",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164237.html",
+"d": "2026-12-11 20:25"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『モンハンワイルズ：アセンダンス』では集中弱点攻撃がぐっと強化。操虫棍は“回避ループ”で滞空可能に、弓は初弾ロックオンが超高速化",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484551/",
+"d": "2026-12-11 20:19"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『Big Walk』TGA2026受賞で“フリーパレスチナ”宣言に大歓声―「Game Passを解約し、XBOXのゲームをボイコット」と開発者が訴え",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29112.html",
+"d": "2026-12-11 20:15"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "人気協力ゲーム『Big Walk』開発者、受賞スピーチで「XBOXのボイコット」を訴え波紋広げる。パレスチナ問題を巡る抗議に、マイクロソフトもすぐさま声明",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484544/",
+"d": "2026-12-11 20:02"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "クラツー、「ひとり旅」30周年で記念ツアー発売",
+"u": "https://www.kankokeizai.com/2612112000kks/",
+"d": "2026-12-11 20:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "｢学歴｣だと思っているものは､じつは学歴ではない…66歳の佐藤優が指摘する日本人が混同している\"3文字の言葉\"",
+"u": "https://president.jp/articles/-/123779",
+"d": "2026-12-11 20:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "越前･北庄城49万石の大名→2000石の旗本に…秀吉に滅ぼされ､家康に拾われた｢柴田勝家の子孫｣のその後【賤ヶ岳の戦い3選】",
+"u": "https://president.jp/articles/-/122340",
+"d": "2026-12-11 20:00"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "HazelightとEA、2021年のGOTY受賞作品「It Takes Two」の続編『It Takes Another Two』を2028年に発売",
+"u": "https://gamebiz.jp/news/436703",
+"d": "2026-12-11 19:54"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【相談対応Q＆A】子供への虐待を目撃した",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14770.html",
+"d": "2026-12-11 19:45"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "資さんうどん、JR名古屋駅1番線ホームに限定出店。名物「肉ごぼ天うどん」をシール付き販売、土日は各1000食まで",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164229.html",
+"d": "2026-12-11 19:35"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "トーヨータイヤは「OPEN COUNTRY」と「PROXES」に注目！勝地涼さんがトークショーに登場…東京オートサロン2027",
+"u": "https://response.jp/article/2026/12/11/420123.html",
+"d": "2026-12-11 19:30"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "Targem Games、サバイバルｘRTSのポストアポカリプスアクションゲーム『Machine Mind』をPS5向けにリリース",
+"u": "https://gamebiz.jp/news/436702",
+"d": "2026-12-11 19:30"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "NC、オープンワールド シネマティックTPS『シンダーシティ』の戦闘トレーラーを初公開",
+"u": "https://gamebiz.jp/news/436701",
+"d": "2026-12-11 19:20"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "福島県・スパリゾートハワイアンズ、温泉旅館の運営開始、宿泊施設5施設・総客室数536室に拡大",
+"u": "https://www.travelvoice.jp/20261211-161005",
+"d": "2026-12-11 19:19"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『鳴潮』Ver4.0先行体験会の「会場」が面白かった。フェラーリ、薔薇、お姉さん系新キャラ「アンナ」が奏でるゴージャスな世界",
+"u": "https://automaton-media.com/articles/reportjp/wuwa-20261211-484521/",
+"d": "2026-12-11 19:16"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "エプソムカレッジ東京、初代校長就任…入学説明会1/23",
+"u": "https://resemom.jp/article/2026/12/11/88651.html",
+"d": "2026-12-11 19:15"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "「11月はSwitch 2もPS5もXBOX Series X|Sも売れまくり」との米アナリスト分析。『GTA6』『時オカ』のダブル特需で、コンソール市場が絶好調",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484519/",
+"d": "2026-12-11 19:10"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "YALP、一人称視点の探偵・裁判官シミュレーター『Guilty or Not』Steamプレイテストの参加登録開始　新しいトレーラーを公開",
+"u": "https://gamebiz.jp/news/436700",
+"d": "2026-12-11 19:05"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "FANZA「成人向けAI画像生成サービス」開始　画風や色調も変更可能",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003966/",
+"d": "2026-12-11 19:05"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "ディズニー×エスター・キム、うるきゅんな瞳のミニー＆デイジーのポーチ、シュシュほか",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164212.html",
+"d": "2026-12-11 19:04"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "アブダビ、文化観光の促進へ新たな近現代美術館、ルーヴル美術館と同地区に「グッゲンハイム・アブダビ」が開館",
+"u": "https://www.travelvoice.jp/20261211-161006",
+"d": "2026-12-11 19:03"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "シトロエン『C5エアクロス』112台にリコール…スクリーンに画像が映らないおそれ",
+"u": "https://response.jp/article/2026/12/11/420122.html",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "違法サイトを6万件超遮断、商標は2031年に100万件へ―中東でゲームやキャラクターIPを守るなら、まずUAEから",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29111.html",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "『転生貴族、鑑定スキルで成り上がる』“俺TUEEE”じゃない異世界ものをチームで描く…キーマンが語る第3期の現場と仕事観",
+"u": "https://gamebiz.jp/news/436494",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "京都のセブン-イレブンで「旅の記憶を刻むパスポート」 JTBと久月、西陣織の御朱印帳を訪日客向けに販売",
+"u": "https://www.kankokeizai.com/2612111900kks/",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "大切なのは待遇じゃない…平均年収2295万円を払うヒューリック会長が\"暇な社員\"をつくらない理由",
+"u": "https://president.jp/articles/-/123983",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "PRESIDENT Online",
+"ind": "all",
+"t": "自治体から購入希望が出るほどの完成度…東京藝大の学園祭で上野公園を練り歩く｢巨大な芸術作品｣の正体",
+"u": "https://president.jp/articles/-/122708",
+"d": "2026-12-11 19:00"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "富山国際大、2030年に呉羽キャンパスへ集約…総事業費37億円",
+"u": "https://resemom.jp/article/2026/12/11/88650.html",
+"d": "2026-12-11 18:45"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "アニメ「闇芝居」のホラーADV『闇芝居 ～闇探し～』発表、来年1月11日Steamで無料配信へ。“18期も”作ってるのにゲーム化の誘いがなかったので、我慢できず自分たちで制作",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484500/",
+"d": "2026-12-11 18:43"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "BitSummit 実行委員会とインディペンデント・ゲーム協会、「BitSummit Game Jam NEXT 2027」で学生クリエイター募集を開始",
+"u": "https://gamebiz.jp/news/436699",
+"d": "2026-12-11 18:43"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ランドローバー、限定2台の日本専用モデル「レンジローバー ビスポーク SV パティーナエディション」受注開始",
+"u": "https://car.watch.impress.co.jp/docs/news/2164197.html",
+"d": "2026-12-11 18:39"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【大学受験2027】国公立大2段階選抜、実施予定倍率を発表…文科省",
+"u": "https://resemom.jp/article/2026/12/11/88649.html",
+"d": "2026-12-11 18:34"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "【年末年始】JR東日本の指定席予約、下り12/30・上り1/3がピーク",
+"u": "https://response.jp/article/2026/12/11/420121.html",
+"d": "2026-12-11 18:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『ワイルドアームズ』精神的続編RPG『アームドファンタジア』まだ開発中止じゃない。パブリッシャーは撤退も「決して諦めません」と可能性を模索",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29109.html",
+"d": "2026-12-11 18:30"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "Mundfish、世界そのものが絶えず回転するRPGシューター『Atomic Heart: The CUBE』ゲームプレイトレーラーを初公開",
+"u": "https://gamebiz.jp/news/436698",
+"d": "2026-12-11 18:29"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "Deep Silverと4A Games、『メトロ2039』の最新トレーラーをThe Game Awardsで公開　新作はシリーズ史上最もダークなストーリーに",
+"u": "https://gamebiz.jp/news/436697",
+"d": "2026-12-11 18:28"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "国土交通省／「適正原価の設定に向けた有識者検討会」提言発表スケジュール見直し検討",
+"u": "https://www.trucknews.biz/article/s121133/",
+"d": "2026-12-11 18:26"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "Steamで「賛否両論」だったゲーム『Storyteller』、3年半かけて「圧倒的に好評」まで持ち直す。重ねたアプデが結実して開発者歓喜、止まらぬ追いアプデ",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484417/",
+"d": "2026-12-11 18:22"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "ポケットペア、『パルワールド』Epic Games Store版を2026年12月15日よりリリース",
+"u": "https://gamebiz.jp/news/436695",
+"d": "2026-12-11 18:18"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "認知機能検査を自宅で模擬体験、75歳以上の免許更新向け…専用アプリ『c-MOGI』リリース",
+"u": "https://response.jp/article/2026/12/11/420120.html",
+"d": "2026-12-11 18:15"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "メディア総接触時間766分、スマホ最長も「テレビコンテンツ」は171分で圧倒　博報堂が20年ぶり調査刷新",
+"u": "https://media-innovation.jp/article/2026/12/11/144180.html",
+"d": "2026-12-11 18:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【高校受験】通信制高校の合同相談会、2-3月に全国8会場",
+"u": "https://resemom.jp/article/2026/12/11/88648.html",
+"d": "2026-12-11 18:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【教員採用】高知県、特別選考16人合格…大3生の事前認定も",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14769.html",
+"d": "2026-12-11 18:15"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "coly、メディア事業の売上高が24.3％増の25億円に　ゲーム事業に迫る規模に成長　グッズ・イベントなどIP展開が収益をけん引",
+"u": "https://gamebiz.jp/news/436696",
+"d": "2026-12-11 18:14"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "Elementa、『白銀の城』The Game Awards2026で新トレーラーを公開！グローバル事前登録者数は3,500万人を突破",
+"u": "https://gamebiz.jp/news/436694",
+"d": "2026-12-11 18:13"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "国費で育ったAIスタートアップ、海外に買われたら成果はどこへ　支援元のNEDOに聞いた",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003970/",
+"d": "2026-12-11 18:09"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "Cuebus／成田空港で高密度保管・自動搬送を実証、将来は手荷物処理へ",
+"u": "https://www.lnews.jp/2026/12/s1211507.html",
+"d": "2026-12-11 18:06"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "日東紅茶「2027新春福箱」一般予約開始、5000円・1万円・1万5000円の３コースを展開",
+"u": "https://www.ssnp.co.jp/beverage/715946/",
+"d": "2026-12-11 18:06"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "マセラティ、新型コンセプトカー「トリデンテ」世界初公開 新世代エンジン「V8ネットゥーノ」開発を予告",
+"u": "https://car.watch.impress.co.jp/docs/news/2164165.html",
+"d": "2026-12-11 18:05"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "双日、米食品工場の設計などを手がけるデニスグループを約800億円で買収へ",
+"u": "http://www.zaikei.co.jp/article/20261211/881906.html",
+"d": "2026-12-11 18:03"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『ワイルドアームズ』金子彰史氏らが手がける『ARMED FANTASIA』、開発中止報道があったが「決して諦めない」と表明。ゲーム開発を前進させるため、可能性を模索中",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484480/",
+"d": "2026-12-11 18:02"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "上組／福岡・アイランドシティに総合物流センター、定温・冷凍2棟を新設",
+"u": "https://www.lnews.jp/2026/12/s1211510.html",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "都内解体現場の窓を水平リサイクル、アルミサッシとガラス計1.7トン回収",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/11/news053.html",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "【BMW iX5 新型試乗】10年の積み重ねを昇華させた「ハートオブジョイ」の威力",
+"u": "https://response.jp/article/2026/12/11/420119.html",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "イラク当局、『GTA6』の販売禁止―公序良俗の違反を理由に",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29107.html",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "gamebiz",
+"ind": "ent",
+"t": "【ゲーム業界で働くなら知っておきたい！企業の働きやすさ図鑑】エイチームENTのフルリモートや長期休暇制度「A-LOHAS」など柔軟な働き方を支える環境を紹介",
+"u": "https://gamebiz.jp/news/436655",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "小企業の10月の売上ＤＩは0.5ポイント増　マイナス水準は継続－日本公庫調査",
+"u": "https://www.kankokeizai.com/2612111800kks/",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "もう「AI＝新入社員」の企業も――GeminiのAIエージェント、日本含め提供開始　仕事のやり方はどう変わる？",
+"u": "https://atmarkit.itmedia.co.jp/ait/articles/2612/11/news039.html",
+"d": "2026-12-11 18:00"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "シーネット／公式サイトを刷新、WMSを軸に物流現場に役立つ情報を発信",
+"u": "https://www.lnews.jp/2026/12/s1211506.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "三井倉庫HD／スコープ3のGHG排出量17.31％削減へ、SBTiの承認取得",
+"u": "https://www.lnews.jp/2026/12/s1211505.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "NXHD／11月の国際航空貨物取扱実績、日本発合計が35.2％増",
+"u": "https://www.lnews.jp/2026/12/s1211704.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "NXHD／11月の国際海上輸送取扱実績、グローバル輸出貨物1.8％増",
+"u": "https://www.lnews.jp/2026/12/s1211703.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "商船三井／世界初、2種類の風力推進装置を搭載したばら積み船が竣工",
+"u": "https://www.lnews.jp/2026/12/s1211509.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "ZenGroup／関税元払い（DDP）対応を世界72か国・地域に拡大",
+"u": "https://www.lnews.jp/2026/12/s1211501.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "平田運輸／物流拠点で初のポスター展、加西市・加西警察署と連携し交通安全を訴求",
+"u": "https://www.lnews.jp/2026/12/s1211502.html",
+"d": "2026-12-11 17:56"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "【詳報】ロボトラック／自動運転トラック、レベル4実用化へ課題と展望示す",
+"u": "https://www.lnews.jp/2026/12/s1211701.html",
+"d": "2026-12-11 17:55"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "シモハナ物流／高槻第三営業所に自在型自動倉庫「ラピュタASRS」を初導入",
+"u": "https://www.lnews.jp/2026/12/s1211504.html",
+"d": "2026-12-11 17:55"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "日本通運／国内航空貨物Webサービスの送り状発行に「検品機能」追加",
+"u": "https://www.lnews.jp/2026/12/s1211503.html",
+"d": "2026-12-11 17:55"
+},
+{
+"m": "LNEWS",
+"ind": "logi",
+"t": "東洋埠頭／志布志支店の冷凍冷蔵庫が「EU向け輸出水産食品取扱施設」認定取得",
+"u": "https://www.lnews.jp/2026/12/s1211508.html",
+"d": "2026-12-11 17:55"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "日産『スカイライン』新型、12月14日17時から先行披露会…ライブ配信も予定",
+"u": "https://response.jp/article/2026/12/11/420118.html",
+"d": "2026-12-11 17:45"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "インフルエンザ7週連続増、学校等の閉鎖2,750施設に",
+"u": "https://resemom.jp/article/2026/12/11/88647.html",
+"d": "2026-12-11 17:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【教員採用】栃木県、24人が追加合格…小・中・高・特支",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14768.html",
+"d": "2026-12-11 17:45"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "破壊上等・物理演算レース『レックフェスト2』、大型アプデで「コース制作」解禁。手作りコースを“マルチ”で爆走、“独自3Dモデル”も取り込める本格エディター",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484471/",
+"d": "2026-12-11 17:36"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "3Dシステムズ、新型3Dプリンタ「MJP 300」発表…TCT Japan 2026に展示へ",
+"u": "https://response.jp/article/2026/12/11/420117.html",
+"d": "2026-12-11 17:30"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "トライアンフ、新型「ボンネビルT40」「ボンネビルT40ブラック」予約開始 海外特別試乗会招待キャンペーンも実施",
+"u": "https://car.watch.impress.co.jp/docs/news/2164143.html",
+"d": "2026-12-11 17:29"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "楽天証券、1人2000円のお詫び　情報漏えいで約271万件を対象、総額約54億円規模　初報から24日で会見、三木谷氏は出席せず",
+"u": "https://www.advertimes.com/20261211/article567250/?utm_source=feed",
+"d": "2026-12-11 17:27"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "「ダンダダン」【27年度3Q】黒字に転換　客数マイナスの暗雲の中、12月最盛期に突入",
+"u": "https://www.foodrink.co.jp/news/2026/12/11172500.html",
+"d": "2026-12-11 17:25"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ANA、ポケモンジェット青お披露目　12/12に国内線就航",
+"u": "https://www.aviationwire.jp/archives/356179",
+"d": "2026-12-11 17:25"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "マインスイーパーにピンボール、Windows標準搭載ゲームにはすべて“隠された使命”あり。元マイクロソフト開発者が語る、暇つぶし以上の存在意義",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484463/",
+"d": "2026-12-11 17:23"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "Kia、「PV5」の2026-2027 日本カー・オブ・ザ・イヤー「10ベストカー」受賞記念「最大55万円購入サポートキャンペーン」",
+"u": "https://car.watch.impress.co.jp/docs/news/2164141.html",
+"d": "2026-12-11 17:17"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "廃棄物由来水素の産業利用に関する協力覚書を締結、印グジャラート州でパイロット事業を検討…エナウム",
+"u": "https://response.jp/article/2026/12/11/420116.html",
+"d": "2026-12-11 17:15"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "UPWARD、ゼンリンの地図情報を活用した「地番ジオコーディング」を提供開始",
+"u": "https://markezine.jp/article/detail/78300",
+"d": "2026-12-11 17:15"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【ミニストップ】クリスマス向けチキンセットを12月16日まで予約受付、17日からは単品20円引きセールも",
+"u": "https://www.ssnp.co.jp/distribution/715938/",
+"d": "2026-12-11 17:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "学校健診で直接診察する理由…日本医師会が保護者向け動画公開",
+"u": "https://resemom.jp/article/2026/12/11/88646.html",
+"d": "2026-12-11 17:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【教員採用】香川県、2次追加合格19人…秋募集は12人合格",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14767.html",
+"d": "2026-12-11 17:15"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "サトウ食品、純利益8割減　コメ価格下落でパックごはんに逆風、一方で餅は好調",
+"u": "https://www.advertimes.com/20261211/article567244/?utm_source=feed",
+"d": "2026-12-11 17:07"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "鳥貴族【27年度1Q】営業利益69％減　海外9店舗の先行投資、国内で踏ん張るしかないが、、、",
+"u": "https://www.foodrink.co.jp/news/2026/12/11170219.html",
+"d": "2026-12-11 17:02"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "行政情報リスト　2026/12/11",
+"u": "https://www.yakuji.co.jp/entry142912.html",
+"d": "2026-12-11 17:02"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "世界初の3Dプリンタ駅ホーム、検討着手",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news085.html",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "「tomica VIEW」第1弾、セブン-イレブンと小型駐車場の情景ジオラマ…12月26日発売",
+"u": "https://response.jp/article/2026/12/11/420115.html",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "経営層の約78％が幹部候補の若手に「BtoBセールスを経験させたい」【Sansan調査】",
+"u": "https://markezine.jp/article/detail/78299",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "プレスリリース・タイトルリスト　2026/12/11",
+"u": "https://www.yakuji.co.jp/entry142941.html",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【失敗の法則から学ぶ～宿経営者の仕事大全127】日々バージョンアップする　孫田 猛",
+"u": "https://www.kankokeizai.com/2612111700kks/",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "観光経済新聞チャンネル【アーカイブ動画】",
+"u": "https://www.kankokeizai.com/2611011800kks-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2/",
+"d": "2026-12-11 17:00"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "「復刻西洋食堂 中之島ダイナー」開業、思い出を辿りながらレシピを再現",
+"u": "https://www.ssnp.co.jp/foodservice/715924/",
+"d": "2026-12-11 16:54"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "三洋化成、豊田通商インディアとインドに販売会社設立…モビリティ関連など幅広い分野へ",
+"u": "https://response.jp/article/2026/12/11/420114.html",
+"d": "2026-12-11 16:45"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "玉川大、冬のイルミネーション1/3まで…特別演出も",
+"u": "https://resemom.jp/article/2026/12/11/88645.html",
+"d": "2026-12-11 16:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【視聴申込み受付】こども性暴力防止法施行まであと少し！ 　駒崎弘樹氏登壇セミナーのアーカイブ動画を公開",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14766.html",
+"d": "2026-12-11 16:45"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "楽天証券、不正アクセスに関して会見を実施。年収情報などが漏えいした約271万件に2000円相当のお詫び　なぜ本番データを使用したか、ステージング環境とは、など質疑応答の内容を追記",
+"u": "https://internet.watch.impress.co.jp/docs/news/2164133.html",
+"d": "2026-12-11 16:44"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "横浜DeNAベイスターズ　1万の「声援」を選手にどう届け、どう活かしたか──「選手本人専用サイト」も内製した施策の裏側",
+"u": "https://www.advertimes.com/20261211/article567225/?utm_source=feed",
+"d": "2026-12-11 16:44"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "グンマー帝国で未確認生物発見か!? 「自虐」あふれる群馬県の新CM　ついに「未開の地」を自らネタに",
+"u": "https://www.advertimes.com/20261211/article567180/?utm_source=feed",
+"d": "2026-12-11 16:37"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "ロボトラック／レベル4自動運転トラック本格事業化、28年度にシステム提供開始目指す",
+"u": "https://www.trucknews.biz/article/s121103/",
+"d": "2026-12-11 16:30"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ヤナセ千葉支店（メルセデス・ベンツ千葉園生）が15年ぶりに刷新 千葉エリアの旗艦店に最新CI「MAR20X」採用",
+"u": "https://car.watch.impress.co.jp/docs/news/2164089.html",
+"d": "2026-12-11 16:26"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『GTA6』では「何が犯罪行為になるのか」真面目に検証される。自転車泥棒はセーフなのに“警官をスマホ撮影”はブチギレ銃撃、ゆるくて厳しいレオナイダ",
+"u": "https://automaton-media.com/articles/newsjp/gta6-20261211-484439/",
+"d": "2026-12-11 16:23"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【セブン‐イレブン×森永製菓】「ミルクキャラメル」「DARS」とコラボした冷凍クレープ2品発売",
+"u": "https://www.ssnp.co.jp/distribution/715916/",
+"d": "2026-12-11 16:23"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "給与計算クラウド「バクラク給与」、月途中の入社・退社に対応した「日割計算機能」を提供開始",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163722.html",
+"d": "2026-12-11 16:19"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "電脳交通、タクシー配車アプリ「DiDi」の13県エリア拡大を支援…「DSコネクト」で既存タブレットに対応",
+"u": "https://response.jp/article/2026/12/11/420112.html",
+"d": "2026-12-11 16:15"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "LINEヤフー、広告クリックから直接LINEトークに誘導する「チャット誘導広告」提供開始",
+"u": "https://media-innovation.jp/article/2026/12/11/144179.html",
+"d": "2026-12-11 16:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "受験期の子供をどう支える？　保護者が知っておきたい「呼吸」の大切さ",
+"u": "https://resemom.jp/article/2026/12/11/88644.html",
+"d": "2026-12-11 16:15"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "日立製作所、Ｓａｋａｎａ　ＡＩと戦略提携、フィジカルＡＩの安全な社会実装へ",
+"u": "https://www.media-ir.com/news/?p=191155",
+"d": "2026-12-11 16:14"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "Nintendo Switch 2/Switch向けセールに約400本追加。『鬼武者 Way of the Sword』初セール、『PRAGMATA』『バイオハザード レクイエム』などカプコン最安値更新祭り",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484445/",
+"d": "2026-12-11 16:08"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "JR東日本「Suicaエリア」ついに統合、2027年3月13日始発から。首都圏・新潟・東北をまたぐタッチ＆ゴー可能に",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164115.html",
+"d": "2026-12-11 16:04"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "はごろもフーズ「食塩不使用だしらぁ麺」 創業100周年に向けて挑戦",
+"u": "https://shokuhin.net/161501/2026/12/11/kakou/sokuseki/",
+"d": "2026-12-11 16:03"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "スターシーズ、ＡＩデータセンター初号案件で正式契約、２０２７年３月にＧＰＵクラウド提供へ",
+"u": "https://www.media-ir.com/news/?p=191151",
+"d": "2026-12-11 16:03"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "国分北海道と全日食 道東地区で共同配送開始 物流効率化を推進",
+"u": "https://shokuhin.net/161477/2026/12/11/ryutu/%e7%89%a9%e6%b5%81/",
+"d": "2026-12-11 16:02"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "フードバンク横浜に商品寄贈 佃煮・煮豆など2800品以上を 全調食東日本など",
+"u": "https://shokuhin.net/161480/2026/12/11/ryutu/souzai/",
+"d": "2026-12-11 16:02"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "三菱商事エネルギーと上野輸送／バイオディーゼル燃料活用の取り組みを開始",
+"u": "https://www.trucknews.biz/article/s121107/",
+"d": "2026-12-11 16:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "TOPPANがAI活用セキュリティ支援を提供、2030年度に10億円売り上げ目指す",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news074.html",
+"d": "2026-12-11 16:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "栃木トヨタ、『3代目いちごクラウン』再現のオリジナルトミカ製作…非売品で2027年1月17日にお披露目",
+"u": "https://response.jp/article/2026/12/11/420111.html",
+"d": "2026-12-11 16:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『モンハンワイルズ：アセンダンス』には「回避遅延」をオフにできる新設定あり。操虫棍・太刀・狩猟笛でも快適フレーム回避",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484443/",
+"d": "2026-12-11 15:58"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "図研、ラピダスの半導体エコシステム「Rapidus CORE」に参画…チップレット支援の区分",
+"u": "https://response.jp/article/2026/12/11/420110.html",
+"d": "2026-12-11 15:45"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "レクサスの新型「NX」にパイオニア製プレミアムサウンドシステム採用",
+"u": "https://car.watch.impress.co.jp/docs/news/2164102.html",
+"d": "2026-12-11 15:40"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "イトーキ、従業員エンゲージメントが過去最高の84.3％に　7年間で2倍超に向上",
+"u": "https://www.advertimes.com/20261211/article567166/?utm_source=feed",
+"d": "2026-12-11 15:34"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "AIを活用する次世代の自動運転と自動運転のキーデバイス",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/10/news092.html",
+"d": "2026-12-11 15:30"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "金属積層造形の導入から定着までを支援、応用技術が出展へ…TCT Japan 2026",
+"u": "https://response.jp/article/2026/12/11/420109.html",
+"d": "2026-12-11 15:30"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "プロの色調整を“マウス向け”に作り直す　一見「スカスカ」なPremiereカラーモードの狙い　キーパーソンに聞く",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003957/",
+"d": "2026-12-11 15:29"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "LINE WORKSがAI文書処理サービス「PaperOn」をアップデート　確認・修正担当者の割り当てや読み取り結果の追加・削除などに対応",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163734.html",
+"d": "2026-12-11 15:24"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "ファーストキッチン、福袋「おたのしみ袋2027」3000円で発売　最大3240円分の無料券とおもちゃ3点入り",
+"u": "https://www.ssnp.co.jp/foodservice/715883/",
+"d": "2026-12-11 15:20"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ダンロップ、操縦安定性と乗り心地を両立したシリーズ初のSUV専用タイヤ「LE MANS SUV」 全18サイズで2027年2月発売",
+"u": "https://car.watch.impress.co.jp/docs/news/2164067.html",
+"d": "2026-12-11 15:17"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "大日本印刷、埼玉県の上福岡工場に半導体関連の新工場棟を建設へ…2028年4月着工",
+"u": "https://response.jp/article/2026/12/11/420108.html",
+"d": "2026-12-11 15:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【年末年始】JR東日本の指定席予約、下り12/30・上り1/3がピーク",
+"u": "https://resemom.jp/article/2026/12/11/88642.html",
+"d": "2026-12-11 15:15"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "三井アウトレット、最大80％オフの年末年始セール。最大10万円相当の旅行かグルメ当たる「紅白福袋」抽選も",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164086.html",
+"d": "2026-12-11 15:13"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【1日1,000食以上販売】むさしの森珈琲×八天堂、人気コラボスイーツの販売期間を好評のため2カ月延長",
+"u": "https://www.ssnp.co.jp/foodservice/715894/",
+"d": "2026-12-11 15:12"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "2026年は広告界も「M!LKイヤー」　マクドナルド、明治…各社を虜にする5人の魅力",
+"u": "https://www.advertimes.com/20261211/article567030/?utm_source=feed",
+"d": "2026-12-11 15:08"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "Will Smart／「Will-Fleet」Webサービスを正式リリース、OBD2型デジタコ全契約者に提供",
+"u": "https://www.trucknews.biz/article/s121104/",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "PCからクラウドまで一貫支援、レノボが中堅／中小企業のDXを後押し",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news064.html",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "モデリスタ、レクサス『NX』とプロトタイプ2台展示へ…東京オートサロン2027",
+"u": "https://response.jp/article/2026/12/11/420107.html",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "ゲームアワード「The Game Awards 2026」受賞作品ひとまとめ―GOTYは『GTA6』、8部門を制覇",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29105.html",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "観光経済新聞",
+"ind": "trv",
+"t": "【観光トピック】鹿児島県　イルミネーション各地で実施　年末年始の特別イベントも",
+"u": "https://www.kankokeizai.com/2612111500kks/",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "破綻金融機関の処理のために講じた措置の内容等に関する報告について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/ginkou/20261211/20261211.html",
+"d": "2026-12-11 15:00"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "radikoが「集中音」を配信？ 受験生サポート企画「耳の自習室」公開中",
+"u": "https://www.advertimes.com/20261211/article567156/?utm_source=feed",
+"d": "2026-12-11 14:54"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "次世代炭素材料GMSの専門書『Three-Dimensional Graphene』刊行、EV向け電池材料の知見も掲載",
+"u": "https://response.jp/article/2026/12/11/420106.html",
+"d": "2026-12-11 14:45"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "ファッション誌1000冊から読み解く時代と価値観、集英社が創業100周年記念展を渋谷で開催",
+"u": "https://www.advertimes.com/20261211/article567144/?utm_source=feed",
+"d": "2026-12-11 14:45"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "岡山大、工学系女子のキャリア考えるシンポ12/20",
+"u": "https://resemom.jp/article/2026/12/11/88641.html",
+"d": "2026-12-11 14:45"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "PDFの全体工程表をAIで即データ化、設備の詳細工程を生成し無理な計画や試験工程の抜けまで指摘",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news062.html",
+"d": "2026-12-11 14:41"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "写真で見る　ヒョンデ新型EVミニバン「スターリア」",
+"u": "https://car.watch.impress.co.jp/docs/news/photo/2163921.html",
+"d": "2026-12-11 14:37"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【ファミリーマート】ロッテ「クランキー」コラボ初の菓子パン&焼き菓子など4品を12月15日発売",
+"u": "https://www.ssnp.co.jp/distribution/715859/",
+"d": "2026-12-11 14:37"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "ローソン、2027年「恵方巻」予約開始　熊本応援の海老カツ巻やナルミヤキャラクターズとのコラボ商品も",
+"u": "https://www.ssnp.co.jp/distribution/715832/",
+"d": "2026-12-11 14:34"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "スマートロボティクス市場は2029年に多機能ロボットが最大シェアへ――ガートナー",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news076.html",
+"d": "2026-12-11 14:30"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "SMS不織布やPE不織布、前田工繊が出展へ…新機能性材料展 2026",
+"u": "https://response.jp/article/2026/12/11/420105.html",
+"d": "2026-12-11 14:30"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "スヌーピー×Afternoon Tea LIVING、“新しい好き”に挑戦するオラフ・アンディらきょうだいを描く新作グッズ",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164058.html",
+"d": "2026-12-11 14:30"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "GOTY名物フルート男、今年は「オカリナ男」に。“ゲーミングフルート”まで出てきてアツい",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484371/",
+"d": "2026-12-11 14:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "スーパーマーケット 売上ランキング30社／イオン系が9社、トライアルは増収率トップ",
+"u": "https://www.ryutsuu.biz/strategy/s121141.html",
+"d": "2026-12-11 14:30"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "アシスト、マルチハイパーバイザー対応のVDI・デスクトップ配信「Parallels RAS」を提供　単一コンソールでの一元管理で運用負荷を抑制",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163624.html",
+"d": "2026-12-11 14:24"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "アトレ大森／ファッション・生活雑貨フロアを27年4月リニューアルオープン",
+"u": "https://www.ryutsuu.biz/store/s121175.html",
+"d": "2026-12-11 14:20"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【ビオセボン】オンライン限定福袋「HAPPY BOX 2027」予約販売開始",
+"u": "https://www.ssnp.co.jp/distribution/715854/",
+"d": "2026-12-11 14:19"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "屋外で酒と料理を堪能 秋田屋 秋の「クラマルシェ」開催",
+"u": "https://shokuhin.net/161507/2026/12/11/inryou/sake/",
+"d": "2026-12-11 14:19"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "タナベコンサルティンググループ、統合報告書2026を発行　新たな成長戦略や社外取締役座談会を掲載",
+"u": "https://www.advertimes.com/20261211/article567138/?utm_source=feed",
+"d": "2026-12-11 14:18"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "Epic、「Unreal Engine 5.9」でAIエージェント連携を強化―Claude CodeやCodexをエディターに接続",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29104.html",
+"d": "2026-12-11 14:17"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "豊田自動織機、技能五輪全国大会で銀メダル…銅メダル2名・敢闘賞7名も獲得",
+"u": "https://response.jp/article/2026/12/11/420104.html",
+"d": "2026-12-11 14:15"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "トヨタ／商業施設「富士モータースポーツフォレストゲートウェイ」28年春開業へ",
+"u": "https://www.ryutsuu.biz/store/s121115.html",
+"d": "2026-12-11 14:15"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "【速報】富士特殊紙業など3社、紙製ボトルの日本酒開発へ",
+"u": "https://news.nissyoku.co.jp/flash/1342073",
+"d": "2026-12-11 14:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "大学・専門約70校参加、進路相談会＆職業研究会12/15成田",
+"u": "https://resemom.jp/article/2026/12/11/88640.html",
+"d": "2026-12-11 14:15"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "「青唐辛塩ラーメン」再登場 青唐辛子と揚げにんにくを増量",
+"u": "https://shokuhin.net/161504/2026/12/11/kakou/sokuseki/",
+"d": "2026-12-11 14:13"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "福岡・博多／清流公園の南端エリア27年1月9日オープン、夏頃までに5店舗出店",
+"u": "https://www.ryutsuu.biz/store/s121176.html",
+"d": "2026-12-11 14:10"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "「Godot 4.8」ついに正式リリース！400人が2,000件超のコミット、テクスチャストリーミングでVRAM使用量を削減",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29103.html",
+"d": "2026-12-11 14:09"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "クリアラボ／トラック向けカラーPPF施工を本格強化、約7日で施工可能、リセール対策にも",
+"u": "https://www.trucknews.biz/article/s121101/",
+"d": "2026-12-11 14:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "金属の微生物腐食を診断する技術、サービス提供開始",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news049.html",
+"d": "2026-12-11 14:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "現行モデルの実力をブランドごとにチェック！ ケンウッド「AV一体型ナビ」編［メインユニット」は“カナメ”！］第3回",
+"u": "https://response.jp/article/2026/12/11/420103.html",
+"d": "2026-12-11 14:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "GO、AI検索最適化のStoryHubと提携　「AIでの語られ方」設計を支援",
+"u": "https://media-innovation.jp/article/2026/12/11/144178.html",
+"d": "2026-12-11 14:00"
+},
+{
+"m": "日本銀行",
+"ind": "fin",
+"t": "通貨及び金融の調節に関する報告書",
+"u": "http://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf",
+"d": "2026-12-11 14:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "西鉄ストア／福岡市早良区「レガネット有田」リニューアルオープン",
+"u": "https://www.ryutsuu.biz/store/s121174.html",
+"d": "2026-12-11 13:50"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "【日本の技術、世界の主役へ】第７回　富岳ＮＥＸＴ、ＡＩと科学計算の融合で研究開発の新時代へ",
+"u": "https://www.media-ir.com/news/?p=191148",
+"d": "2026-12-11 13:50"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "千葉県のホンダカーズ、EV給電の災害協定を拡大…可搬型給電器『Power Exporter e:6000』貸し出しも",
+"u": "https://response.jp/article/2026/12/11/420102.html",
+"d": "2026-12-11 13:45"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "箱根駅伝、早大は1年生5人登録…出身高校は学法石川が最多",
+"u": "https://resemom.jp/article/2026/12/11/88639.html",
+"d": "2026-12-11 13:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "日本語教員試験CBTプレテスト、申込受付12/18から…無料",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14765.html",
+"d": "2026-12-11 13:45"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "ABCマート、人気ブランド最大半額「年末在庫一掃セール」12月25日まで。スニーカーや防寒ブーツ、アウターもお得に",
+"u": "https://travel.watch.impress.co.jp/docs/news/2164048.html",
+"d": "2026-12-11 13:42"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "空の上から地上の“1cm”をねらう「空中の頭脳戦」、熱気球ホンダグランプリ最終戦が渡良瀬で開幕",
+"u": "https://response.jp/article/2026/12/11/420101.html",
+"d": "2026-12-11 13:41"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "ビームスがミルクティー専門店を初めて単独出店　創業の地・原宿で飲食事業を強化",
+"u": "https://www.advertimes.com/20261211/article567068/?utm_source=feed",
+"d": "2026-12-11 13:37"
+},
+{
+"m": "日本インタビュ新聞",
+"ind": "dine,all",
+"t": "マーケットエンタープライズ、松本市が不要品処分の需要高まる年末に向けリユース事業で「おいくら」と連携を開始",
+"u": "https://www.media-ir.com/news/?p=191145",
+"d": "2026-12-11 13:35"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "トラックドライバー調査／勤め先選びで重視する条件は「給与面」「勤務地・通勤のしやすさ」",
+"u": "https://www.trucknews.biz/article/s121106/",
+"d": "2026-12-11 13:30"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "ロボット動作を2.4倍に高速化　富士通のフィジカルAI基盤",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/11/news036.html",
+"d": "2026-12-11 13:30"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "東京インキ、高密着インクジェットインク提案へ…CONVERTECH 2026",
+"u": "https://response.jp/article/2026/12/11/420100.html",
+"d": "2026-12-11 13:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "NTT西日本、「フレッツ光」提供エリアを熊本県球磨郡相良村の一部地域で拡大。最大10Gbpsの「フレッツ 光クロス」も提供",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163816.html",
+"d": "2026-12-11 13:30"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "ゾンビPvPvEサバイバル『NAKWON: LAST PARADISE』来年3月11日からグローバルベータテスト開催へ。ゾンビまみれの街で物資争奪戦、巨大肉塊ゾンビもチラ見せ",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484384/",
+"d": "2026-12-11 13:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "アイリスオーヤマ／三井不動産の8施設で自律移動型警備ロボ「SQ-2」を本格導入",
+"u": "https://www.ryutsuu.biz/it/s121177.html",
+"d": "2026-12-11 13:20"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "ローソン 年末商戦は「メリハリ」重視 ゴディバ協業で特別感を提案",
+"u": "https://shokuhin.net/161511/2026/12/11/ryutu/kouri/%ef%bd%83%ef%bd%96%ef%bd%93/",
+"d": "2026-12-11 13:19"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "旭化成グループ6社、「D&I AWARD 2026」で最高位のベストワークプレイスに3年連続認定",
+"u": "https://response.jp/article/2026/12/11/420099.html",
+"d": "2026-12-11 13:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "理研、高校生向け見学会12/25兵庫…生命科学とAIの講義も",
+"u": "https://resemom.jp/article/2026/12/11/88638.html",
+"d": "2026-12-11 13:15"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "タミヤ、ユナイテッドアローズの広告を手がけた、ボローニャの2人のアーティスト展が銀座で開幕",
+"u": "https://www.advertimes.com/20261211/article566923/?utm_source=feed",
+"d": "2026-12-11 13:14"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『GTA6』がGOTY（ゲーム・オブ・ザ・イヤー）など8冠受賞、やっぱり強かった。「The Game Awards 2026」受賞作品まとめ",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484351/",
+"d": "2026-12-11 13:11"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "くら寿司 決算／10月期営業利益25.6％減、特損12億5600万円計上",
+"u": "https://www.ryutsuu.biz/accounts/s121111.html",
+"d": "2026-12-11 13:10"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『逆転裁判』シリーズ完全新作発表。巧舟氏が手がける、成歩堂の新たな戦い",
+"u": "https://automaton-media.com/articles/newsjp/ae20261211-42323r32/",
+"d": "2026-12-11 13:06"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "シスコ、日本市場向けにデータの主権と自律運用を実現する「Sovereign Critical Infrastructure」の提供を発表",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163604.html",
+"d": "2026-12-11 13:03"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "注目のミステリーアクションRPG『白銀の城』“ヒールで踏まれるボス戦”など新映像たっぷり＆事前DLも開始。闇深め大都市探偵生活がいよいよ始まる",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484076/",
+"d": "2026-12-11 13:01"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "ドライバーの労働移動調査／辞めたドライバーのうち約3割が「戻りたい」",
+"u": "https://www.trucknews.biz/article/s121114/",
+"d": "2026-12-11 13:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "技術資産をAIで検索／要約、3Dデータなしで類似品の推薦も",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news026.html",
+"d": "2026-12-11 13:00"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "トヨタ不動産、新東名・小山PA（仮称）に商業施設を着工…富士モータースポーツフォレストの玄関口に",
+"u": "https://response.jp/article/2026/12/11/420098.html",
+"d": "2026-12-11 13:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "翔泳社が50％オフのKindle本クリスマスセールを12月24日まで開催、ビジネス書などお買い得",
+"u": "https://markezine.jp/article/detail/78238",
+"d": "2026-12-11 13:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "名古屋パルコ／南館を27年2月28日閉店",
+"u": "https://www.ryutsuu.biz/store/s121114.html",
+"d": "2026-12-11 13:00"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『STAR WARS: Knights of the Old Republic』リメイク版正式発表。“開発中止説”もあったスターウォーズRPG、ついに再始動",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484344/",
+"d": "2026-12-11 12:59"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "DC格闘ゲーム『インジャスティス3』発表。バットマンやスーパーマンがガチで戦う",
+"u": "https://automaton-media.com/articles/newsjp/dc-20261211-484346/",
+"d": "2026-12-11 12:56"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "ドラゴン躍動3Dアクション『Spyro: A Realm Beyond』、来年4月2日発売へ。広大世界を飛び回り、侵略軍の野望を阻止",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484334/",
+"d": "2026-12-11 12:51"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ミスターマックス／27年春、神奈川県平塚市に「MrMax湘南平塚店」オープン",
+"u": "https://www.ryutsuu.biz/store/s121112.html",
+"d": "2026-12-11 12:50"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "夢庵、愛媛県産みかん「太陽まどんな」の期間限定スイーツ5品を提供開始",
+"u": "https://www.ssnp.co.jp/foodservice/715841/",
+"d": "2026-12-11 12:47"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "SWATシューター『Ready or Not』スピンオフ『Warrants: A Ready or Not Story』発表。今度は“単独捜査”、誰も助けてくれない",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484321/",
+"d": "2026-12-11 12:46"
+},
+{
+"m": "レスポンス",
+"ind": "car",
+"t": "ヤナセ千葉支店、15年ぶりにリニューアル…メルセデス・ベンツ最新CI「MAR20X」採用",
+"u": "https://response.jp/article/2026/12/11/420097.html",
+"d": "2026-12-11 12:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【高校再編】長野東スーパーフレックス新校、2032年度開校へ…基本計画案",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14763.html",
+"d": "2026-12-11 12:45"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "中国、自爆型攻撃ドローンを「自動車方式」で量産へ―年産最大10万機を掲げる",
+"u": "http://www.zaikei.co.jp/article/20261211/881849.html",
+"d": "2026-12-11 12:45"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『バイオハザード RE:ベロニカ』来年秋発売へ。ゲームプレイ映像も初公開",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484317/",
+"d": "2026-12-11 12:42"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "米国防総省を守るサイバー軍がハッキング被害か―ソフト開発も一時遮断",
+"u": "http://www.zaikei.co.jp/article/20261211/881841.html",
+"d": "2026-12-11 12:42"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "博報堂「メディア定点調査」を全面刷新、接触時間スマホ最長もコンテンツ別ではテレビが1位",
+"u": "https://markezine.jp/article/detail/78296",
+"d": "2026-12-11 12:40"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "最大4人協力ゾンビFPS『Back 4 Blood 2』発表、来年5月27日配信へ。『Back 4 Blood』の15年後を描く続編、仲間と協力してゾンビへの反撃を開始する",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484308/",
+"d": "2026-12-11 12:38"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "SCSK、金融機関・企業の業務システムとSwift APIサービスをつなぐ「PIACE Gateway」を発表",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163759.html",
+"d": "2026-12-11 12:37"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『ペルソナ6』ぬるっとお披露目。主人公チラ見せ",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484307/",
+"d": "2026-12-11 12:36"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Google、音声文字起こし特化の「Gemini Transcribe 1」発表　YouTubeの字幕も高精度に",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003953/",
+"d": "2026-12-11 12:32"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "九州運輸局／26年11月、一般貨物自動車運送事業25者許可・松本組10両、第一種利用運送4者登録",
+"u": "https://www.trucknews.biz/article/s121130/",
+"d": "2026-12-11 12:30"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "Rapidusに求めたい情報発信の誠実さ",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/11/news063.html",
+"d": "2026-12-11 12:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "EdifierのスピーカーがAmazonでタイムセール中　スタジオモニタースピーカー「Edifier MR4」が1万3579円に",
+"u": "https://internet.watch.impress.co.jp/docs/shopping/2163896.html",
+"d": "2026-12-11 12:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "バーガーキング／「イオンモール川口店」など新規オープン、26年末は410店舗体制に",
+"u": "https://www.ryutsuu.biz/store/s121173.html",
+"d": "2026-12-11 12:30"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "アクションRPG『Vindictus: Defying Fate』来年1月6日からベータテスト開催へ。『マビノギ英雄伝』と同じ世界の美麗ダークファンタジー",
+"u": "https://automaton-media.com/articles/newsjp/vindictus-20261211-484273/",
+"d": "2026-12-11 12:29"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『ギルティギア ストライヴ』に『ブレイブルー』よりラグナ＝ザ＝ブラッドエッジ参戦。“体力を奪う”ソウルイーターも健在",
+"u": "https://automaton-media.com/articles/newsjp/20261211-484293/",
+"d": "2026-12-11 12:27"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "「東横INN浅草蔵前1」リニューアルで114へ増室。コネクティングルーム導入、具おにぎり朝食も",
+"u": "https://travel.watch.impress.co.jp/docs/news/2163626.html",
+"d": "2026-12-11 12:25"
+},
+{
+"m": "AUTOMATON",
+"ind": "ent",
+"t": "『アーマード・コア』新作『アーマード・コア プリズナーズヴィジル』発表。マルチプレイや協力プレイを含む新作",
+"u": "https://automaton-media.com/articles/newsjp/ac6-20261211-484282/",
+"d": "2026-12-11 12:25"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "探究フェス2026愛知12/12-13…ドローンやロボ体験も",
+"u": "https://resemom.jp/article/2026/12/11/88637.html",
+"d": "2026-12-11 12:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【共通テスト2027】受験票、12/7以前の取得者は再確認を",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14762.html",
+"d": "2026-12-11 12:15"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "税金が「闇バイト」の資金源になる恐れ、総務省が自治体に警鐘　生成AIで巧妙化する広告詐欺、不正が多いほど成果が良く見えるワナ",
+"u": "https://www.advertimes.com/20261211/article567103/?utm_source=feed",
+"d": "2026-12-11 12:14"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "もち吉「2027年福袋」2種を発売　1万円福袋は約1万4000円相当、あられ・せんべい約4.73kg入り",
+"u": "https://www.ssnp.co.jp/snack/715798/",
+"d": "2026-12-11 12:14"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "たまごっちの「みみっち」好きが、USBで温まる「あったかぬいぐるみ」に“生命”を感じた 【テレワークグッズ・ミニレビュー 第174回】",
+"u": "https://internet.watch.impress.co.jp/docs/column/teleworkgoods/2161899.html",
+"d": "2026-12-11 12:12"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "大江戸温泉物語×ディズニーのコラボグッズに新作。日本の旅を楽しむミッキー・ミニーの限定デザイン",
+"u": "https://travel.watch.impress.co.jp/docs/news/2163773.html",
+"d": "2026-12-11 12:11"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【２日間限定】太陽のトマト麺、創業21周年記念祭で「太陽のラーメン」960円→550円・「太陽のチーズラーメン」1,080円→600円、福袋も販売【12月11日・12日】",
+"u": "https://www.ssnp.co.jp/foodservice/715808/",
+"d": "2026-12-11 12:11"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "東北運輸局／26年11月、貨物運送事業・など31者許可、第一種利用運送2者登録",
+"u": "https://www.trucknews.biz/article/s121132/",
+"d": "2026-12-11 12:10"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ドラッグストアモリ／大分県国東市に「（仮称）国東店」27年7月20日新設",
+"u": "https://www.ryutsuu.biz/store/s1211012.html",
+"d": "2026-12-11 12:10"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "キヤノンITS、「SuperStream-NX」に自然文で検索できる「AIマニュアル検索」機能を追加",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163603.html",
+"d": "2026-12-11 12:05"
+},
+{
+"m": "トラックニュース",
+"ind": "logi",
+"t": "東北運輸局／26年11月、ヤマト運輸・郡山ロジスティクスソリューションセンターA棟倉庫など8か所登録",
+"u": "https://www.trucknews.biz/article/s121131/",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "AI活用で浮いた時間、休憩・余暇に回らず　85％が別の仕事に　デンマーク2.5万人対象、2025年の調査",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003900/",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "米国CMSが掲げる「臨床スーパーインテリジェンス」と次世代医療データ基盤",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news017.html",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "無停電電源装置1407台をリコール",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news062.html",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "「現場監督知能」を搭載した清水建設開発の4足歩行ロボ、月額30万円で巡回業務を代替",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/11/news094.html",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "【週末駅弁】水戸駅「三浜たこめし」",
+"u": "https://travel.watch.impress.co.jp/docs/series/ekiben/2163727.html",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "なぜ「ぐるなび」は「食べログ」との差を縮めることができないのか？【メディア企業徹底考察 #333】",
+"u": "https://media-innovation.jp/article/2026/12/11/144177.html",
+"d": "2026-12-11 12:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "松源／大阪府寝屋川市に「寝屋川店（店舗面積2044m2）」27年6月17日新設",
+"u": "https://www.ryutsuu.biz/store/s1211011.html",
+"d": "2026-12-11 11:50"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "夢庵でふぐ･蟹･黒毛和牛を味わう「三宝フェア」開催、元日からは御福銭配布も",
+"u": "https://www.ssnp.co.jp/foodservice/715770/",
+"d": "2026-12-11 11:46"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "学校を変える、組織を変える…工藤勇一氏が語る学校改革とDXのあり方",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14761.html",
+"d": "2026-12-11 11:45"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "キヤノンフォトコン入賞作に“AI疑惑”→公式が否定する事態に　「中傷控えて」",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003949/",
+"d": "2026-12-11 11:40"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "IR決算発表スケジュール【12/14週】ギフト、バルニバービ、梅の花",
+"u": "https://www.foodrink.co.jp/news/2026/12/11113943.html",
+"d": "2026-12-11 11:39"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "道頓堀の「グリコのランナー」はどこへ？ 特別デザインの工事幕が出現　ヘラルボニーとタッグ",
+"u": "https://www.advertimes.com/20261211/article567084/?utm_source=feed",
+"d": "2026-12-11 11:37"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "【速報】こども家庭庁、「災害食アワード」に後援　「こども政策担当大臣賞」創設",
+"u": "https://news.nissyoku.co.jp/flash/1342025",
+"d": "2026-12-11 11:34"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "「明治ステップ」に育児賞 栄養サポート機能を評価",
+"u": "https://shokuhin.net/161492/2026/12/11/kakou/nyu/",
+"d": "2026-12-11 11:31"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "UGREENの紛失防止トラッカーがAmazonでセール！　ソーラー・ワイヤレス充電モデルも　厚さ1.7mmのカード型紛失防止タグ「FineTrack Slim」は2690円から",
+"u": "https://internet.watch.impress.co.jp/docs/shopping/2163900.html",
+"d": "2026-12-11 11:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "AMANE／催事管理プラットフォーム「Moovable」テスト版を商業施設などに無料提供",
+"u": "https://www.ryutsuu.biz/it/s121113.html",
+"d": "2026-12-11 11:30"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "「海外に所在する無登録業者によるＦＸ取引等の勧誘にご注意ください！」について注意喚起文等を更新しました。",
+"u": "https://www.fsa.go.jp/ordinary/kanyu/20090731.html",
+"d": "2026-12-11 11:30"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "祇園辻利、年末年始限定「福福セット」2929円で発売　縁起茶「大福茶」と抹茶生だいふくを詰め合わせ",
+"u": "https://www.ssnp.co.jp/snack/715774/",
+"d": "2026-12-11 11:28"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ファミマ／「成田空港Ｔ3出発ゲート店」オープン、国際線保安検査後エリアに出店",
+"u": "https://www.ryutsuu.biz/store/s121146.html",
+"d": "2026-12-11 11:27"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "第1回「食の至宝」顕彰 初の受賞者は8人 文部科学省",
+"u": "https://shokuhin.net/161474/2026/12/11/sonota/kyoninka/",
+"d": "2026-12-11 11:26"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Luup、「私は飲酒運転してません」ラッピングのキックボード展開　年末にかけ注意喚起　夜は光る",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003927/",
+"d": "2026-12-11 11:20"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "グーグルマップの悪質口コミに140万円の賠償命令　投稿者特定の調査費用を全額認定",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003947/",
+"d": "2026-12-11 11:20"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "世界ホテル大手アコー、メタ社のAIエージェント「Muse」と連携、会話で希望に合う宿泊先を提案、直接予約につなぐ",
+"u": "https://www.travelvoice.jp/20261211-160997",
+"d": "2026-12-11 11:20"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "ターゲットは30代 サントリーの新ウイスキー「gate」 瓶へステップアップ促す一本",
+"u": "https://shokuhin.net/161470/2026/12/11/inryou/sake/",
+"d": "2026-12-11 11:18"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "デジタル教材「天神」幼児版、12/15発売…無料体験も",
+"u": "https://resemom.jp/article/2026/12/11/88636.html",
+"d": "2026-12-11 11:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "AXIES2026広島大会12/11まで…12日には広島大で関連イベントも",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14760.html",
+"d": "2026-12-11 11:15"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Meta、AIエージェント「Muse」でAdobeと連携　PhotoshopやAcrobatの機能を呼び出し可能に（まずは米国で）",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003946/",
+"d": "2026-12-11 11:14"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ゴンチャ／愛知県豊川市「イオンモール豊川店」12月17日オープン",
+"u": "https://www.ryutsuu.biz/store/s121171.html",
+"d": "2026-12-11 11:10"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "GMO系「あんしんWPサーバー」不正アクセス、顧客のデータベースなど漏えい　管理者権限奪われる",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003945/",
+"d": "2026-12-11 11:09"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "バラバラな製造業のデータを“意味”でつなぐ、IVIがリーンPLM連携基盤を構築",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news065.html",
+"d": "2026-12-11 11:00"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "「Rapidus DREAM」発表 デジタルファブで設計支援を加速",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/11/news046.html",
+"d": "2026-12-11 11:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "映像から生成AIで粉じんの発生状況を判定、散水を自動制御　東洋建設",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/11/news043.html",
+"d": "2026-12-11 11:00"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "BIPROGY、現場業務向けAIパッケージ群を発表　データ検索を支援する「Wisdom Hub」と確認・点検業務向けの「Gemba Checker」を提供",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163746.html",
+"d": "2026-12-11 11:00"
+},
+{
+"m": "日本銀行",
+"ind": "fin",
+"t": "さくらレポート別冊「2027年度の地域企業の賃上げスタンス」",
+"u": "http://www.boj.or.jp/research/brp/rer/rerb261211.htm",
+"d": "2026-12-11 11:00"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "松のや、頭から尻尾まで味わえる「有頭大海老フライ」復活　ロースかつとの盛合せや海鮮盛合せ定食も",
+"u": "https://www.ssnp.co.jp/foodservice/715749/",
+"d": "2026-12-11 10:56"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "LINEヤフー、広告からLINEのトークで相談できる「チャット誘導広告」を提供",
+"u": "https://markezine.jp/article/detail/78295",
+"d": "2026-12-11 10:55"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "AIエージェント時代のOTAの存在意義とは？　ホッパーCEOが見通す流通構造の変化、手数料モデルの限界、代替されない価値",
+"u": "https://www.travelvoice.jp/20261211-161000",
+"d": "2026-12-11 10:55"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "10日の米国株は急落、ダウ1586ドル安―根強いインフレとAI投資への懸念",
+"u": "http://www.zaikei.co.jp/article/20261211/881789.html",
+"d": "2026-12-11 10:54"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ABCマート／東京都江戸川区に「ABC-MART アリオ葛西店」オープン",
+"u": "https://www.ryutsuu.biz/store/s121142.html",
+"d": "2026-12-11 10:50"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "「ちいかわ」ブームの一年",
+"u": "https://shokuhin.net/161464/2026/12/11/gyakukousen/",
+"d": "2026-12-11 10:46"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "ドバイ、有料・招待制の観光会員プログラムを開始、5年間有効な複数回入国ビザ、民間企業から各種特典を付与",
+"u": "https://www.travelvoice.jp/20261211-160996",
+"d": "2026-12-11 10:45"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【共通テスト2027】受験票、12/7以前の取得者は再確認を",
+"u": "https://resemom.jp/article/2026/12/11/88635.html",
+"d": "2026-12-11 10:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "認定日本語教育機関の申請手引き、文科省が12/10更新…変更点は？",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14759.html",
+"d": "2026-12-11 10:45"
+},
+{
+"m": "トラベルボイス",
+"ind": "trv",
+"t": "イタリア・ローマに新名所、コロッセオ隣に「剣闘士養成所の遺跡」一般公開、入場料は12ユーロ",
+"u": "https://www.travelvoice.jp/20261211-160979",
+"d": "2026-12-11 10:40"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "Web担当者Forum主催「消せない広告オブザイヤー2026」の大賞が発表される。屈指の人気企画に【やじうまWatch】",
+"u": "https://internet.watch.impress.co.jp/docs/yajiuma/2163879.html",
+"d": "2026-12-11 10:32"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "サッカー協会アプリ、約250万件に漏えいのおそれ　退会者の顔写真も──JFA「保持期間は定めておらず」",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003944/",
+"d": "2026-12-11 10:31"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "Windows、フォルダーの削除を妨げている「別のプログラム」が何か表示される機能を追加か【やじうまWatch】",
+"u": "https://internet.watch.impress.co.jp/docs/yajiuma/2163878.html",
+"d": "2026-12-11 10:31"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "三菱「パズルキューブ世界最速」奪還のカギ／ホンダ新社長が目指す“らしさ”",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news060.html",
+"d": "2026-12-11 10:30"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "トラックで移動する半導体工場！ 「モバイルファブ」をお披露目",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/11/news044.html",
+"d": "2026-12-11 10:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "Kindle本1万冊以上が最大75％OFF！　Amazonでクリスマスセール実施中　「Gemini完全マニュアル」が1069円など",
+"u": "https://internet.watch.impress.co.jp/docs/shopping/2163893.html",
+"d": "2026-12-11 10:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "丸源ラーメン／「モレラ岐阜店」12月15日オープン、フードコート初出店",
+"u": "https://www.ryutsuu.biz/store/s121172.html",
+"d": "2026-12-11 10:30"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "埼玉県病院薬剤師会　研修会　2027/02",
+"u": "https://www.yakuji.co.jp/entry142902.html",
+"d": "2026-12-11 10:30"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ボーイング、日本含む北東アジアの新造機需要1585機＝20年予測",
+"u": "https://www.aviationwire.jp/archives/356176",
+"d": "2026-12-11 10:25"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "2026年子育て漢字は「幸」赤ちゃんの名前1位は碧と陽葵",
+"u": "https://resemom.jp/article/2026/12/11/88634.html",
+"d": "2026-12-11 10:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "単位制高校等の就学支援金、旧制度を下回らぬよう見直し",
+"u": "https://reseed.resemom.jp/article/2026/12/11/14758.html",
+"d": "2026-12-11 10:15"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "アイスクリーム 売上ランキング／11月は森永乳業「ピノ ぜんぶアーモンド」が1位",
+"u": "https://www.ryutsuu.biz/pos/s121144.html",
+"d": "2026-12-11 10:10"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "YouTube、書籍専用ページを開設　オーディオブック市場でAudible対抗か",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003943/",
+"d": "2026-12-11 10:02"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "産業用AIのデータを日本国内で守る“要”に、IFSが日本市場専用クラウドを発表",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news058.html",
+"d": "2026-12-11 10:00"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "発注側こそ知っておきたい『具体例と解決策で学ぶ Webアクセシビリティの教科書』を3名様にプレゼント",
+"u": "https://webtan.impress.co.jp/q/2026/12/53735",
+"d": "2026-12-11 10:00"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "来場者の75％が30代以下に　菅野薫氏が語る「虎ノ門広告祭」2年目とこれから",
+"u": "https://www.advertimes.com/20261211/article565508/?utm_source=feed",
+"d": "2026-12-11 10:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "台所用洗剤 売上ランキング／9～11月は花王「キュキュット」が1、2位にランクイン",
+"u": "https://www.ryutsuu.biz/pos/s121143.html",
+"d": "2026-12-11 10:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "その他,2027年版EDINETタクソノミについて公表しました。",
+"u": "https://www.fsa.go.jp/search/20261211.html",
+"d": "2026-12-11 10:00"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "アイスクリーム・リポート",
+"u": "https://shokuhin.net/161461/2026/12/11/toku-info/",
+"d": "2026-12-11 09:51"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "プリンタのQRコードを読み取ったらアダルトサイトに飛ばされた　英国各地のXerox製品で　原因は……",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003864/",
+"d": "2026-12-11 09:47"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "【速報】エア・ウォーター、伊藤忠商事と資本業務提携",
+"u": "https://news.nissyoku.co.jp/flash/1341937",
+"d": "2026-12-11 09:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "冬のボーナスを預けるなら？今定期金利の高い銀行ランキング",
+"u": "https://selectra.jp/money/news/winter-bonus-teiki-kinri-ranking-2026",
+"d": "2026-12-11 09:45"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "中部流通特集",
+"u": "https://shokuhin.net/161458/2026/12/11/toku-info/",
+"d": "2026-12-11 09:40"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】アジア太平洋機械翻訳協会（AAMT）",
+"u": "https://www.yakuji.co.jp/entry142873.html",
+"d": "2026-12-11 09:38"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "MicrosoftのLLMがコーディング性能でフロンティアレベルに　「GPT-6.2 Astra並み」でコストは約10分の1",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003940/",
+"d": "2026-12-11 09:38"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】サン・フレア",
+"u": "https://www.yakuji.co.jp/entry142877.html",
+"d": "2026-12-11 09:37"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】トランスパーフェクト",
+"u": "https://www.yakuji.co.jp/entry142880.html",
+"d": "2026-12-11 09:36"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】アスカコーポレーション（ASCA）",
+"u": "https://www.yakuji.co.jp/entry142884.html",
+"d": "2026-12-11 09:35"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】日本特許翻訳",
+"u": "https://www.yakuji.co.jp/entry142888.html",
+"d": "2026-12-11 09:34"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】memoQ",
+"u": "https://www.yakuji.co.jp/entry142891.html",
+"d": "2026-12-11 09:33"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】サイマル・インターナショナル",
+"u": "https://www.yakuji.co.jp/entry142894.html",
+"d": "2026-12-11 09:32"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【医薬翻訳サービス】セブントゥワン",
+"u": "https://www.yakuji.co.jp/entry142898.html",
+"d": "2026-12-11 09:31"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "検査速度が2倍、近赤外線ウエハー検査装置　量産ライン導入も",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/11/news033.html",
+"d": "2026-12-11 09:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "電力会社の冬のボーナスは平均91万円？大手10社の平均年収は最高945万円【2026年】",
+"u": "https://selectra.jp/energy/news/power-company-winter-bonus-2026",
+"d": "2026-12-11 09:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "「スマホリタイア川柳キャンペーン」受賞作品発表、memet賞・ちかく賞ともに家族の温かみを感じる一句が受賞",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163815.html",
+"d": "2026-12-11 09:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "冬のボーナスで投資デビュー！証券会社の口座開設キャンペーンを比較【2026年12月】",
+"u": "https://selectra.jp/money/news/winter-bonus-shoken-koza-campaign-2026",
+"d": "2026-12-11 09:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "鹿児島県の難関10国立大現役進学者数、最多「鶴丸」47人",
+"u": "https://resemom.jp/article/2026/12/11/88633.html",
+"d": "2026-12-11 09:15"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "GMOグローバルサインHD、「WADAX byGMO」の「あんしんWPサーバー」で不正アクセス、一部サーバーの設定ファイルなど含むデータが漏えい",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163869.html",
+"d": "2026-12-11 09:07"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "NECが5つの注力技術領域を初公開、トークン爆発やゼロデイ攻撃防ぐ最新デモも",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news042.html",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "粉じん／油煙の現場や静音環境に対応、エプソンがファンなし／ありを選べる超小型PC発売",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/11/news089.html",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "KDDI、ネットワークとセキュリティ運用の問い合わせ窓口を一元化する「KDDIマネージドセキュリティサービス powered by LAC」を提供",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163323.html",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "長年愛されてきたペコちゃんをどう守り、どう広げるか。不二家が語るキャラクター展開の考え方",
+"u": "https://markezine.jp/article/detail/78126",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "【2027年版】台湾の祝日・連休カレンダーとインバウンド動向",
+"u": "https://honichi.com/news/2026/12/11/2027taiwanholiday/?utm_source=rss",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "オクトパスエナジー、昼11〜13時の電気代を2円/kWh割引　昼間への使用シフトで最大24円/kWhに",
+"u": "https://selectra.jp/energy/news/octopus-winter-happy-hour-2026",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "【訃報】パンチくんが死亡｜市川市動植物園が発表、亡くなるまでの経過とお別れ会・公式情報の確認方法",
+"u": "https://selectra.jp/telecom/news/ichikawa-zoo-punch-death",
+"d": "2026-12-11 09:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "NHN テコラスのメール配信「MMDS」、配信先の個人情報とDKIM秘密鍵が漏えいのおそれ",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29100.html",
+"d": "2026-12-11 08:45"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "三菱電機はいかに「パズルキューブ世界最速」を奪還したのか　カギは見える化",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news051.html",
+"d": "2026-12-11 08:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "細く柔らかい4mm径、折れにくいツメ採用のCAT6A LANケーブル「KB-SL6ATSYS」シリーズ、サンワサプライが発売",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163640.html",
+"d": "2026-12-11 08:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "国税庁のウェブサイトが「不審な通信」検知で9日より一時停止中。「確定申告書等作成コーナー」など一部サービスは使用可能",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29099.html",
+"d": "2026-12-11 08:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "UQモバイルの12月は一括払いが得、OPPO A5 5Gは乗り換えで1円・Reno13 Aは9,900円｜一括で安いスマホ12機種",
+"u": "https://selectra.jp/telecom/news/uqmobile-best-smartphones-december-2026",
+"d": "2026-12-11 08:30"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Anthropic、常時稼働AIエージェント「Claude Duet」の研究プレビューを終了　日本でも有料プランで利用可能に",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003939/",
+"d": "2026-12-11 08:27"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "中国産AI「Kimi K3.1 Pro」は「Claude Mythos 5と同水準」英AIセキュリティ研究所が企業ネットワーク侵入試験で判定",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29098.html",
+"d": "2026-12-11 08:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "povoガチャの999円は90%が「6時間使い放題4回分」、最大12週間の使い放題は1%｜通常のトッピングとどっちが得か",
+"u": "https://selectra.jp/telecom/news/povo-gacha-odds-value-december-2026",
+"d": "2026-12-11 08:15"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "富士通の総務が見た「“ガチガチのJTC”からの変革」　“出社率25％”の人が消えたオフィスで、次は何をする？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news027.html",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "第41回：介護保険証とマイナンバーカードの一体化が進む中、高齢者施設に残る「管理不可」という問題。どうすれば正解？【天国へのプロトコル】",
+"u": "https://internet.watch.impress.co.jp/docs/column/tengoku/2162731.html",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "定額プランのAIを他社製の開発ツールから呼び出す仕組み、Googleが試験提供―AI Ultra契約者にGemini 4の別枠を付与、OpenCodeなど7種に対応",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29097.html",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "「現象」と「担い手」で読む2026年のTikTok　モナキ、Mellojoy、ウンパルンパの受賞理由",
+"u": "https://markezine.jp/article/detail/78288",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "【12月2週 人気記事】主要観光地107か所の4割で訪日客が減少　台湾が6割超の地点で首位に　ほか｜インバウンドニュース週間アクセスTOP5",
+"u": "https://honichi.com/news/2026/12/11/accessranking_20261211/?utm_source=rss",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "現場は「もうクタクタ」　サイバー防御、AI時代にどう見直す？　OpenAIと国内IT大手が示す対策",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003933/",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "アタックサーフェス管理市場が56.7％増　ITRが指摘する「可視化の次」の役割",
+"u": "https://www.itmedia.co.jp/enterprise/articles/2612/11/news022.html",
+"d": "2026-12-11 08:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "国税庁サイト停止続く　「不審な通信」で9日夜からメンテ、復旧のめど示さず",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003938/",
+"d": "2026-12-11 07:45"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "次に蘇るアイレム作品は？アイレム×シティコネクションの新ブランド「IREM REVIVAL」総合サイト公開―“COMING SOON”の枠が3つ並ぶ",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29096.html",
+"d": "2026-12-11 07:45"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "PPIHと花王、中高生の声から日焼け止め「ビオレ マジカルチャームUV」を共同開発　両社で売場作りも",
+"u": "https://markezine.jp/article/detail/77622",
+"d": "2026-12-11 07:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "電気ケトルの電気代はいくら？鍋・やかんで沸かすのとどっちが安い？メリット・デメリットを比較",
+"u": "https://selectra.jp/energy/news/electric-kettle-electricity-cost",
+"d": "2026-12-11 07:45"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "「データを持たない選択」は広がるのか？　企業は「マーケティングで本当に必要な情報」をどう見極めるべきか",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news012.html",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "【専門家に聞く】個人情報の危機　「データ欲しい」マーケ、「チェックリストで対応」IT部門──ここに潜む大問題",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news011.html",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "「小・少・軽・短・美」で移動を変える　スズキの理念が描く次世代公共交通の未来",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news055.html",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "小学館「DIME」と電通、商品開発支援「TREND Maker's CHRONICLE」提供開始",
+"u": "https://markezine.jp/article/detail/78293",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【新製品】累計販売数約230万本突破、毎年好評の「ラックス　サクラシリーズ」全国で数量限定発売　ユニリーバ・ジャパン・カスタマーマーケティング",
+"u": "https://www.yakuji.co.jp/entry142847.html",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "イモトのWiFiは年末年始いつまで申し込める？空港受取は当日までWEBで可、2日前15時を過ぎるとロッカー受取とキャンペーンは対象外",
+"u": "https://selectra.jp/telecom/news/imoto-wifi-year-end-application-deadline-2026",
+"d": "2026-12-11 07:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "AIエージェントに専用のメールアドレスと社員同等のIDを付与、Googleが業務用「Geminiエージェント」を企業向けに提供開始",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29094.html",
+"d": "2026-12-11 07:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "InstagramのリールをApple TVでテレビの大画面に、日本でもテレビ専用アプリが提供開始｜最大5アカウント、スマホからキャストも",
+"u": "https://selectra.jp/telecom/news/instagram-tv-app-apple-tv-japan-december-2026",
+"d": "2026-12-11 07:15"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "TIME誌の2026年の「今年の人」はAnthropicのアモデイCEO　AIの可能性と危険性を象徴",
+"u": "https://www.itmedia.co.jp/news/article/2612/11/2000003936/",
+"d": "2026-12-11 07:11"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "AIエージェント36体が社員の“相棒”に。ビルコムが語る、AIとの協業で変わる仕事と「人の役割」",
+"u": "https://webtan.impress.co.jp/e/2026/12/11/53661",
+"d": "2026-12-11 07:05"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "電通デジタルがLinkedInと戦略的パートナーシップを締結、生成AI活用の採用・人財獲得支援を開始",
+"u": "https://webtan.impress.co.jp/n/2026/12/11/53751",
+"d": "2026-12-11 07:03"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "LINEヤフーが「チャット誘導広告」を提供開始、広告クリックからLINEのトークルームへ直接遷移",
+"u": "https://webtan.impress.co.jp/n/2026/12/11/53750",
+"d": "2026-12-11 07:02"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "Google Cloudで「Geminiエージェント」を提供開始、多様なツールを横断して直接接続、自律実行",
+"u": "https://webtan.impress.co.jp/n/2026/12/11/53749",
+"d": "2026-12-11 07:01"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "ラーメン山岡家、カメラ映像の確認「4時間→30分」にして生まれた“現場改善の芽”　業務どう変わった？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news054.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "東南アジア「データセンター建設」急増、日本企業の勝ち筋は？　NTTデータ、鹿島、富士電機も参戦",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news009.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "部下が「AIで作った文章や資料」をそのまま送付→顧客が激怒　上司はどう対応すべき？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news056.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "波長248nm対応のPLAフィルム、割れない有機溶剤可溶型PPE",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news024.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "【F1カメラマン熱田護の「気合いで撮る！」】第144回：アブダビGPはレッドブルのフェルスタッペン選手が劇的優勝！ 2026年最終戦の雰囲気をお伝えします",
+"u": "https://car.watch.impress.co.jp/docs/column/atsuta/2163777.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "「2026年末 あなたの職場のセキュリティ事情アンケート」を実施します　12月21日まで。抽選で1名様にAmazonギフトカード3万円分プレゼント",
+"u": "https://internet.watch.impress.co.jp/docs/special/2163280.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "2026年Google検索ランキング 47都道府県で“検索ニーズ”ってこんなに違うんだ！【Google調べ】",
+"u": "https://webtan.impress.co.jp/n/2026/12/11/53748",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "ビジネス・インサイダー、従業員の約25%を削減　AIで検索流入減、記者を軸にした「フランチャイズ」型へ転換",
+"u": "https://media-innovation.jp/article/2026/12/11/144176.html",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "ベトナム航空、年末年始にハノイ〜長崎線で初のチャーター便運航へ",
+"u": "https://honichi.com/news/2026/12/11/taipei-nagasaki/?utm_source=rss",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "スターリンクの半額キャンペーンは12月31日注文まで、ホームは月3,550円・Miniは17,400円｜割引後の月額はその後も継続",
+"u": "https://selectra.jp/telecom/news/starlink-half-price-campaign-december-2026",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "ChatGPT／Codexの1回当たり電力消費は「テレビ15秒分」、水消費は「ゴマ1粒大」　OpenAI自ら算出",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003935/",
+"d": "2026-12-11 07:00"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "Rapid7、2027年のサイバーセキュリティ予測を発表。AIエージェントの統制など3つの課題を提示　12月16日にウェビナー開催",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163802.html",
+"d": "2026-12-11 06:45"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "ChatGPTの質問1回の電力はテレビを約15秒つけた分に相当、OpenAI実測の中央値",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29092.html",
+"d": "2026-12-11 06:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "Apple Musicが今なら3カ月無料、2027年1月6日までの新規登録が対象｜無料期間のあとは月1,180円、解約は24時間前までに",
+"u": "https://selectra.jp/telecom/news/apple-music-3-months-free-january-2027",
+"d": "2026-12-11 06:45"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【厚労省】メトホルミンに注意喚起‐ミトコンドリア病追記",
+"u": "https://www.yakuji.co.jp/entry142868.html",
+"d": "2026-12-11 06:32"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【政府】革新薬創出など支援‐成長戦略実行計画原案",
+"u": "https://www.yakuji.co.jp/entry142867.html",
+"d": "2026-12-11 06:31"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "レノボ、中堅・中小企業向けのAI活用支援やパートナー戦略を説明",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163829.html",
+"d": "2026-12-11 06:30"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "シスコ、日本の政府機関や重要インフラ向けデジタル基盤「Sovereign Critical Infrastructure」発表",
+"u": "https://internet.watch.impress.co.jp/docs/news/2163617.html",
+"d": "2026-12-11 06:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "ヤンデレ悪魔と飲み比べ『PUKEY GODDESS SHOT TRICK』リリースから約1日で販売本数が100万本突破！Steam同接も更新で12万人超え",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29091.html",
+"d": "2026-12-11 06:30"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "【上野厚労相】マンジャロ処方実態把握へ‐外国人旅行者にも拡大",
+"u": "https://www.yakuji.co.jp/entry142866.html",
+"d": "2026-12-11 06:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "UQモバイルの2年返却にも特典利用料が追加｜12月10日開始の「スマホトクするプログラム＋」で何が変わる？iPhone 17eの負担額はまだ5,547円のまま",
+"u": "https://selectra.jp/telecom/news/uqmobile-tokusuru-program-plus-iphone17e-simulation",
+"d": "2026-12-11 06:30"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "「塚田農場」エー・ピー、美人鍋でインドネシア34店舗計画。進出から苦節10年、光明見えた",
+"u": "https://www.foodrink.co.jp/news/2026/12/1162610.html",
+"d": "2026-12-11 06:26"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "丸源ラーメン、249店舗目でフードコート初進出　リンガーハット、スガキヤの牙城に斬り込む",
+"u": "https://www.foodrink.co.jp/news/2026/12/1162307.html",
+"d": "2026-12-11 06:23"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "丸亀製麺も、敢えてクリスマス休業　幸福度アップで売上1.1億アップというが、たった390円／日･店",
+"u": "https://www.foodrink.co.jp/news/2026/12/1162103.html",
+"d": "2026-12-11 06:21"
+},
+{
+"m": "日刊建設工業新聞",
+"ind": "cons",
+"t": "商習慣を変える４－公共調達の理想形・２／中長期でインセンティブ拡充",
+"u": "https://www.decn.co.jp/?p=190899",
+"d": "2026-12-11 06:20"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "ヴィアHD【26年11月】「備長扇屋」客数9％減　一方、中華業態10％増、商業施設で「町中華」にシフト",
+"u": "https://www.foodrink.co.jp/news/2026/12/1161810.html",
+"d": "2026-12-11 06:18"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "日本IBMの村田新社長・早川CTOが会見、エンタープライズAIの5領域と耐量子計算機暗号対応のリーダーシップを強調",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163833.html",
+"d": "2026-12-11 06:15"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『ソリティア』や『マインスイーパー』はただの暇つぶしじゃなかった―タスクマネージャー開発者が語る、Windows同梱ゲームの意外な存在理由",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29090.html",
+"d": "2026-12-11 06:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "OPPO Find X10は楽天モバイルの乗り換えで実質158,990円、IIJmioなら159,800円｜12月17日発売、どこで買うと安いか比較",
+"u": "https://selectra.jp/telecom/news/oppo-find-x10-price-comparison-rakuten-iijmio-au",
+"d": "2026-12-11 06:15"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "地域の健康生活拠点に近づくDgs",
+"u": "https://www.yakuji.co.jp/entry142860.html",
+"d": "2026-12-11 06:02"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "体が資本",
+"u": "https://www.yakuji.co.jp/entry142849.html",
+"d": "2026-12-11 06:01"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "ホンダ新社長の四竈氏が目指す「面白いホンダ」の復活と「ホンダらしさ」とは",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news059.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "本日発売「ハローキティ」もこもこボアトート＆チャーム付録、sweet 1月特別号。ALLISON BROWNコラボ",
+"u": "https://travel.watch.impress.co.jp/docs/news/2163828.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "トラベル Watch",
+"ind": "trv",
+"t": "本日発売「ハローキティ」刺繍ボアポーチ＆コンパクトミラー付録、sweet 1月号増刊。限定カウガールデザイン",
+"u": "https://travel.watch.impress.co.jp/docs/news/2163826.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "MetaMoJi、次期「eYACHO」に搭載する建設AI「DEKKKAI」の開発構想を公開",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163844.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "企業の情報漏えいに自宅のWi-Fiルーターが関係してる？　安全に使う方法とオススメ機種を動画で紹介[Sponsored]",
+"u": "https://internet.watch.impress.co.jp/docs/topic/special/2163754.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『時のオカリナ』リメイクにも参加のアーティストがモノリスソフト退職を報告―今後はフリーランスでインディーゲーム開発へ参加",
+"u": "https://www.gamebusiness.jp/article/2026/12/11/29089.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "薬事日報　2026/12/11",
+"u": "https://www.yakuji.co.jp/entry142861.html",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "LINEの「メッセージ予約」が有料に、12月9日からLYPプレミアム会員だけ｜ワイモバイルとソフトバンクは追加料金なしで使える",
+"u": "https://selectra.jp/telecom/news/line-message-schedule-lyp-premium-december-2026",
+"d": "2026-12-11 06:00"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "川崎重工が「サーモン養殖」!?　“新規事業家“が生まれる大企業は、他と何が違うのか",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news016.html",
+"d": "2026-12-11 05:30"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "なぜ「六花亭」の情報漏えい対応は「誠実」だと評価されたのか　GMO”謝罪劇場“との違い",
+"u": "https://www.itmedia.co.jp/business/articles/2612/11/news008.html",
+"d": "2026-12-11 05:30"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "自治体、民間と連携/地方機関の業務方針/防災庁",
+"u": "https://www.kensetsunews.com/archives/1320921",
+"d": "2026-12-11 04:55"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "横浜駅西口駅前広場地下街と一体整備/基盤整備と民間開発で連携/横浜市のエキサイトよこはま22改定素案",
+"u": "https://www.kensetsunews.com/archives/1320970",
+"d": "2026-12-11 04:55"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "27年度に設計者募集/延べ1.3万平米目安に縮小も/三島市新庁舎",
+"u": "https://www.kensetsunews.com/archives/1321019",
+"d": "2026-12-11 04:55"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "中外製薬・日高上席執行役員　血友病の包括診療・地域連携加速　血液凝固異常症レジストリを学会と構築",
+"u": "/tabid55.html?artid=81374",
+"d": "2026-12-11 04:52"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "ＭＲ認定センター　第２回ＭＲ基礎試験の結果発表　受験者数は692人　合格率は３科目で60～65％",
+"u": "/tabid55.html?artid=81378",
+"d": "2026-12-11 04:51"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "中外製薬・奥田社長CEO　26年は過去最多となる9製品13件の申請を達成　短中期の国内収益で成長を牽...",
+"u": "/tabid55.html?artid=81375",
+"d": "2026-12-11 04:51"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "高齢者３割負担に公費投入を　全国市長会・前葉委員「現役世代の負担がさらに増える逆転現象」　医療保険部...",
+"u": "/tabid55.html?artid=81382",
+"d": "2026-12-11 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "自民党政調全体会議　27年度予算編成大綱案を了承　革新的医薬品への設備投資や創薬環境の整備など",
+"u": "/tabid55.html?artid=81381",
+"d": "2026-12-11 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "自民・衛藤勉強会　緊急提言を上野厚労相へ提出　米MFN政策対応や薬価のベースアップを要望",
+"u": "/tabid55.html?artid=81380",
+"d": "2026-12-11 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "大塚製薬　精神科診療の治療支援アプリ「マイカルテmh」をリリース　日々の症状の記録・共有が可能",
+"u": "/tabid55.html?artid=81379",
+"d": "2026-12-11 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "サノフィ　サークリサ皮下注の専用デバイス「サークリック」発売　OBIで投与する初のがん治療薬",
+"u": "/tabid55.html?artid=81377",
+"d": "2026-12-11 04:49"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "16時間断食を実践していたM!LK佐野勇斗が「ファスティングしんど～」　自身の経験と重なるCOMP新CM",
+"u": "https://www.advertimes.com/20261211/article566987/?utm_source=feed",
+"d": "2026-12-11 04:00"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "ローソンとMrs. GREEN APPLE、クリスマスのコラボは3年目に　初回から大きな反響、ファンを引き付ける施策とは",
+"u": "https://www.advertimes.com/20261211/article567008/?utm_source=feed",
+"d": "2026-12-11 04:00"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "エヌビディア、内部統制に「重大な欠陥」―フアンCEOの基本給は1ドルに",
+"u": "http://www.zaikei.co.jp/article/20261211/881692.html",
+"d": "2026-12-11 00:25"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "原油価格が上昇、ブレント90ドル超―ホルムズ海峡周辺でタンカーの待機広がる",
+"u": "http://www.zaikei.co.jp/article/20261211/881689.html",
+"d": "2026-12-11 00:12"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "【自動車研究家“山本シンヤ”が聞いた「MORIZOがニュル24時間へ挑む理由」】第27回：モリゾウ不在で挑んだ6度目のニュル24時間レース、2台の「86」が使った“ウサギとカメ”作戦とは？",
+"u": "https://car.watch.impress.co.jp/docs/series/morizo-nur24h/2163048.html",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "新型エルグランド対応の高耐荷重ホイール「MID WHEELS TracK」誕生 18インチ×7.5Jを先行リリース[Sponsored]",
+"u": "https://car.watch.impress.co.jp/docs/topic/special/2162232.html",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "赤城乳業、「ガリガリ君」売上げ一部を熊本災害復興支援として贈呈",
+"u": "https://news.nissyoku.co.jp/news/shido20261211104124702",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "どうなる消費減税の影響　物量・資金に揺さぶり　3月の谷が期末直撃",
+"u": "https://news.nissyoku.co.jp/news/shinoda20261209115243317",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "日世、南アルプス第二工場再開発　フルーツ調製品増強",
+"u": "https://news.nissyoku.co.jp/news/tokunaga20261209091041341",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "第18回惣菜・べんとうグランプリ　最高金賞に「台湾夜市巡り弁当」　デリカ総合大賞にサミット",
+"u": "https://news.nissyoku.co.jp/news/muraoka20261208071807546",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "三井物産流通グループなど23社、T2取組みで優秀賞　人手不足と脱炭素対応",
+"u": "https://news.nissyoku.co.jp/news/shinoda20261208075522246",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "2026年チェーンストア業界重大ニュース　1位は「サイバー攻撃」",
+"u": "https://news.nissyoku.co.jp/news/yamamotoh20261210075905470",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "日本食糧新聞",
+"ind": "food",
+"t": "2026年輸入洋酒業界重大ニュース　ワイン生産、低水準続く",
+"u": "https://news.nissyoku.co.jp/news/oka20261209102312860",
+"d": "2026-12-11 00:00"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "カタール航空、マニラ増便　12/19から1日3往復",
+"u": "https://www.aviationwire.jp/archives/356162",
+"d": "2026-12-10 23:59"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "エア・ドゥ、CA・地上係員募集　27年10月以降入社",
+"u": "https://www.aviationwire.jp/archives/356159",
+"d": "2026-12-10 23:54"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "dカード PLATINUM会員に5,000ポイント！ドコモの銀行開設で還元率+2.0%の特典も併用可能",
+"u": "https://selectra.jp/money/news/dcard-platinum-docomo-bank-5000pt-2026-12",
+"d": "2026-12-10 23:52"
+},
+{
+"m": "Aviation Wire",
+"ind": "trv",
+"t": "ソラシド、片道3000マイルで特典航空券　1月搭乗分3路線",
+"u": "https://www.aviationwire.jp/archives/356156",
+"d": "2026-12-10 23:37"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "米11月CPI、前月比0.1%低下―ガソリン急落で前年比は3.7%",
+"u": "http://www.zaikei.co.jp/article/20261210/881684.html",
+"d": "2026-12-10 23:37"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "イラン経済、米封鎖で困窮深まる―石油収入ゼロの予算編成も想定",
+"u": "http://www.zaikei.co.jp/article/20261210/881681.html",
+"d": "2026-12-10 23:32"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "米アポロCEO、AI産業のエヌビディア依存に警鐘―チップだけでなく資金供給も",
+"u": "http://www.zaikei.co.jp/article/20261210/881680.html",
+"d": "2026-12-10 23:28"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "200人超の「AI上司」導入で、部下の働き方はどう変わった？　見えてきたメリットと限界　NTTドコモビジネスに狙いを聞いた",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003934/",
+"d": "2026-12-10 21:07"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "日本新聞協会、北海道新聞の今井裕紀記者の勾留延長に抗議　ロシア当局へ即時解放求める",
+"u": "https://media-innovation.jp/article/2026/12/10/144175.html",
+"d": "2026-12-10 20:03"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "ビルOS「ビルコミ」のデータをAIエージェントが自動分析、竹中工務店東京本店で実証",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news096.html",
+"d": "2026-12-10 20:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "Steam版『SW バトルフロント』『BFV』などEAゲームの一部からDRM・Denuvo削除。EA買収の影響？と話題になるも、他のパブリッシャーにならっただけかも",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29088.html",
+"d": "2026-12-10 19:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【中学受験2027】下関西3.1倍…山口県立3校の志願倍率",
+"u": "https://resemom.jp/article/2026/12/10/88632.html",
+"d": "2026-12-10 19:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "大阪学院大と摂津市教委が協定、鳥飼小で連携授業も",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14757.html",
+"d": "2026-12-10 19:15"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "対象デッキの使用率が約13％に！『デュエプレ』の分析とバランス調整",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29087.html",
+"d": "2026-12-10 19:00"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "ロイロノートが公式note開設、授業実践や活用方法を発信",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14756.html",
+"d": "2026-12-10 18:45"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "ドパガキとは。Googleが2026年検索ランキング公開　ゲーム世界1位のGTA VI・3位Forza Horizon 6は国内トップ10圏外",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29086.html",
+"d": "2026-12-10 18:30"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "トムトム、新CEOマイク・スクーフス氏が来日 AIが地図を生成する「オービスファウンデーション」を中心に据えた成長戦略を語る",
+"u": "https://car.watch.impress.co.jp/docs/news/2163696.html",
+"d": "2026-12-10 18:21"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "『ウマ娘』緊急メンテ、12月23日の再開へサーバーをAWSに移行―『グラブル』『プリコネR』も同様の対応。サイゲは一部でゲームの利用に関するデータ漏えいを確認",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29085.html",
+"d": "2026-12-10 18:18"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "「弾いてみたい」を応援…冬のピアノ体験、横浜で12/25まで",
+"u": "https://resemom.jp/article/2026/12/10/88631.html",
+"d": "2026-12-10 18:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "さいたま市、小学校勤務の観察実験アシスタント…105人募集",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14755.html",
+"d": "2026-12-10 18:15"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ホンダアクセス、純正アクセサリー新アイテム「ディスプレイフィルム」 高機能PETフィルム採用で汚れや反射を軽減",
+"u": "https://car.watch.impress.co.jp/docs/news/2163755.html",
+"d": "2026-12-10 18:09"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "電池もモーターもなしで動く電通大の謎ロボット、その動力は……カイワレダイコン！？　開発の狙いは",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003908/",
+"d": "2026-12-10 18:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "図面特化AIと住宅積算のプロが数量拾いから見積もりまで代行　アンドパッド",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news090.html",
+"d": "2026-12-10 18:00"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "【本当にあった怖AI話】レビューAIが「架空の脆弱性」を捏造、危険な対処策まで推奨――6つの防止プラクティス",
+"u": "https://atmarkit.itmedia.co.jp/ait/articles/2612/10/news043.html",
+"d": "2026-12-10 18:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ランドローバー、「レンジローバーヴェラール」2027年モデルに「BELGRAVIA EDITION BLACK」「DYNAMIC S」導入",
+"u": "https://car.watch.impress.co.jp/docs/news/2163724.html",
+"d": "2026-12-10 17:46"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【教員採用】大阪市、学校・幼稚園の講師募集…登録・相談会12/19",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14754.html",
+"d": "2026-12-10 17:45"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【7日間限定】ローソン「カフェラテ」などマチカフェ55円引きクーポン配信、年末年始の牛乳消費拡大を応援",
+"u": "https://www.ssnp.co.jp/distribution/715728/",
+"d": "2026-12-10 17:42"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "明治HD、GREEN×EXPO 2027に巨大な『カールおじさん』 里山をモチーフに農業の持続可能性を発信",
+"u": "https://www.ssnp.co.jp/snack/715724/",
+"d": "2026-12-10 17:17"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "経産省「高市政権はフィジカルAIを一丁目一番地に」　始まる“総力戦”、GENIAC・ノエトラ……最強の「布陣」は？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news088.html",
+"d": "2026-12-10 17:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【大学受験2027】女子枠は国立37校、増え方は鈍化…旺文社",
+"u": "https://resemom.jp/article/2026/12/10/88630.html",
+"d": "2026-12-10 17:15"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "SDGs認知率は全年代で低下、利用意向と実購買・行動に生じるギャップ",
+"u": "https://www.advertimes.com/20261210/article567000/?utm_source=feed",
+"d": "2026-12-10 17:06"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "ユービーセキュア、Webアプリの診断内製化を支援する「Web診断エンジニア 即戦力化プログラム」を提供",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163299.html",
+"d": "2026-12-10 17:03"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "行政情報リスト　2026/12/10",
+"u": "https://www.yakuji.co.jp/entry142837.html",
+"d": "2026-12-10 17:02"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "プレスリリース・タイトルリスト：新製品　2026/12/10",
+"u": "https://www.yakuji.co.jp/entry142856.html",
+"d": "2026-12-10 17:01"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "NEC「委託先のセキュリティ管理が課題」　契約と運用実態が乖離する例も……なぜうまくいかない？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news045.html",
+"d": "2026-12-10 17:00"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "プレスリリース・タイトルリスト　2026/12/10",
+"u": "https://www.yakuji.co.jp/entry142853.html",
+"d": "2026-12-10 17:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "企業会計審議会総会　議事次第について公表しました。",
+"u": "https://www.fsa.go.jp/singi/singi_kigyou/siryou/kaikei/20261211.html",
+"d": "2026-12-10 17:00"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "【人事】新東通信、創業者の谷喜久郎氏が退任、谷鉄也社長による新体制に移行",
+"u": "https://www.advertimes.com/20261210/article567018/?utm_source=feed",
+"d": "2026-12-10 16:57"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "ラーメン山岡家【26年11月】今期最低の伸び率　行列による機会損失もあり、既存店売上はピークか",
+"u": "https://www.foodrink.co.jp/news/2026/12/10165738.html",
+"d": "2026-12-10 16:57"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "中学受験に「英検」は必要？英語資格入試、専門家3人のアドバイス",
+"u": "https://resemom.jp/article/2026/12/10/88629.html",
+"d": "2026-12-10 16:45"
+},
+{
+"m": "食品新聞",
+"ind": "food",
+"t": "アマニの魅力発信 YouTubeで「アマニステーション」 優良品の認定マーク紹介も",
+"u": "https://shokuhin.net/161394/2026/12/10/kakou/kenshoku/",
+"d": "2026-12-10 16:43"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "くら寿司、純利益半減　キャンペーン中止で4億5400万円の特別損失、「ちいかわ」コラボの途中終了で販売機会も逸失",
+"u": "https://www.advertimes.com/20261210/article567009/?utm_source=feed",
+"d": "2026-12-10 16:31"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "ロードバイクの風切り音対策に新発想",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news086.html",
+"d": "2026-12-10 16:30"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "グロースソイル、顧客行動を軸にしたナーチャリングモデル「アクションナーチャリング」を商標登録",
+"u": "https://markezine.jp/article/detail/78287",
+"d": "2026-12-10 16:30"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "ファミリーマート、ストアスタッフ考案の「ホイップクリームパン」発売",
+"u": "https://www.ssnp.co.jp/distribution/715719/",
+"d": "2026-12-10 16:30"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "「スルガ銀行アパマン問題の全面解決に向けて」について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/ginkou/20261210.html",
+"d": "2026-12-10 16:30"
+},
+{
+"m": "日本銀行",
+"ind": "fin",
+"t": "フェイルの発生状況（11月）",
+"u": "http://www.boj.or.jp/statistics/set/bffail/sjgb2611.pdf",
+"d": "2026-12-10 16:30"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "くら寿司【26年度本決算】営業利益25％減、来期はさらに63％減を見込む　100店舗目前の米国に全賭け",
+"u": "https://www.foodrink.co.jp/news/2026/12/10162600.html",
+"d": "2026-12-10 16:26"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "トーヨータイヤ、ラリードライバーのダニア・アキール選手の挑戦を「OPEN COUNTRY」でサポート",
+"u": "https://car.watch.impress.co.jp/docs/news/2163715.html",
+"d": "2026-12-10 16:19"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "セールス・フォージ、インサイドセールス代行「Sales Forge AI Voice」の本格提供へ",
+"u": "https://markezine.jp/article/detail/78284",
+"d": "2026-12-10 16:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【冬休み2026】さいたま市、小中高生へ5施設を自習開放",
+"u": "https://resemom.jp/article/2026/12/10/88628.html",
+"d": "2026-12-10 16:15"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "緊急メンテ中の「ウマ娘」「グラブル」など、AWSに移行へ　約2週間で再開目指す",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003921/",
+"d": "2026-12-10 16:14"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【不二家洋菓子店】産地にこだわった旬の苺スイーツの「苺フェア」、生ドーナツやミルクレープなど、「不二家の苺ショートケーキポーチ」も登場",
+"u": "https://www.ssnp.co.jp/snack/715701/",
+"d": "2026-12-10 16:09"
+},
+{
+"m": "物流ウィークリー",
+"ind": "logi",
+"t": "本紙アンケートで明らかに　「適正原価制度」の要　半数に届かず",
+"u": "https://weekly-net.co.jp/news/207014/",
+"d": "2026-12-10 16:05"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "「Unity 6.7 LTS」提供開始、Mono依存の箇所を洗い出す「Project Auditor」で「Unity 7」への移行を支援",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29084.html",
+"d": "2026-12-10 16:05"
+},
+{
+"m": "物流ウィークリー",
+"ind": "logi",
+"t": "トラック車両価格が昔の２倍！？　…じゃあ、運賃は？",
+"u": "https://weekly-net.co.jp/news/202735/",
+"d": "2026-12-10 16:04"
+},
+{
+"m": "クラウド Watch",
+"ind": "it",
+"t": "NTTモビリティ、東京都武蔵野市で自動運転レベル2の実証運行を2027年1月に開始",
+"u": "https://cloud.watch.impress.co.jp/docs/news/2163309.html",
+"d": "2026-12-10 16:04"
+},
+{
+"m": "物流ウィークリー",
+"ind": "logi",
+"t": "第754回物流川柳　2026年12月10日号",
+"u": "https://weekly-net.co.jp/comic_haiku/206354/",
+"d": "2026-12-10 16:02"
+},
+{
+"m": "物流ウィークリー",
+"ind": "logi",
+"t": "2026年12月10日／新規許認可運送事業者",
+"u": "https://weekly-net.co.jp/new_operator/206350/",
+"d": "2026-12-10 16:01"
+},
+{
+"m": "物流ウィークリー",
+"ind": "logi",
+"t": "ロジテム九州　シフト管理を電子化、プレゼン大会で採用",
+"u": "https://weekly-net.co.jp/company/206994/",
+"d": "2026-12-10 16:01"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "サントリーHD、NTT西日本、サッポロビール、カンロ、LIXIL、めちゃコミック、小川卓氏など登壇。Web担2026秋【11/5～6赤坂リアル】",
+"u": "https://webtan.impress.co.jp/events/202611",
+"d": "2026-12-10 16:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "公開買付者との契約締結者による（株）アイロムグループ株式に係る内部者取引に対する課徴金納付命令の決定について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/shouken/20261210/20261210-01.html",
+"d": "2026-12-10 16:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "公開買付者との契約締結交渉者従業員による（株）永谷園ホールディングス株式に係る内部者取引に対する課徴金納付命令の決定について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/shouken/20261210/20261210-03.html",
+"d": "2026-12-10 16:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "東邦亜鉛（株）従業員による内部者取引に対する課徴金納付命令の決定について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/shouken/20261210/20261210-04.html",
+"d": "2026-12-10 16:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "（株）エコミック株式に係る相場操縦に対する課徴金納付命令の決定について公表しました。",
+"u": "https://www.fsa.go.jp/news/r8/shouken/20261210/20261210-02.html",
+"d": "2026-12-10 16:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "TRD、50周年を祝うコンセプトカー「TRD“Super Street Concept”」を東京オートサロン2027で公開",
+"u": "https://car.watch.impress.co.jp/docs/news/2163636.html",
+"d": "2026-12-10 15:43"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "551蓬莱、豚まん巾着のミニサイズやパンダのチャームなど　ケイタマルヤマとのコラボ第3弾グッズ発売",
+"u": "https://www.ssnp.co.jp/foodservice/715686/",
+"d": "2026-12-10 15:43"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "【人事】電通（2027年1月1日付）",
+"u": "https://www.advertimes.com/20261210/article566949/?utm_source=feed",
+"d": "2026-12-10 15:29"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "日本版DBS「知らない」6割、利用施設使いたい67.5％",
+"u": "https://resemom.jp/article/2026/12/10/88627.html",
+"d": "2026-12-10 15:15"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "積水ハウスが9年ぶりにトップ交代へ　新社長には大村泰志氏が昇格",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news084.html",
+"d": "2026-12-10 15:14"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "「面白いホンダが帰ってきた」と言わせる――ホンダ新社長に49歳“開発のエース”四竈氏",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news082.html",
+"d": "2026-12-10 15:08"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "日機装が新たなダイボンダー、シンタリング装置との一貫提案でライン立ち上げ支援",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news056.html",
+"d": "2026-12-10 15:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "まちづくりOS「Horai」が初の海外実装　フィリピンの観光情報アプリ開発に公開地図データとAI活用",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news073.html",
+"d": "2026-12-10 15:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "パルコとトランザクション、資本業務提携に向け基本合意　IP活用商品の企画・開発などで協業",
+"u": "https://markezine.jp/article/detail/48958",
+"d": "2026-12-10 15:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "DeNA、スポーツ・スマートシティ事業を5年で倍増へ　eスポーツ大会運営に本格参入",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003917/",
+"d": "2026-12-10 14:58"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "てんや「上天丼弁当」160円引き、600円で販売　12月14日から7日間限定",
+"u": "https://www.ssnp.co.jp/foodservice/715673/",
+"d": "2026-12-10 14:54"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "【教員採用】神奈川県の秋期試験、最終合格50人…倍率4.3倍",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14752.html",
+"d": "2026-12-10 14:45"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "三井不動産など4社／横浜・関内に公園施設「ODORI GARDEN」27年7月オープン",
+"u": "https://www.ryutsuu.biz/store/s121012.html",
+"d": "2026-12-10 14:37"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【弁才天】2027年福袋「松･竹･梅」を予約受付中、フルーツ大福や古古椰子わらび餅など7種入り",
+"u": "https://www.ssnp.co.jp/snack/715661/",
+"d": "2026-12-10 14:33"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "ホンダの新社長に四竈氏が就任、自動運転レベル3やSDVの開発を担当",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news080.html",
+"d": "2026-12-10 14:30"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【大学受験】京大、女子高生のための理学部案内…東京で2/21初開催",
+"u": "https://resemom.jp/article/2026/12/10/88626.html",
+"d": "2026-12-10 14:15"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "魁力屋、漆黒スープの「京都漆黒醤油ラーメン」登場　福袋は12月21日から店頭販売",
+"u": "https://www.ssnp.co.jp/foodservice/715639/",
+"d": "2026-12-10 14:04"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "半導体パッケージの生産量2.75倍へ、シンガポールに新ライン",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news049.html",
+"d": "2026-12-10 14:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ダンロップ、新バイク用グランドツーリングタイヤ「SPORTMAX GT01」 多様な路面環境に対応する安心感と耐久性を両立",
+"u": "https://car.watch.impress.co.jp/docs/news/2163579.html",
+"d": "2026-12-10 14:00"
+},
+{
+"m": "薬事日報",
+"ind": "med",
+"t": "米FDAが成人の全身性エリテマトーデス治療薬としてガザイバを承認",
+"u": "https://www.yakuji.co.jp/entry142840.html",
+"d": "2026-12-10 14:00"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【ゼッテリア】ツリーのようなホイップをのせた「苺ツリーシェーキ～レアチーズ仕立て～」発売、苺スイーツ全4品が登場",
+"u": "https://www.ssnp.co.jp/foodservice/715640/",
+"d": "2026-12-10 13:54"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "学校施設の再生・機能強化と地域共創のあり方…NIER講演会2/2",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14751.html",
+"d": "2026-12-10 13:45"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "DSオートモビル、「N°4」のインテリアを上質に仕上げた新仕様「エトワール シャンゼリゼ ハイブリッド」導入",
+"u": "https://car.watch.impress.co.jp/docs/news/2163583.html",
+"d": "2026-12-10 13:38"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "NHNテコラスへの不正アクセス、メール配信「MMDS」の顧客情報漏えいか　「ウマ娘」などは停止続く",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003913/",
+"d": "2026-12-10 13:35"
+},
+{
+"m": "ITmedia AI+",
+"ind": "it",
+"t": "Google AI Ultra利用枠で「Hermes Agent」「OpenClaw」など使えるように　27年1月9日までの試験提供",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/10/2000003911/",
+"d": "2026-12-10 13:33"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "TOPPAN、次世代FC-BGA基板をシンガポールで増産",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/10/news034.html",
+"d": "2026-12-10 13:30"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "ARグラス「Rokid Max 2」は仕事に使えるか、Macで検証　“惜しい”部分をCodexでひと工夫",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003912/",
+"d": "2026-12-10 13:27"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "JR車両ベースで学ぶ「電車を動かす電気と空気のひみつ」1/30",
+"u": "https://resemom.jp/article/2026/12/10/88625.html",
+"d": "2026-12-10 13:16"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "米中がAI巡り予備的協議　首脳会談に向け「協力できる余地あるかも」　米国務長官が説明",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003909/",
+"d": "2026-12-10 13:11"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "イオンリテール／京都市に「（仮称）山科商業施設計画（店舗面積2785m2）」27年11月1日新設",
+"u": "https://www.ryutsuu.biz/store/s1210012.html",
+"d": "2026-12-10 13:10"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "設計ナレッジのAI活用へ、ヤマザキマザックなど国内製造業6社で実証",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news036.html",
+"d": "2026-12-10 13:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ドラッグストアモリ／愛媛県西条市に「（仮称）西条喜多川店」27年6月10日新設",
+"u": "https://www.ryutsuu.biz/store/s1210011.html",
+"d": "2026-12-10 13:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ヒョンデ新型EVミニバン「スターリア」発表会 「移動する空間という新しい価値を提案」と不動奈緒美新社長",
+"u": "https://car.watch.impress.co.jp/docs/news/2163426.html",
+"d": "2026-12-10 12:58"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ライフ／2027年1月1～3日は休業、新年は1月4日から営業開始",
+"u": "https://www.ryutsuu.biz/store/s121043.html",
+"d": "2026-12-10 12:50"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "オークワ／AI面接サービス「ゼロインタビュー」導入、パート・アルバイト募集に活用",
+"u": "https://www.ryutsuu.biz/it/s121073.html",
+"d": "2026-12-10 12:40"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ヤマハ、原付二種「JOG125」に新色ブルーイッシュグレーを追加して全4色展開に",
+"u": "https://car.watch.impress.co.jp/docs/news/2163517.html",
+"d": "2026-12-10 12:38"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "ユーグレナ、親子向け体験型IRを開催　商品体験を通じて企業理解を促進",
+"u": "https://www.advertimes.com/20261210/article566959/?utm_source=feed",
+"d": "2026-12-10 12:38"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "空港システム障害の影響で「ゆうパック」配達に一部遅れ",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003906/",
+"d": "2026-12-10 12:34"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "Google「AIモード」、もっと便利になる設定「4選」　“検索の延長”ではもったいない……？",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news041.html",
+"d": "2026-12-10 12:30"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ローソン／GREEN×EXPO 2027会場に3店舗オープン、AI接客や環境配慮を推進",
+"u": "https://www.ryutsuu.biz/store/s121011.html",
+"d": "2026-12-10 12:30"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "「クリスタ」開発元からイラストSNS　独自レコメンドで「アルゴリズムに埋もれ届かない」解消を志向",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003896/",
+"d": "2026-12-10 12:24"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "青山商事／「新静岡セノバ」にスーツスクエアのOMO型店舗オープン",
+"u": "https://www.ryutsuu.biz/store/s121079.html",
+"d": "2026-12-10 12:20"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【セブン‐イレブン】店内焼き上げの「ハンディピザ ペパロニチーズ」発売　専用オーブンで仕上げる焼きたて商品",
+"u": "https://www.ssnp.co.jp/distribution/715626/",
+"d": "2026-12-10 12:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "ノーベル賞受賞者31人の出身大学、東大・京大が10人で1位",
+"u": "https://resemom.jp/article/2026/12/10/88624.html",
+"d": "2026-12-10 12:15"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "資さんうどん／「千葉千城台店」27年1月14日オープン、東海1号店の開業日も決定",
+"u": "https://www.ryutsuu.biz/store/s121075.html",
+"d": "2026-12-10 12:10"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "バーミヤン／17年ぶりの沖縄再出店「イオン一日橋店」オープン",
+"u": "https://www.ryutsuu.biz/store/s121076.html",
+"d": "2026-12-10 12:07"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ホンダ、「ZR-V」の新グレード「e:HEV RS」を2027年1月に追加 ハイブリッド制御技術「Honda S＋ Shift」採用",
+"u": "https://car.watch.impress.co.jp/docs/news/2163521.html",
+"d": "2026-12-10 12:06"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "アインHD 決算／5～10月増収増益、処方箋単価上昇",
+"u": "https://www.ryutsuu.biz/accounts/s121013.html",
+"d": "2026-12-10 12:05"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "ビッグボーイ、バナナを丸ごと1本使った「キャラメルバナナスプリット」発売",
+"u": "https://www.ssnp.co.jp/foodservice/715617/",
+"d": "2026-12-10 12:02"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "「iMessage」を悪用し、相手に気付かれず端末・OS・利用状況・おおよその位置を特定する攻撃手法　欧州チームが実証",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003785/",
+"d": "2026-12-10 12:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "オートデスクと梓設計がMOU2.0締結、BIM全社展開とAI活用へ戦略的提携を強化",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news095.html",
+"d": "2026-12-10 12:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "グーグル、AI検索のクリック数・CTRをSearch Consoleで可視化　「Favorites」機能も統合",
+"u": "https://media-innovation.jp/article/2026/12/10/144174.html",
+"d": "2026-12-10 12:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "タリーズコーヒー／府中市役所新庁舎「はなれ」に新店舗オープン、キッズスペース導入",
+"u": "https://www.ryutsuu.biz/store/s121071.html",
+"d": "2026-12-10 12:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Rivian、Uber専用の無人ロボタクシー「D2」を2028年に投入へ　車載AIに「Claude」と「GPT-Live」",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003903/",
+"d": "2026-12-10 11:58"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "SaaS管理「applog」で261社分漏えい　APIキーなど認証情報495件　8社の連携先で不正アクセスの可能性",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003901/",
+"d": "2026-12-10 11:55"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "【MIC2027】キーノートに読売新聞グループ本社 山口寿一社長、FULL PASSが50% OFFのアーリーバード販売中",
+"u": "https://media-innovation.jp/article/2026/12/10/144173.html",
+"d": "2026-12-10 11:51"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ゴンチャ／東京都国立市「nonowa国立店」12月16日オープン",
+"u": "https://www.ryutsuu.biz/store/s121074.html",
+"d": "2026-12-10 11:50"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "ホクレン、令和8年産の北海道米 増量キャンペーン　今年もマツコ･デラックスさんがキャンペーンキャラクター",
+"u": "https://www.ssnp.co.jp/rice/715614/",
+"d": "2026-12-10 11:49"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "英政府、7月のサイバー攻撃は「イランの可能性が極めて高い」―国家サイバー行動計画に25億ポンド",
+"u": "http://www.zaikei.co.jp/article/20261210/881555.html",
+"d": "2026-12-10 11:42"
+},
+{
+"m": "財経新聞",
+"ind": "fin,all",
+"t": "9日の米国株は下げ渋り横ばい―FRB0.25%利上げ、2027年は追加2回を示唆",
+"u": "http://www.zaikei.co.jp/article/20261210/881554.html",
+"d": "2026-12-10 11:34"
+},
+{
+"m": "INTERNET Watch",
+"ind": "it",
+"t": "Kindle、本の分類に長らく用いられてきたコレクション機能を廃止。新たにタグ機能に移行へ【やじうまWatch】",
+"u": "https://internet.watch.impress.co.jp/docs/yajiuma/2163489.html",
+"d": "2026-12-10 11:32"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "リンガーハット／浜かつの総菜専門店「サニーサイドモール小倉店」12月18日オープン",
+"u": "https://www.ryutsuu.biz/store/s121077.html",
+"d": "2026-12-10 11:30"
+},
+{
+"m": "食品産業新聞社",
+"ind": "food,ret,dine",
+"t": "【幸楽苑】激辛味噌らーめん「会津レッド弐」を期間限定販売、唐辛子の辛さと山椒のしびれ",
+"u": "https://www.ssnp.co.jp/foodservice/715598/",
+"d": "2026-12-10 11:26"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Spotify、従業員の約5％に当たる400人を削減へ　好業績の中で組織再編",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003898/",
+"d": "2026-12-10 11:11"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "シーメンスが「Designcenter」を強化、MCPとAIエージェントで設計開発を支援",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news065.html",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "LED世界首位のams OSRAM、次の成長は「光のデジタル化」",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/10/news054.html",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "建設現場の情報を一画面で遠隔監視　「サイトダイバー」の代理店契約を締結、アクティオ",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/10/news068.html",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "広告想起+41pt。ロッテがSpotify音声広告とポッドキャストで築く「深い」ブランド関係",
+"u": "https://markezine.jp/article/detail/77930",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ヤマダデンキ／インドネシア初の郊外路面店「ヤマダベスト チブブール店」12月11日オープン",
+"u": "https://www.ryutsuu.biz/abroad/s121078.html",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "日本銀行",
+"ind": "fin",
+"t": "（論文）金融研究所DPSの掲載について",
+"u": "http://www.boj.or.jp/research/imes/dps/dps261210.htm",
+"d": "2026-12-10 11:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "国税庁のサイトが停止中　「e-Taxホームページ」も",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003887/",
+"d": "2026-12-10 10:49"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "博報堂ら、「AaaS with TTD」にAIペルソナによるインサイト分析機能を追加",
+"u": "https://markezine.jp/article/detail/78292",
+"d": "2026-12-10 10:45"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "カジュアル衣料4社／11月の既存店売上高はユニクロ5.3％増、しまむら1.3％減",
+"u": "https://www.ryutsuu.biz/sales/s121042.html",
+"d": "2026-12-10 10:40"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "アンモニアで動く輸送船「いざなみ」／ドローンの基本機能の実装が30分で!?",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news063.html",
+"d": "2026-12-10 10:30"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "Instagram、テレビ専用アプリを日本で提供開始　大画面でリール動画を視聴可能に",
+"u": "https://markezine.jp/article/detail/78291",
+"d": "2026-12-10 10:30"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "「シャドバWB」AIプレイ禁止　「自作AIで1位」が物議　オンライン大会は「継続可否含め検討」",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003894/",
+"d": "2026-12-10 10:29"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Kodak、AI時代にマイクロフィルム復活　サイバー攻撃対策の需要受け製造再開へ",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003893/",
+"d": "2026-12-10 10:24"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "ファミマ／11月の既存店売上高1.8％増、ワンハンド商品が好調",
+"u": "https://www.ryutsuu.biz/sales/s121082.html",
+"d": "2026-12-10 10:20"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "AI利用経験者の34.2％がAIの提案をきっかけに商品を購入、前回から7.9ポイント増／電通調査",
+"u": "https://markezine.jp/article/detail/78281",
+"d": "2026-12-10 10:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【中学受験2027】グローバル教育に力を入れている中高一貫校…学習塾が勧める30校",
+"u": "https://resemom.jp/article/2026/12/10/88622.html",
+"d": "2026-12-10 10:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "国立大学寄附金ランキング2026、上位3校が40％占める",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14750.html",
+"d": "2026-12-10 10:15"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "加工食品 売上ランキング／11月はニチレイフーズ「本格炒め炒飯」が3カ月連続1位",
+"u": "https://www.ryutsuu.biz/pos/s121045.html",
+"d": "2026-12-10 10:05"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "自動車部品メーカーの特許資産規模ランキング、1位は14年連続でデンソー",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news059.html",
+"d": "2026-12-10 10:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "SNS広告運用、AIにどこまで任せるか　与件メモから配信設定まで担う「HAWK」に見る“運用の未来”",
+"u": "https://markezine.jp/article/detail/77921",
+"d": "2026-12-10 10:00"
+},
+{
+"m": "アドタイ(宣伝会議)",
+"ind": "ad",
+"t": "広告から「新しい秩序」へ。佐藤可士和氏が語ったデザインの仕事",
+"u": "https://www.advertimes.com/20261210/article566182/?utm_source=feed",
+"d": "2026-12-10 10:00"
+},
+{
+"m": "流通ニュース",
+"ind": "ret,dine",
+"t": "冷凍食品 売上ランキング／9～11月は味の素「ギョーザ」が1位",
+"u": "https://www.ryutsuu.biz/pos/s121044.html",
+"d": "2026-12-10 10:00"
+},
+{
+"m": "金融庁",
+"ind": "fin,ins",
+"t": "その他,北朝鮮人権侵害問題啓発週間（12月10日～12月16日）について公表しました。",
+"u": "https://www.fsa.go.jp/common/20251204.html",
+"d": "2026-12-10 10:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "ホンダ、新社長に四竈真人氏が就任 三部敏宏氏は会長に",
+"u": "https://car.watch.impress.co.jp/docs/news/2163442.html",
+"d": "2026-12-10 09:52"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "立教大、就職率97.5％…就職先1位ANA【大学就職先2026】",
+"u": "https://resemom.jp/article/2026/12/10/88621.html",
+"d": "2026-12-10 09:45"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "小中高「AI情報訓練」無償提供…静岡大・LINEヤフーら",
+"u": "https://reseed.resemom.jp/article/2026/12/10/14749.html",
+"d": "2026-12-10 09:45"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "NVIDIAのフアンCEO、基本給を年1ドルに減額　辞任時に約1億8900万ドル相当の株式報酬が失効",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003891/",
+"d": "2026-12-10 09:37"
+},
+{
+"m": "EE Times Japan",
+"ind": "semi",
+"t": "半導体事業を強化、DNPが上福岡工場に新棟",
+"u": "https://eetimes.itmedia.co.jp/ee/articles/2612/10/news033.html",
+"d": "2026-12-10 09:30"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "宮崎県の難関10国立大現役進学者数、最多「宮崎大宮」28人",
+"u": "https://resemom.jp/article/2026/12/10/88620.html",
+"d": "2026-12-10 09:15"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "Google、量子コンピュータ初の商用契約をMITと締結　2028年に稼働へ",
+"u": "https://www.itmedia.co.jp/news/article/2612/10/2000003890/",
+"d": "2026-12-10 09:02"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "三師会が上野厚労相に要望「物価・賃金上昇へ更なる対応を」26年度第2次補正予算、27年度改定の加算で",
+"u": "/tabid55.html?artid=81372",
+"d": "2026-12-10 09:01"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "主機も補機もアンモニアで動く！ アンモニア燃料アンモニア輸送船「いざなみ」",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news024.html",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "【マンガ】ABテストの「勝ちクリエイティブ」を信じていい？AI時代のマーケターに必要な力とは",
+"u": "https://markezine.jp/article/detail/77726",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "GE薬協　不採算品再算定の適用要件の抜本的な見直し要望　平均乖離率要件満たせない現状を各側が指摘",
+"u": "/tabid55.html?artid=81373",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "中医協　27年度診療報酬の加減算　診療側「大臣折衝超える引上げを」　支払側「追加的措置講じるべきでな...",
+"u": "/tabid55.html?artid=81371",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "奈良県の2025年外国人延べ宿泊者数、前年比4割増に　世界遺産「飛鳥・藤原の宮都」登録で周遊観光に期待",
+"u": "https://honichi.com/news/2026/12/10/nara-asuka/?utm_source=rss",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "冬ボーナス2026｜増額は4社に1社、支給なし1割超、物価高の今は「使う」より固定費の削減",
+"u": "https://selectra.jp/money/news/fuyu-bonus-20261210",
+"d": "2026-12-10 09:00"
+},
+{
+"m": "日本銀行",
+"ind": "fin",
+"t": "企業物価指数（11月）",
+"u": "http://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+"d": "2026-12-10 08:50"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "ドコモのmopera Uが12月14日で終了、@mopera.netのメールも使えなくなる｜dアカウントの連絡先アドレスは今のうちに変更を",
+"u": "https://selectra.jp/telecom/news/docomo-mopera-u-standard-plan-ends-december-14-2026",
+"d": "2026-12-10 08:45"
+},
+{
+"m": "ITmedia ビジネスオンライン",
+"ind": "all",
+"t": "「自治体システム標準化」は、なぜここまで迷走するのか？　現場で見えた2つの“ボタンの掛け違い”",
+"u": "https://www.itmedia.co.jp/business/articles/2612/10/news021.html",
+"d": "2026-12-10 08:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "高齢者に優しい国はどこ？韓国は地下鉄無料、台湾は敬老カード、イギリスは美術館が無料",
+"u": "https://selectra.jp/money/news/senior-friendly-countries-benefits",
+"d": "2026-12-10 08:15"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "「そのサービス、本当にもうかっている？」製造業が直面するサービス収益管理の壁",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news005.html",
+"d": "2026-12-10 08:00"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "【中医協薬価専門部会　12月９日 議事要旨　日薬連、日米欧製薬団体、JGA、卸連からの意見陳述と質疑...",
+"u": "/tabid55.html?artid=81370",
+"d": "2026-12-10 08:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "1,800億円に拡大する旅客税財源はどう使われる？　観光庁、2027年度予算の使途案と中長期の観光課題を明示",
+"u": "https://honichi.com/news/2026/12/10/kankocho_58thbunkakai/?utm_source=rss",
+"d": "2026-12-10 08:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "高齢者の固定費は安くなる？60歳から使えるスマホ割引や水道料金の減免制度",
+"u": "https://selectra.jp/money/news/senior-lifeline-discount-services",
+"d": "2026-12-10 08:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "PS向け新作ゲームのディスク発注期限は2027年12月1日まで、SIEがパブリッシャーに通知と報道―パッケージ版販売の道は残されているが、詳細は不明",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29081.html",
+"d": "2026-12-10 07:45"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "希望の決済方法がないと62.3％がECサイトから離脱／KOMOJU調査",
+"u": "https://markezine.jp/article/detail/78282",
+"d": "2026-12-10 07:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "Apple Watchの会話要約「Siri Recap」に米国の州が調査、隣の席の会話も拾うとの報告｜日本で使う前に知っておきたいこと",
+"u": "https://selectra.jp/telecom/news/apple-watch-siri-recap-live-rewind-privacy-review",
+"d": "2026-12-10 07:45"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "ミスミ初のカンファレンス「MISUMIX」で新製品MiMAや物流／購買DXを披露",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news050.html",
+"d": "2026-12-10 07:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "Q：もしヒト型AI配達ロボに銃を持たせたら？A：邪魔者は容赦なく射殺して配達続ける（AIモデルによる）との実験結果",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29080.html",
+"d": "2026-12-10 07:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "WiFiBOXは年末年始も申込期限なし、出発当日にロッカーで受け取れて手数料0円｜キャンセルは受取日の23時59分まで全額返金",
+"u": "https://selectra.jp/telecom/news/wifibox-year-end-no-deadline-2026",
+"d": "2026-12-10 07:30"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "「つるとんたん」を128億で売却したカトープレジャー　「お好み焼みっちゃん」東京エリア3店舗目",
+"u": "https://www.foodrink.co.jp/news/2026/12/1072528.html",
+"d": "2026-12-10 07:25"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "サラダボウル、惣菜大手ロック・フィールドはやっと2号店　2強は100店舗体制に",
+"u": "https://www.foodrink.co.jp/news/2026/12/1072252.html",
+"d": "2026-12-10 07:22"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "ホットランド、今度は「うどん」参入　おでん店の昼を活用し、新業態を実験",
+"u": "https://www.foodrink.co.jp/news/2026/12/1071950.html",
+"d": "2026-12-10 07:19"
+},
+{
+"m": "フードリンクニュース",
+"ind": "dine",
+"t": "ココイチ買収の「らーめん小僧」、新業態を次々　ココイチを買収するKKR、国内伸びしろはラーメン",
+"u": "https://www.foodrink.co.jp/news/2026/12/1071744.html",
+"d": "2026-12-10 07:17"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "Stripe、BFCM期間のエージェンティックコマース動向を発表　購買額は9月1日比115倍",
+"u": "https://markezine.jp/article/detail/78277",
+"d": "2026-12-10 07:15"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "中古スマホの予算は6万円未満が6割、一番売れたのは2万円を切ったiPhone SE（第3世代）｜Back Market調査",
+"u": "https://selectra.jp/telecom/news/back-market-used-smartphone-budget-iphone-se3-2026",
+"d": "2026-12-10 07:15"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "お店がない場所のローカルSEOで上位表示するには？",
+"u": "https://webtan.impress.co.jp/e/2026/12/10/53734",
+"d": "2026-12-10 07:05"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "アクセス解析の歴史【第4期 2016〜2020】GA4登場とプライバシー保護の波、アクセス解析は波乱の時代へ",
+"u": "https://webtan.impress.co.jp/e/2026/12/10/53597",
+"d": "2026-12-10 07:05"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "BeRealがマーケティングサービス開始、映画『バイオハザード』大ヒットで実証したZ世代の心のつかみ方",
+"u": "https://webtan.impress.co.jp/e/2026/12/10/53634",
+"d": "2026-12-10 07:05"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "LINEヤフーがウェブページからマップを自動生成するアプリ「Maproom」の提供を開始",
+"u": "https://webtan.impress.co.jp/n/2026/12/10/53745",
+"d": "2026-12-10 07:02"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "「Canva」上のクリエイティブパートナー機能「Cora」を提供開始、プロジェクト全体が遂行可能",
+"u": "https://webtan.impress.co.jp/n/2026/12/10/53744",
+"d": "2026-12-10 07:01"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "自社にPFASは潜んでいる？　製品、工程、設備、非製品領域、4つの要チェック領域",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news014.html",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "スマートジャパン",
+"ind": "ene",
+"t": "太陽電池廃棄物のリサイクル法　まずはリサイクルの「検討」を義務付けへ",
+"u": "https://www.itmedia.co.jp/smartjapan/articles/2612/10/news042.html",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "「Instagram」のテレビ専用アプリの提供を日本でも開始、テレビの大画面で動画を視聴",
+"u": "https://webtan.impress.co.jp/n/2026/12/10/53743",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "CanvaがAIアシスタント「Cora」を発表、十数種類のエージェントを1つに統合しコストを90％以上削減―無料プランにも順次展開",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29078.html",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "BtoBにも「インフルエンサー」の時代。NTT DATAらに学ぶLinkedInの“専門家個人”活用",
+"u": "https://markezine.jp/article/detail/78190",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "Media Innovation",
+"ind": "ad",
+"t": "アップル、Siri AIの回答にニュース記事を統合　AP通信・BBC・ワシントン・ポストなどと有償提携、出典リンクも表示",
+"u": "https://media-innovation.jp/article/2026/12/10/144172.html",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "訪日ラボ",
+"ind": "trv",
+"t": "ドンキ運営のPPIH、免税売上585億円で第1四半期として過去最高を更新（2027年6月期第1四半期決算）",
+"u": "https://honichi.com/news/2026/12/10/ppih-202706-01/?utm_source=rss",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "大阪ガスの株価に注目集まる？電力事業の拡大とドローン向け電池、新たな成長戦略",
+"u": "https://selectra.jp/energy/news/osakagas-stock-price-power-drone-battery-2026",
+"d": "2026-12-10 07:00"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "「.NET Framework」に“緊急”の脆弱性、Windowsの更新を　OpenAIのAIで発見、対策にもAI活用",
+"u": "https://www.itmedia.co.jp/news/article/2612/09/2000003868/",
+"d": "2026-12-10 06:50"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "長い資料を読ませても料金が増えにくい小型AIモデル、Metaが「Muse Ember 1.1」公開―12月15日まで無料",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29077.html",
+"d": "2026-12-10 06:45"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "新しいiPadは2027年春から3機種、無印はA19でついにAI対応か｜今の74,800円モデルを買うか待つか",
+"u": "https://selectra.jp/telecom/news/ipad-2027-three-models-a19-oled-buy-or-wait",
+"d": "2026-12-10 06:45"
+},
+{
+"m": "MONOist",
+"ind": "semi,mat,car",
+"t": "30分でドローン基本機能を実装可能に　NXPの統合型ロボティクス基盤とは何か",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/10/news053.html",
+"d": "2026-12-10 06:30"
+},
+{
+"m": "GameBusiness.jp",
+"ind": "ent",
+"t": "Google「Nano Banana 3」公開、画像内の物体を個別に編集しレイヤー分割や背景透過にも対応",
+"u": "https://www.gamebusiness.jp/article/2026/12/10/29076.html",
+"d": "2026-12-10 06:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "東邦ガスの電気は11月から値上げ、40A・月260kWhなら中部電力より月78円安い計算",
+"u": "https://selectra.jp/energy/news/tohogas-denki-takai",
+"d": "2026-12-10 06:30"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "ワイモバイル「シンプル3」の値上げ猶予が12月31日で終了、1月から月220円アップ｜値上げにならない人と負担を減らす方法",
+"u": "https://selectra.jp/telecom/news/ymobile-simple3-special-discount-ends-january-2027",
+"d": "2026-12-10 06:15"
+},
+{
+"m": "Web担当者Forum",
+"ind": "ad",
+"t": "「50％OFF」より「半額」に惹かれる人が約7割！ “買いたくなる”広告の言葉とは？【NEXER Groupら調べ】",
+"u": "https://webtan.impress.co.jp/n/2026/12/10/53729",
+"d": "2026-12-10 06:00"
+},
+{
+"m": "セレクトラ",
+"ind": "ene",
+"t": "冬の停電、EV・ハイブリッド車で何日分の電気をまかなえる？暖房で短くなる給電日数と注意点",
+"u": "https://selectra.jp/energy/news/winter-power-outage-ev-power-supply",
+"d": "2026-12-10 06:00"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "連載・建築設計事務所/新座標を刻む(17)",
+"u": "https://www.kensetsunews.com/archives/1320398",
+"d": "2026-12-10 04:55"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "カナデビアを選定/墨田清掃工場ECIリニューアル設計/東京二十三区清掃一部組合",
+"u": "https://www.kensetsunews.com/archives/1320451",
+"d": "2026-12-10 04:55"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "12月22日まで参加表明/統合小・児童クラブ設計/埼玉・吉見町",
+"u": "https://www.kensetsunews.com/archives/1320471",
+"d": "2026-12-10 04:55"
+},
+{
+"m": "建設通信新聞",
+"ind": "cons",
+"t": "横浜・花通信・開幕100日前/芦田さん、ゆずが魅力発信",
+"u": "https://www.kensetsunews.com/archives/1320402",
+"d": "2026-12-10 04:55"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "リジェネロン　ヘマトロジー領域の選任営業部隊　27年Ｑ１新設　所長と数十人規模のＭＲ採用で上市準備",
+"u": "/tabid55.html?artid=81368",
+"d": "2026-12-10 04:52"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "中医協・高町委員　経口GLP-1念頭にクギ「実効性ある適正使用や流通管理を」　マンジャロ「遅きに失し...",
+"u": "/tabid55.html?artid=81369",
+"d": "2026-12-10 04:51"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "中医協　半月板切除術適応の半月板損傷の治療用製品・セイビスカス注　保険適用了承",
+"u": "/tabid55.html?artid=81367",
+"d": "2026-12-10 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "自民党・医療委員会が決議　27年度薬価改定「市場実勢価改定を実施しつつ財源の構造転換を」",
+"u": "/tabid55.html?artid=81366",
+"d": "2026-12-10 04:50"
+},
+{
+"m": "ミクスOnline",
+"ind": "med",
+"t": "HIV-1感染症薬・ビクレンボと全身性ALアミロイドーシス薬・アミロペイブ　12月15日収載へ",
+"u": "/tabid55.html?artid=81365",
+"d": "2026-12-10 04:50"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "【まるも亜希子の「寄り道日和」】鈴廣かまぼこにEVユーザーが集まった「小田原交流会」に参加してみました",
+"u": "https://car.watch.impress.co.jp/docs/column/marumo/2163073.html",
+"d": "2026-12-10 00:00"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "レイズの次世代プレミアム志向の鋳造1ピースホイール「HOMURA 2x10BD」 エッジ感と立体造形を融合[Sponsored]",
+"u": "https://car.watch.impress.co.jp/docs/topic/special/2162233.html",
+"d": "2026-12-10 00:00"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【冬休み2027】数式アート展示「数学美術館」渋谷ヒカリエ",
+"u": "https://resemom.jp/article/2026/12/09/88619.html",
+"d": "2026-12-09 19:45"
+},
+{
+"m": "ITmedia NEWS",
+"ind": "it",
+"t": "全国の空港で手荷物・搭乗ゲートに障害　ANAのシステムに不具合【復旧】",
+"u": "https://www.itmedia.co.jp/news/article/2612/09/2000003876/",
+"d": "2026-12-09 19:22"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【大学受験2027】熊本県立大、半導体学部を開設…定員60人",
+"u": "https://resemom.jp/article/2026/12/09/88618.html",
+"d": "2026-12-09 19:15"
+},
+{
+"m": "BUILT",
+"ind": "cons",
+"t": "屋内点検用AIドローン「Skydio R10」、予約受付開始　約40センチの開口部も通過",
+"u": "https://built.itmedia.co.jp/bt/articles/2612/09/news076.html",
+"d": "2026-12-09 19:00"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "ニューオータニ幕張、受験生専用宿泊プラン…中受や大学受験に",
+"u": "https://resemom.jp/article/2026/12/09/88617.html",
+"d": "2026-12-09 18:45"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "スズキ、成田空港で「出張S-MALLスズキ歴史館ショップ」を期間限定出店 多目的電動台車ミトラで販売場所を柔軟に移動",
+"u": "https://car.watch.impress.co.jp/docs/news/2163371.html",
+"d": "2026-12-09 18:40"
+},
+{
+"m": "MarkeZine",
+"ind": "ad",
+"t": "サイバー攻撃の漏えい情報、2026年は11月末で約6.7億件　卸売業・小売業が28％／ＭＭ総研",
+"u": "https://markezine.jp/article/detail/78285",
+"d": "2026-12-09 18:15"
+},
+{
+"m": "リセマム",
+"ind": "hr",
+"t": "【中学受験2027】四谷大塚、第6回合不合判定テスト（12/6実施）偏差値…筑駒74・桜蔭70",
+"u": "https://resemom.jp/article/2026/12/09/88616.html",
+"d": "2026-12-09 18:15"
+},
+{
+"m": "ReseEd(リシード)",
+"ind": "hr",
+"t": "循環型社会学ぶ探究プログラム、小中学校募集…教材費無料",
+"u": "https://reseed.resemom.jp/article/2026/12/09/14748.html",
+"d": "2026-12-09 18:15"
+},
+{
+"m": "Car Watch",
+"ind": "car",
+"t": "HKS、商品購入で追加パーツやグッズが手に入る「PREMIUM CAMPAIGN 2026」 愛車をアップデートするチャンス！",
+"u": "https://car.watch.impress.co.jp/docs/news/2163302.html",
+"d": "2026-12-09 18:05"
+}
+]
+}
