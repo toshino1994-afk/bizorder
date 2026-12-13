@@ -185,6 +185,7 @@ sp.addEventListener('click',hide)})();
 @media(max-width:600px){.crumb{flex:1 1 100%!important}.ctl{margin-left:0}}
 @media(max-width:360px){.cs{white-space:normal}}
 .cs,.crc{white-space:nowrap}.dot{font-style:normal}
+.crl{margin-left:10px;font-size:13px;white-space:nowrap;color:inherit;text-decoration:underline}.kwp,.ibl a{font-size:14px;color:inherit;text-decoration:underline}.ibl{margin:12px 0 0}
 @media(max-width:860px){.crow{row-gap:8px;gap:8px}.crumb{flex:1 1 0;min-width:0;line-height:1.4}.crumb .crc{display:block;font-size:12px}.crumb .dot{display:none}.addtab{order:3;flex-basis:100%;margin-left:0}}
 .dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .dn{font-weight:900;font-size:30px;line-height:1;color:light-dark(var(--c),color-mix(in srgb,var(--c) 35%,#fff));font-variant-numeric:tabular-nums}
@@ -600,7 +601,7 @@ function renderMain(){
   const r=filtered();
   if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
   const p=S.q?['すべての記事']:S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
-  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`;
+  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`+(isInd(S.ind)&&!S.q&&!S.saved&&!S.hist?`<a class="crl" href="/ind/${S.ind}.html">${esc(IN(S.ind).n)}の今週のまとめ ›</a>`:'');
   EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':'条件に合う記事がありません。分類か検索語を変えてみてください。';
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
   else FEED=r.map(x=>({i:x.i}));
@@ -733,8 +734,8 @@ let TC=-1,TO=-1;
 function termRel(k){return A.map((a,i)=>({i,a})).filter(x=>(x.a[3]+x.a[7]).includes(k)).sort((p,q)=>(q.a[5]>p.a[5])-(q.a[5]<p.a[5])).slice(0,3)}
 function termsHtml(){
   const list=KW.map((t,j)=>({t,j})).filter(x=>TC<0||x.t.c===KWC[TC]);
-  let h=`<div class="lh"><h3>ニュース用語 100語</h3><p>新聞などで説明なしに出てくる言葉を「意味」と「ビジネスへの影響」の2行で。制度や仕組みの説明だけで、賛否や評価は書いていません。</p></div><div class="chips">${['すべて',...KWC].map((c,j)=>`<button data-tc="${j-1}" aria-pressed="${TC===j-1}">${esc(c)}</button>`).join('')}</div>`;
-  h+=list.map(({t,j})=>{const open=TO===j,rel=open?termRel(t.k):[];return `<div class="tw"><button class="tq" data-to="${j}" aria-expanded="${open}"><b>${esc(t.n)}</b><span>${esc(t.m)}</span></button>${open?`<div class="tb"><p><b>ビジネスへの影響</b>${esc(t.i)}</p>${rel.length?`<div class="tr"><small>関連する最近の記事</small>${rel.map(x=>`<button class="kwq" data-i="${x.i}">${esc(x.a[3])}</button>`).join('')}</div>`:''}</div>`:''}</div>`}).join('');
+  let h=`<div class="lh"><h3>ニュース用語 ${KW.length}語</h3><p>新聞などで説明なしに出てくる言葉を「意味」と「ビジネスへの影響」の2行で。制度や仕組みの説明だけで、賛否や評価は書いていません。</p></div><div class="chips">${['すべて',...KWC].map((c,j)=>`<button data-tc="${j-1}" aria-pressed="${TC===j-1}">${esc(c)}</button>`).join('')}</div>`;
+  h+=list.map(({t,j})=>{const open=TO===j,rel=open?termRel(t.k):[];return `<div class="tw"><button class="tq" data-to="${j}" aria-expanded="${open}"><b>${esc(t.n)}</b><span>${esc(t.m)}</span></button>${open?`<div class="tb"><p><b>ビジネスへの影響</b>${esc(t.i)}</p><p><a class="kwp" href="/kw/${j}.html">「${esc(t.n)}」の解説ページを見る ›</a></p>${rel.length?`<div class="tr"><small>関連する最近の記事</small>${rel.map(x=>`<button class="kwq" data-i="${x.i}">${esc(x.a[3])}</button>`).join('')}</div>`:''}</div>`:''}</div>`}).join('');
   return h}
 // 速報枠(2026-12-13 99行):flash.json(見出しは自分の言葉・媒体名・元記事リンク。48時間で表示から外す)。0件なら何も出さない
 let FLASH=FL||[];
@@ -813,7 +814,7 @@ function openIb(k){
   <h5 class="h5">大事な指標</h5><div class="chips">${b.kpi.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
   <h5 class="h5">最近の論点</h5><ul>${b.is.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <h5 class="h5">用語</h5><dl class="dl">${b.t.map(([n,d])=>`<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>
-  <div class="acts"><button class="pri" data-k="${k}">${esc(IN(k).n)}のニュースを見る</button></div>`;
+  <div class="acts"><button class="pri" data-k="${k}">${esc(IN(k).n)}のニュースを見る</button></div><p class="ibl"><a href="/ind/${k}.html">${esc(IN(k).n)}業界の今週のまとめページ ›</a> ・ <a href="/kw/">ニュース用語の解説一覧 ›</a></p>`;
   $('sheet').classList.add('on');$('close').onclick=close;
 }
 function close(){$('sheet').classList.remove('on')}
