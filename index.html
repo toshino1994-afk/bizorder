@@ -177,6 +177,11 @@ sp.addEventListener('click',hide)})();
 .gd{font-weight:700;color:var(--red);white-space:nowrap}
 .onlyg{border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:6px 14px;font-size:14px;min-height:36px;white-space:nowrap}
 .onlyg[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin-left:auto}
+@media(max-width:480px){.sort button,.onlyg{padding:6px 8px;font-size:12.5px}}
+@media(max-width:360px){.cs{white-space:normal}}
+.cs,.crc{white-space:nowrap}.dot{font-style:normal}
+@media(max-width:860px){.crow{row-gap:8px;gap:8px}.crumb{flex:1 1 0;min-width:0;line-height:1.4}.crumb .crc{display:block;font-size:12px}.crumb .dot{display:none}.addtab{order:3;flex-basis:100%;margin-left:0}}
 .dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .dn{font-weight:900;font-size:30px;line-height:1;color:light-dark(var(--c),color-mix(in srgb,var(--c) 35%,#fff));font-variant-numeric:tabular-nums}
 .dn small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:4px}
@@ -212,7 +217,7 @@ sp.addEventListener('click',hide)})();
 </style>
 <div class="wrap main">
 <section aria-label="記事一覧">
-  <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div><button class="onlyg" id="onlyg" aria-pressed="false" title="読みごたえ◎(16点以上)の記事だけを表示">◎だけ</button></div>
+  <div class="crow"><p class="crumb" id="crumb"></p><button class="addtab" id="addtab" hidden>＋ この業界をタブに追加</button><div class="ctl"><div class="sort" id="sort"><button data-sort="rec">おすすめ順</button><button data-sort="new">新着順</button><button data-sort="deep">読みごたえ順</button></div><button class="onlyg" id="onlyg" aria-pressed="false" title="読みごたえ◎(16点以上)の記事だけを表示">◎だけ</button></div></div>
   <div id="forU"></div>
   <div id="heroBox"><div class="empty">ニュースを読み込んでいます…</div></div>
   <ul class="list" id="list"></ul>
@@ -591,7 +596,7 @@ function renderMain(){
   const r=filtered();
   if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
   const p=S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
-  $('crumb').innerHTML=p.map((x,j)=>j===p.length-1?`<b>${esc(x)}</b>`:esc(x)).join(' › ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+` ・ ${r.length}件`;
+  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`;
   EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':'条件に合う記事がありません。分類か検索語を変えてみてください。';
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
   else FEED=r.map(x=>({i:x.i}));
