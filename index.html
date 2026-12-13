@@ -863,14 +863,14 @@ document.addEventListener('click',e=>{
   if(d.k)goInd(d.k);
   else if(d.kw!==undefined){S.kw=+d.kw;render()}
   else if(d.sort){S.sort=d.sort;render()}
-  else if(d.m!==undefined){S.mid=+d.m;S.sub=-1;render()}
-  else if(d.s!==undefined){S.sub=+d.s;render()}
+  else if(d.m!==undefined){S.mid=+d.m;S.sub=-1;render();window.scrollTo({top:0})}
+  else if(d.s!==undefined){S.sub=+d.s;render();window.scrollTo({top:0})}
   else if(d.ik!==undefined){S.ik=S.ik===d.ik?'':d.ik;render()}
   else if(d.go){const [k,m,s]=d.go.split(',');S.ind=k;S.mid=+m;S.sub=+s;S.ik='';S.saved=false;render();window.scrollTo({top:0,behavior:'smooth'})}
   else if(d.fw!==undefined)openFw(+d.fw);
   else if(d.ib)openIb(d.ib);
   else if(d.tm)showTerm(d.tm);
-  else if(d.ls!==undefined){S.ls=+d.ls;QZ=null;render()}
+  else if(d.ls!==undefined){S.ls=+d.ls;QZ=null;render();window.scrollTo({top:0})}
   else if(d.lc!==undefined){S.lc=+d.lc;render()}
   else if(d.tc!==undefined){TC=+d.tc;TO=-1;renderLearnPage()}
   else if(d.to!==undefined){TO=TO===+d.to?-1:+d.to;renderLearnPage()}
