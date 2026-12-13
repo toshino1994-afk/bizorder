@@ -862,7 +862,7 @@ function drawSet(){
   const opt=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
   const inds=IND.filter(i=>isInd(i.k)).map(i=>[i.k,i.n]);
   $('setp').innerHTML=`<div class="fm">
-  <div class="ph"><h2>${first?'はじめに、あなたのことを教えてください':'設定'}</h2>${first?'':'<button class="x" data-sc="1" aria-label="閉じる">×</button>'}</div>${first?'':setTabs()}
+  <div class="ph"><h2>${first?'はじめに、あなたのことを教えてください':'設定'}</h2>${first?'<button class="x" data-skip="1" aria-label="飛ばして記事を読む">×</button>':'<button class="x" data-sc="1" aria-label="閉じる">×</button>'}</div>${first?'':setTabs()}
   ${first?'<p class="hint">入力した内容をもとに「あなたへ」タブの並び順を決めます。あとから設定で変えられます。</p>':''}
   <div class="two"><label>勤務先の業界<select id="f-ind">${opt(inds,D.ind)}</select></label><label>年齢<select id="f-age">${opt(AGES,D.age)}</select></label></div>
   <div><h3>役職</h3><div class="chips">${ROLES.map(([k,n])=>`<button data-role="${k}" aria-pressed="${D.role===k}">${n}</button>`).join('')}</div></div>
@@ -921,6 +921,7 @@ $('set').addEventListener('click',e=>{
   else if(d.own){D.hideOwn=!D.hideOwn;drawSet()}
   else if(d.tab){const x=D.tabs.indexOf(d.tab);if(x>=0)D.tabs.splice(x,1);else D.tabs.push(d.tab);drawSet()}
   else if(d.sc)$('set').classList.remove('on');
+  else if(d.skip){try{localStorage.setItem('hs-skip','1')}catch(e){}first=false;$('set').classList.remove('on');toast('あとから「設定」で入力できます')}
   else if(d.reset){D={ind:D.ind,age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[]};drawSet()}
   else if(d.ss){P=D;saveP();if(P.quiz!==false)sv('bt-noquiz',false);$('set').classList.remove('on');goInd('all');toast(first?'あなた向けの並びにしました':'設定を保存しました')}
 });
@@ -1028,7 +1029,7 @@ document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q)S.sort='deep';render()});
 $('iq').addEventListener('input',e=>{S.iq=e.target.value.trim();if(S.iq)S.sort='deep';render()});
 render();
-if(!P)openSet(true);
+if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return null}})())openSet(true);
 $('upd').textContent=UPD||'';
 };
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
