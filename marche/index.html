@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizMarché(ビズマルシェ)｜外食・小売・食品のニュースが並ぶ市場</title>
+<link rel="icon" href="icon/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BizMarché">
+<meta name="claude:search" content="BizMarché(ビズマルシェ)。外食・小売・食品に関わるニュースを、新聞のような面立て(1面・総合・政治・経済・市場・出店・新商品・月次決算・M&A・業界トレンド・値上げ価格・地域・業界のことば)で毎日読むサイト。記事ごとに売れる理由・売れない理由の解説があり、業界のことばの用語集もある。白黒にグリーン1色、極太ゴシックの見出しの雑誌風デザイン。記事ごとに保存と共有(X・LINE・リンクのコピー)ができ、ログインすると保存した記事を別の端末でも見られる。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#1b1f27,#e6e8ee);--sub:light-dark(#5b6270,#a3a9b6);--nv:light-dark(#24365e,#9fb4e3);--ln:light-dark(#d9dce3,#2c3444);--pn:light-dark(#f4f5f8,#171e2b);--ac:light-dark(#a8322b,#ef8a80)}
+:root{--hf:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;--hd:var(--bg);--lg:var(--nv);--r:0px;--dl:3px double var(--nv)}
+
+/* E モノクロ誌 */
+body.de{--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--nv:light-dark(#111,#f2f2f2);--ac:light-dark(var(--mk),var(--mk2));--pn:light-dark(#f3f3f3,#1c1c1c);--ln:light-dark(#e2e2e2,#2e2e2e);--hd:#111;--lg:#fff;--hf:"Zen Kaku Gothic New",sans-serif;--r:0px;--dl:4px solid var(--ink)}
+body.de h1,body.de h2,body.de h3{font-weight:900;letter-spacing:-.01em}
+body.de .mast .top,body.de .st{color:#bbb}body.de header h1{letter-spacing:.02em}
+body.de .ph h2{background:var(--ac);color:#fff}
+body.de .lead h3{font-size:clamp(26px,6.4vw,40px);line-height:1.2}
+body.de .kick{letter-spacing:.08em}
+body.de nav button.on{border-bottom-width:3px}
+body.de .mast{padding-bottom:6px}body.de .dl{display:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,.mc{font-family:var(--hf);font-weight:700;color:var(--ink)}
+a{color:var(--nv)}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+.dl{border:0;border-top:var(--dl);margin:0}
+.mast{background:var(--hd)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+html{scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--mk:#2f8f46;--mk2:#6fd08a}
+.cs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);box-shadow:0 -2px 8px #0002;font-size:12px}
+.cs button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:99px;padding:2px 10px;min-height:32px;font-size:12px;white-space:nowrap}
+.cs button.on{background:var(--mk);border-color:var(--mk);color:#fff}
+
+</style>
+</head>
+<body>
+
+<div id="sp" aria-hidden="true"><div class="sp-in">
+<svg class="sp-mk" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 44 Q60 2 90 44" fill="none" style="stroke:var(--mk)" stroke-width="7" stroke-linecap="round"/><path d="M10 44h100l-12 50H22z" fill="#fff"/><rect x="10" y="44" width="100" height="9" style="fill:var(--mk)"/><path d="M40 60v26M60 60v26M80 60v26" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
+<h1 class="sp-title">BizMarché</h1>
+<div class="sp-rule"></div>
+<div class="sp-row"><span id="spdate"></span><span id="spn">外食・小売・食品</span></div>
+<p class="sp-sub">外食・小売・食品のニュースが並ぶ市場</p>
+</div><button type="button" class="sp-skip">スキップ ›</button></div>
+<style>
+/* 起動画面:時間配分はBizOrderと同じ(題字0.2s〜/罫0.6s〜/日付1.0s〜/印1.3s〜/副題1.5s〜、最短3.6s・最長5.3s、0.7sで消える) */
+#sp{position:fixed;inset:0;z-index:100;background:#111;color:#fff;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#sp.out{opacity:0;visibility:hidden}
+#sp .sp-in{text-align:center;padding:16px;width:min(560px,92vw)}
+#sp .sp-mk{width:clamp(64px,18vw,96px);display:block;margin:0 auto 10px;opacity:0;animation:spk .8s 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+#sp .sp-title{margin:0;color:#fff;font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(40px,12vw,84px);line-height:1;letter-spacing:.01em;opacity:0;animation:spt 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
+#sp .sp-rule{height:6px;margin:14px auto 8px;background:var(--mk);width:0;animation:spr .9s .6s cubic-bezier(.6,0,.2,1) forwards}
+#sp .sp-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.04em;color:#bbb;opacity:0;animation:spf .8s 1s ease forwards}
+#sp .sp-sub{margin:26px 0 0;font-weight:700;font-size:clamp(15px,3.8vw,19px);letter-spacing:.08em;color:#fff;opacity:0;animation:spf .9s 1.5s ease forwards}
+#sp .sp-skip{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);min-width:140px;min-height:44px;padding:10px 22px;border:1px solid #fff;background:#111;color:#fff;font-size:15px;letter-spacing:.1em;cursor:pointer}
+@keyframes spf{to{opacity:1}}
+@keyframes spk{from{opacity:0;transform:translateY(-14px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes spt{from{opacity:0;letter-spacing:.12em}to{opacity:1;letter-spacing:.01em}}
+@keyframes spr{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#sp .sp-in *{animation:none!important;opacity:1!important}#sp .sp-rule{width:100%}}
+</style>
+<script>
+/* 1回の訪問で1度だけ。最短3.6秒、記事の読み込みが済んだら消す。最長5.3秒。タップで閉じる(BizOrderと同じ) */
+(function(){var sp=document.getElementById('sp');if(!sp)return;
+try{if(JSON.parse(localStorage.getItem('bm-ui')||'{}').motion===0){sp.remove();return}}catch(e){}
+try{if(sessionStorage.getItem('bm_sp')){sp.remove();return}sessionStorage.setItem('bm_sp','1')}catch(e){}
+try{var d=new Date();document.getElementById('spdate').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+'日月火水木金土'[d.getDay()]+'曜日';
+fetch('data.json').then(function(r){return r.json()}).then(function(j){if(j&&j.items)document.getElementById('spn').textContent='外食・小売・食品 '+j.items.length+'本'}).catch(function(){})}catch(e){}
+var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
+(function chk(){var pp=document.getElementById('paper'),ok=pp&&pp.children.length>0;if((ok&&Date.now()-t0>=3600)||Date.now()-t0>=5300)hide();else setTimeout(chk,100)})();
+sp.addEventListener('click',hide)})();
+</script>
+
+<style>
+header{padding:8px 0 0;text-align:center}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+header h1{color:var(--lg)!important;font-size:clamp(36px,10vw,60px);line-height:1.05;margin:2px 0 0;letter-spacing:.06em;color:var(--nv)}
+.st{font-size:13px;color:var(--sub);margin:0 0 6px}
+.bar{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--ln)}
+nav{display:flex;gap:2px;justify-content:safe center}
+nav button{flex:none;border:0;background:none;padding:10px 10px;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{border-color:var(--nv);color:var(--nv);font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}.sw button{white-space:nowrap;border:1px solid var(--ln);background:var(--bg);font-size:12px;padding:2px 9px;min-height:30px;border-radius:99px}.sw button.on{background:var(--nv);color:var(--bg);border-color:var(--nv)}
+.pr{font-size:12px;color:var(--sub);text-align:center;margin:6px 0 0}
+.sw{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);box-shadow:0 -2px 8px #0002}
+.top{align-items:center}
+header h1 a{color:inherit;text-decoration:none;cursor:pointer}
+#dt{font-size:clamp(16px,4.4vw,19px);font-weight:900;color:#fff;letter-spacing:.02em;border-left:5px solid var(--mk);padding-left:8px;line-height:1.2}.ub{display:flex;gap:6px}
+.ub button{height:36px;padding:0 12px;border:1px solid #555;background:transparent;color:#ddd;font-size:13px;white-space:nowrap}
+.ub button b{font-weight:700}.ub .acc{background:#fff;color:#111;border-color:#fff;font-weight:700}.ub .av{width:36px;padding:0;border-radius:50%}
+
+</style>
+<div class="mast"><header class="w">
+  <div class="top"><span id="dt"></span><span class="ub"><button id="svb" hidden>保存 <b id="svn">0</b></button><button id="stb">設定</button><button id="acb" class="acc">ログイン</button></span></div>
+  <h1><a href="./" id="home" title="BizMarché(最新の紙面を読み込む)">BizMarché</a></h1>
+  <p class="st">外食・小売・食品のニュースが並ぶ市場</p>
+  <hr class="dl">
+</header></div>
+<div class="bar">
+  <nav class="scroll" id="nav"></nav>
+</div>
+
+<style>
+main{padding:0 0 24px}
+.pg{margin-top:10px}
+.pg p{margin:6px 0}
+.sl>p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ph{display:flex;align-items:stretch;border-bottom:var(--dl);margin-bottom:8px}
+.ph h2{border-radius:var(--r) var(--r) 0 0;margin:0;background:var(--nv);color:var(--bg);font-size:19px;padding:5px 14px;line-height:1.4}
+.ph span{margin-left:auto;align-self:flex-end;font-size:13px;color:var(--sub);padding-bottom:3px}
+.ph small{align-self:flex-end;font-size:13px;color:var(--sub);padding:0 0 3px 10px}
+.kick{font-size:13px;color:var(--ac);font-weight:700}
+.lead h3{font-size:clamp(24px,5.6vw,34px);line-height:1.28;margin:4px 0 8px}
+.sl h3{font-size:21px;line-height:1.35;margin:4px 0 6px}
+.meta{font-size:13px;color:var(--sub)}
+.wk{border-radius:var(--r);background:var(--pn);border-top:var(--dl);padding:12px 14px;margin-top:8px}
+.wk h4{font-family:var(--hf);font-size:17px;margin:0 0 8px;color:var(--nv)}
+.wk dl{margin:0;display:grid;gap:10px}
+.wk dt{font-size:13px;font-weight:700;color:var(--nv)}
+.wk dd{margin:0}
+.q{border-left:3px solid var(--ac);padding:2px 0 2px 10px;font-weight:700}
+.tg{display:inline-block;font-size:12px;padding:0 7px;border:1px solid var(--sub);color:var(--sub);margin-right:4px;line-height:1.7}
+.tg.tr{border-color:var(--ac);color:var(--ac)}
+.tg.k3{border-color:var(--ac);color:var(--ac)}
+.pv{border-radius:99px;display:inline-block;font-size:12px;padding:0 7px;background:var(--nv);color:var(--bg);margin-right:4px;line-height:1.7}
+.grid1{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid1{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.side h4{font-family:var(--hf);font-size:17px;margin:0 0 4px;padding-bottom:4px;border-bottom:var(--dl)}
+.hl{list-style:none;margin:0;padding:0}
+.hl li{padding:8px 0;border-bottom:1px solid var(--ln)}
+.hl li.dh{font-family:var(--hf);font-weight:700;color:var(--nv);border-bottom:var(--dl);padding:14px 0 4px}
+.hl b{display:block;line-height:1.45}
+.hl a.t{color:var(--ink);text-decoration:none;font-weight:700;display:block;line-height:1.45}
+.hl .s{font-size:14px;margin:4px 0 0;display:none}
+.hl li.op .s{display:block}
+.hl .wk{display:none}.hl li.op .wk{display:block}
+.tbtn{border:0;background:none;text-align:left;padding:0;width:100%;font-weight:700;line-height:1.45}
+.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.idx button{display:flex;justify-content:space-between;border:0;border-bottom:1px solid var(--ln);background:none;padding:8px 0;min-height:40px;font-size:14px;text-align:left}
+.idx em{font-style:normal;color:var(--sub)}
+.pcols{display:grid;gap:0 24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pcols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.more{border-radius:var(--r);display:inline-block;margin:12px 8px 0 0;border:1px solid var(--nv);background:var(--bg);color:var(--nv);padding:8px 18px;min-height:44px;font-size:14px}
+.bt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.bt button{border-radius:var(--r);border:1px solid var(--nv);background:var(--bg);color:var(--nv);padding:6px 12px;min-height:40px;font-size:14px}
+.bt a{font-size:14px;padding:8px 2px}
+.rd{font-size:12px;color:var(--sub);margin-left:6px;font-weight:400}
+.empty{color:var(--sub);font-size:14px}
+.terms{display:grid;gap:0 24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.term{padding:12px 0;border-bottom:1px solid var(--ln)}
+.term b{font-family:var(--hf);font-size:18px;color:var(--nv)}
+.term p{margin:3px 0 0;font-size:14px}
+.term .im{color:var(--sub)}
+.ad{border-radius:var(--r);border:1px dashed var(--ln);text-align:center;color:var(--sub);font-size:13px;padding:14px 10px;margin:16px 0 0}
+#v-me{display:none}body.me #v-me{display:block}body.me #paper{display:none}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.big div{border-radius:var(--r);background:var(--pn);padding:12px;text-align:center}
+.big b{display:block;font-family:var(--hf);font-size:34px;line-height:1.1;color:var(--nv)}
+.big span{font-size:13px;color:var(--sub)}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px}
+.br i{display:block;height:12px;background:var(--pn);position:relative}
+.br i s{position:absolute;inset:0 auto 0 0;background:var(--nv)}
+.br em{font-style:normal;font-size:13px;color:var(--sub);text-align:right}
+.note{font-size:13px;color:var(--sub)}
+.ab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.ab button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;font-size:13px}
+.ab button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.shr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;width:100%}
+.shr a,.shr button{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:13px;text-decoration:none}
+.shr .sx{background:#000;color:#fff;border-color:#000}.shr .sl{background:#06c755;color:#fff;border-color:#06c755}
+.shr input{flex:1 1 100%;height:36px;font-size:13px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 8px}
+.hit{animation:hit 2s ease}@keyframes hit{from{background:color-mix(in srgb,var(--ac) 22%,transparent)}to{background:transparent}}
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.pane{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);padding:18px 18px calc(22px + env(safe-area-inset-bottom));border-top:4px solid var(--ac)}
+@media(min-width:600px){.sheet{align-items:center}}
+.fm{display:grid;gap:14px}.fm p{margin:0}.fm h2{font-size:22px;margin:0}
+.fm .x{margin-left:auto;border:0;background:none;font-size:26px;width:44px;height:44px;line-height:1}
+.fm .hd{display:flex;align-items:center}
+.hint{font-size:13px;color:var(--sub)}
+.soc button{width:100%;height:46px;border:1px solid var(--ink);background:var(--bg);font-size:15px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;border:1px solid var(--ln);background:var(--bg);padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lb2{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.txt{width:100%;height:44px;font-size:16px;border:1px solid var(--ln);padding:0 12px;background:var(--bg);color:var(--ink)}
+.pri{height:46px;width:100%;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.sec{height:44px;border:1px solid var(--ln);background:var(--bg);padding:0 16px}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:13px}
+.stabs{display:flex;gap:0;border-bottom:1px solid var(--ln)}.stabs button{flex:1;border:0;border-bottom:3px solid transparent;background:none;min-height:44px;font-size:15px}.stabs button[aria-pressed=true]{border-color:var(--ac);font-weight:700}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}.srow span{font-weight:700}.srow small{display:block;font-weight:400;font-size:13px;color:var(--sub);margin-top:2px}
+.srow button{flex:none;min-height:40px;border:1px solid var(--ln);background:var(--bg);padding:0 14px}
+.slinks{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+body.sum .hl .s{display:block}body.dim [data-rd] .tbtn,body.dim [data-rd]>a.t,body.dim [data-rd] h3{color:var(--sub)}
+body.nomo *,body.nomo *::before,body.nomo *::after{animation:none!important;transition:none!important}
+.sh-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sh-no{font-family:var(--hf);font-weight:900;font-size:34px;line-height:1;color:var(--ac)}
+.sh-g{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 10px;align-items:start}.sh-g b{font-size:14px;color:var(--sub);padding-top:6px}
+.sh-g div{display:flex;flex-wrap:wrap;gap:6px}.sh-g span{border:1px solid var(--ln);background:var(--pn);padding:4px 10px;font-weight:700}
+.sh-m span{background:var(--bg);font-weight:400}
+.sh-e{border-left:4px solid var(--ac);padding:6px 0 6px 10px;font-weight:700}
+.side .shb{display:flex;justify-content:space-between;width:100%;border:2px solid var(--ac);background:var(--bg);padding:10px 12px;margin:0 0 14px;font-weight:700;text-align:left;min-height:44px}
+#toast{position:fixed;width:max-content;left:50%;bottom:110px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;font-size:14px;z-index:60;display:none;max-width:90vw}
+</style>
+<main class="w">
+  <div id="paper"></div>
+  <section id="v-me">
+    <div class="ph"><h2>わたしの記録</h2></div>
+    <div class="big" id="big"></div>
+    <h3 id="svh" style="font-size:17px;margin:0 0 4px">保存した記事</h3>
+    <div id="svl" style="margin-bottom:22px"></div>
+    <h3 style="font-size:17px;margin:0 0 4px">面ごとに読んだ数</h3>
+    <p class="note">「ワケを読む」を開いた記事が記録されます。全部の面を読むと、商いを広く見る力がつきます。</p>
+    <div class="bars" id="bars"></div>
+    <p class="note" style="margin-top:20px">読んだ記録はこの端末の中だけに保存されます。保存した記事は、ログインすると別の端末でも見られます。</p>
+    <button class="more" id="back">紙面に戻る</button>
+  </section>
+</main>
+<div class="sheet" id="acc" role="dialog" aria-modal="true" aria-label="アカウント"><div class="pane" id="accp"></div></div>
+<div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
+<div class="sheet" id="shun" role="dialog" aria-modal="true" aria-label="今週の旬"><div class="pane" id="shunp"></div></div>
+<div id="toast" role="status"></div>
+
+<style>
+footer{border-top:var(--dl);padding:12px 0 24px;font-size:13px;color:var(--sub)}
+footer p{margin:4px 0}
+</style>
+<footer class="w">
+  <p class="mc" style="color:var(--nv);font-size:16px">BizMarché(ビズマルシェ)</p>
+  <p>記事の要約・解説は当サイトの独自の文章です。くわしくは各元記事をお読みください。</p>
+  <p>姉妹サイト:<a href="https://bizorder.jp/">BizOrder</a>(19業界のビジネスニュース)</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const PAGES=[['fl','速報'],['top','1面'],['gen','総合'],['pol','政治・外交'],['eco','経済・政策'],['gm','グローバル市場'],['shop','出店・新業態'],['prod','新商品・販促'],['num','月次・決算'],['ma','M&A・経営'],['trd','業界・トレンド'],['com','値上げ・価格'],['reg','地域'],['op','業界のことば'],['wk','この1週間']];
+const KN={ret:'小売',dine:'外食',food:'食品',car:'自動車',semi:'電機・半導体',mat:'化学・素材',med:'医薬',trade:'商社',trv:'旅行・ホテル',hr:'人材',logi:'運輸・物流',ene:'エネルギー',cons:'建設',est:'不動産',fin:'銀行・証券',ins:'保険',it:'IT・通信',ent:'エンタメ',ad:'広告'};
+const K3=['ret','dine','food'];
+const PV=['商品','価格','売り方','店・チャネル','お客','経営'];
+/* 共有するURL。公開先が決まったら直す(仮:bizorder.jp/marche) */
+const SITE=/bizorder\.jp$/.test(location.hostname)?location.origin+location.pathname:'https://bizorder.jp/marche/';
+const REG={};
+/* ===== 設定(BizOrderの設定画面を参考。この端末に保存) ===== */
+const UIDEF={fs:'m',theme:'auto',sum:0,dim:1,blank:1,motion:1,start:'top',hide:[],newn:1,shun:1};
+let UI=(()=>{try{return Object.assign({},UIDEF,JSON.parse(localStorage.getItem('bm-ui')||'{}'))}catch(e){return Object.assign({},UIDEF)}})();
+function applyUI(){const r=document.documentElement,b=document.body;r.style.colorScheme=UI.theme==='light'?'light':UI.theme==='dark'?'dark':'light dark';
+  b.style.zoom={s:.9,m:1,l:1.15,xl:1.3}[UI.fs]||1;b.classList.toggle('sum',!!UI.sum);b.classList.toggle('dim',!!UI.dim);b.classList.toggle('nomo',!UI.motion)}
+function saveUI(){try{localStorage.setItem('bm-ui',JSON.stringify(UI))}catch(e){}applyUI()}
+const TG=()=>UI.blank?'target="_blank" rel="noopener"':'';
+/* 当日の記事が3本そろった面だけタブを出す(タカさん 12/14 1:17)。速報・1面・業界のことば・この1週間はいつも出す */
+const FIX=['fl','top','op','wk'];
+const VIS=()=>PAGES.filter(([c])=>c==='top'||(!UI.hide.includes(c)&&(FIX.includes(c)||!(D.rep&&D.rep.show)||D.rep.show.includes(c))));
+applyUI();
+const hid=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))|0;return 'f'+(h>>>0).toString(36)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const md=s=>{const [y,m,d]=s.split('-');return `${+m}月${+d}日`};
+let S={read:{},days:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('akinai_v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('akinai_v1',JSON.stringify(S))}catch(e){}};
+let D={items:[],flash:[],terms:[]},cur='top';const open={};
+
+const trn=a=>a.tr?'<span class="tg tr">英文記事を日本語訳</span>':'';
+const trm=a=>a.tr?'・原文は英語(見出し・要約は日本語訳)':'';
+const tags=a=>`${isNew(a)?'<span class="tg tr">新着</span>':''}<span class="pv">${PV[a.p]}</span>${a.n>1?`<span class="tg">${a.n}媒体が報道</span>`:''}${trn(a)}`;
+const wake=a=>`<div class="wk"><h4>ワケを読む</h4><dl>
+${a.w?`<div><dt>なぜ起きた</dt><dd>${esc(a.w)}</dd></div>`:''}
+${a.i?`<div><dt>業界への効き方</dt><dd>${esc(a.i)}</dd></div>`:''}
+${a.f?`<div><dt>考え方:${esc(a.f)}</dt><dd>${esc(a.a)}</dd></div>`:''}
+${a.q?`<div><dt>考えてみる</dt><dd class="q">${esc(a.q)}</dd></div>`:''}
+</dl></div>`;
+const rd=a=>S.read[a.id]?'<span class="rd">読んだ</span>':'';
+/* 記事ごとの保存・共有(2026-12-14 タカさん指示) */
+const isSv=id=>SV.some(x=>x.id===id);
+/* ===== 鮮度(タカさん 12/14 1:12):前回訪れたときに見た記事は、半日たったら各面に出さない ===== */
+const OLDH=12;let SEEN=(()=>{try{return JSON.parse(localStorage.getItem('bm-sn')||'{}')}catch(e){return {}}})(),PREV=Object.keys(SEEN).length>0,snT=null;
+const old=a=>!!(a&&SEEN[a.id]&&Date.now()-SEEN[a.id]>OLDH*36e5);
+const isNew=a=>PREV&&!SEEN[a.id];
+function seen(id){if(SEEN[id])return;SEEN[id]=Date.now();clearTimeout(snT);snT=setTimeout(()=>{const lim=Date.now()-8*864e5;for(const k in SEEN)if(SEEN[k]<lim)delete SEEN[k];try{localStorage.setItem('bm-sn',JSON.stringify(SEEN))}catch(e){}},800)}
+let PICK={top:null,t2:[]};
+const acts=a=>{REG[a.id]=a;if(!a.wk&&!old(a))seen(a.id);const on=isSv(a.id);return `<div class="ab" id="ab-${a.id}"><button data-sv="${a.id}" aria-pressed="${on}">${on?'保存済み':'保存'}</button><button data-sh="${a.id}" aria-expanded="false">共有</button></div>`};
+const lead=(a,cls,openW)=>`<article class="${cls}" id="a-${a.id}"${S.read[a.id]?' data-rd':''}><div>${tags(a)}${rd(a)}</div><h3>${esc(a.h)}</h3>
+<div class="meta">${esc(a.m)}・${md(a.d)}${trm(a)}</div><p>${esc(a.s)}</p>
+<div class="bt">${openW?'':`<button data-o="${a.id}">ワケを読む</button>`}<a href="${esc(a.u)}" ${TG()}>元記事 ›</a></div>${acts(a)}
+${openW?wake(a):`<div class="lw" id="w-${a.id}" hidden>${wake(a)}</div>`}</article>`;
+const brief=a=>`<li id="a-${a.id}"><span class="tg">短信</span>${trn(a)}<a class="t" href="${esc(a.u)}" ${TG()}>${esc(a.h)}</a>${a.s?`<p class="s" style="display:block;color:var(--sub)">${esc(a.s)}</p>`:''}<div class="meta">${esc(a.m)}・${md(a.d)}${a.tm?' '+esc(a.tm):''}${trm(a)}</div>${acts(a)}</li>`;
+const row=a=>a.b?brief(a):`<li data-id="${a.id}" id="a-${a.id}"${S.read[a.id]?' data-rd':''}><div>${tags(a)}${rd(a)}</div><button class="tbtn" data-r="${a.id}">${esc(a.h)}</button>
+<div class="meta">${esc(a.m)}・${md(a.d)}${trm(a)}</div><p class="s">${esc(a.s)}</p>
+<div class="wk-w">${wake(a)}</div><div class="bt s"><a href="${esc(a.u)}" ${TG()}>元記事 ›</a></div>${acts(a)}</li>`;
+
+function markRead(id){
+  if(!S.read[id])S.read[id]=ymd(new Date());
+  const t=ymd(new Date());if(!S.days.includes(t))S.days.push(t);save();
+}
+function streak(){
+  const set=new Set(S.days);let n=0,d=new Date();
+  if(!set.has(ymd(d)))d.setDate(d.getDate()-1);
+  while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n;
+}
+const k3=a=>a.k.some(k=>K3.includes(k));
+const tk=a=>a.d+(a.tm||'');
+const inSec=a=>!a.b||a.sec;/* 短信も面に(タカさん 12/14 案A)。本記事が先、短信は後 */
+const pool=c=>{const p=D.items.filter(a=>a.c===c&&inSec(a)&&!a.wk&&!old(a)&&a!==PICK.top&&!PICK.t2.includes(a)),f=p.filter(a=>!a.b);return [...f.filter(k3),...f.filter(a=>!k3(a)),...p.filter(a=>a.b)]};
+const head=(c,n,i,extra)=>`<div class="ph"><h2>${n}</h2>${extra?`<small>${extra}</small>`:''}${c==='top'||c==='fl'?'':`<span>${i}面</span>`}</div>`;
+
+function pick(){
+  const fr=a=>!a.b&&!a.wk&&!old(a);PICK={top:null,t2:[]};
+  let t=D.items.find(a=>a.c==='top');if(!t||!fr(t))t=D.items.find(a=>fr(a)&&k3(a)&&a.c!=='t2')||null;PICK.top=t;
+  const t2=D.items.filter(a=>a.c==='t2'&&fr(a)&&a!==t);PICK.t2=t2;
+  for(const c of ['gen','shop','num','prod']){if(PICK.t2.length>=4)break;if(t2.some(a=>a._c===c))continue;const x=pool(c)[0];if(x&&!x.b)PICK.t2.push(x)}
+}
+function pageTop(i){
+  const lst=PICK.top,t2=PICK.t2;
+  if(!lst)return `<section class="pg" id="p-top">${head('top','1面',i)}<p class="empty">前回から新しい記事はまだありません。記事は毎日 朝・昼・夕方(6時半・11時半・17時半ごろ)に入れ替わります。</p></section>`;
+  markRead(lst.id);
+  const idx=VIS().filter(([c])=>c!=='top').map(([c,n])=>`<button data-go="${c}"><span>${n}</span><em>${c==='op'?'用語':c==='wk'?D.items.filter(a=>inSec(a)&&(a.wk||old(a))).length+'本':c==='fl'?(D.flash.length+D.items.filter(a=>a.b&&!a.sec).length)+'本':pool(c).length+'本'}</em></button>`).join('');
+  return `<section class="pg" id="p-top">${head('top','1面',i)}<div class="grid1">${lead(lst,'lead',true)}
+  <aside class="side">${WK?`<button class="shb" data-shun="1"><span>今週の旬・第${wkNo().n}週</span><span>›</span></button>`:''}<h4>きょうの主な記事</h4><ul class="hl">${t2.map(row).join('')}</ul>
+  <h4 style="margin-top:16px">きょうの紙面</h4><div class="idx">${idx}</div></aside></div></section>`;
+}
+function pageNews(c,n,i){
+  const p=pool(c);
+  if(!p.length)return `<section class="pg" id="p-${c}">${head(c,n,i)}<p class="empty">前回から新しい記事はまだありません。記事は毎日 朝・昼・夕方(6時半・11時半・17時半ごろ)に入れ替わります。前の記事は「この1週間」で読めます。</p></section>`;
+  if(p[0].b)return `<section class="pg" id="p-${c}">${head(c,n,i,p.length+'本')}<ul class="hl">${p.slice(0,open[c]?p.length:8).map(row).join('')}</ul>${p.length>8&&!open[c]?`<button class="more" data-all="${c}">すべて見る(${p.length}本)</button>`:''}</section>`;
+  const [a,...r]=p,lim=open[c]?r.length:5;
+  return `<section class="pg" id="p-${c}">${head(c,n,i,p.length+'本')}<div class="pcols">${lead(a,'sl',false)}
+  <div><ul class="hl">${r.slice(0,lim).map(row).join('')}</ul>${r.length>5&&!open[c]?`<button class="more" data-all="${c}">この面の記事をすべて見る(${p.length}本)</button>`:''}</div></div></section>`;
+}
+const flashList=()=>[...D.flash.map(x=>{const t=(x.at||'').slice(0,16).replace('T',' ');return {id:hid(x.u),tr:x.tr,h:x.h,s:x.s,m:x.m,u:x.u,t,d:t.slice(0,10),r:1}}),
+    ...D.items.filter(a=>a.b&&!a.sec).map(a=>({id:a.id,tr:a.tr,h:a.h,s:a.s,m:a.m,u:a.u,d:a.d,tm:a.tm,t:a.d+' '+(a.tm||''),b:1}))].sort((x,y)=>x.t<y.t?1:-1);
+function pageFlash(i){
+  const f=flashList();
+  let last='';
+  return `<section class="pg" id="p-fl">${head('fl','速報',i,f.length+'本')}<p class="note">外食・小売・食品に関わる新着を、各媒体から自動で集めています。新しい順です。</p><ul class="hl">${f.map(x=>{const d=x.t.slice(0,10),hd=d!==last?`<li class="dh">${md(d)}</li>`:'';last=d;
+    return hd+`<li id="a-${x.id}">${x.r?'<span class="pv">要約</span>':''}${trn(x)}<a class="t" href="${esc(x.u)}" ${TG()}>${esc(x.h)}</a>${x.s?`<p class="s" style="display:block;color:var(--sub)">${esc(x.s)}</p>`:''}<div class="meta">${esc(x.m)}・${esc(x.t.slice(11,16))}${trm(x)}</div>${acts(x)}</li>`}).join('')}</ul></section>`;
+}
+/* この1週間:当日の面から外れた、2〜7日前の記事を日付ごとに(タカさん指示 12/14 0:57) */
+function pageWeek(i){
+  const w=D.items.filter(a=>inSec(a)&&(a.wk||(old(a)&&a!==PICK.top&&!PICK.t2.includes(a)))).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0),ds=[...new Set(w.map(a=>a.d))];
+  if(!w.length)return `<section class="pg" id="p-wk">${head('wk','この1週間',i)}<p class="empty">いまはありません。</p></section>`;
+  return `<section class="pg" id="p-wk">${head('wk','この1週間',i,w.length+'本')}<p class="note">各面には、あなたがまだ見ていない当日の記事だけを載せています。前に見た記事、それより前の1週間の記事、当日の記事がまだ少ない面の記事はここにまとめています。</p>
+  ${ds.map(d=>{const a=w.filter(x=>x.d===d),k='wk'+d,lim=open[k]?a.length:8;return `<ul class="hl"><li class="dh">${md(d)}(${a.length}本)</li>${a.slice(0,lim).map(x=>row(x).replace('<div>',`<div><span class="tg">${PGN[x.c]||''}</span>`)).join('')}</ul>${a.length>8&&!open[k]?`<button class="more" data-all="${k}">${md(d)}の記事をすべて見る</button>`:''}`}).join('')}</section>`;
+}
+function pageOp(i){
+  const seed=+(D.upd||'').slice(8,10)||0;
+  const used=D.terms.filter(t=>t.u>0),rest=D.terms.filter(t=>!t.u);
+  const pick=[...used.slice(0,6),...rest.slice((seed*4)%Math.max(1,rest.length-4)).slice(0,4)];
+  const qs=PAGES.filter(([c])=>c!=='top'&&c!=='fl'&&c!=='wk').map(([c])=>pool(c).find(a=>a.q)).filter(Boolean).slice(0,5);
+  return `<section class="pg" id="p-op">${head('op','業界のことば',i)}
+  <p class="note">今日の記事に出てくる言葉と、外食・小売・食品で効く言葉です。</p>
+  <div class="terms">${pick.map(t=>`<div class="term"><b>${esc(t.n)}</b><p>${esc(t.m)}</p><p class="im">${esc(t.i)}</p><p><a href="https://bizorder.jp/kw/${t.j}.html" target="_blank" rel="noopener">図で見る(BizOrder) ›</a></p></div>`).join('')}</div>
+  <h3 style="font-size:19px;margin:22px 0 4px">今日の問い</h3><ul class="hl">${qs.map(a=>`<li><b class="q">${esc(a.q)}</b><div class="meta">${esc(a.h)}</div></li>`).join('')}</ul></section>`;
+}
+function paper(){
+  const i=PAGES.findIndex(([c])=>c===cur),[c,n]=PAGES[i];
+  const v=VIS(),vi=v.findIndex(([x])=>x===c),nx=v[vi+1];
+  $('paper').innerHTML=(c==='top'?pageTop(i):c==='op'?pageOp(i):c==='wk'?pageWeek(i):c==='fl'?pageFlash(i):pageNews(c,n,i))+(nx?`<button class="more" data-go="${nx[0]}">次の面:${nx[1]} ›</button>`:'');
+  $('nav').innerHTML=VIS().map(([c,n])=>`<button data-go="${c}" class="${!document.body.classList.contains('me')&&c===cur?'on':''}">${n}</button>`).join('')+`<button data-me="1" class="${document.body.classList.contains('me')?'on':''}">わたしの記録</button>`;
+  const on=document.querySelector('#nav .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function me(){
+  const ids=Object.keys(S.read),n=ids.length;
+  $('svl').innerHTML=!ACC?`<p class="note">ログインすると、記事を保存してあとで読めます。</p><button class="more" data-ac="open">ログイン・新規登録</button>`
+    :SV.length?`<ul class="hl">${SV.map(a=>`<li id="s-${a.id}"><a class="t" href="${esc(a.u)}" ${TG()}>${esc(a.h)}</a><div class="meta">${esc(a.m)}・${a.d?md(a.d):''}${trm(a)}</div>${acts(a)}</li>`).join('')}</ul>`
+    :'<p class="note">保存した記事はまだありません。記事の「保存」を押すと、ここに並びます。</p>';
+  const map=Object.fromEntries(D.items.map(a=>[a.id,a]));
+  const ps=PAGES.filter(([c])=>c!=='op'&&c!=='fl'&&c!=='wk');const by=Object.fromEntries(ps.map(([c])=>[c,0]));
+  ids.forEach(i=>{const a=map[i];if(a){const c=a.c==='t2'?'top':a.c;if(c in by)by[c]++}});
+  const done=ps.filter(([c])=>by[c]>0).length;
+  $('big').innerHTML=[[n,'読んだ記事'],[streak(),'連続日数'],[`${done}/${ps.length}`,'読んだ面']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const mx=Math.max(5,...Object.values(by));
+  $('bars').innerHTML=ps.map(([c,nm])=>`<div class="br"><span>${nm}</span><i><s style="width:${by[c]/mx*100}%"></s></i><em>${by[c]}本</em></div>`).join('');
+}
+function setMe(on){document.body.classList.toggle('me',on);if(on)me();scrollTo(0,0)}
+function go(c){cur=c;st('bm-last',c);setMe(false);paper();scrollTo(0,0)}
+/* ===== アカウント(BizOrderと同じFirebase。同じアカウントで使える)と保存 ===== */
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ACC=ld('bm-acc',null),AUTH=null,DB=null,cT=null,accMode='login',accWay='pw',pend=null;
+let SV=ACC?ld('bm-saved-'+ACC.email,[]):[];
+try{if(window.firebase){firebase.initializeApp({apiKey:"AIzaSyA0Se67ze_WMpYoOhCUUTkwnmf5WIOmjhs",authDomain:"bizorder-dee56.firebaseapp.com",projectId:"bizorder-dee56",storageBucket:"bizorder-dee56.firebasestorage.app",messagingSenderId:"334887627855",appId:"1:334887627855:web:8bda15cb58b5a4191a0e3a"});AUTH=firebase.auth();AUTH.languageCode='ja';DB=firebase.firestore()}}catch(e){}
+/* BizOrderの保存(saved)とは別の欄 marche.saved に入れる(merge なので BizOrder のデータは消えない) */
+function cloud(){if(!ACC||!ACC.uid||!DB)return;clearTimeout(cT);cT=setTimeout(()=>{try{DB.collection('users').doc(ACC.uid).set({marche:{saved:SV,at:Date.now()}},{merge:true}).catch(()=>{})}catch(e){}},1200)}
+function storeSV(){if(ACC)st('bm-saved-'+ACC.email,SV);cloud();ub()}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function ub(){$('svb').hidden=!ACC;$('svn').textContent=SV.length;const a=$('acb');a.textContent=ACC?ACC.name.slice(0,1):'ログイン';a.classList.toggle('av',!!ACC);a.setAttribute('aria-label',ACC?'アカウント:'+ACC.name:'ログイン・新規登録')}
+function snap(a){return {id:a.id,h:a.h,m:a.m,d:a.d,u:a.u,tr:a.tr?1:0}}
+function toggleSave(id){
+  const a=REG[id];if(!a)return;
+  if(!ACC){pend=snap(a);openAcc('save');return}
+  const k=SV.findIndex(x=>x.id===id);
+  if(k>=0)SV.splice(k,1);else SV.unshift(snap(a));
+  storeSV();
+  document.querySelectorAll(`[data-sv="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',k<0);b.textContent=k<0?'保存済み':'保存'});
+  toast(k>=0?'保存を外しました':'保存しました(わたしの記録で見られます)');
+  if(document.body.classList.contains('me'))me();
+}
+/* 共有:BizOrderと同じ形(共有…/Xでポスト/LINEで送る/リンクをコピー)を1行で */
+function share(b){
+  const box=b.closest('.ab'),old=box.querySelector('.shr');
+  if(old){old.remove();b.setAttribute('aria-expanded','false');return}
+  const a=REG[b.dataset.sh];if(!a)return;
+  const url=SITE+'#a-'+a.id,ttl=a.h+' | BizMarché',en=encodeURIComponent;
+  const d=document.createElement('div');d.className='shr';
+  d.innerHTML=(navigator.share?'<button type="button" data-ss="n">共有…</button>':'')
+    +`<a class="sx" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${en(ttl)}&url=${en(url)}">Xでポスト</a>`
+    +`<a class="sl" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=${en(url)}">LINEで送る</a>`
+    +'<button type="button" data-ss="c">リンクをコピー</button>';
+  d.addEventListener('click',e=>{const x=e.target.closest('[data-ss]');if(!x)return;
+    if(x.dataset.ss==='n')navigator.share({title:ttl,url}).catch(()=>{});
+    else{const fb=()=>{if(d.querySelector('input'))return;const i=document.createElement('input');i.value=url;i.readOnly=true;d.appendChild(i);i.select();toast('リンクを選びました。コピーしてください')};
+      try{navigator.clipboard.writeText(url).then(()=>toast('リンクをコピーしました'),fb)}catch(er){fb()}}});
+  box.appendChild(d);b.setAttribute('aria-expanded','true');
+}
+function openAcc(why){accMode=why==='menu'?'menu':why==='save'?'signup':'login';drawAcc(why);$('acc').classList.add('on')}
+function drawAcc(why){
+  const note='<p class="hint">BizOrderと同じアカウントで使えます。どの方法でログインしても、保存した記事は別の端末でも見られます。</p>';
+  let h='';
+  if(accMode==='menu')h=`<div class="hd"><h2>${esc(ACC.name)}さん</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(ACC.email)}${ACC.via?'('+esc(ACC.via)+'でログイン)':''}</p><p>保存した記事:${SV.length}件</p><button class="pri" data-ac="list">保存した記事を見る</button><button class="sec" data-ac="out">ログアウト</button>${note}`;
+  else{const su=accMode==='signup',pw=accWay==='pw';
+    h=`<div class="hd"><h2>${su?'アカウントを作成':'ログイン'}</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div>
+    ${why==='save'?'<p class="hint">記事の保存にはアカウントが必要です。アカウントがなくても記事はすべて読めます。</p>':''}
+    <div class="soc"><button type="button" data-ac="google">Googleで続ける</button></div>
+    <p class="hint">またはメールアドレスで</p>
+    <div class="chips"><button data-ac="tab-signup" aria-pressed="${su}">新規登録</button><button data-ac="tab-login" aria-pressed="${!su}">ログイン</button></div>
+    <div class="chips"><button data-ac="way-pw" aria-pressed="${pw}">パスワードで</button><button data-ac="way-link" aria-pressed="${!pw}">メールのリンクで</button></div>
+    <form id="accf" class="fm">${su?'<label class="lb2">表示名<input id="a-name" class="txt" required maxlength="20" autocomplete="nickname"></label>':''}
+    <label class="lb2">メールアドレス<input id="a-mail" class="txt" type="email" required autocomplete="email"></label>
+    ${pw?`<label class="lb2">パスワード${su?'(8文字以上)':''}<input id="a-pw" class="txt" type="password" required minlength="${su?8:1}" autocomplete="${su?'new-password':'current-password'}"></label>`:''}
+    <p class="hint" id="a-err" style="color:#c0392b"></p>
+    <button class="pri" type="submit">${pw?(su?'アカウントを作成':'ログイン'):'ログイン用のメールを送る'}</button>
+    ${pw&&!su?'<p><button type="button" class="lnk" data-ac="pw-reset">パスワードを忘れたとき</button></p>':''}</form>${note}`}
+  $('accp').innerHTML=`<div class="fm">${h}</div>`;
+  const f=$('accf');if(f)f.addEventListener('submit',e=>{e.preventDefault();doAcc()});
+}
+const msg=c=>{c=c||'';return /email-already-in-use/.test(c)?'このメールアドレスは登録済みです。「ログイン」から入ってください。':/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'メールアドレスかパスワードが違います。':/weak-password/.test(c)?'パスワードは8文字以上にしてください。':/too-many-requests/.test(c)?'何度も失敗したため、しばらく使えません。時間をおいてください。':'ログインできませんでした('+(c||'エラー')+')'};
+function signedIn(acc){ACC=acc;st('bm-acc',ACC);const loc=ld('bm-saved-'+ACC.email,[]);const m=new Map([...loc,...SV].map(x=>[x.id,x]));SV=[...m.values()];
+  if(pend&&!SV.some(x=>x.id===pend.id)){SV.unshift(pend);toast('ログインして記事を保存しました')}else toast(ACC.name+'さん、ようこそ');pend=null;
+  storeSV();$('acc').classList.remove('on');if(D.items.length)paper();if(document.body.classList.contains('me'))me()}
+function doAcc(){
+  const mail=$('a-mail').value.trim().toLowerCase(),err=$('a-err');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err.textContent='メールアドレスの形を確認してください。';return}
+  const nm=accMode==='signup'&&$('a-name')?$('a-name').value.trim():'';
+  if(accMode==='signup'&&!nm){err.textContent='表示名を入れてください。';return}
+  const pwd=$('a-pw')?$('a-pw').value:'';
+  if(accWay==='pw'&&accMode==='signup'&&pwd.length<8){err.textContent='パスワードは8文字以上にしてください。';return}
+  if(!AUTH){err.textContent='ログインの準備ができませんでした。通信状況を確認してください。';return}
+  const b=$('accf').querySelector('[type=submit]'),bt=b.textContent;b.disabled=true;b.textContent='処理中…';const done=()=>{b.disabled=false;b.textContent=bt};
+  st('bm-mail-login',{mail,nm,pend});
+  if(accWay==='link')AUTH.sendSignInLinkToEmail(mail,{url:location.origin+location.pathname+'?login=mail',handleCodeInApp:true}).then(()=>{$('accp').innerHTML=`<div class="fm"><div class="hd"><h2>メールを送りました</h2><button class="x" data-ac="close" aria-label="閉じる">×</button></div><p>${esc(mail)} に、ログイン用のリンクを送りました。</p><p class="hint">メールのリンクを、この端末で押してください。届かないときは迷惑メールのフォルダも確認してください。</p></div>`}).catch(e=>{done();err.textContent=msg(e.code)});
+  else if(accMode==='signup')AUTH.createUserWithEmailAndPassword(mail,pwd).then(r=>r.user.updateProfile({displayName:nm}).then(()=>{if(ACC){ACC.name=nm;st('bm-acc',ACC);ub()}return r.user.sendEmailVerification().catch(()=>{})})).catch(e=>{done();err.textContent=msg(e.code)});
+  else AUTH.signInWithEmailAndPassword(mail,pwd).catch(e=>{done();err.textContent=msg(e.code)});
+}
+$('acc').addEventListener('click',e=>{
+  if(e.target.id==='acc'){$('acc').classList.remove('on');return}
+  const t=e.target.closest('[data-ac]');if(!t)return;const a=t.dataset.ac;
+  if(a==='close')$('acc').classList.remove('on');
+  else if(a==='tab-signup'){accMode='signup';drawAcc('')}else if(a==='tab-login'){accMode='login';drawAcc('')}
+  else if(a==='way-pw'){accWay='pw';drawAcc('')}else if(a==='way-link'){accWay='link';drawAcc('')}
+  else if(a==='google'){if(!AUTH){toast('ログインの準備ができませんでした。通信状況を確認してください');return}const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});AUTH.signInWithPopup(pr).catch(er=>{const c=er.code||'';if(/popup-blocked|operation-not-supported/.test(c))AUTH.signInWithRedirect(pr);else if(!/popup-closed|cancelled-popup/.test(c))toast(msg(c))})}
+  else if(a==='pw-reset'){const m=($('a-mail').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('a-err').textContent='先にメールアドレスを入れてから押してください。';return}if(!AUTH){$('a-err').textContent='ログインの準備ができませんでした。通信状況を確認してください。';return}AUTH.sendPasswordResetEmail(m,{url:location.origin+location.pathname}).then(()=>{$('a-err').style.color='';$('a-err').textContent=m+' に、パスワード再設定のメールを送りました(登録がある場合)。'}).catch(er=>{$('a-err').textContent=msg(er.code)})}
+  else if(a==='out'){if(ACC&&ACC.uid&&AUTH)AUTH.signOut().catch(()=>{});ACC=null;st('bm-acc',null);SV=[];$('acc').classList.remove('on');ub();if(D.items.length)paper();if(document.body.classList.contains('me'))me();toast('ログアウトしました')}
+  else if(a==='list'){$('acc').classList.remove('on');showSaved()}
+});
+function showSaved(){setMe(true);paper();const h=$('svh');if(h)h.scrollIntoView()}
+if(AUTH&&AUTH.isSignInWithEmailLink(location.href)){const ml=ld('bm-mail-login',null);const mail=ml&&ml.mail;
+  if(mail){if(ml.pend)pend=ml.pend;AUTH.signInWithEmailLink(mail,location.href).then(r=>{history.replaceState(null,'',location.pathname);if(ml.nm&&r.user&&!r.user.displayName)return r.user.updateProfile({displayName:ml.nm})}).catch(e=>{history.replaceState(null,'',location.pathname);toast(/expired|invalid-action/.test(e.code||'')?'リンクの有効期限が切れています。もう一度メールを送ってください':msg(e.code))})}}
+if(AUTH)AUTH.onAuthStateChanged(async u=>{
+  if(!u){if(ACC&&ACC.uid){ACC=null;st('bm-acc',null);SV=[];ub();if(D.items.length)paper()}return}
+  if(ACC&&ACC.uid===u.uid&&!pend)return;
+  const pid=(u.providerData[0]||{}).providerId||'',ml=ld('bm-mail-login',null);if(ml&&ml.pend&&!pend)pend=ml.pend;
+  try{const d=await DB.collection('users').doc(u.uid).get();const c=d.exists&&d.data().marche||{};const m=new Map([...(c.saved||[]),...SV].map(x=>[x.id,x]));SV=[...m.values()]}catch(e){}
+  try{localStorage.removeItem('bm-mail-login')}catch(e){}
+  signedIn({name:u.displayName||(ml&&ml.nm)||(u.email||'ユーザー').split('@')[0],email:u.email||'',uid:u.uid,via:pid==='google.com'?'Google':'メール'});
+});
+let setTab='view',arm='';
+const PGN=Object.fromEntries(PAGES);
+function seg(k,l){return `<div class="chips">${l.map(([v,n])=>`<button data-ui="${k}" data-uv="${v}" aria-pressed="${String(UI[k])===String(v)}">${n}</button>`).join('')}</div>`}
+function srow(t,h,k,l){return `<div class="srow"><span>${t}${h?`<small>${h}</small>`:''}</span></div>${seg(k,l)}`}
+function openSet(){setTab='view';arm='';drawSet();$('set').classList.add('on');$('setp').scrollTop=0}
+function drawSet(){
+  let h='';
+  if(setTab==='view')h=srow('文字の大きさ','ページ全体の文字と画面の大きさを変えます。','fs',[['s','小'],['m','標準'],['l','大'],['xl','特大']])
+    +srow('画面の色','「自動」はスマホやパソコンの設定に合わせます。','theme',[['auto','自動'],['light','ライト'],['dark','ダーク']])
+    +srow('記事一覧の要約','見出しの下に要約も出します。','sum',[[0,'見出しだけ'],[1,'要約も出す']])
+    +srow('読んだ記事','読んだ記事の見出しを薄い色にします。','dim',[[1,'薄くする'],[0,'そのまま']])
+    +srow('元記事の開き方','','blank',[[1,'新しいタブで開く'],[0,'同じタブで開く']])
+    +srow('画面の動き','動きを少なくすると、起動の演出も出しません。','motion',[[1,'標準'],[0,'少なくする']]);
+  else if(setTab==='paper')h=srow('開いたときの面','','start',[['top','1面'],['fl','速報'],['last','前回見ていた面']])
+    +`<div class="srow"><span>タブに出す面<small>読まない面は外せます。1面は外せません。外した面は、1面の「きょうの紙面」にも出ません。当日の記事が3本そろわない面は、この設定にかかわらず自動で隠れます(記事は「この1週間」へ)。</small></span></div>
+    <div class="chips">${PAGES.map(([c,n])=>c==='top'?`<button disabled aria-pressed="true">1面</button>`:`<button data-hide="${c}" aria-pressed="${!UI.hide.includes(c)}">${n}</button>`).join('')}</div>
+    <p><button class="lnk" data-hall="1">すべての面を出す</button></p>`;
+  else if(setTab==='notice')h=srow('今週の旬','週に1回、サイトを開いたときに「今週の旬」をお知らせします。1面の「今週の旬」からはいつでも見られます。','shun',[[1,'お知らせする'],[0,'しない']])+srow('新着のお知らせ','サイトを開いたとき、前回見てから増えた記事の数をお知らせします。','newn',[[1,'お知らせする'],[0,'しない']])
+    +`<div class="srow"><span>更新の時間<small>記事はBizOrderと同じく、毎日 朝・昼・夕方の3回(6時半ごろ・11時半ごろ・17時半ごろ)集めて更新します。</small></span></div>`;
+  else{const b=(k,t)=>`<button data-dact="${k}">${arm===k?'本当に消す':t}</button>`;
+    h=`<div class="srow"><span>アカウント<small>${ACC?esc(ACC.name)+'さんでログイン中'+(ACC.uid?'(保存した記事は別の端末とも同期されます)':''):'ログインしていません'}</small></span><button data-dact="acc">${ACC?'アカウント':'ログイン'}</button></div>
+    <div class="srow"><span>読んだ記録<small>「読んだ」の印・連続日数・面ごとに読んだ数と、前に見た記事の記録を消します(各面に前の記事がまた出ます)。</small></span>${b('read','消す')}</div>
+    <div class="srow"><span>この端末のデータ<small>設定・読んだ記録・保存した記事など、この端末に保存した情報をすべて消します(ログイン中の保存記事はアカウントに残ります)。</small></span>${b('all','すべて消す')}</div>
+    <h3 style="font-size:17px;margin:10px 0 0">BizMarchéについて</h3><div class="slinks"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者情報</a><a href="https://bizorder.jp/about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><a href="https://bizorder.jp/about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
+    <p class="hint">記事の最終更新:${esc((D.upd||'').replace('T',' ').slice(0,16))}</p>`}
+  $('setp').innerHTML=`<div class="fm"><div class="hd"><h2>設定</h2><button class="x" data-sc="1" aria-label="閉じる">×</button></div>
+  <div class="stabs">${[['view','表示'],['paper','紙面'],['notice','お知らせ'],['data','その他']].map(([k,n])=>`<button data-stab="${k}" aria-pressed="${setTab===k}">${n}</button>`).join('')}</div>${h}
+  <p class="hint" style="margin-top:8px">設定はこの端末にすぐ反映・保存されます。</p></div>`;
+}
+$('set').addEventListener('click',e=>{
+  if(e.target.id==='set'){$('set').classList.remove('on');return}
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.sc){$('set').classList.remove('on');return}
+  if(d.stab){setTab=d.stab;arm='';drawSet();return}
+  if(d.ui){const v=d.uv;UI[d.ui]=/^\d$/.test(v)?+v:v;saveUI();if(d.ui==='blank')paper();drawSet();return}
+  if(d.hide){const x=UI.hide.indexOf(d.hide);if(x>=0)UI.hide.splice(x,1);else UI.hide.push(d.hide);saveUI();if(UI.hide.includes(cur))cur='top';paper();drawSet();return}
+  if(d.hall){UI.hide=[];saveUI();paper();drawSet();return}
+  if(d.dact){const a=d.dact;
+    if(a==='acc'){$('set').classList.remove('on');openAcc(ACC?'menu':'login');return}
+    if(arm!==a){arm=a;drawSet();return}
+    arm='';
+    if(a==='read'){S={read:{},days:[]};save();SEEN={};try{localStorage.removeItem('bm-sn')}catch(er){}pick();paper();drawSet();toast('読んだ記録を消しました')}
+    else if(a==='all'){try{Object.keys(localStorage).filter(k=>/^(bm-|bm_|akinai_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(er){}location.reload()}
+  }
+});
+/* 題字を押すと最新の紙面を読み込み直す(共有リンクの#も外す) */
+$('home').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.setItem('bm_sp','1')}catch(x){}location.href=location.pathname});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='stb'){openSet();return}
+  if(b.dataset.shun){showShun();return}
+  if(b.dataset.sv){toggleSave(b.dataset.sv);return}
+  if(b.dataset.sh){share(b);return}
+  if(b.id==='acb'){openAcc(ACC?'menu':'login');return}
+  if(b.id==='svb'){showSaved();return}
+  if(b.dataset.ac==='open'&&!b.closest('#acc')){openAcc('login');return}
+  if(b.dataset.o){const w=$('w-'+b.dataset.o);w.hidden=!w.hidden;b.textContent=w.hidden?'ワケを読む':'閉じる';if(!w.hidden)markRead(b.dataset.o)}
+  else if(b.dataset.r){const li=b.closest('li');li.classList.toggle('op');if(li.classList.contains('op'))markRead(b.dataset.r)}
+  else if(b.dataset.go){go(b.dataset.go)}
+  else if(b.dataset.all){open[b.dataset.all]=1;paper()}
+  else if(b.dataset.me){setMe(true);paper()}
+  else if(b.id==='back'){setMe(false);paper()}
+});
+document.body.classList.add('de');
+const W='日月火水木金土';
+/* 共有リンク(#a-記事ID)で来た人を、その記事の面へ案内する */
+function deep(){const m=/^#a-([\w-]+)$/.exec(location.hash);if(!m)return;const id=m[1];
+  const a=D.items.find(x=>x.id===id);let c=a?(a.b&&!a.sec?'fl':a.wk?'wk':a.c==='t2'?'top':a.c):flashList().some(x=>x.id===id)?'fl':'';if(!c)return;
+  if(c==='wk')open['wk'+a.d]=1;else if(c!=='top'&&c!=='fl'){const p=pool(c);if(p.findIndex(x=>x.id===id)>5)open[c]=1}
+  cur=c;paper();const el=$('a-'+id);if(!el)return;if(el.tagName==='LI'&&!a?.b&&a)el.classList.add('op');
+  el.classList.add('hit');setTimeout(()=>el.scrollIntoView({block:'center'}),50)}
+/* ===== 今週の旬(1年を52週に分け、週替わりで旬の食材と行事を出す。タカさん指示 12/14 1:10) ===== */
+let WK=null;
+function wkNo(d=new Date()){const y=d.getFullYear(),j=new Date(y,0,1),doy=Math.floor((new Date(y,d.getMonth(),d.getDate())-j)/864e5)+1,n=Math.min(52,Math.floor((doy-1)/7)+1);
+  const a=new Date(y,0,1+(n-1)*7),b=n<52?new Date(y,0,7+(n-1)*7):new Date(y,11,31);return {y,n,a,b}}
+function showShun(){const w=wkNo(),x=WK&&WK.weeks.find(o=>o.n===w.n);if(!x)return;
+  /* この時期(週のまん中の日の月)の旬と、よく食べられているもの。今週の分と重なるものは除く */
+  const mo=new Date(w.a.getFullYear(),w.a.getMonth(),w.a.getDate()+3).getMonth()+1,M=WK.months[mo]||{v:[],f:[],s:[],d:[]};
+  const cut=t=>t.replace(/\(.*\)/,''),has=new Set([...x.v,...x.f,...x.s].map(cut)),rest=l=>l.filter(t=>!has.has(cut(t)));
+  const ch=l=>l.map(t=>`<span>${esc(t)}</span>`).join(''),md2=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+  $('shunp').innerHTML=`<div class="fm"><div class="hd"><div class="sh-hd"><span class="sh-no">第${w.n}週</span><span class="hint">${md2(w.a)}〜${md2(w.b)}</span></div><button class="x" data-shx="1" aria-label="閉じる">×</button></div>
+  <h2>今週の旬</h2>
+  <div class="sh-g"><b>野菜</b><div>${ch(x.v)}</div><b>果物</b><div>${ch(x.f)}</div><b>魚介</b><div>${ch(x.s)}</div></div>
+  <p class="sh-e">${esc(x.e)}</p>
+  <h3 style="font-size:17px;margin:4px 0 0">${mo}月ごろの旬</h3>
+  <div class="sh-g sh-m"><b>野菜</b><div>${ch(rest(M.v))}</div><b>果物</b><div>${ch(rest(M.f))}</div><b>魚介</b><div>${ch(rest(M.s))}</div></div>
+  <h3 style="font-size:17px;margin:4px 0 0">この時期よく食べられているもの</h3>
+  <div class="sh-g sh-m"><b>料理など</b><div>${ch(M.d)}</div></div>
+  <p class="hint">旬の時期は地域・品種・その年の天候で前後します。</p>
+  <button class="pri" data-shx="1">紙面を読む</button></div>`;
+  $('shun').classList.add('on');try{localStorage.setItem('bm-shun',w.y+'-'+w.n)}catch(e){}}
+$('shun').addEventListener('click',e=>{if(e.target.id==='shun'||e.target.closest('[data-shx]'))$('shun').classList.remove('on')});
+fetch('weeks.json').then(r=>r.json()).then(j=>{WK=j;if(D.items.length)paper();
+  const w=wkNo();let seen='';try{seen=localStorage.getItem('bm-shun')||''}catch(e){}
+  if(!UI.shun||seen===w.y+'-'+w.n||location.hash.startsWith('#a-'))return;
+  (function wait(){if(document.getElementById('sp'))setTimeout(wait,200);else setTimeout(showShun,300)})()}).catch(()=>{});
+/* 記事エリアを左右にスワイプすると隣の面へ(BizOrderと同じ:70px以上・横が縦の2倍以上・0.7秒以内) */
+(()=>{let sx=0,sy=0,t0=0,ok=false;const M=document.querySelector('main');if(!M)return;
+M.addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&!e.target.closest('input,textarea,select,.chips,.shr,.scroll,[contenteditable]');sx=t.clientX;sy=t.clientY;t0=Date.now()},{passive:true});
+M.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-t0>700)return;
+  const bs=[...$('nav').querySelectorAll('button')];const i=bs.findIndex(b=>b.classList.contains('on'));
+  const n=i+(dx<0?1:-1);if(i<0||n<0||n>=bs.length)return;bs[n].click();const on=$('nav').querySelector('.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})},{passive:true});
+})();
+ub();
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;D.items.forEach(a=>{if(a.c==='t2')a._c='t2'});pick();const t=new Date(d.upd||Date.now());
+  {const n=new Date();$('dt').textContent=`${n.getMonth()+1}月${n.getDate()}日(${W[n.getDay()]})`;$('dt').title=`${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日`}
+  if(!location.hash.startsWith('#a-')){const sp=UI.start==='fl'?'fl':UI.start==='last'?ld('bm-last','top'):'top';cur=VIS().some(([c])=>c===sp)?sp:'top'}
+  paper();deep();
+  {const ids=[...D.items.map(a=>a.id),...D.flash.map(x=>hid(x.u))],prev=ld('bm-seen',null);
+   if(prev&&UI.newn){const ps=new Set(prev),n=ids.filter(x=>!ps.has(x)).length;if(n)setTimeout(()=>toast(`前回から${n}本の新しい記事があります`),document.getElementById('sp')?4000:300)}
+   st('bm-seen',ids)}
+}).catch(()=>{$('paper').textContent='記事を読み込めませんでした。'});
+}
+</script>
+</body>
+</html>
