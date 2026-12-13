@@ -76,7 +76,7 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 @media (prefers-reduced-motion:reduce){.sp-in *{animation:none!important;opacity:1!important}.sp-rule{width:100%}}
 </style>
 <script>
-/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短2.2秒見せ、記事の読み込みが済んだら消す。最長4秒。タップで閉じる */
+/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短3.2秒見せ、記事の読み込みが済んだら消す。最長5秒。タップで閉じる */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
 try{if(sessionStorage.getItem('bt-splash')){sp.remove();return}sessionStorage.setItem('bt-splash','1')}catch(e){}
 try{var d=new Date(),h=d.getHours(),w='日月火水木金土'[d.getDay()];
@@ -84,7 +84,7 @@ document.getElementById('spdate').textContent=d.getFullYear()+'年(令和'+(d.ge
 document.getElementById('sped').textContent=h<11?'朝刊':h<17?'昼版':'夕刊';
 fetch('news.json').then(function(r){return r.json()}).then(function(j){if(j&&j.items)document.getElementById('spn').textContent=j.items.length+'本'}).catch(function(){})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
-(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=2200)||Date.now()-t0>=4000)hide();else setTimeout(chk,100)})();
+(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=3200)||Date.now()-t0>=5000)hide();else setTimeout(chk,100)})();
 sp.addEventListener('click',hide)})();
 </script>
 
