@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 UA = "BizOrderFeedBot/1.0 (+https://bizorder.jp/about.html)"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
-DAYS = 3
+DAYS = 7
 COMMON = ["feed", "feed/", "rss", "rss/", "index.rdf", "rss/index.rdf", "rss.xml", "feed.xml", "atom.xml", "?feed=rss2", "index.xml"]
 _robots = {}
 

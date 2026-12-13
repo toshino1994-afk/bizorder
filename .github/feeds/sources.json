@@ -463,5 +463,53 @@
   "ind": "dine",
   "site": "https://food-stadium.com/",
   "feed": ""
+ },
+ {
+  "name": "商業界オンライン",
+  "ind": "ret",
+  "site": "https://shogyokai.jp/",
+  "feed": ""
+ },
+ {
+  "name": "繊研plus",
+  "ind": "ret",
+  "site": "https://senken.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "ネットショップ担当者フォーラム",
+  "ind": "ret",
+  "site": "https://netshop.impress.co.jp/",
+  "feed": ""
+ },
+ {
+  "name": "農林水産省",
+  "ind": "food,all",
+  "site": "https://www.maff.go.jp/",
+  "feed": ""
+ },
+ {
+  "name": "経済産業省",
+  "ind": "all",
+  "site": "https://www.meti.go.jp/",
+  "feed": ""
+ },
+ {
+  "name": "消費者庁",
+  "ind": "all",
+  "site": "https://www.caa.go.jp/",
+  "feed": ""
+ },
+ {
+  "name": "首相官邸",
+  "ind": "all",
+  "site": "https://www.kantei.go.jp/",
+  "feed": ""
+ },
+ {
+  "name": "外務省",
+  "ind": "all",
+  "site": "https://www.mofa.go.jp/mofaj/",
+  "feed": ""
  }
 ]
