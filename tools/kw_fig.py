@@ -63,22 +63,41 @@ def kv(p):
         elif x.strip():out.append((x.strip(),''))
     return out
 # ---------- 型
+def _nice(x):
+    if x<=0:return 1
+    e=10**math.floor(math.log10(x));f=x/e
+    return (1 if f<=1 else 2 if f<=2 else 2.5 if f<=2.5 else 5 if f<=5 else 10)*e
+def _fmt(v,step):
+    if abs(v)<1e-9:v=0
+    if step>=1 and abs(v-round(v))<1e-9:return f'{int(round(v)):,}'
+    d=max(0,-math.floor(math.log10(step)+1e-9)) if step<1 else 1
+    return f'{v:,.{d}f}'.rstrip('0').rstrip('.') if '.' in f'{v:.{d}f}' else f'{v:,.{d}f}'
+def _vfmt(v):
+    return f'{int(v):,}' if abs(v-int(v))<1e-9 else f'{v:,}'
 def f_line(p):
+    """縦軸に目盛りの数値、1本線なら各点に値も出す"""
     parts=p.split(';');xs=parts[0].split(',');ser=[[num(v) for v in s.split(',')] for s in parts[1:] if s and not s.startswith('#')]
     note=[s[1:] for s in parts[1:] if s.startswith('#')]
-    names=[]
-    if ser and len(parts)>1:pass
-    allv=[v for s in ser for v in s];lo=min(allv+[0]);hi=max(allv);hi=hi if hi>lo else lo+1
-    x0,x1,y0,y1=34,326,18,170;o=[]
-    for k in range(5):
-        yy=y1-(y1-y0)*k/4;o.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="#e5e7eb"/>')
-    if lo<0:
-        yz=y1-(0-lo)/(hi-lo)*(y1-y0);o.append(f'<line x1="{x0}" y1="{yz:.1f}" x2="{x1}" y2="{yz:.1f}" stroke="{SUB}" stroke-dasharray="3 3"/>')
+    allv=[v for s in ser for v in s];lo=min(allv+[0]);hi=max(allv+[0])
+    step=_nice(((hi-lo) or 1)/4);lo=math.floor(lo/step+1e-9)*step;hi=math.ceil(hi/step-1e-9)*step
+    if hi<=lo:hi=lo+step
+    nt=int(round((hi-lo)/step))
+    x0,x1,y0,y1=48,322,18,170;o=[]
+    Y=lambda v:y1-(v-lo)/(hi-lo)*(y1-y0)
+    for k in range(nt+1):
+        v=lo+step*k;yy=Y(v)
+        o.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="{SUB if abs(v)<1e-9 and lo<0 else "#e5e7eb"}"{" stroke-dasharray=\"3 3\"" if abs(v)<1e-9 and lo<0 else ""}/>')
+        o.append(T(x0-6,yy+4,_fmt(v,step),11,SUB,400,'end'))
     n=len(xs)
     for si,s in enumerate(ser):
-        pts=[(x0+(x1-x0)*i/max(n-1,1),y1-(v-lo)/(hi-lo)*(y1-y0)) for i,v in enumerate(s[:n])]
+        pts=[(x0+(x1-x0)*i/max(n-1,1),Y(v)) for i,v in enumerate(s[:n])]
         o.append(f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a,b in pts)}" fill="none" stroke="{PAL[si]}" stroke-width="3" stroke-linejoin="round"/>')
         for a,b in pts:o.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.5" fill="{PAL[si]}"/>')
+        if len(ser)==1:
+            for i,((a,b),v) in enumerate(zip(pts,s)):
+                anc='start' if i==0 else 'end' if i==n-1 and n>1 else 'middle'
+                ax=a+5 if anc=='start' else a-5 if anc=='end' else a
+                o.append(T(ax,b+17 if v<0 else b-8,_vfmt(v),11.5,PAL[si],700,anc))
     for i,xl in enumerate(xs):o.append(TC(x0+(x1-x0)*i/max(n-1,1),188,xl,12,SUB))
     H=196
     for k,t in enumerate(note):o.append(TW(10,H+16+k*34,t,24,13,INK));H+=34
