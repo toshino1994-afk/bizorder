@@ -222,6 +222,11 @@ sp.addEventListener('click',hide)})();
 .fu{display:grid;gap:2px;background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px}
 .fu b{font-size:15px}
 .fu span{color:var(--sub)}
+.fu summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.fu summary::-webkit-details-marker{display:none}
+.fu summary::after{content:'説明を見る ▾';font-size:13px;color:var(--sub);font-weight:400}
+.fu[open] summary::after{content:'閉じる ▴'}
+.fu[open] span{display:block;margin-top:2px}
 .learn .lh{margin:6px 0 10px}
 .learn .lh h3{font-family:var(--serif);font-size:20px;margin:18px 0 2px;font-weight:700}
 .learn .lh p{margin:0;color:var(--sub);font-size:14px}
@@ -596,7 +601,10 @@ function renderMain(){
   if(S.ind==='all'&&!S.saved&&!S.hist){const su=new Set();FEED=FEED.filter(e=>{if(e.sep)return true;const u=A[e.i][6];if(!u)return true;if(su.has(u))return false;su.add(u);return true});FEED=FEED.filter((e,k)=>!e.sep||(FEED[k+1]&&!FEED[k+1].sep))}
   const fu=S.ind==='all'&&!S.saved&&!S.hist&&!S.q;
   if(fu){const top=Object.entries(LRN.f).filter(([k])=>!k.startsWith('ind')).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k])=>fLabel(k));
-    $('forU').innerHTML=`<div class="fu"><b>あなたへのおすすめ</b><span>${S.sort==='new'?'関係の深い記事から順に、それぞれ新しい順で並べています。':S.sort==='deep'?'関係の深い記事から順に、それぞれ読みごたえ順で並べています。':''}${LLEN?`読んだ記事${LLEN}件から学習中。最近よく読むテーマ:${top.map(esc).join('、')}`:'まだ読んだ記事がないため、最初に入力したプロフィールからおすすめしています。記事を読むほど、おすすめが合ってきます。'}</span></div>`}
+    let fo=null;try{fo=localStorage.getItem('bt-fu')}catch(e){}
+    $('forU').innerHTML=`<details class="fu"${fo===null||fo==='1'?' open':''}><summary><b>あなたへのおすすめ</b></summary><span>${S.sort==='new'?'関係の深い記事から順に、それぞれ新しい順で並べています。':S.sort==='deep'?'関係の深い記事から順に、それぞれ読みごたえ順で並べています。':''}${LLEN?`読んだ記事${LLEN}件から学習中。最近よく読むテーマ:${top.map(esc).join('、')}`:'まだ読んだ記事がないため、最初に入力したプロフィールからおすすめしています。記事を読むほど、おすすめが合ってきます。'}</span></details>`;
+    if(fo===null){try{localStorage.setItem('bt-fu','0')}catch(e){}}
+    $('forU').querySelector('summary').addEventListener('click',e=>{const o=!e.currentTarget.parentNode.open;try{localStorage.setItem('bt-fu',o?'1':'0')}catch(_){}})}
   else $('forU').innerHTML='';
   S.n=12;drawList();
 }
