@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="BizOrder">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho+B1:wght@500;700;800&family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday work: 業界人が朝に流し読みするニュースアプリ
    IDEA 業界紙の索引 → 業界(大)・テーマ(中)・トピック(小)の3段タブで絞り込む
@@ -114,9 +114,12 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 </style>
 <header class="top">
   <div class="wrap bar">
+    <p class="dline" id="dline"></p>
     <div class="logo"><i></i>BizOrder</div>
+    <div class="tools">
     <label class="srch"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" type="search" placeholder="キーワードで探す" aria-label="記事を検索"></label>
     <button class="savebtn" id="savebtn" aria-pressed="false" hidden>保存 <span id="savecnt">0</span></button><button class="savebtn" id="setbtn">設定</button><button class="savebtn acc" id="accbtn">ログイン</button>
+    </div>
   </div>
   <div class="wrap indw"><button class="arw" data-dir="-1" aria-label="前の業界">‹</button><nav class="ind" id="ind" role="tablist" aria-label="業界"></nav><button class="arw" data-dir="1" aria-label="次の業界">›</button></div>
   <div class="indline"></div>
@@ -1008,6 +1011,103 @@ M.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouche
   const bs=[...document.getElementById('ind').querySelectorAll('[data-k]')];let i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');
   const n=i+(dx<0?1:-1);if(i<0||n<0||n>=bs.length)return;bs[n].click();bs[n].scrollIntoView({inline:'center',block:'nearest'})},{passive:true});
 })();
+</script>
+<style id="paper">
+/* ===== デザイン:伝統的な新聞風(日経・WSJを参考)2026-12-13 =====
+   TYPE 見出し=しっぽり明朝B1(新聞見出しの太い明朝)/ 本文=Noto Serif JP / 操作部品=Noto Sans JP / 題字=Old Standard TT(WSJのEscrowと同じスコッチ系)
+   COLOUR 白地・墨(#111)・罫線。色は業界名の文字だけに残す
+   LAYOUT 題字を中央に、上に日付欄。題字の下に太い罫+細い罫。角丸をやめて四角に */
+:root{--ink:light-dark(#111111,#ececec);--sub:light-dark(#555555,#a8a8a8);--line:light-dark(#d9d9d9,#33363b);--soft:light-dark(#f6f6f4,#1b1d21);
+  --serif:"Shippori Mincho B1","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --text:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --title:"Old Standard TT","Times New Roman",serif}
+
+/* 題字(マストヘッド) */
+.top{border-bottom:0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:auto;padding-block:14px 10px;gap:16px}
+.dline{margin:0;font-size:12px;color:var(--sub);font-family:var(--text);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{font-family:var(--title);font-weight:700;font-size:44px;letter-spacing:-.005em;justify-self:center;gap:12px}
+.logo i{width:34px;height:34px;border-radius:2px}
+.tools{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.srch{margin-left:0;max-width:220px}
+.srch input{border-radius:2px;height:36px;background:var(--bg)}
+.savebtn{border-radius:2px;height:36px;font-size:13px}
+.savebtn.av{border-radius:50%;width:36px}
+
+/* 業界タブ:色の箱をやめ、新聞の面見出し風(文字+下線) */
+.indw{border-top:3px solid var(--ink);box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--ink);padding-top:5px}
+.ind{gap:0}
+.ind button{background:none!important;color:var(--ink)!important;border-radius:0;padding:10px 18px 9px;font-size:15px;font-weight:700;border-bottom:3px solid transparent;position:relative}
+.ind button+button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+.ind button[aria-selected=true]{border-bottom-color:var(--ink)}
+.ind button[data-k=all][aria-selected=true]{background:none!important;color:var(--ink)!important}
+.ind .plus{border:0;border-radius:0;color:var(--sub)}
+.arw{border:0;border-radius:0;background:none}
+.indline{height:1px;background:var(--ink)}
+.mid{border-bottom:1px solid var(--line)}
+.mid button{font-size:14px;padding:10px 12px}
+.mid button[aria-selected=true]{border-color:var(--ink)}
+.subs button,.sort,.onlyg,.addtab,.lrb button,.tm,.pill,.chips button,.srow button,.soc button,.acts button,.acts .btnl,.fwmore,.map button,.ikw button{border-radius:2px!important}
+.sort button[aria-pressed=true]{background:var(--ink)}
+
+/* 記事一覧 */
+.crumb{font-family:var(--text)}
+.fu{background:none;border-radius:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;font-family:var(--text)}
+.noimg .hero{grid-template-columns:minmax(0,1fr)}
+.hero{padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.hero h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.3;letter-spacing:0;margin:8px 0 12px}
+.hero p{font-family:var(--text);color:light-dark(#2b2b2b,#cfcfcf);font-size:16px;line-height:1.9;max-width:44em;column-count:2;column-gap:28px;column-rule:1px solid var(--line)}
+.list li{border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.it{padding:16px 0}
+.it h3{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.45;margin:6px 0 6px}
+.ls{font-family:var(--text);color:light-dark(#333,#c8c8c8);line-height:1.8}
+.it:hover h3,.hero:hover h2{text-decoration-thickness:1px}
+.tag{border:0;padding:0;font-size:12px;letter-spacing:.06em;border-radius:0}
+.why{border-radius:0;font-size:11px;letter-spacing:.06em;padding:2px 7px}
+.meta{gap:10px;font-size:12px}
+.list .sep{font-size:14px;letter-spacing:.12em;border-top:3px double var(--ink)}
+.empty{border-radius:0}
+
+/* 右の欄 */
+.side{border-left:1px solid var(--line);padding-left:24px}
+.side h4{font-family:var(--serif);font-weight:800;font-size:15px;letter-spacing:.1em;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);box-shadow:none;padding:8px 0 6px}
+.rank li button::before{font-family:var(--title);font-size:24px;color:var(--ink)}
+.rank li:nth-child(-n+3) button::before{color:var(--ink)}
+.rank button{font-family:var(--text);font-size:14px;line-height:1.6}
+.map .indb{border-left-width:3px;border-radius:0}
+
+/* 記事を開いたとき */
+.pane{border-radius:4px 4px 0 0}
+.pane h2{font-family:var(--serif);font-weight:800;font-size:clamp(23px,3.4vw,31px);line-height:1.35}
+.pane>p,.pane ul li{font-family:var(--text);line-height:1.9}
+.sum{background:none;border-radius:0;border-left:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0}
+.sum p{font-family:var(--text)}
+.tn,.fwc,.lc,.qz,.prog div{border-radius:2px}
+.foot{background:var(--bg);border-top:3px double var(--ink);font-family:var(--text)}
+
+/* ダーク表示 */
+.ind button[aria-selected=true],.mid button[aria-selected=true]{border-bottom-color:var(--ink)}
+
+/* スマホ:題字は左、ボタンは右。その下に検索、日付欄 */
+@media(max-width:860px){.side{border-left:0;padding-left:0}}
+@media(max-width:600px){
+  .bar{display:flex;flex-wrap:wrap;align-items:center;padding-block:8px 6px;gap:6px}
+  .tools{display:contents}
+  .logo{order:1;margin-right:auto;font-size:30px}
+  .logo i{width:26px;height:26px}
+  .savebtn{order:2}
+  .srch{order:3;flex-basis:100%;max-width:none}
+  .dline{display:none}
+  .hero h2{font-size:25px}
+  .hero p{column-count:1;font-size:15px}
+  .it h3{font-size:17px}
+  .ind button{padding:10px 14px 9px}
+}
+</style>
+<script>
+/* 新聞の日付欄(デザイン:伝統的な新聞風 2026-12-13) */
+(function(){try{var d=new Date(),w='日月火水木金土'[d.getDay()];document.getElementById('dline').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日('+w+')　朝・昼・晩 1日3回更新'}catch(e){}})();
 </script>
 </body>
 </html>
