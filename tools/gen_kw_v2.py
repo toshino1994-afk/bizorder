@@ -145,7 +145,7 @@ for w in W:
     rows=IMP.get(j)
     h+='<h2>図で見る</h2>'
     fg=FIG.get(j)
-    if fg: h+=f'<div class="box">{kw_fig.render(fg[0],fg[1],fg[2],name)}</div>\n'
+    if fg: h+=f'<div class="box">{kw_fig.render(fg[0],fg[1],fg[2],name,fg[4] if len(fg)>4 else "")}</div>\n'
     elif j in REL: h+=f'<div class="box"><p class="sub">関係の全体像</p>{rel_svg(name,*REL[j])}</div>\n'
     elif rows: h+=f'<div class="box"><p class="sub">だれにどう効く?</p>{impact_svg(name,rows)}{legend(rows)}</div>\n'
     if not fg or fg[0] not in('flow','timeline','cycle','funnel'): h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'

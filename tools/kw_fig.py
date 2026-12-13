@@ -247,18 +247,28 @@ def f_hub(p):
     o.append(f'<rect x="{cx-70}" y="{cy-17}" width="140" height="34" rx="17" fill="{NAVY}"/>');o.append(FT(cx,cy+5,center,128,14,'#fff',700,'middle',minsz=10,lh=13))
     return o,250,False
 F={k[2:]:v for k,v in globals().items() if k.startswith('f_')}
-def render(t,cap,p,name=''):
+EXNOTE='※しくみを説明するための例です(実際の値ではありません)'
+def note(numeric,src=''):
+    """出典があれば出典、なければ数値の図だけ「しくみの例」。戻り値:(文字, URL)"""
+    if src:
+        txt,_,url=src.partition('@');return ('出典:'+txt.strip(),url.strip())
+    return (EXNOTE,'') if numeric else ('','')
+def render(t,cap,p,name='',src=''):
     if t not in F:return ''
     try:o,H,numeric=F[t](p)
     except Exception as e:
         return ''
     svg=f'<svg viewBox="0 0 {W} {H:.0f}" width="100%" role="img" aria-label="{E(cap)}" style="max-width:520px;display:block;margin:0 auto">'+''.join(o)+'</svg>'
-    return f'<p class="sub">{E(cap)}</p>{svg}'+('<p class="lg">※数値はイメージです(実際の値ではありません)</p>' if numeric else '')
+    txt,url=note(numeric,src)
+    if url.startswith(('https://','http://')):nt=f'<p class="lg"><a href="{E(url)}" target="_blank" rel="noopener">{E(txt)}</a></p>'
+    else:nt=f'<p class="lg">{E(txt)}</p>' if txt else ''
+    return f'<p class="sub">{E(cap)}</p>{svg}'+nt
 def load(path='tools/kw_fig.txt'):
     D={}
     if os.path.exists(path):
         for ln in open(path,encoding='utf8'):
             ln=ln.rstrip('\n')
             if ln.count('|')<3:continue
-            j,t,c,p=ln.split('|',3);D[int(j)]=(t.strip(),c.strip(),p.strip())
+            f=ln.split('|',4);j,t,c,p=f[:4];src=f[4].strip() if len(f)>4 else ''
+            D[int(j)]=(t.strip(),c.strip(),p.strip(),'',src)
     return D
