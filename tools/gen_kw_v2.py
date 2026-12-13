@@ -120,6 +120,7 @@ def rel_svg(name,lay,ns,ed):
     return f'<svg viewBox="0 0 {W_} {H_}" width="100%" role="img" aria-label="{E(name)}の関係図" style="max-width:560px;display:block;margin:0 auto"><defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8f2a2a"/></marker></defs>'+''.join(o)+''.join(lab)+'</svg>'
 import kw_fig
 FIG=kw_fig.load()
+NOFIG={int(l.split()[0]) for l in open('tools/kw_nofig.txt',encoding='utf8') if l.strip() and not l.startswith('#')}
 def quiz(j,qs):
     h='';
     for qi,(q,ch,a,ex) in enumerate(qs):
@@ -137,18 +138,20 @@ for w in W:
         if a[3] in seen:continue
         seen.add(a[3]);ra.append(a)
     ra=ra[:3]
-    title=f'{name}とは?図でわかる意味・仕事への影響・確認クイズ | BizOrder'
-    desc=f'{name}とは、{t["m"]}。図解・身近な例・業界別の影響・クイズ付きでやさしく解説します。'
+    title=f'{name}とは?'+('' if j in NOFIG else '図でわかる')+'意味・仕事への影響・確認クイズ | BizOrder'
+    desc=f'{name}とは、{t["m"]}。'+('' if j in NOFIG else '図解・')+'身近な例・業界別の影響・クイズ付きでやさしく解説します。'
     h=head(title,desc,p).replace('</style>',CSSX+CSSX2+'</style>',1)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(name)}とは</h1>\n'
     h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(t["m"])}。</p></div>\n'
     rows=IMP.get(j)
-    h+='<h2>図で見る</h2>'
-    fg=FIG.get(j)
-    if fg: h+=f'<div class="box">{kw_fig.render(fg[0],fg[1],fg[2],name,fg[4] if len(fg)>4 else "")}</div>\n'
+    nf=j in NOFIG
+    if not nf: h+='<h2>図で見る</h2>'
+    fg=None if nf else FIG.get(j)
+    if nf: pass
+    elif fg: h+=f'<div class="box">{kw_fig.render(fg[0],fg[1],fg[2],name,fg[4] if len(fg)>4 else "")}</div>\n'
     elif j in REL: h+=f'<div class="box"><p class="sub">関係の全体像</p>{rel_svg(name,*REL[j])}</div>\n'
     elif rows: h+=f'<div class="box"><p class="sub">だれにどう効く?</p>{impact_svg(name,rows)}{legend(rows)}</div>\n'
-    if not fg or fg[0] not in('flow','timeline','cycle','funnel'): h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'
+    if not nf and (not fg or fg[0] not in('flow','timeline','cycle','funnel')): h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'
     h+=f'<h2>身近な例</h2><div class="box"><p>{E(w["ex"])}</p></div>\n'
     h+='<h2>仕事への影響</h2><div class="box"><ul>'+''.join(f'<li><b>{E(a)}</b>:{E(b)}</li>' for a,b in w['imp'])+'</ul></div>\n'
     h+=f'<h2>よくある誤解</h2><div class="box"><p>{E(w["mis"])}</p></div>\n'
