@@ -445,5 +445,23 @@
   "ind": "it",
   "site": "https://www.itmedia.co.jp/aiplus/",
   "feed": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
+ },
+ {
+  "name": "ダイヤモンド・チェーンストアオンライン",
+  "ind": "ret,food",
+  "site": "https://diamond-rm.net/",
+  "feed": ""
+ },
+ {
+  "name": "飲食店ドットコムジャーナル",
+  "ind": "dine",
+  "site": "https://www.inshokuten.com/foodist/",
+  "feed": ""
+ },
+ {
+  "name": "フードスタジアム",
+  "ind": "dine",
+  "site": "https://food-stadium.com/",
+  "feed": ""
  }
 ]

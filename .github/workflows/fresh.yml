@@ -1,0 +1,42 @@
+name: BizFresh の記事データ更新
+# BizOrderのnews.json+feedsブランチのcandidates.jsonから fresh/data.json を作り、main に置く。
+# 動くとき:①ニュース候補の収集が終わったあと(JST 5:23/10:23/16:23の後)
+#           ②クロのニュース更新(news.json)がmainに入ったあと(6:37/11:37/17:37の回)
+# 公開リポジトリなので無料。GITHUB_TOKENのpushでは他のworkflowは動かない(繰り返しにならない)。
+on:
+  workflow_run:
+    workflows: ["ニュース候補の収集"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["news.json", "flash.json", "tools/build_fresh.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fresh
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: build
+        run: |
+          git fetch -q --depth 1 origin feeds
+          git show FETCH_HEAD:candidates.json > /tmp/candidates.json
+          python3 tools/build_fresh.py . /tmp/candidates.json fresh/data.json
+      - name: commit
+        run: |
+          git diff --quiet fresh/data.json && { echo "変更なし"; exit 0; }
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新 $(TZ=Asia/Tokyo date '+%F %H:%M')" fresh/data.json
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            sleep 10
+            git pull -q --rebase --depth 1 origin main || { git rebase --abort; git reset -q --hard origin/main; python3 tools/build_fresh.py . /tmp/candidates.json fresh/data.json; git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新" fresh/data.json; }
+          done
+          exit 1

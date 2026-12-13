@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "23 20,1,7 * * *"   # JST 5:23 / 10:23 / 16:23(混む毎時0〜5分を避け、収集の1時間以上前に)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/feeds/sources.json"]   # 媒体を足したらすぐ集める
 permissions:
   contents: write
 concurrency:
