@@ -596,7 +596,7 @@ function renderMain(){
   const cmp=(x,y)=>S.sort==='deep'?(RS?tier(y.i)-tier(x.i):0)||DEP[y.i].t-DEP[x.i].t:S.sort==='rec'?RC.get(y.i).s-RC.get(x.i).s:(RS?tier(y.i)-tier(x.i):0)||days(x.a[5])-days(y.a[5])||DEP[y.i].t-DEP[x.i].t;
   const r=filtered();
   if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
-  const p=S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
+  const p=S.q?['すべての記事']:S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
   $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`;
   EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':'条件に合う記事がありません。分類か検索語を変えてみてください。';
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
@@ -1041,7 +1041,7 @@ if(AUTH)AUTH.onAuthStateChanged(async u=>{
   $('acc').classList.remove('on');cloudSave();render();
 });
 document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=2;QZ=null;render();toast('クイズを表示しない設定にしました')}});
-$('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q)S.sort='deep';render()});
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q){S.sort='deep';/* 上の検索窓は全記事から探す(タカさん指示) */S.ind='all';S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false}render()});
 $('iq').addEventListener('input',e=>{S.iq=e.target.value.trim();if(S.iq)S.sort='deep';render()});
 render();
 if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return null}})())openSet(true);
