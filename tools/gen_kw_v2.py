@@ -75,6 +75,51 @@ def flow(t,d):
         a,l,b=d;return f'<div class="fl"><span>{E(a)}</span><i>→ {E(l)} →</i><span class="last">{E(b)}</span></div>'
     return svg(t,d)
 CSSX2='.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
+
+# ---- 関係の全体像(用語ごとの関係図。tools/kw_rel.txt: j|hub/ring|ノード,...|a>b:ラベル;...)
+import math
+REL={}
+if os.path.exists('tools/kw_rel.txt'):
+    for ln in open('tools/kw_rel.txt',encoding='utf8'):
+        ln=ln.strip()
+        if ln.count('|')<3:continue
+        j_,lay,ns,es=ln.split('|',3);ed=[]
+        for x in es.split(';'):
+            m=re.match(r'(\d+)>(\d+):(.*)',x.strip())
+            if m:ed.append((int(m[1]),int(m[2]),m[3]))
+        REL[int(j_)]=(lay,ns.split(','),ed)
+def _ncol(n,i,lay):
+    if lay=='hub' and i==0:return ('#24365e','#24365e','#fff')
+    for ks,c in((('家計','消費者','働く','個人','住民','患者','高齢','子','利用者','社員','従業員','パート','学生'),('#e7f6ec','#2f7d4a','#1e5a36')),(('政府','国','省','庁','日銀','自治体','国会','内閣','議','委員会','与党','野党','首相','財務','公取'),('#efeafc','#5b45a8','#3a2a7a')),(('市場','投資家','株主','銀行','証券','保険','金融','為替'),('#fbf3dc','#a6761d','#6b4a0e')),(('海外','米','中国','欧州','産油','新興','各国','外国','相手国','ロシア','台湾','中東'),('#eef0f3','#6b7280','#374151'))):
+        if any(k in n for k in ks):return c
+    return ('#e8f1fb','#1f5fa8','#163f70')
+def rel_svg(name,lay,ns,ed):
+    W_,H_=360,330;cx,cy=180,165;k=len(ns);P=[]
+    def ring(m,start):
+        off=-90 if m%2 else -90+180/m
+        return [(cx+126*math.cos(math.radians(off+360*i/m)),cy+132*math.sin(math.radians(off+360*i/m))) for i in range(m)]
+    if lay=='hub':P=[(cx,cy)]+ring(k-1,0)
+    else:P=ring(k,0)
+    P=[(min(max(x,56),304),min(max(y,28),302)) for x,y in P]
+    hw,hh=54,24;o=[];lab=[]
+    pairs={(a,b) for a,b,_ in ed}
+    for a,b,l in ed:
+        if a>=k or b>=k:continue
+        (x1,y1),(x2,y2)=P[a],P[b];dx,dy=x2-x1,y2-y1;L=math.hypot(dx,dy) or 1
+        nx,ny=-dy/L,dx/L;sh=8 if (b,a) in pairs else 0
+        x1+=nx*sh;y1+=ny*sh;x2+=nx*sh;y2+=ny*sh
+        t=min(hw/abs(dx) if dx else 9,hh/abs(dy) if dy else 9)+0.03
+        sx,sy,ex,ey=x1+dx*t,y1+dy*t,x2-dx*t,y2-dy*t
+        o.append(f'<line x1="{sx:.0f}" y1="{sy:.0f}" x2="{ex:.0f}" y2="{ey:.0f}" stroke="#8f2a2a" stroke-width="1.6" marker-end="url(#ra)"/>')
+        f_=0.5 if not sh else 0.38;mx,my=sx+(ex-sx)*f_+nx*sh*1.2,sy+(ey-sy)*f_+ny*sh*1.2;w=len(l)*11+8
+        lab.append(f'<rect x="{mx-w/2:.0f}" y="{my-9:.0f}" width="{w:.0f}" height="18" rx="4" fill="#fff" fill-opacity=".95"/><text x="{mx:.0f}" y="{my+4:.0f}" font-size="11" fill="#8f2a2a" text-anchor="middle">{E(l)}</text>')
+    for i,(n,(x,y)) in enumerate(zip(ns,P)):
+        bg,st,tc=_ncol(n,i,lay);ls=[n[q:q+7] for q in range(0,len(n),7)][:2]
+        o.append(f'<rect x="{x-hw:.0f}" y="{y-hh:.0f}" width="{2*hw}" height="{2*hh}" rx="10" fill="{bg}" stroke="{st}" stroke-width="1.5"/>')
+        for q,l2 in enumerate(ls):o.append(f'<text x="{x:.0f}" y="{y+5+(q-(len(ls)-1)/2)*16:.0f}" font-size="13.5" font-weight="700" fill="{tc}" text-anchor="middle">{E(l2)}</text>')
+    return f'<svg viewBox="0 0 {W_} {H_}" width="100%" role="img" aria-label="{E(name)}の関係図" style="max-width:560px;display:block;margin:0 auto"><defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8f2a2a"/></marker></defs>'+''.join(o)+''.join(lab)+'</svg>'
+import kw_fig
+FIG=kw_fig.load()
 def quiz(j,qs):
     h='';
     for qi,(q,ch,a,ex) in enumerate(qs):
@@ -99,8 +144,11 @@ for w in W:
     h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(t["m"])}。</p></div>\n'
     rows=IMP.get(j)
     h+='<h2>図で見る</h2>'
-    if rows: h+=f'<div class="box"><p class="sub">だれにどう効く?</p>{impact_svg(name,rows)}{legend(rows)}</div>\n'
-    h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'
+    fg=FIG.get(j)
+    if fg: h+=f'<div class="box">{kw_fig.render(fg[0],fg[1],fg[2],name)}</div>\n'
+    elif j in REL: h+=f'<div class="box"><p class="sub">関係の全体像</p>{rel_svg(name,*REL[j])}</div>\n'
+    elif rows: h+=f'<div class="box"><p class="sub">だれにどう効く?</p>{impact_svg(name,rows)}{legend(rows)}</div>\n'
+    if not fg or fg[0] not in('flow','timeline','cycle','funnel'): h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'
     h+=f'<h2>身近な例</h2><div class="box"><p>{E(w["ex"])}</p></div>\n'
     h+='<h2>仕事への影響</h2><div class="box"><ul>'+''.join(f'<li><b>{E(a)}</b>:{E(b)}</li>' for a,b in w['imp'])+'</ul></div>\n'
     h+=f'<h2>よくある誤解</h2><div class="box"><p>{E(w["mis"])}</p></div>\n'
