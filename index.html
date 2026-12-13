@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://bizorder.jp/">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261213">
 <link rel="icon" type="image/png" href="icons/favicon-48.png?v=20261213">
+<script src="/share.js" defer></script>
 <link rel="manifest" href="manifest.json?v=20261213">
 <meta name="apple-mobile-web-app-title" content="BizOrder">
 <meta name="theme-color" content="#ffffff">
@@ -673,7 +674,7 @@ function open(i){
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(IN(a[0]).n)} › ${esc(midN(a[0],a[1]))}</span><button class="x" id="close" aria-label="閉じる">×</button></div>
   <h2>${esc(a[3])}</h2>${metaHtml(a,i)}
   <div class="sum"><b>要約</b><p>${linkify(a[7],i)}</p>${kwChips(a,i)}<small>色の付いた言葉を押すと、関連する記事が出てきます。見出しと要約は編集部が元記事をもとにまとめたものです。</small></div>
-  <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="${UI.blank?'_blank':'_self'}" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button></div>
+  <div class="acts"><a class="pri btnl" href="${esc(a[6])}" target="${UI.blank?'_blank':'_self'}" rel="noopener">元記事を読む</a><button id="sv" aria-pressed="${on}">${on?'保存済み':ACC?'保存する':'ログインして保存'}</button><button id="shb" aria-expanded="false">共有</button></div><div id="shx"></div>
   ${noteHtml(a,i)}
   <div id="relk" class="rel"></div>
   <p style="margin:6px 0 0"><b>読みごたえ</b></p>${depHtml(a,i)}
@@ -682,6 +683,7 @@ function open(i){
   if(a[9]){markFw(a[9].f);(a[9].t||[]).forEach(markTm)}
   $('sheet').classList.add('on');$('close').focus();
   $('close').onclick=close;
+  $('shb').onclick=()=>{const x=$('shx');if(x.firstChild){x.innerHTML='';$('shb').setAttribute('aria-expanded','false');return}const u='https://bizorder.jp/ind/'+a[0]+'.html';if(window.bzShareBar){x.appendChild(bzShareBar(a[3]+'|BizOrder('+IN(a[0]).n+'のニュース)',u));$('shb').setAttribute('aria-expanded','true')}};
   $('sv').onclick=()=>{if(!ACC){close();openAcc('save',i);return}const k=saved.indexOf(i);if(k>=0)saved.splice(k,1);else{saved.push(i);learn(i,2);renderLearn()}storeSaved();toast(k>=0?'保存を外しました':'保存しました');open(i);renderNav();if(S.saved)renderMain()};
 }
 // 要約の中の業界キーワードをリンクにする(ほかの記事にも出てくる言葉だけ)

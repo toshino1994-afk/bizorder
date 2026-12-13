@@ -28,7 +28,7 @@ def head(title,desc,path,typ='article'):
 <title>{E(title)}</title><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="{typ}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/icons/icon-512.png"><meta property="og:site_name" content="BizOrder"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icons/favicon-48.png?v=20261213"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261213">
 <meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}{path}"><style>{CSS}</style></head><body><div class="wrap">
 '''
-FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん</p></div></body></html>'
+FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん</p></div><script src="/share.js" defer></script></body></html>'
 def rel_articles(k,n=3):
     r=[a for a in A if k in a[3]+a[7]]
     r.sort(key=lambda a:a[5],reverse=True);out=[];seen=set()
