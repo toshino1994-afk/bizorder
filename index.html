@@ -316,7 +316,7 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
-.pane{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(16px,3vw) 28px;animation:up .22s ease-out}
+.pane{background:var(--bg);width:min(720px,100%);max-height:85vh;max-height:calc(100dvh - 56px - env(safe-area-inset-top));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding:20px max(16px,3vw) calc(28px + env(safe-area-inset-bottom));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
 .pane .th{aspect-ratio:21/9;border-radius:10px;margin:12px 0 16px}
 .pane h2{font-family:var(--serif);font-size:clamp(21px,3vw,27px);line-height:1.4;margin:8px 0 10px;font-weight:700;text-wrap:balance}
@@ -922,7 +922,7 @@ let D=null,first=false;
 function saveP(){try{localStorage.setItem('hs-prof',JSON.stringify(P))}catch(e){}}
 function openSet(f){setTab='me';
   first=f;D=JSON.parse(JSON.stringify(P||{ind:'ret',age:'30',role:'staff',jobs:[],sp:[],kw:[],tabs:[],quiz:true}));
-  drawSet();$('set').classList.add('on');
+  drawSet();$('set').classList.add('on');$('setp').scrollTop=0;
 }
 let setTab='me';
 function drawSet(){
