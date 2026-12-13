@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BizOrder: 用語ページ(/kw/)・業界ページ(/ind/)・sitemap.xml を news.json / learn.json から自動生成する。
 使い方(リポジトリ直下で): python3 tools/gen_pages.py [kw_new.json]
- - kw_new.json があれば learn.json のkwに追加(重複はスキップ・合計300語まで)
+ - kw_new.json があれば learn.json のkwに追加(重複はスキップ・合計500語まで)
  - index.html の「ニュース用語 100語」を語数に追従させる
  - 何度実行しても同じ結果(冪等)"""
 import json,sys,os,html,datetime,re
@@ -9,7 +9,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
 E=html.escape
 BASE='https://bizorder.jp'
-LIMIT=300
+LIMIT=500
 L=json.load(open('learn.json',encoding='utf8'))
 if len(sys.argv)>1:
     have={t['k'] for t in L['kw']}|{t['n'] for t in L['kw']}
