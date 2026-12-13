@@ -172,3 +172,6 @@ s=open('index.html',encoding='utf8').read()
 s2=re.sub(r'ニュース用語 \d+語','ニュース用語 ${KW.length}語',s) if 'ニュース用語 100語' in s else s
 if s2!=s: open('index.html','w',encoding='utf8').write(s2)
 print('kw',len(KW),'ind',len(IND),'sitemap',len(rows))
+# ---- 用語ページの新構成(図解・クイズ等)を上書き(237行。データがあれば必ず実行=新構成が消えないように)
+if os.path.exists('tools/kw_v2_data.py'):
+    import subprocess;subprocess.run([sys.executable,'tools/gen_kw_v2.py'],check=False)
