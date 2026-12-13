@@ -188,7 +188,7 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
 @media(max-width:600px){.crumb{flex:1 1 100%!important}.ctl{margin-left:0}}
 @media(max-width:360px){.cs{white-space:normal}}
 .cs,.crc{white-space:nowrap}.dot{font-style:normal}
-.crl{margin-left:10px;font-size:13px;white-space:nowrap;color:inherit;text-decoration:underline}.kwp,.ibl a{font-size:14px;color:inherit;text-decoration:underline}.ibl{margin:12px 0 0}
+.qx{margin-left:10px;font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}.crl{margin-left:10px;font-size:13px;white-space:nowrap;color:inherit;text-decoration:underline}.kwp,.ibl a{font-size:14px;color:inherit;text-decoration:underline}.ibl{margin:12px 0 0}
 @media(max-width:860px){.crow{row-gap:8px;gap:8px}.crumb{flex:1 1 0;min-width:0;line-height:1.4}.crumb .crc{display:block;font-size:12px}.crumb .dot{display:none}.addtab{order:3;flex-basis:100%;margin-left:0}}
 .dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .dn{font-weight:900;font-size:30px;line-height:1;color:light-dark(var(--c),color-mix(in srgb,var(--c) 35%,#fff));font-variant-numeric:tabular-nums}
@@ -541,7 +541,8 @@ function filtered(){
     if(S.hist)return READ.has(a[3]);
     if(S.saved)return saved.includes(i);
     if(S.only&&!GOOD(i))return false;
-    if(S.ind==='kw'){if(!kwHit(a,S.kw))return false}
+    if(S.q){/* 検索結果画面:タブ・分類に関係なく全記事 */}
+    else if(S.ind==='kw'){if(!kwHit(a,S.kw))return false}
     else{
       if(isInd(S.ind)&&a[0]!==S.ind)return false;
       if(S.mid>=0&&a[1]!==S.mid)return false;
@@ -563,15 +564,15 @@ function tabList(){
   return l.map((t,j)=>[t,j]).sort((a,b)=>(pos(a[0].k)-pos(b[0].k))||(a[1]-b[1])).map(x=>x[0]);
 }
 function renderNav(){
-  const c=col(S.ind);document.documentElement.style.setProperty('--ac',S.ind==='all'||(S.saved||S.hist)?'var(--ink)':c);
+  const SR=!!S.q&&!(S.saved||S.hist);const c=col(S.ind);document.documentElement.style.setProperty('--ac',SR||S.ind==='all'||(S.saved||S.hist)?'var(--ink)':c);
   for(const b of $('sort').children)b.setAttribute('aria-pressed',b.dataset.sort===S.sort);
   $('onlyg').setAttribute('aria-pressed',S.only);$('onlyg').hidden=S.saved||S.hist;
-  $('ind').innerHTML=tabList().map(i=>`<button role="tab" style="--c:${i.k==='all'?'var(--ink)':i.c}" aria-selected="${!(S.saved||S.hist)&&S.ind===i.k}" data-k="${i.k}">${i.k==='all'&&P?'あなたへ':i.n}</button>`).join('')+`<button class="plus" id="plus" aria-label="業界タブを追加">＋</button>`;
-  $('sort').querySelector('[data-sort=rec]').hidden=!(S.ind==='all'&&!(S.saved||S.hist));
+  $('ind').innerHTML=tabList().map(i=>`<button role="tab" style="--c:${i.k==='all'?'var(--ink)':i.c}" aria-selected="${!SR&&!(S.saved||S.hist)&&S.ind===i.k}" data-k="${i.k}">${i.k==='all'&&P?'あなたへ':i.n}</button>`).join('')+`<button class="plus" id="plus" aria-label="業界タブを追加">＋</button>`;
+  $('sort').querySelector('[data-sort=rec]').hidden=!(S.ind==='all'&&!SR&&!(S.saved||S.hist));
   $('addtab').hidden=!(P&&isInd(S.ind)&&!(S.saved||S.hist)&&(S.ind!==P.ind||P.hideOwn)&&!P.tabs.includes(S.ind));
   const sel=$('ind').querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
   let mids='';
-  if((S.saved||S.hist))mids='';
+  if((S.saved||S.hist)||SR)mids='';
   else if(S.ind==='flash')mids=flashMids();
   else if(S.ind==='learn')mids=LSEC().map((n,j)=>`<button role="tab" aria-selected="${S.ls===j}" data-ls="${j}">${n}</button>`).join('');
   else if(S.ind==='kw')mids=KWS.map((k,j)=>`<button role="tab" aria-selected="${S.kw===j}" data-kw="${j}">${k.n} <small>${A.filter(a=>kwHit(a,j)).length}</small></button>`).join('');
@@ -579,11 +580,12 @@ function renderNav(){
     mids=['すべて',...MID].map((m,j)=>`<button role="tab" aria-selected="${S.mid===j-1}" data-m="${j-1}">${m}</button>`).join('');
     if(isInd(S.ind))mids+=`<button role="tab" class="sp" aria-selected="${S.mid===5}" data-m="5">${esc(SPEC[S.ind].n)}</button>`;
   }
-  $('mid').innerHTML=mids;
-  $('subs').innerHTML=(!(S.saved||S.hist)&&isInd(S.ind)&&S.mid>=0)?['すべて',...subsOf(S.ind,S.mid)].map((t,j)=>`<button aria-pressed="${S.sub===j-1}" data-s="${j-1}">${esc(t)}</button>`).join(''):'';
+  $('mid').innerHTML=mids;$('mid').hidden=SR;
+  $('subs').innerHTML=(!SR&&!(S.saved||S.hist)&&isInd(S.ind)&&S.mid>=0)?['すべて',...subsOf(S.ind,S.mid)].map((t,j)=>`<button aria-pressed="${S.sub===j-1}" data-s="${j-1}">${esc(t)}</button>`).join(''):'';
   if(S.ind==='flash'&&!(S.saved||S.hist))$('subs').innerHTML=flashSubs();
   if(S.ind==='learn'&&S.ls===0&&!(S.saved||S.hist))$('subs').innerHTML=['すべて',...CATS].map((c,j)=>`<button aria-pressed="${S.lc===j-1}" data-lc="${j-1}">${c}</button>`).join('');
-  if(!(S.saved||S.hist)&&isInd(S.ind)){
+  if(SR)$('ikw').innerHTML='';
+  else if(!(S.saved||S.hist)&&isInd(S.ind)){
     const pool=A.filter(a=>a[0]===S.ind);
     const ks=IKW[S.ind].map(w=>[w,pool.filter(a=>txt(a).includes(w)).length]).filter(x=>x[1]>0);
     $('ikw').innerHTML=ks.length?`<span class="lb">注目キーワード</span>`+ks.map(([w,n])=>`<button aria-pressed="${S.ik===w}" data-ik="${esc(w)}">#${esc(w)} <small>${n}</small></button>`).join(''):'';
@@ -599,16 +601,17 @@ function renderMain(){
   if(S.ind==='flash'&&!S.saved&&!S.hist&&!S.q){renderFlashPage();return}
   $('sort').style.display='';
   READ=new Set(LRN.read);LLEN=LRN.read.length;LMAX=Math.max(1,...A.map(lscore));
-  RS=S.ind==='all'&&!S.saved&&!S.hist&&(S.sort==='rec'||(S.sort!=='rec'&&(P||LRN.read.length)));
+  RS=S.ind==='all'&&!S.q&&!S.saved&&!S.hist&&(S.sort==='rec'||(S.sort!=='rec'&&(P||LRN.read.length)));
   RC=new Map(A.map((a,i)=>[i,rec(a,i)]));
   // 読みごたえ順:「あなたへ」では関係の深さで3段に分け、各段の中を読みごたえの高い順に並べる
   const tier=i=>{const r=RC.get(i).rel;return READ.has(A[i][3])?-1:r>=45?2:r>=20?1:0};
   const cmp=(x,y)=>S.sort==='deep'?(RS?tier(y.i)-tier(x.i):0)||DEP[y.i].t-DEP[x.i].t:S.sort==='rec'?RC.get(y.i).s-RC.get(x.i).s:(RS?tier(y.i)-tier(x.i):0)||days(x.a[5])-days(y.a[5])||DEP[y.i].t-DEP[x.i].t;
   const r=filtered();
   if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
+  if(S.q&&!S.saved&&!S.hist){$('crumb').innerHTML=`<span class="cs"><b>「${esc(S.q)}」の検索結果</b></span> <span class="cs">(全業界)</span><span class="crc"><i class="dot"> ・ </i>${r.length}件</span><button class="qx" id="qx" type="button">× 検索をやめる</button>`}else{
   const p=S.q?['すべての記事']:S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
-  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`+(isInd(S.ind)&&!S.q&&!S.saved&&!S.hist?`<a class="crl" href="/ind/${S.ind}.html">${esc(IN(S.ind).n)}の今週のまとめ ›</a>`:'');
-  EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':'条件に合う記事がありません。分類か検索語を変えてみてください。';
+  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`+(isInd(S.ind)&&!S.q&&!S.saved&&!S.hist?`<a class="crl" href="/ind/${S.ind}.html">${esc(IN(S.ind).n)}の今週のまとめ ›</a>`:'');}
+  EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':(S.q?'「'+S.q+'」に合う記事はありませんでした。別の言葉で探してみてください。':'条件に合う記事がありません。分類か検索語を変えてみてください。');
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
   else FEED=r.map(x=>({i:x.i}));
   // 条件に合う記事を読み終えたら、ほかの記事をおすすめ順で続けて出す(ひたすらスクロールできる)
@@ -841,7 +844,7 @@ function openIb(k){
 }
 function close(){$('sheet').classList.remove('on')}
 window.__goInd=k=>goInd(k);$('onlyg').addEventListener('click',()=>{S.only=!S.only;render();window.scrollTo({top:0})});window.__isInd=k=>isInd(k)||k==='kw'||k==='learn'||k==='flash';
-function goInd(k){S.ind=k;try{localStorage.setItem('bt-lastind',k)}catch(e){};S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
+function goInd(k){if(S.q){S.q='';$('q').value=''}S.ind=k;try{localStorage.setItem('bt-lastind',k)}catch(e){};S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
 new MutationObserver(()=>{$('pane').scrollTop=0}).observe($('pane'),{childList:true});
 /* タブの長押しで並べ替え(指に追従・端で自動スクロール) */
 (()=>{
@@ -1091,7 +1094,9 @@ if(AUTH)AUTH.onAuthStateChanged(async u=>{
   $('acc').classList.remove('on');cloudSave();render();
 });
 document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=3;QZ=null;render();toast('クイズを表示しない設定にしました')}});
-$('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q){S.sort='deep';/* 上の検索窓は全記事から探す(タカさん指示) */S.ind='all';S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false}render()});
+function qExit(){const k=S.pi||'all';S.pi='';S.q='';$('q').value='';goInd(k)}
+$('q').addEventListener('input',e=>{const v=e.target.value.trim();if(!v){if(S.q)qExit();return}if(!S.q&&!S.saved&&!S.hist)S.pi=S.ind;S.q=v;S.sort='deep';/* 検索結果画面に切り替え、全業界の記事から探す(タカさん指示) */S.ind='all';S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;render();window.scrollTo({top:0})});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#qx'))qExit()});
 $('iq').addEventListener('input',e=>{S.iq=e.target.value.trim();if(S.iq)S.sort='deep';render()});
 render();
 if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return null}})())openSet(true);
