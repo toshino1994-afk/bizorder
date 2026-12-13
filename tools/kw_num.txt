@@ -1,0 +1,373 @@
+# 数字で見る(公的資料の数値と出典)。1行=番号|文|出典名@URL。2026-12-13 タカさん指示・カルロス点検済み
+0|日本の名目GDPは約679.5兆円(2025年度)。国内で1年に生まれた価値の合計|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
+1|実質GDPは約599.7兆円(2025年度)。前年度より1.2%増えた|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
+2|名目GDPは前年度比4.6%増(2025年度)。実質の1.2%増より大きい|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
+3|日銀の推計では、潜在成長率は足もと「0%台半ばから後半」(2026年10月)|日本銀行『経済・物価情勢の展望』2026年10月@https://www.boj.or.jp/mopo/outlook/gor2610b.pdf
+4|日銀の推計では、需給ギャップは「0%台半ばのプラス」(2026年4〜6月期)|日本銀行『経済・物価情勢の展望』2026年10月@https://www.boj.or.jp/mopo/outlook/gor2610b.pdf
+6|大企業製造業の業況判断DIはプラス24(2026年9月調査)。非製造業はプラス35|日本銀行『短観』2026年9月調査@https://www.boj.or.jp/statistics/tk/yoshi/tk2609.htm
+7|鉱工業生産指数は102.0(2025年、2020年=100)。前年より0.8%上昇|経済産業省『鉱工業指数』2025年12月分速報@https://www.meti.go.jp/statistics/tyo/iip/result/pdf/reference/b2020_202512refsj.pdf
+8|船舶・電力を除く民需の機械受注は約11.6兆円(2025年度)。前年度比8.6%増|内閣府『機械受注統計調査』令和8年3月実績@https://www.esri.cao.go.jp/jp/stat/juchu/2026/2603juchu-1.pdf
+9|家計の消費支出は約344.3兆円(2025年度、名目)。名目GDP679.5兆円の約半分|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
+10|全国の消費者物価指数(総合)は前年同月比2.3%上昇(2026年10月)|総務省統計局『消費者物価指数』2026年10月分@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html
+11|生鮮食品を除く総合は前年同月比2.2%上昇(2026年10月)|総務省統計局『消費者物価指数』2026年10月分@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html
+12|国内企業物価指数は138.0(2026年11月速報、2020年=100)。前年比7.7%上昇|日本銀行『企業物価指数』2026年11月速報@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+13|実質賃金指数は前年比1.3%減(2025年)。名目の給与総額は2.3%増|厚生労働省『毎月勤労統計調査』令和7年分結果確報@https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/pdf25cr.pdf
+14|2026年春闘の賃上げ率は5.01%(月16,400円)。3年続けて5%を超えた|連合『2026春季生活闘争まとめ』(7月1日最終集計)@https://jtuc-rengo.or.jp/activity/roudou/shuntou/2026/houshin/data/matome20260716.pdf
+15|2026年春闘のベア分(定期昇給を除く賃上げ分)は3.50%|連合『2026春季生活闘争まとめ』(7月1日最終集計)@https://jtuc-rengo.or.jp/activity/roudou/shuntou/2026/houshin/data/matome20260716.pdf
+16|最低賃金の全国平均は時給1,177円(2026年度)。前年度より56円上がった|厚生労働省『令和8年度地域別最低賃金』@https://www.mhlw.go.jp/stf/newpage_75950.html
+16|都道府県別の最高は1,280円、最低は1,085円(2026年度)|厚生労働省『令和8年度地域別最低賃金』@https://www.mhlw.go.jp/stf/newpage_75950.html
+17|コスト上昇分のうち価格に上乗せできた割合は54.2%(2026年3月の交渉月間)|経済産業省・中小企業庁『価格交渉促進月間フォローアップ調査』2026年6月公表@https://www.meti.go.jp/press/2026/06/20260626003/20260626003.html
+20|日銀の政策金利は1.25%程度(2026年10月30日決定)|日本銀行『当面の金融政策運営について』2026年10月30日@https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030a.pdf
+21|日銀は2026年6月に0.75%→1.0%、9月に1.25%へ利上げした|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+22|10年国債の入札の平均利回りは2.779%(2026年12月3日)|財務省『国債入札結果(10年利付国債第385回)』@https://www.mof.go.jp/jgbs/auction/calendar/nyusatsu/resul20261203.htm
+23|日銀は2013年1月、消費者物価の前年比2%上昇を目標に定めた|日本銀行『金融政策の概要』@https://www.boj.or.jp/mopo/outline/index.htm
+24|2026年の金融政策決定会合は8回。毎回2日間開かれる|日本銀行『金融政策決定会合の運営』@https://www.boj.or.jp/mopo/mpmsche_minu/index.htm
+25|日銀の長期国債の保有額は504.0兆円(2026年9月末)|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+26|日銀の長期国債の買入れ予定額は月2.3兆円程度(2026年10〜12月)|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+26|買入れ予定額は2027年4月以降、月2兆円程度まで減らす計画|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+27|FOMCは2026年12月9日、政策金利を4.00〜4.25%に0.25%引き上げた|米連邦準備制度理事会(FRB)FOMC声明 2026年12月9日@https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+28|ECBの預金金利は2.50%(2026年10月29日決定、据え置き)|欧州中央銀行(ECB)『Monetary policy decisions』2026年10月29日@https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html
+29|東京市場のドル円は1ドル=159.62円(2026年11月30日17時)|日本銀行『外国為替市況』2026年11月30日@https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261130.pdf
+30|政府・日銀の為替介入は計15兆3,993億円(2026年7〜9月期)。すべて円買い|財務省『外国為替平衡操作の実施状況』令和8年7〜9月@https://www.mof.go.jp/policy/international_policy/reference/feio/data/quarter/2026_3Q.html
+30|1日の介入額は7兆9,756億円(2026年7月30日)|財務省『外国為替平衡操作の実施状況』令和8年7〜9月@https://www.mof.go.jp/policy/international_policy/reference/feio/data/quarter/2026_3Q.html
+31|日経平均の終値は57,564.61円(2026年12月11日)。225銘柄で計算|日本経済新聞社『日経平均プロフィール』@https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225
+32|TOPIXは1968年1月4日の時価総額を100として算出する指数だ。|日本取引所グループ『TOPIX』@https://www.jpx.co.jp/markets/indices/topix/index.html
+33|プライム市場の上場会社は1,545社(2026年12月11日時点)|日本取引所グループ『上場会社数・上場株式数』@https://www.jpx.co.jp/listing/co/index.html
+33|プライム市場の時価総額は約1,303兆円(2026年10月末)|日本取引所グループ『市場別時価総額』2026年10月@https://www.jpx.co.jp/markets/statistics-equities/monthly/t13vrt000002q5d1-att/04_jikaso2610.pdf
+34|プライム市場のPBR1倍割れ企業は43%(703社、2024年5月時点)。2022年7月の50%から低下した。|東京証券取引所『「資本コストや株価を意識した経営の実現に向けた対応」に関する現状と今後の東証の施策(案)について』2024年8月@https://www.jpx.co.jp/equities/follow-up/nlsgeu000006gevo-att/mklp77000000egy7.pdf
+35|年間投資枠はつみたて120万円・成長240万円、生涯の非課税保有限度額は1,800万円。|金融庁『新しいNISA』制度概要@https://www.fsa.go.jp/policy/nisa2/about/nisa2024/summary.pdf
+36|iDeCoの加入者数は363.1万人(2025年3月末)。|厚生労働省 資料(国民年金基金連合会調べ)@https://www.mhlw.go.jp/content/10600000/001694848.pdf
+42|経産省は2023年8月31日に「企業買収における行動指針」を策定。3つの原則を示す。|経済産業省『企業買収における行動指針』@https://www.meti.go.jp/english/press/2023/pdf/0831_001a.pdf
+44|事業法人等の株式保有比率は17.7%(2025年度)で、調査開始以来の最低。|日本取引所グループ『2025年度株式分布状況調査』@https://www.jpx.co.jp/markets/statistics-equities/examination/t13vrt000001irna-att/j-bunpu2025.pdf
+46|中小企業の後継者不在率は54.5%(2023年)。2018年以降は低下傾向にある。|中小企業庁『2024年版中小企業白書』第1部第3章第6節@https://www.chusho.meti.go.jp/pamflet/hakusyo/2024/chusho/b1_3_6.html
+47|2023年3月31日以後に終わる事業年度の有価証券報告書から人的資本の記載が必須に。|金融庁『企業内容等の開示に関する内閣府令』等の改正(2023年1月31日)@https://www.fsa.go.jp/news/r4/sonota/20230131/20230131.html
+48|GPIFのESG指数に連動する運用資産は約18.2兆円(2025年3月末)。|GPIF『サステナビリティ投資報告2024』@https://www.gpif.go.jp/esg-stw/GPIF_Sustainability_Report_FY2024_J_01.pdf
+49|SSBJ基準の開示義務は、時価総額3兆円以上のプライム企業から2027年3月期に始まる。|金融庁『企業内容等の開示に関する内閣府令等の一部を改正する内閣府令等の公布及びパブリックコメントの結果について』2026年2月@https://www.fsa.go.jp/news/r7/shouken/20260220/20260220.html
+51|企業の利益剰余金は637.5兆円(2024年度、金融・保険業を除く)。前年度より6.1%増えた。|財務省『法人企業統計調査 年次別調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+52|2025年の貿易収支は8,487億円の赤字(国際収支ベース、速報)。|財務省『令和7年中 国際収支状況(速報)の概要』@https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/preliminary/pg2025cy.htm
+53|2025年の経常収支は31兆8,799億円の黒字(速報)。|財務省『令和7年中 国際収支状況(速報)の概要』@https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/preliminary/pg2025cy.htm
+54|日本の関税の単純平均は3.7%(2025年)。農産品は12.1%、それ以外は2.4%。|WTO『World Tariff Profiles』Japan@https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/jp_e.pdf
+55|2025年7月の日米合意で、米国の対日相互関税は15%。自動車も既存の税率込みで15%。|首相官邸『米国関税措置に関する日米協議の合意等についての会見』2025年7月23日@https://www.kantei.go.jp/jp/103/statement/2025/0723bura2.html
+56|日本の貿易総額のうち、EPA・FTA相手国との貿易は約78.5%(2025年末時点)。|外務省『外交青書2026』第3章@https://www.mofa.go.jp/mofaj/gaiko/bluebook/2026/html/chapter3_03_03.html
+58|経済安全保障推進法の特定重要物資は16物資(2026年10月時点)。半導体や蓄電池などが入る。|内閣府『サプライチェーン強靱化の取組』@https://www.cao.go.jp/keizai_anzen_hosho/suishinhou/supply_chain/supply_chain.html
+59|2023年7月、半導体製造装置など23品目が新たに輸出管理の対象になった。|経済産業省『輸出貿易管理令別表第一及び外国為替令別表の規定に基づき貨物又は技術を定める省令の一部を改正する省令の概要』@https://www.meti.go.jp/policy/anpo/law_document/shourei/20230523_gaiyo.pdf
+60|2025年の訪日外国人は4,268万3,301人(確定値)。前年より15.8%増えた。|日本政府観光局(JNTO)『訪日外客数』2025年確定値@https://www.jnto.go.jp/statistics/data/visitors-statistics/
+61|OPECプラスの8か国は2023年11月から日量220万バレルの自主的追加減産を行った。|ジェトロ『ビジネス短信』2025年8月6日(OPEC発表に基づく)@https://www.jetro.go.jp/biznews/2025/08/f7ca81fb0d7425bd.html
+63|IMFの加盟国は191か国(2026年12月時点)。約1兆ドルを加盟国に貸し出せる。|IMF『About the IMF』@https://www.imf.org/en/about
+64|WTOの加盟国・地域は166(2026年12月時点)。世界の貿易の98%を占める。|WTO『Who we are』@https://www.wto.org/english/thewto_e/whatis_e/who_we_are_e.htm
+65|2026年度の一般会計予算は122兆3,092億円。うち税収は83兆7,350億円。|財務省『令和8年度予算』資料@https://www.mof.go.jp/policy/budget/report/46_report/r08.pdf
+66|2025年度補正予算(第1号)で、一般会計に18兆3,034億円が追加された。|財務省『ファイナンス』2026年2月号@https://www.mof.go.jp/public_relations/finance/202602/202602c.html
+66|2026年度補正予算(第1号)の歳出の追加額は約3兆1,135億円。|財務省『令和8年度一般会計歳入歳出予算補正(第1号)額調』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/yosetsu05.pdf
+67|2026年度税制改正の増減収見込みは、平年度で390億円の増収、初年度で5,780億円の減収。|財務省『令和8年度税制改正について』@https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/explanation/PDF/p0003-0010.pdf
+69|国・地方のPBは2025年度に0.2兆円の赤字、対GDP比▲0.0%の見込み(2026年7月試算)。|内閣府『中長期の経済財政に関する試算』2026年7月@https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/2607point.pdf
+70|普通国債の残高は2026年度末に1,145兆円の見込み(予算ベース)。|財務省『財政に関する資料』@https://www.mof.go.jp/tax_policy/summary/condition/a02.htm
+71|消費税の標準税率は10%、軽減税率は8%(2026年12月時点)。|国税庁『タックスアンサーNo.6303 消費税の税率』@https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm
+71|飲食料品の消費税率は2027年4月から2029年3月までの2年間、引き下げられる。|国税庁『タックスアンサーNo.6303 消費税の税率』@https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm
+72|所得税の課税最低限は178万円に引き上げ(2026年分・2027年分の特例)。|財務省『令和8年度税制改正の大綱の概要』@https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm
+73|2割特例は2026年9月30日を含む課税期間まで。納める税を売上の消費税の2割にできる。|国税庁『2割特例(インボイス発行事業者となる小規模事業者に対する負担軽減措置)』@https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_2tokurei.htm
+74|代金は受け取った日から60日以内に支払う義務がある。2026年1月1日施行。|公正取引委員会『取適法 講習会テキスト』令和8年度@https://www.jftc.go.jp/event/kousyukai/r8toriteki_261016shiryo1.pdf
+75|GX経済移行債は2023年度から10年間で20兆円規模を発行する。|財務省『クライメート・トランジション・ボンド』@https://www.mof.go.jp/jgbs/topics/JapanClimateTransitionBonds/
+76|排出量取引制度は2026年度に開始。CO2直接排出が年10万トン以上(3年度平均)の事業者が対象。|経済産業省『排出量取引制度の概要』@https://www.meti.go.jp/policy/energy_environment/global_warming/ets.html
+78|通常国会(常会)の会期は150日。毎年1月中に召集し、延長は1回まで。|参議院『国会の召集と会期』@https://www.sangiin.go.jp/japanese/aramashi/syousyu_kaiki.html
+79|どちらかの議院の総議員の4分の1以上が求めると、内閣は臨時国会を開かなければならない。|参議院『国会の召集と会期』@https://www.sangiin.go.jp/japanese/aramashi/syousyu_kaiki.html
+82|衆議院の最大会派「自由民主党・無所属の会」は315人(定数465、2026年9月28日現在)。|衆議院『会派名及び会派別所属議員数』@https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm
+84|第23回から第51回までの総選挙29回のうち、任期満了は1回(1976年)だけ。ほかは解散による。|衆議院『衆議院議員総選挙一覧表』@https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/senkyolist.htm
+84|直近は2026年1月23日に解散し、2月8日に総選挙が行われた。|衆議院『衆議院議員総選挙一覧表』@https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/senkyolist.htm
+87|経済産業省の公表では、規制のサンドボックスの認定は累計21件、23社(2026年3月末)。|経済産業省『産業競争力強化法に基づく制度の活用状況』2026年5月@https://www.meti.go.jp/policy/jigyou_saisei/kyousouryoku_kyouka/shinjigyo-kaitakuseidosuishin/press/260528_shihanki_export.pdf
+88|2025年度、排除措置命令は11件。課徴金は延べ36名に総額95億5,373万円。|公正取引委員会『令和7年度年次報告』@https://www.jftc.go.jp/houdou/pressrelease/2026/jun/250622nenpou.html
+89|カルテル・談合の課徴金の算定率は10%。中小企業だけの場合は4%。|公正取引委員会『課徴金制度』@https://www.jftc.go.jp/dk/seido/katyokin.html
+90|2025年、東京圏は12万3,534人の転入超過。転入超過は7都府県だけ。|総務省統計局『住民基本台帳人口移動報告 2025年結果』@https://www.stat.go.jp/data/idou/2025np/jissu/youyaku/index.html
+91|デジタル庁の職員は1,105人、うち民間人材は528人(2024年7月時点)。|デジタル庁『データから見た成果:デジタル庁の組織づくり』@https://www.digital.go.jp/policies/report-202309-202408/organization-data
+92|協会けんぽの健康保険料率は9.44%〜10.78%(2025年度、都道府県別)。|全国健康保険協会『令和7年度保険料額表』@https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r07/index.html
+93|月額8.8万円以上の賃金要件は、最低賃金が全国1,016円以上となるのを見極めて撤廃する。|厚生労働省『社会保険の加入対象の拡大について』@https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00021.html
+94|2024年度の診療報酬改定率は本体+0.88%、薬価は▲0.97%だった。|厚生労働省『令和6年度診療報酬改定【全体概要版】』@https://www.mhlw.go.jp/content/12400000/001251533.pdf
+95|2024年度の介護報酬改定率は+1.59%。うち介護職員の処遇改善分が+0.98%。|厚生労働省『令和6年度介護報酬改定の主な事項』@https://www.mhlw.go.jp/content/001182659.pdf
+96|マイナ保険証の利用率は68.15%(2026年4月)。|厚生労働省『マイナ保険証の円滑な利用について』2026年6月18日@https://www.mhlw.go.jp/content/12401000/001712851.pdf
+97|特定技能で在留する外国人は39万296人(2025年12月末、速報値)。|出入国在留管理庁『特定技能在留外国人数(令和7年12月末)のポイント』@https://www.moj.go.jp/isa/content/001459490.pdf
+98|介護分野の育成就労の受入れ見込数は31万3,800人(2027〜28年度の上限)。|出入国在留管理庁 育成就労 分野別運用方針資料@https://www.moj.go.jp/isa/content/001474226.pdf
+99|対策なしでは輸送力が2024年度に14%、2030年度に34%不足する見込み。|国土交通省『令和6年版国土交通白書』@https://www.mlit.go.jp/hakusyo/mlit/r05/hakusho/r06/html/n2522c01.html
+100|実質GDPは前期比0.2%減(2026年7〜9月期、2次速報)。年率では0.8%減。|内閣府『2026年7-9月期四半期別GDP速報(2次速報値)』@https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263_2/pdf/gaiyou2632_e.pdf
+101|消費者物価(総合)は前年より3.2%上がった(2025年平均)。|総務省統計局『消費者物価指数 全国 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/index-z.htm
+101|消費者物価(総合)は前年同月より2.3%上がった(2026年10月)。|総務省統計局『消費者物価指数 全国 2026年10月分』@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.htm
+102|輸入物価指数(円ベース)は207.2(2026年11月、2020年=100)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+103|企業の設備投資は55兆5159億円(2024年度)。前年度より7.9%増えた。|財務省『法人企業統計調査 令和6年度』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+104|新しく建て始めた住宅は71万1171戸(2025年度)。前年度より12.9%減った。|国土交通省『建築着工統計調査報告 令和7年度計』@https://www.mlit.go.jp/report/press/content/kencha714.pdf
+105|大企業・製造業の業況判断DIはプラス24(2026年9月短観)。|日本銀行『全国企業短期経済観測調査(2026年9月)』@https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2609.pdf
+107|日本の時間当たり労働生産性は60.1ドル(2024年)。OECD38か国中28位。|日本生産性本部『労働生産性の国際比較2025』@https://kyodonewsprwire.jp/prwfile/release/M106914/202512191380/_prw_PA1fl_D6ogRP65.pdf
+108|総人口は約1億2269万人(2026年10月1日、概算値)。1年で53万人減った。|総務省統計局『人口推計 2026年10月報』@https://www.stat.go.jp/data/jinsui/pdf/202610.pdf
+109|65歳以上の人は3622万人で、総人口の29.4%(2025年10月1日)。|内閣府『令和8年版高齢社会白書』@https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_1.html
+110|GDPデフレーターは前年同期より2.5%上がった(2026年7〜9月期)。|内閣府『2026年7-9月期四半期別GDP速報(2次速報値)』@https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263_2/pdf/gaiyou2632_e.pdf
+111|消費者態度指数は35.0(2026年10月、二人以上の世帯)。前月より0.4下がった。|内閣府『消費動向調査 令和8年10月』@https://www.esri.cao.go.jp/jp/stat/shouhi/honbun202610.pdf
+112|消費者物価指数(総合)は前年比3.2%上昇(2025年平均)。|総務省統計局『消費者物価指数 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/index-z.htm
+113|二人以上の世帯の消費支出は月31万4,001円、実質0.9%増(2025年)。|総務省統計局『家計調査報告(家計収支編)2025年平均』@https://www.stat.go.jp/data/kakei/2025np/pdf/summary.pdf
+114|2025年の物価上昇3.2%のうち、食料による押し上げは1.94ポイント。|総務省統計局『消費者物価指数 全国 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/pdf/zen-n.pdf
+115|2026年春闘の賃上げ率は平均5.01%、月1万6400円(連合の最終集計)。|日本労働組合総連合会『2026春季生活闘争 第7回(最終)回答集計結果』@https://www.jtuc-rengo.or.jp/activity/roudou/shuntou/2026/yokyu_kaito/kaito/press_no7.pdf
+116|大学卒の新卒者の月給は平均26万2300円(2025年6月)。前年より5.6%増えた。|厚生労働省『令和7年賃金構造基本統計調査 新規学卒者の賃金』@https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/14.pdf
+117|有効求人倍率は1.19倍(2026年10月、季節調整値)。求職者1人に約1.2件の求人がある。|厚生労働省『一般職業紹介状況』令和8年10月分@https://www.mhlw.go.jp/stf/newpage_77601.html
+118|完全失業率は2.4%(2026年10月、季節調整値)。完全失業者は169万人。|総務省統計局『労働力調査(基本集計)2026年10月分』@https://www.stat.go.jp/info/mail/pdf/20261201_no1922.pdf
+119|1人あたりの現金給与総額は月平均35万5941円(2025年)。前年より2.3%増えた。|厚生労働省『毎月勤労統計調査 2025年分結果確報』@https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/pdf25cr.pdf
+120|輸入物価は円ベースで前年比28.0%上昇、契約通貨ベースでは23.8%上昇(2026年11月)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+121|生鮮食品を除く食料の値段は、前年より7.0%上がった(2025年平均)。|総務省統計局『消費者物価指数 全国 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/pdf/zen-n.pdf
+122|消費者物価のエネルギーは前年同月より2.2%上がった(2026年10月)。|総務省統計局『消費者物価指数 全国 2026年10月分』@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf
+123|消費者物価の電気代は前年より5.3%上がった(2025年平均)。|総務省統計局『消費者物価指数 全国 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/pdf/zen-n.pdf
+124|レギュラーガソリンの全国平均は1リットル155.7円(2026年1月5日)。|資源エネルギー庁『石油製品価格調査』2026年1月7日公表@https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/docx/260107.docx
+125|スーパーのコメは5kg平均2704円(2026年11月30日〜12月6日)。前年同期は4321円。|農林水産省『スーパーでの販売数量・価格の推移』@https://www.maff.go.jp/j/nousan/kokumotu/ksppos.pdf
+125|うるち米(コシヒカリを除く)の値段は前年より67.2%上がった(2025年平均)。|総務省統計局『消費者物価指数 全国 2025年平均』@https://www.stat.go.jp/data/cpi/sokuhou/nen/pdf/zen-n.pdf
+126|物価の動き(消費者物価の総合)を除いた実質賃金は前年より0.8%減った(2025年)。|厚生労働省『毎月勤労統計調査 2025年分結果確報』@https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/pdf25cr.pdf
+127|エンゲル係数は28.6%(2025年、二人以上の世帯)。前年より0.3ポイント上がった。|総務省統計局『家計調査報告(家計収支編)2025年平均』@https://www.stat.go.jp/data/kakei/2025np/pdf/summary.pdf
+128|FRBは2025年に3回利下げし、政策金利の目標は3.50〜3.75%になった。|米連邦準備制度理事会『Open Market Operations』@https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+129|日銀の政策金利(無担保コール翌日物)の目標は1.25%程度(2026年10月30日決定)。|日本銀行『当面の金融政策運営について』2026年10月30日@https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030a.pdf
+130|日銀の総資産は約627兆円、うち国債は約507兆円(2026年11月30日)。|日本銀行『営業毎旬報告』2026年11月30日現在@https://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261130.htm
+131|FRBの政策金利の目標は年4.00〜4.25%(2026年12月10日決定)。|米連邦準備制度理事会『Open Market Operations』@https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+132|東京市場のドル円は1ドル161.23〜161.25円(2026年12月11日17時)。|日本銀行『外国為替市況』2026年12月11日@https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261211.pdf
+134|世界の外国為替取引は1日平均9.6兆ドル(2025年4月)。|国際決済銀行(BIS)『Triennial Central Bank Survey 2025』@https://www.bis.org/statistics/rpfx25_fx.htm
+134|全取引のうち、円が関わるのは16.8%、ドルは89.2%(2025年4月)。|国際決済銀行(BIS)『Triennial Central Bank Survey 2025』@https://www.bis.org/statistics/rpfx25_fx.htm
+135|WTI原油の価格は1バレル平均65.40ドル(2025年)。|米エネルギー情報局(EIA)『Short-Term Energy Outlook』2026年12月@https://www.eia.gov/outlooks/steo/tables/pdf/2tab.pdf
+136|ブレント原油の価格は1バレル平均69.04ドル(2025年)。|米エネルギー情報局(EIA)『Short-Term Energy Outlook』2026年12月@https://www.eia.gov/outlooks/steo/tables/pdf/2tab.pdf
+137|住宅ローン利用者の71.3%が、今後1年で金利が上がると答えた(2026年6〜7月調査)。|住宅金融支援機構『住宅ローン利用者の実態調査』2026年6月調査@https://www.jhf.go.jp/files/topics/4955_ext_99_14.pdf
+138|住宅ローン利用者の66.9%が変動型を選んだ(2025年10月〜2026年3月の借入)。|住宅金融支援機構『住宅ローン利用者の実態調査』2026年6月調査@https://www.jhf.go.jp/files/topics/4955_ext_99_8.pdf
+140|東証プライム市場の時価総額は約1,273兆円(2026年11月末)。|日本取引所グループ『規模別・業種別等株価指数・時価総額』2026年11月@https://www.jpx.co.jp/english/markets/statistics-equities/misc/vk0khi000002xdh4-att/202611.pdf
+143|10年国債の利回りは2.681%(2026年12月10日)。|財務省『国債金利情報』@https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv
+145|2025年に東証へ新規上場した会社は105社。|日本取引所グループ『月間ヘッドライン』2025年12月@https://www.jpx.co.jp/corporate/news/monthly-headline/202512.html
+146|ユーロを使う国はEU27か国のうち21か国(2026年にブルガリアが加入)。|欧州中央銀行『What is the euro?』@https://www.ecb.europa.eu/euro/intro/html/index.en.html
+147|国内の暗号資産の現物取引高は7378億円(2026年10月)。交換業者は31社。|日本暗号資産等取引業協会『統計情報』@https://jvcea.or.jp/statistics/information/
+152|有価証券関連業を行う第一種金融商品取引業者は266社(2025年6月末)。|金融庁 公表資料(第一種金融商品取引業者数)@https://www.fsa.go.jp/common/paper/2024/zentai/3-11-01.pdf
+153|東証の上場会社は3,888社(2026年12月11日時点)。各社が決算を発表する。|日本取引所グループ『上場会社数・上場株式数』@https://www.jpx.co.jp/listing/co/index.html
+155|東証では、売上高の予想が1割以上、利益の予想が3割以上、上か下に変わると開示が必要。|日本取引所グループ『業績予想の修正、予想値と決算値との差異等』@https://faq.jpx.co.jp/disclo/tse/web/knowledge6851.html
+156|東証では、売上高の予想が1割以上、利益の予想が3割以上、上か下に変わると開示が必要。|日本取引所グループ『業績予想の修正、予想値と決算値との差異等』@https://faq.jpx.co.jp/disclo/tse/web/knowledge6851.html
+157|2026年7〜9月期の企業は売上高5.9%増、経常利益12.0%増で増収増益。|財務省『法人企業統計調査』令和8年7〜9月期@https://www.mof.go.jp/pri/reference/ssc/results/r8.7-9.pdf
+158|2026年7〜9月期、非製造業の経常利益は前年同期より7.5%減った。|財務省『法人企業統計調査』令和8年7〜9月期@https://www.mof.go.jp/pri/reference/ssc/results/r8.7-9.pdf
+159|2024年度の企業の営業利益は84.8兆円で、前年度より12.2%増えた。|財務省『法人企業統計調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+160|2024年度の企業の経常利益は114.7兆円で、前年度より7.5%増えた。|財務省『法人企業統計調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+161|2024年度の企業の当期純利益は89.6兆円。|財務省『法人企業統計調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+162|2024年度の企業の売上高営業利益率は5.0%。売上100円で約5円の利益。|財務省『法人企業統計調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+164|赤字(欠損)法人の割合は60.3%(令和6年度分)。|国税庁『令和6年度分会社標本調査』@https://www.nta.go.jp/information/release/pdf/kaishahyohon2024.pdf
+165|2024年度の企業の売上高1,692兆円と経常利益114.7兆円は、ともに過去最高。|財務省『法人企業統計調査』令和6年度@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+171|純粋持株会社は485社(2015年3月末時点)。|経済産業省『純粋持株会社実態調査』平成27年調査@https://www.meti.go.jp/statistics/tyo/mochikabu/result-2/h27chousa/pdf/h27youshi.pdf
+172|公取委への企業結合の届出は458件(2025年度)。|公正取引委員会『令和7年度年次報告』第6章@https://www.jftc.go.jp/soshiki/nenpou/r7nenpou/r7nenpou_6syou.pdf
+179|政府はスタートアップ投資を2027年度に10兆円規模にする目標。2025年は7,613億円(速報)。|内閣官房『第4回日本成長戦略会議 資料3』@https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/startup/dai3/shiryou3.pdf
+180|日本のスタートアップ投資総額は約0.8兆円で、米国の約30分の1(2023年)。|財務省 DBJ勉強会資料(スピーダ等のデータ)@https://www.mof.go.jp/policy/financial_system/councils/dbjttbenkyou/tt/tt2material/tt2material3_r6.pdf
+182|東証上場2,048社の配当金総額は約15.2兆円(2025年3月期)。|日本取引所グループ『2025年3月期決算短信集計』@https://www.jpx.co.jp/markets/statistics-equities/examination/um3qrc000001kdj7-att/renketsu_goukei2025_3.pdf
+185|プライム市場で独立社外取締役を3分の1以上選ぶ会社は98.8%(2026年)。|東京証券取引所『独立社外取締役の選任状況及び指名委員会・報酬委員会の設置状況』2026年7月@https://www.jpx.co.jp/equities/listing/ind-executive/nlsgeu000005va0p-att/t13vrt000001jpn9.pdf
+186|2025年度の自動車のリコール届出は358件、対象は約401万台(速報値)。|国土交通省『令和7年度におけるリコール総届出件数及び総対象台数について』@https://www.mlit.go.jp/report/press/jidosha08_hh_005728.html
+187|開示検査に基づく課徴金納付命令の勧告は11件(2024年度)。|証券取引等監視委員会『開示検査に基づく勧告について(令和6年度)』@https://www.fsa.go.jp/sesc/kachoukin/2024kaiji.html
+188|企業倒産件数は10,006件(2024年、負債1,000万円以上)。|中小企業庁『2025年版中小企業白書』(東京商工リサーチ調べ)@https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/PDF/chusho/03Hakusyo_part1_chap1_web.pdf
+192|2026年度予算の社会保障関係費は約39.1兆円。前年度より約7,600億円増えた。|財務省『ファイナンス』2026年5月号@https://www.mof.go.jp/public_relations/finance/202605/202605d.html
+193|2024年度の概算医療費は48.0兆円で、前年度より1.5%増えた。|厚生労働省『令和6年度の医療費の動向について』@https://www.mhlw.go.jp/content/12401000/001564551.pdf
+194|2024年の出生数は68万6,173人で過去最少。合計特殊出生率は1.15で過去最低。|厚生労働省『令和6年人口動態統計(確定数)』@https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/14_houdouR06.pdf
+195|残業の上限は原則として月45時間・年360時間と決まっている。|厚生労働省『働き方改革PR動画完成発表会 説明資料』2023年6月@https://www.mhlw.go.jp/content/11200000/001131321.pdf
+196|会社員などで、テレワークをする人の割合は25.2%(2025年度、全国)。|国土交通省『令和7年度テレワーク人口実態調査』@https://www.mlit.go.jp/report/press/toshikankyoteleworkr7.html
+197|副業がある人は305万人(2022年)。5年前より60万人増えた。|総務省統計局『令和4年就業構造基本調査 結果の概要』@https://www.stat.go.jp/data/shugyou/2022/pdf/kall.pdf
+198|日本で働く外国人は257万1,037人(2025年10月末)で過去最多。|厚生労働省『外国人雇用状況の届出状況まとめ』令和7年10月末@https://www.mhlw.go.jp/stf/newpage_68794.html
+199|非正規の職員・従業員は2,128万人(2025年平均)。|総務省統計局『労働力調査(詳細集計)2025年平均結果の要約』@https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/youyaku.pdf
+200|70歳まで働ける措置をとる企業は34.8%(2025年6月1日時点)。|厚生労働省『令和7年 高年齢者雇用状況等報告』@https://www.mhlw.go.jp/content/11703000/001609904.pdf
+200|定年が65歳以上か定年なしの企業は34.9%(2025年6月1日時点)。|厚生労働省『令和7年 高年齢者雇用状況等報告』@https://www.mhlw.go.jp/content/11703000/001609904.pdf
+201|2025年の離職者は705.3万人。離職率は13.7%。|厚生労働省『令和7年 雇用動向調査結果の概要』@https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf
+202|2025年に新しく職についた人は752.7万人。入職率は14.7%。|厚生労働省『令和7年 雇用動向調査結果の概要』@https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf
+203|男性の育児休業の取得率は50.9%(2025年度調査)。前年度は40.5%。|厚生労働省『令和7年度 雇用均等基本調査』@https://www.mhlw.go.jp/toukei/list/dl/71-r07/05.pdf
+203|女性の育児休業の取得率は88.3%(2025年度調査)。|厚生労働省『令和7年度 雇用均等基本調査』@https://www.mhlw.go.jp/toukei/list/dl/71-r07/05.pdf
+204|介護・看護のために1年間で仕事を辞めた人は10.6万人(2022年)。|総務省統計局『令和4年 就業構造基本調査』@https://www.stat.go.jp/data/shugyou/2022/pdf/kall.pdf
+205|協会けんぽの平均保険料率は9.9%(2026年度)。前年度は10.0%。|全国健康保険協会(協会けんぽ)@https://www.kyoukaikenpo.or.jp/news/r08_jan/2574.html
+206|夫婦2人の標準的な年金額は月23万7,279円(2026年度)。|日本年金機構『令和8年4月分からの年金額等について』@https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html
+207|労働組合の推定組織率は16.0%(2025年6月末)。組合員は992万7千人。|厚生労働省『令和7年 労働組合基礎調査の概況』@https://www.mhlw.go.jp/toukei/itiran/roudou/roushi/kiso/25/dl/gaikyou.pdf
+208|職場の「いじめ・嫌がらせ」の相談は5万4,987件(2024年度)。|厚生労働省『令和6年度 個別労働紛争解決制度の施行状況』@https://www.mhlw.go.jp/stf/houdou/newpage_00201.html
+209|人が余る部門に対応した事業所は全体の7%(2026年4〜6月期)。|厚生労働省『労働経済動向調査(令和8年8月)』@https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/keizai/2608/dl/7roudoukeizaidouko.pdf
+210|日本の輸出は113兆2,203億円(2025年度)。|財務省『令和7年度分 貿易統計(確報)』@https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_216.pdf
+211|日本の輸入は114兆9,783億円(2025年度)。輸出より1兆7,580億円多い。|財務省『令和7年度分 貿易統計(確報)』@https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_216.pdf
+213|対中国の輸出は18.8兆円、輸入は26.7兆円(2025年速報)。|財務省『令和7年分貿易統計(速報)』@https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_115.pdf
+214|中国の実質GDP成長率は5.0%(2025年)。GDPは140兆1,879億元。|中国国家統計局『2025年国民経済・社会発展統計公報』@https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html
+215|新興国・途上国の実質GDP成長率は4.5%(2025年)。|IMF『World Economic Outlook』2026年10月 Table A1@https://www.imf.org/-/media/files/publications/weo/2026/october/english/tablea.pdf
+216|ASEANの加盟国は11か国(2026年1月時点)。|外務省『ASEAN(東南アジア諸国連合)』@https://www.mofa.go.jp/mofaj/area/asean/page25_001325.html
+217|製造業の海外生産比率は36.1%(2024年度、JBIC調査)。|国際協力銀行『海外直接投資アンケート結果(第37回)』2025年12月@https://www.jbic.go.jp/ja/information/press/press-2025/image/000013819.pdf
+218|製造業の売上のうち海外分は40.9%(2024年度、JBIC調査)。|国際協力銀行『海外直接投資アンケート結果(第37回)』2025年12月@https://www.jbic.go.jp/ja/information/press/press-2025/image/000013819.pdf
+219|海峡を通る石油は日量2,090万バレル(2025年上半期)。世界消費の約2割。|米エネルギー情報局(EIA)『World Oil Transit Chokepoints』@https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints
+220|日本の原油輸入のうち中東産は94.0%(2025年)。|資源エネルギー庁 資源・燃料分科会 資料(2026年5月)@https://www.meti.go.jp/shingikai/enecho/shigen_nenryo/pdf/046_03_00.pdf
+221|国外へ逃れたウクライナ難民は590万人(2025年末)。国内避難は370万人。|UNHCR『Global Report 2025 Ukraine』@https://www.unhcr.org/sites/default/files/2026-06/global-report-2025-situation-overview-ukraine.pdf
+223|世界のレアアース採掘量は推計39万t(2025年)。うち中国が27万t。|米地質調査所(USGS)『Mineral Commodity Summaries 2026』@https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf
+227|CPTPPの締約国は12か国。世界のGDPの14.4%を占める(2026年7月資料)。|内閣官房『CPTPPの概要』@https://www.cas.go.jp/jp/tpp/tppinfo/kyotei/tpp11/pdf/260703cptpp_gaiyou_koushin.pdf
+228|日米合意で米国の対日関税は15%。車は25%の追加分から15%へ(2025年9月)。|内閣官房『米国の関税措置に関する総合対策本部』資料@https://www.cas.go.jp/jp/seisaku/tariff_measures/dai7/250909siryou1.pdf
+229|IMFのSDRに占める人民元の比率は12.28%(2022年8月から)。|IMF Press Release No.22/153@https://www.imf.org/en/news/articles/2022/05/14/pr22153-imf-board-concludes-sdr-valuation-review
+230|ユーロを使う国は21か国(2026年1月)。利用者は約3億5,800万人。|欧州中央銀行(ECB)プレスリリース 2026年1月1日@https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html
+231|台湾の輸出は6,399億ドル(2025年)。前年より34.8%増えた。|日本貿易振興機構(JETRO)『台湾 貿易と投資』@https://www.jetro.go.jp/world/asia/tw/gtir.html
+232|国の予算のうち借金でまかなう割合は26.1%(2026年度補正後)。|財務省『日本の財政関係資料』令和8年10月@https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf
+233|防衛関係費は9兆353億円(2026年度予算)。前年度より3.8%増。|財務省『ファイナンス』令和8年5月号 特集@https://www.mof.go.jp/public_relations/finance/202605/202605g.html
+234|法人税の基本税率は23.2%。中小法人の年800万円以下の所得は15%。|財務省『法人税率の推移』@https://www.mof.go.jp/tax_policy/summary/corporation/c01.htm
+235|所得税の税率は5%から45%までの7段階。|国税庁 タックスアンサーNo.2260@https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm
+236|2024年の定額減税は所得税で1人3万円。家族1人ごとに3万円。|国税庁『定額減税 特設サイト』@https://www.nta.go.jp/users/gensen/teigakugenzei/01.htm
+238|軽減税率は8%。標準税率は10%(2019年10月から)。|国税庁『消費税の軽減税率制度』@https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/01.htm
+239|ふるさと納税の受入額は約1兆3,314億円(2025年度・決算見込み)。約5,963万件。|総務省『ふるさと納税に関する現況調査結果』令和8年7月@https://www.soumu.go.jp/main_content/001084951.pdf
+240|電子取引のデータ保存は2022年1月以後の取引が対象。2023年末まで猶予された。|国税庁『電子帳簿保存法一問一答(電子取引関係)』@https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/r0807denshi/01.htm
+241|国の一般会計の税収は75兆2,320億円(2024年度決算)。|財務省『令和6年度 租税及印紙収入決算額調』@https://www.mof.go.jp/tax_policy/reference/account/r2024.pdf
+242|所得税の基礎控除は最大95万円(2025年分から)。改正前は48万円。|国税庁『令和7年度税制改正による所得税の基礎控除の見直し等について』@https://www.nta.go.jp/users/gensen/2025kiso/index.htm
+243|相続税がかかった割合は10.4%(2024年)。|財務省『相続税の課税件数割合及び相続税・贈与税収の推移』@https://www.mof.go.jp/tax_policy/summary/property/e02.htm
+243|基礎控除は3,000万円+600万円×法定相続人の数。|国税庁 タックスアンサーNo.4102@https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm
+244|固定資産税の標準税率は1.4%。|総務省『固定資産税の概要』@https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_08.html
+245|地方交付税は18兆9,574億円(2025年度)。前年度より1.6%増。|総務省『令和8年版 地方財政白書』@https://www.soumu.go.jp/menu_seisaku/hakusyo/chihou/r08data/2026data/r08czb02-01.html
+247|中小企業向けの賃上げ促進税制は税額控除が最大45%(2024年度改正)。|中小企業庁『中小企業税制』令和6年度リーフレット@https://www.chusho.meti.go.jp/zaimu/zeisei/pamphlet/zeisei_leaflet_r6.pdf
+248|普通国債の残高は約1,145兆円(2026年度末見込み)。|財務省『財政に関する資料』令和8年4月@https://www.mof.go.jp/policy/budget/fiscal_condition/basic_data/202604/sy202604i.pdf
+251|首相以外の国務大臣は原則14人以内。特に必要なら17人以内。復興庁などがある間は特例で16人(19人)以内。|首相官邸『内閣制度と歴代内閣』@https://www.kantei.go.jp/jp/seido/seido_2_1.html
+252|衆議院の定数は465人。小選挙区289人、比例代表176人。任期は4年。|総務省『なるほど!選挙』@https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo03.html
+253|参議院の定数は248人。3年ごとに半数の124人を選ぶ。任期は6年。|参議院『よくある質問』@https://www.sangiin.go.jp/japanese/goiken_gositumon/faq/index.html
+253|参議院議員247人のうち女性は74人(2026年10月4日現在)。|参議院『会派別所属議員数』@https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giinsu.htm
+254|通常国会(常会)の会期は150日。延長は1回までできる。|参議院『国会の召集と会期』@https://www.sangiin.go.jp/japanese/aramashi/syousyu_kaiki.html
+255|2025年の通常国会に内閣が出した法案は59件。うち58件が成立した。|内閣法制局『過去の法律案の提出・成立件数一覧』@https://www.clb.go.jp/recent-laws/number/
+257|2026年度予算(政府案)のエネルギー対策費は8,001億円。一般会計の0.7%。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+258|2026年度予算(政府案)の公共事業関係費は6兆1,078億円。一般会計の5.0%。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+259|2026年度予算(政府案)の社会保障関係費は39兆559億円。一般会計の31.9%。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+260|2026年度予算(政府案)の一般会計は122兆3,092億円。税収は83兆7,350億円。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+260|2026年度予算(政府案)の国債費は31兆2,758億円。一般会計の25.6%。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+261|預金は1人1金融機関ごとに元本1,000万円とその利息まで保護される。|金融庁『預金保険制度』@https://www.fsa.go.jp/policy/payoff/index.html
+262|2026年度予算(政府案)の地方交付税交付金等は20兆8,778億円。一般会計の17.1%。|財務省『令和8年度予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/01.pdf
+263|2025年度の独禁法違反の法的措置は15件。課徴金は計約95.5億円。|公正取引委員会『令和7年度年次報告』第2章@https://www.jftc.go.jp/soshiki/nenpou/r7nenpou/r7nenpou_2syou.pdf
+266|パブリックコメントの意見提出期間は、原則として公示日から30日以上。|e-Govパブリック・コメント『パブリック・コメントについて』@https://public-comment.e-gov.go.jp/contents/about-public-comment
+267|全国の市町村は1,718(2018年10月以降)。市792・町743・村183。|総務省『市町村合併資料集』@https://www.soumu.go.jp/kouiki/kouiki.html
+269|マイナンバーカードの保有率は84.7%(2026年11月末)。約1億509万枚。|総務省『マイナンバーカードの申請・交付・保有状況』@https://www.soumu.go.jp/main_content/001105423.pdf
+270|2025年11月の総合経済対策は国費21.3兆円程度。事業規模は42.8兆円程度。|内閣府『「強い経済」を実現する総合経済対策』@https://www5.cao.go.jp/keizai1/keizaitaisaku/1121_taisaku.pdf
+271|2025年11月の経済対策に、子育て応援手当(仮称)1人2万円が入った。|内閣府『総合経済対策 概要』@https://www5.cao.go.jp/keizai1/keizaitaisaku/1121_taisaku_gaiyo.pdf
+272|衆議院の予算委員会の委員は50人。17ある常任委員会の一つ。|衆議院『常任委員会』@https://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/iinkai_jounin.htm
+273|2024年に観測したサイバー攻撃関連の通信は6,862億パケット。|情報通信研究機構(NICT)『NICTER観測レポート2024の公開』@https://www.nict.go.jp/press/2025/02/13-1.html
+274|生成AIを使ったことがある人は26.7%(2024年度調査)。|総務省『令和7年版 情報通信白書』@https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112210.html
+274|何らかの業務で生成AIを使う企業は55.2%(令和7年版情報通信白書)。|総務省『令和7年版 情報通信白書』@https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html
+276|消費者物価(総合)は前年同月比2.3%上昇(2026年10月)。|総務省統計局『消費者物価指数 全国 2026年10月分』@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html
+279|スーパーの販売額は16.8兆円、コンビニは13.3兆円(2025年)。|経済産業省『2025年小売業販売を振り返る』@https://www.meti.go.jp/statistics/toppage/report/minikeizai/pdf/h2amini174j.pdf
+281|市街地再開発事業は50年以上で1,000を超える地区で施行された(2025年4月資料)。|国土交通省『令和7年度全国市街地整備主管課長会議資料』@https://www.mlit.go.jp/toshi/city/sigaiti/content/001887338.pdf
+282|日建連会員92社の建設受注は前年同月比3.4%増(2026年6月)。|日本建設業連合会『受注調査結果』2026年6月@https://www.nikkenren.com/rss/pdf/2523/2026_0729NR.pdf
+284|日本製半導体製造装置の販売高は5,984億円(2026年10月、3か月平均の速報)。|日本半導体製造装置協会『販売高速報値 2026年10月度』@https://www.seaj.or.jp/statistics/69971861496025.pdf
+285|日本のLNG輸入量は約6,498万トン(2025年速報)。|財務省『令和7年分貿易統計(速報)』@https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_115.pdf
+286|クラウドサービスを使う企業は8割超(2024年8月末)。|総務省『令和6年通信利用動向調査の結果』@https://www.soumu.go.jp/johotsusintokei/statistics/data/250530_1.pdf
+288|DXに取り組む日本企業は77.8%(2024年度調査)。2022年は69.3%。|情報処理推進機構(IPA)『DX動向2025』@https://www.ipa.go.jp/digital/chousa/dx-trend/tbl5kb0000001mn2-att/dx-trend-2025.pdf
+290|薬価基準に載る医療用医薬品は約1万3千品目(2026年12月時点)。|厚生労働省『薬価基準収載品目リスト(令和8年12月4日適用)』@https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html
+293|在職者の学び直し支援は企業経由771億円、個人経由237億円(2023年の政府計画)。|内閣官房『新しい資本主義実行計画2023改訂版』@https://www.cas.go.jp/jp/seisaku/atarashii_sihonsyugi/pdf/ap2023.pdf
+294|国は鉄道・内航海運の輸送量と分担率を、2030年代前半までに倍増させる目標。|国土交通省『モーダルシフトに向けた取組状況のフォローアップを行います』@https://www.mlit.go.jp/report/press/tokatsu01_hh_000816.html
+295|国はトラック全体の積載効率を44%に上げる目標(2028年度まで)。|国土交通省 物流政策資料@https://www.mlit.go.jp/seisakutokatsu/freight/content/002048474.pdf
+296|大手宅配6社の再配達率は8.3%(2025年10月)。|国土交通省 宅配便の再配達率調査@https://www.mlit.go.jp/report/press/tokatsu01_hh_000956.html
+298|賃貸用の空き家は443万6千戸(2023年10月)。総住宅数の6.8%。|総務省統計局『令和5年住宅・土地統計調査 結果の概要』@https://www.stat.go.jp/data/jyutaku/2023/pdf/kihon_gaiyou.pdf
+302|日本企業の売上高は合計約1,692兆円(2024年度)。前年度より3.6%増えた|財務省『年次別法人企業統計調査(令和6年度)』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+303|世界の半導体市場は7,020億ドル(2026年上半期)。前年同期の約2倍になった|WSTS(世界半導体市場統計)ニュースリリース 2026年8月@https://www.wsts.org/76/Recent-News-Release
+306|日本企業の人件費は合計約229兆円(2024年度)|財務省『年次別法人企業統計調査(令和6年度)』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+308|赤字の会社は約181万社で、全体の60.3%(2024年度分)|国税庁『令和6年度分 会社標本調査』@https://www.nta.go.jp/information/release/pdf/kaishahyohon2024.pdf
+309|生命保険の世帯加入率は89.2%(2024年度・2人以上世帯)|生命保険文化センター『2024(令和6)年度 生命保険に関する全国実態調査』@https://www.jili.or.jp/press/2024/9770.html
+309|1世帯が払う生命保険料は年平均35.3万円(2024年度・2人以上世帯)|生命保険文化センター『2024(令和6)年度 生命保険に関する全国実態調査』@https://www.jili.or.jp/press/2024/9770.html
+312|世界の電気自動車の販売は1,700万台超(2024年)。新車の5台に1台以上|IEA『Global EV Outlook 2025』@https://www.iea.org/reports/global-ev-outlook-2025/executive-summary
+313|国交省の2026年度の定員査定は新規増員867人、合理化等で629人減。|国土交通省『令和8年度国土交通省組織・定員決定概要』@https://www.mlit.go.jp/page/content/001975580.pdf
+315|不正アクセスの認知件数は7,190件(2025年)。前年より約34%増えた|警察庁・総務省・経済産業省『不正アクセス行為の発生状況』令和7年@https://www.soumu.go.jp/main_content/001059979.pdf
+316|日本を訪れた外国人は約4,268万人(2025年)。前年より15.8%増えた|日本政府観光局(JNTO)『訪日外客数(2025年12月及び年間推計値)』@https://www.jnto.go.jp/news/press/20260121_monthly.html
+316|訪日客が日本で使ったお金は9兆4,549億円(2025年・確報)|観光庁『インバウンド消費動向調査 2025年暦年(確報)』@https://www.mlit.go.jp/kankocho/content/001992584.pdf
+317|世界の工場で動く産業用ロボットは約500万台(2025年)。前年より9%増えた|国際ロボット連盟(IFR)プレスリリース 2026年9月@https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally
+317|日本で新たに設置された産業用ロボットは3万6,219台(2025年)|国際ロボット連盟(IFR)プレスリリース 2026年9月@https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally
+318|2018年の台風21号で支払われた損害保険金は1兆678億円。地震保険を除く自然災害で過去最大。|金融庁 審議会資料(日本損害保険協会調べ)@https://www.fsa.go.jp/singi/suisai/siryou/20210625/02.pdf
+320|日本の温室効果ガスは、森林などの吸収分を差し引いて約9億9,400万トン(2024年度)。2013年度より28.7%減った。|環境省『2024年度温室効果ガス排出量及び吸収量について』@https://www.env.go.jp/content/000394131.pdf
+321|日本企業の経常利益は約115兆円(2024年度)。前年度より7.5%増えた|財務省『年次別法人企業統計調査(令和6年度)』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+324|厚生労働省の2026年度予算の概算要求は約34.3兆円。|厚生労働省『令和8年度厚生労働省予算概算要求の概要』@https://www.mhlw.go.jp/wp/yosan/yosan/26syokan/dl/01-01.pdf
+325|家計の現金・預金は1,132兆円(2026年6月末)。金融資産の44.9%|日本銀行『資金循環統計(2026年第2四半期速報)参考図表』@https://www.boj.or.jp/statistics/sj/sjexp.pdf
+326|国民年金の保険料は月1万7,920円(2026年度)|日本年金機構『国民年金保険料』@https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html
+327|日本の貿易量の99.6%は海上輸送が担う。|国土交通省『国土交通白書』海事分野@https://www.mlit.go.jp/statistics/file000004/html/n2533000.html
+328|日銀は2026年6月に政策金利を1.0%程度に上げた|日本銀行『金融市場調節方針の変更について』2026年6月16日@https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260616a.pdf
+328|日銀は2026年9月に政策金利を1.25%程度へさらに上げた|日本銀行『金融市場調節方針の変更について』2026年9月18日@https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918a.pdf
+329|売上高に占める物流コストの比率は5.44%(2024年度、全業種)。|日本ロジスティクスシステム協会『物流コスト調査報告書』@https://www1.logistics.or.jp/wp-content/uploads/2025/04/cost_report_20250428.pdf
+330|日本の粗鋼生産は約1,993万トン(2025年7〜9月の3か月)|経済産業省『2025年度第4四半期 鋼材需要見通し』@https://www.meti.go.jp/policy/mono_info_service/mono/iron_and_steel/20254q.pdf
+332|製造工業の生産能力指数は95.5(2025年8月、2020年=100)。前年同月比1.8%低下。|経済産業省『鉱工業指数』2025年8月確報@https://www.meti.go.jp/statistics/tyo/iip/result/b2020_202508kj.html
+334|アニメ産業の市場は3兆8,407億円(2024年)。うち海外が2兆1,702億円|日本動画協会『アニメ産業レポート』(経済産業省 審議会資料)@https://www.meti.go.jp/shingikai/mono_info_service/entertainment_creative/pdf/011_04_00.pdf
+335|東証プライム市場の上場会社は1,598社(2025年12月末)|日本取引所グループ『上場会社数・時価総額(2025年12月)』@https://www.jpx.co.jp/markets/statistics-equities/monthly/t13vrt000000h2iz-att/04_jikaso2512.pdf
+335|東証に新しく上場した会社は105社(2025年)|日本取引所グループ『月間ヘッドライン 2025年12月』@https://www.jpx.co.jp/corporate/news/monthly-headline/202512.html
+336|日本企業が生んだ付加価値は約357兆円(2024年度)|財務省『年次別法人企業統計調査(令和6年度)』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
+338|工場の立地件数は736件(2025年、前年比13.8%減)。|経済産業省『2025年工場立地動向調査』@https://www.meti.go.jp/statistics/tii/ritti/result-2/pdf/r07gaiyoshiryo.pdf
+340|JPXのデリバティブ取引高は2025年に4億1,875万単位で、過去3番目の多さ。|日本取引所グループ『2025年(年間)及び12月の売買状況について』@https://www.jpx.co.jp/corporate/news/news-releases/0063/20251230-01.html
+341|宿泊施設全体の客室稼働率は61.6%(2025年・確定値)。|観光庁『宿泊旅行統計調査 2025年・年間値(確定値)』@https://www.mlit.go.jp/kankocho/content/002026763.pdf
+342|政府は自動運転の移動サービスを2027年度までに100か所以上で実現する目標。|国土交通省『国土交通白書』自動運転@https://www.mlit.go.jp/statistics/file000004/html/n2922000.html
+343|10年物国債の金利は2.681%(2026年12月10日)|財務省『国債金利情報』@https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv
+344|全国銀行の貸出金残高は約645.6兆円、前年比4.6%増(2026年10月末)。|全国銀行協会『全国銀行預金・貸出金速報』@https://www.zenginkyo.or.jp/fileadmin/res/abstract/stats/month1_01/yokashi04433.pdf
+348|メモリーの世界売上は前年同期の約4倍(2026年上半期、305%増)|WSTS(世界半導体市場統計)ニュースリリース 2026年8月@https://www.wsts.org/76/Recent-News-Release
+351|消費税の標準税率は10%。食料品などは軽減税率の8%(2026年時点)。|財務省『消費税など(消費税・地方消費税)』@https://www.mof.go.jp/tax_policy/summary/consumption/consumption_tax/index.html
+352|日本製の半導体製造装置の販売高は4兆7,681億円(2024年度)。|日本半導体製造装置協会『半導体・FPD製造装置需要予測』2026年1月@https://www.seaj.or.jp/file/jan2026seajforecastforpress_j.pdf
+353|国はAI・半導体に2030年度までの7年間で10兆円以上を公的支援する。|経済産業省『AI・半導体産業基盤強化フレーム』@https://www.meti.go.jp/policy/mono_info_service/ai_semiconductor_frame/ai_semiconductor_frame.html
+355|大阪取引所のドバイ原油先物は1枚50キロリットル単位で取引する。|日本取引所グループ『プラッツドバイ原油先物』@https://www.jpx.co.jp/derivatives/products/energy/platts-dubai-futures/01.html
+357|IPAが受け付けた脆弱性の届出は累計2万553件(2026年9月末)。|情報処理推進機構『ソフトウェア等の脆弱性関連情報に関する届出状況[2026年第3四半期]』@https://www.ipa.go.jp/security/reports/vuln/software/rqr7mi000000aggv-att/vuln_software_report_2026q3.pdf
+358|飲食料品(酒類・外食を除く)の消費税は軽減税率の8%(2026年時点)。|財務省『消費税など(消費税・地方消費税)』@https://www.mof.go.jp/tax_policy/summary/consumption/consumption_tax/index.html
+360|リース取扱高は5兆2,984億円(2025年度)。前年度より4.2%増えた。|リース事業協会『リース統計』2026年4月@https://www.leasing.or.jp/statistics/docs/2026_04.pdf
+361|防衛力整備計画の対象経費は8兆8,093億円(2026年度当初予算)。|防衛省『防衛力抜本的強化の進捗と予算-令和8年度予算の概要-(要約版)』@https://www.mod.go.jp/j/budget/yosan_gaiyo/fy2026/yosan_20260408_summary.pdf
+363|日本の原油輸入は1億3,718万キロリットル(2025年速報)。|財務省『令和7年分貿易統計(速報)』@https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_115.pdf
+364|EUの加盟国は27か国。人口は約4億5,040万人(2025年)。|外務省『欧州連合(EU)基礎データ』@https://www.mofa.go.jp/mofaj/area/eu/data.html
+365|軽油引取税は1kLあたり15,000円(2026年4月から)。それまでは32,100円だった。|香川県『令和8年4月1日からの軽油引取税の税率について』@https://www.pref.kagawa.lg.jp/zeimu/keiyuzei/zeiritu.html
+368|2025年の訪日外客数は約4,268万人。日本人の出国者数は約1,473万人。|日本政府観光局(JNTO)『年別 訪日外客数、出国日本人数の推移(1964年-2025年)』@https://www.jnto.go.jp/statistics/data/_files/20260819_1615-8.pdf
+369|冷凍食品の国内生産量は約157万トン(2025年)。1人あたり消費量は24.6kg。|日本冷凍食品協会『令和7年(1~12月)冷凍食品の生産・消費について(速報)』@https://cdn.kyodonewsprwire.jp/prwfile/release/M100949/202604147375/_prw_OR1fl_18G6qA4k.pdf
+372|全国のコンビニは5万6,659店(2025年12月)。2025年の売上高は13兆3,212億円。|経済産業省『商業動態統計速報 2025年12月分』@https://www.meti.go.jp/statistics/tyo/syoudou/result/pdf/202512S.pdf
+375|公取委への合併の届出は10件(2025年度)。|公正取引委員会『令和7年度年次報告』第6章@https://www.jftc.go.jp/soshiki/nenpou/r7nenpou/r7nenpou_6syou.pdf
+377|夏のボーナスは1人平均44万8,765円(2026年夏季、5人以上の事業所)。前年より5.3%増。|厚生労働省『毎月勤労統計調査 令和8年9月分結果速報』@https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/dl/pdf2609p.pdf
+381|パワー半導体の世界市場で日本企業のシェアは20%以上(2021年)。|経済産業省『半導体・デジタル産業戦略』資料@https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/0011/handejisetr.pdf
+383|NANDを含むメモリーの世界市場は約2,300億ドル(2025年)。前年比39.0%増。|JEITA『WSTS 2026年春季半導体市場予測』@https://www.jeita.or.jp/japanese/stat/wsts/docs/20260602WSTS.pdf
+385|個人情報の漏えい等の報告は、民間事業者などから1万7,139件(2025年度)。|個人情報保護委員会『令和7年度年次報告』@https://www.ppc.go.jp/files/pdf/080707_annual_report.pdf
+386|J-REITは58銘柄、時価総額17兆4,660億円(2025年11月末)。|不動産証券化協会『ARES月次レポート』@https://www.ares.or.jp/action/monthly/ares_monthly_report_202512.pdf
+387|正社員(正規の職員・従業員)は3,708万人(2025年平均)。前年より54万人増えた。|総務省統計局『労働力調査(基本集計)2025年平均結果の要約』@https://www.stat.go.jp/data/roudou/sokuhou/nen/ft/pdf/youyaku.pdf
+387|役員を除く雇用者のうち、非正規の割合は36.5%(2025年平均)。|総務省統計局『労働力調査(基本集計)2025年平均結果の要約』@https://www.stat.go.jp/data/roudou/sokuhou/nen/ft/pdf/youyaku.pdf
+390|全国の電力需要(使用端)は約8,034億kWh(2025年度推定実績)。|電力広域的運営推進機関『全国及び供給区域ごとの需要想定(2026年度)』@https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf
+392|登録車の乗用車の新車のうち、ハイブリッド車は60.2%(2025年12月)。|日本自動車販売協会連合会『燃料別登録台数統計(2025年1月~12月)』@https://www.jada.or.jp/files/libs/6965/202604021716334815.pdf
+393|国は経済安保法でGPUクラウド9件を認定。最大の助成は約501億円(2024年5月時点)。|経済産業省『クラウドプログラムの安定供給の確保』@https://www.meti.go.jp/policy/economy/economic_security/cloud/index.html
+394|文部科学省の予算は5兆8,809億円(2026年度予算政府案、一般会計)。|財務省『令和8年度文教・科学技術予算のポイント』@https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/11.pdf
+395|特許の出願件数は30万6,855件(2024年)。|特許庁『特許行政年次報告書2025年版』@https://www.jpo.go.jp/resources/report/nenji/2025/document/index/0100.pdf
+398|転職者は330万人(2025年平均)。前年より1万人減った。|総務省統計局『労働力調査(詳細集計)2025年平均結果の要約』@https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/youyaku.pdf
+398|転職を希望する人(転職等希望者)は1,023万人(2025年平均)。|総務省統計局『労働力調査(詳細集計)2025年平均結果の要約』@https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/youyaku.pdf
+399|派遣労働者は約220万人(2024年度)。前年度比3.9%増。|厚生労働省『令和6年度 労働者派遣事業報告書の集計結果(速報)』@https://www.mhlw.go.jp/content/001684019.pdf
+400|国内企業物価指数は前年比7.7%上昇(2026年11月速報)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+400|非鉄金属の企業物価は前年比21.9%上昇(2026年11月速報)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+401|2人以上の世帯の光熱・水道代は月1万9845円(2026年10月)。|総務省統計局『家計調査報告(二人以上の世帯)2026年10月分』@https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_mr.pdf
+401|光熱・水道の消費者物価は前年同月比3.4%上昇(2026年10月)。|総務省統計局『消費者物価指数 全国 2026年10月分』@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf
+403|自動車保険の保険料の総額は4兆126億円(2024年度)。前年度より3.6%増えた。|損害保険料率算出機構『自動車保険の概況 2025年度版』@https://www.giroj.or.jp/publication/outline_j/j_2025.pdf
+405|国に登録されたドローンは37万機をこえる(2026年5月末時点)。|国土交通省『無人航空機の登録制度の概要』@https://www.mlit.go.jp/koku/content/001443264.pdf
+413|最低賃金の全国平均は時給1177円(2026年度)。前年度より56円上がった。|厚生労働省『令和8年度地域別最低賃金の答申状況』@https://www.mhlw.go.jp/stf/newpage_75950.html
+414|鉱産物の企業物価は前年比14.9%上昇(2026年11月速報)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+414|石油・石炭製品の企業物価は前年比20.1%上昇(2026年11月速報)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
+415|全国の百貨店の売上高は5兆6754億円(2025年)。前年より1.5%減った。|日本百貨店協会『全国百貨店売上高概況 2025年12月』@https://www.depart.or.jp/store_sale/files/202512zenkokupp.pdf
+416|建設工事費デフレーター(建設総合)は126.1(2026年4-6月期、2020年度=100)。|国土交通省『建設工事費デフレーター』@https://www.mlit.go.jp/statistics/details/content/002045708.pdf
+417|ドラッグストアの販売額は9兆4,129億円、店舗数2万373店(2025年)。|経済産業省『2025年小売業販売を振り返る』@https://www.meti.go.jp/statistics/toppage/report/minikeizai/pdf/h2amini174j.pdf
+420|内閣法の本則では、国務大臣は14人以内(特に必要なら17人)。今は附則の特例で16人(19人)以内。|e-Gov法令検索『内閣法』第2条@https://laws.e-gov.go.jp/law/322AC0000000005
+425|取締役会を置く会社では、取締役は3人以上と決まっている(会社法)。|e-Gov法令検索『会社法』第331条第5項@https://laws.e-gov.go.jp/law/417AC0000000086
+427|国の借金である普通国債の残高は1145兆円の見込み(2026年度末)。|財務省『日本の財政関係資料(普通国債残高)』@https://www.mof.go.jp/tax_policy/summary/condition/a02.htm
+428|日本の貿易量の99.5%を海上輸送が担う(2025年、トン数)。|国土交通省『海事レポート』@https://www.mlit.go.jp/maritime/content/002025878.pdf
+429|IEAの加盟国は32か国(2026年12月時点)。|国際エネルギー機関(IEA)『Membership』@https://www.iea.org/about/membership
+430|食料の消費者物価は前年同月比2.7%上昇(2026年10月)。|総務省統計局『消費者物価指数 全国 2026年10月分』@https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf
+431|夏のボーナスは1人平均44万8765円(2026年夏)。前年より5.3%増えた。|厚生労働省『毎月勤労統計調査 令和8年9月分結果速報(2026年夏季賞与)』@https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/dl/pdf2609p.pdf
+432|2024年度の太陽光の発電量は981億kWh。総発電量9,911億kWhの約1割にあたる。|資源エネルギー庁『令和6年度(2024年度)エネルギー需給実績(確報)』@https://www.enecho.meti.go.jp/statistics/total_energy/pdf/honbun2024fykaku.pdf
+433|新薬の成功確率は約2万3千分の1(2015-2019年、基礎研究から承認まで)。|厚生労働省 資料(日本製薬工業協会DATA BOOK)@https://www.mhlw.go.jp/content/10807000/000822734.pdf
+434|分譲マンションは全国に約723.6万戸(2025年末)。約1600万人が住む。|国土交通省『分譲マンションストック戸数』@https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf
+435|TSMC系JASM熊本第1工場への国の支援は最大4,760億円。|経済産業省『半導体・デジタル産業戦略』資料@https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/0011/handejisetr.pdf
+436|経産省は、SDVの世界販売で日系シェア3割を2030年・2035年の目標に掲げる。|経済産業省『「モビリティDX戦略」をアップデートしました』2025年6月@https://www.meti.go.jp/press/2025/06/20250609001/20250609001.html
+438|衆議院の議席は465(2026年9月時点)。過半数は233議席。|衆議院『会派名及び会派別所属議員数』@https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm
+439|アメリカ下院の議員は435人。任期は2年。|U.S. House of Representatives『The House Explained』@https://www.house.gov/the-house-explained
+442|東証上場2,048社のROEは9.36%(2025年3月期)。|日本取引所グループ『2025年3月期決算短信集計』@https://www.jpx.co.jp/markets/statistics-equities/examination/um3qrc000001kdj7-att/renketsu_goukei2025_3.pdf
+444|国内の暗号資産の現物取引高は約7378億円(2026年10月)。|日本暗号資産等取引業協会『統計情報』@https://jvcea.or.jp/statistics/information/
+445|東京市場のドル円相場は1ドル=161円台(2026年12月11日17時)。|日本銀行『外国為替市況(2026年12月11日)』@https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261211.pdf
+446|飲食料品の消費税は軽減税率で8%。酒類と外食はのぞく。|財務省『消費税の軽減税率制度』@https://www.mof.go.jp/tax_policy/summary/consumption/d04.htm
+447|消費税の標準税率は10%(国7.8%、地方2.2%)。2026年4月時点。|国税庁『タックスアンサーNo.6303 消費税及び地方消費税の税率』@https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm
+448|実質GDPは前期比0.2%減、年率0.8%減(2026年7〜9月期2次速報)。|内閣府『四半期別GDP速報 2026年7-9月期(2次速報値)』@https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/gaiyou/pdf/main_1.pdf
+449|名目家計最終消費支出は344.3兆円(2025年度)。名目GDPの約5割。|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
+450|年収約370万〜770万円の人の月の上限は8万5,800円+(医療費−28万6,000円)×1%(2026年8月から)。|厚生労働省『高額療養費制度の見直し(令和8年8月〜)』@https://www.mhlw.go.jp/content/001726232.pdf
+450|70歳未満で年収約770万円以下の人は、年間の上限額が53万円になる(2026年8月から)。|厚生労働省『高額療養費制度の見直し(令和8年8月〜)』@https://www.mhlw.go.jp/content/001726232.pdf
+451|国交省の燃料サーチャージ算定例の基準価格は軽油1リットル100円。|国土交通省 燃料サーチャージ導入資料@https://www.mlit.go.jp/common/001583058.pdf
+452|2025年春闘の定昇込み賃上げ率は5.25%(連合最終集計)。ベアが分かる組合では3.70%。|日本労働組合総連合会『2025春季生活闘争 第7回(最終)回答集計結果について』@https://www.jtuc-rengo.or.jp/activity/roudou/shuntou/2025/houshin/data/matome20250717.pdf
+455|宅配便の取扱個数は約51億6,200万個(2025年度)。前年度より2.6%増えた。|国土交通省『令和7年度 宅配便等取扱実績』@https://www.mlit.go.jp/report/press/content/002046051.pdf
+456|日本の食料自給率はカロリーベースで38%、生産額ベースで64%(2024年度)。|農林水産省『令和6年度食料自給率』@https://www.maff.go.jp/j/press/kanbo/anpo/251010.html
+457|衆議院の議員定数は465人、参議院は248人(2026年12月時点)。|総務省『なるほど!選挙』@https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo03.html
+458|破産事件の新受件数は8万5,115件、うち個人7万6,454件(2024年)。|裁判所『裁判所データブック2025』@https://www.courts.go.jp/vc-files/courts/2025/databook2025/db2025_212.pdf
+459|日本の研究費の総額は23兆7,925億円(2024年度)。うち企業が17兆4,303億円。|総務省統計局『2025年科学技術研究調査結果の要約』@https://www.stat.go.jp/data/kagaku/kekka/youyaku/pdf/2025youyak.pdf
+464|日銀の政策金利は1.25%程度(2026年9月に1.0%程度から引き上げ)。|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+465|NISA口座数は2,821万口座(2025年12月末)。|金融庁『NISA口座の利用状況』@https://www.fsa.go.jp/policy/nisa/20260703/2512nisa-graph.pdf
+466|日本が持つ米国債は1兆631億ドル(2026年9月)。海外全体では9兆2,412億ドル。|米国財務省『Major Foreign Holders of Treasury Securities』@https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt
+468|円の対ドル相場は、2026年9月末に1ドル=156円台。|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+469|ダウ平均は1896年に12銘柄で始まり、1928年に今の30銘柄になった。|S&P Dow Jones Indices『The Dow』@https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow/
+470|2026年度の国の一般会計予算(政府案)は122兆3,092億円。新たな国債の発行は29.6兆円。|財務省『ファイナンス』2026年3月号@https://www.mof.go.jp/public_relations/finance/202603/202603c.pdf
+472|2025年の輸出は110兆4,480億円、輸入は113兆987億円で、2兆6,507億円の赤字(速報)。|財務省『令和7年分貿易統計(速報)の概要』@https://www.customs.go.jp/toukei/shinbun/trade-st/gaiyo2025.pdf
+476|能登半島地震の死者・行方不明者は594人(2025年5月13日時点)。|内閣府『令和7年版防災白書』@https://www.bousai.go.jp/kaigirep/hakusho/r07/honbun/t1_1s_01_00.html
+479|求人広告の掲載件数は年間約2,878万件(2025年)。|全国求人情報協会『求人広告掲載件数』2025年@https://www.zenkyukyo.or.jp/wp/wp-content/uploads/2026/02/5dd7a287f9e2438e16a351103968ef83.pdf
+480|全国の地価は前年より全用途平均で1.5%、商業地で2.9%上がった(2026年7月1日時点)。|国土交通省『令和8年都道府県地価調査』@https://www.mlit.go.jp/totikensangyo/content/002021832.pdf
+482|オンデマンド型動画配信の利用率は53.7%(2024年度、全年代)。|総務省『令和6年度情報通信メディアの利用時間と情報行動に関する調査』@https://www.soumu.go.jp/main_content/001017159.pdf
+483|政府は全固体電池を2030年頃に本格実用化し、国内製造基盤150GWh/年をめざす。|経済産業省『蓄電池・電源産業戦略』2026年6月@https://www.meti.go.jp/press/2026/06/20260602001/20260602001.html
+484|百貨店の免税売上高は約396億円(2025年9月)。前年同月比0.3%減。|日本百貨店協会『2025年9月免税売上高・概況』@https://www.depart.or.jp/press_release_other/files/%E3%80%90%E9%80%9F%E5%A0%B1%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%80%912025%E5%B9%B49%E6%9C%88%E5%85%8D%E7%A8%8E%E5%A3%B2%E4%B8%8A%E9%AB%98%E3%83%BB%E6%A6%82%E6%B3%81%E3%80%90%E9%80%9F%E5%A0%B1%E3%80%91.pdf
+485|ネット通販(物販)の市場規模は15兆2,194億円(2024年)。EC化率は9.78%。|経済産業省『令和6年度電子商取引に関する市場調査』@https://www.meti.go.jp/press/2025/08/20250826005/20250826005-a.pdf
+487|米議会の上院は100人で、各州2人ずつ(2026年12月時点)。|米国上院『Senators』@https://www.senate.gov/senators/index.htm
+487|米議会の下院は435議席。|米国下院書記官『Members』@https://clerk.house.gov/Members
+488|日本の温室効果ガスは、森林などの吸収分を差し引いて約9億9,400万トン(2024年度)。2013年度より28.7%減った。|環境省『2024年度の温室効果ガス排出量』@https://www.env.go.jp/press/press_04043.html
+490|内閣法上、首相以外の国務大臣は原則14人以内。特に必要なら3人まで増やせる。|首相官邸『内閣制度と歴代内閣』@https://www.kantei.go.jp/jp/seido/seido_2_1.html
+492|民事再生の新受件数は通常再生91件、個人再生1万524件(2024年)。|裁判所『裁判所データブック2025』@https://www.courts.go.jp/vc-files/courts/2025/databook2025/db2025_212.pdf
+498|日銀が世の中に供給したお金(マネタリーベース)は535.4兆円(2026年9月末)。|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
+499|政策金利は日本が1.25%程度、米国が3.75〜4.00%(2026年9月時点)。|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf

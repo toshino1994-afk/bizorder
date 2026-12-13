@@ -74,7 +74,7 @@ def flow(t,d):
     if t=='relation':
         a,l,b=d;return f'<div class="fl"><span>{E(a)}</span><i>→ {E(l)} →</i><span class="last">{E(b)}</span></div>'
     return svg(t,d)
-CSSX2='.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
+CSSX2='.num .nv{font-size:17px;font-weight:700;color:#1a2238;margin:4px 0 2px;line-height:1.6}.num .ns{font-size:12px;color:#4a5670;margin:0 0 10px}.num .ns a{color:inherit}.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
 
 # ---- 関係の全体像(用語ごとの関係図。tools/kw_rel.txt: j|hub/ring|ノード,...|a>b:ラベル;...)
 import math
@@ -120,6 +120,20 @@ def rel_svg(name,lay,ns,ed):
     return f'<svg viewBox="0 0 {W_} {H_}" width="100%" role="img" aria-label="{E(name)}の関係図" style="max-width:560px;display:block;margin:0 auto"><defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8f2a2a"/></marker></defs>'+''.join(o)+''.join(lab)+'</svg>'
 import kw_fig
 FIG=kw_fig.load()
+NUM={}
+if os.path.exists('tools/kw_num.txt'):
+    for _l in open('tools/kw_num.txt',encoding='utf8'):
+        _f=_l.rstrip('\n').split('|',2)
+        if len(_f)==3 and _f[0].strip().isdigit() and _f[1].strip() not in ('','-'):
+            _src,_,_url=_f[2].partition('@');NUM.setdefault(int(_f[0]),[]).append((_f[1].strip(),_src.strip(),_url.strip()))
+def numbox(j):
+    it=NUM.get(j)
+    if not it:return ''
+    h='<h2>数字で見る</h2><div class="box num">'
+    for t,src,url in it:
+        s_=f'<a href="{E(url)}" target="_blank" rel="noopener">{E(src)}</a>' if url.startswith(('https://','http://')) else E(src)
+        h+=f'<p class="nv">{E(t)}</p><p class="ns">出典:{s_}</p>'
+    return h+'</div>\n'
 NOFIG={int(l.split()[0]) for l in open('tools/kw_nofig.txt',encoding='utf8') if l.strip() and not l.startswith('#')}
 def quiz(j,qs):
     h='';
@@ -143,6 +157,7 @@ for w in W:
     h=head(title,desc,p).replace('</style>',CSSX+CSSX2+'</style>',1)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(name)}とは</h1>\n'
     h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(t["m"])}。</p></div>\n'
+    h+=numbox(j)
     rows=IMP.get(j)
     nf=j in NOFIG
     if not nf: h+='<h2>図で見る</h2>'
