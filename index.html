@@ -56,7 +56,7 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 <div class="sp-rule"></div>
 <div class="sp-row"><span id="spdate"></span><span>朝・昼・晩 1日3回更新</span></div>
 <p class="sp-sub"><span>あなたの仕事に仕立てる、</span><span>ビジネスニュース</span></p>
-</div></div>
+</div><button type="button" class="sp-skip">スキップ ›</button></div>
 <style>
 /* 起動画面(案C:新聞1面の題字・耳つき 2026-12-13 タカさん決定) */
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
@@ -70,13 +70,14 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 .sp-row{display:flex;justify-content:space-between;gap:8px;font-family:var(--text);font-size:11px;letter-spacing:.04em;color:var(--sub);opacity:0;animation:spf .8s 1s ease forwards}
 .sp-sub{margin:26px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(15px,3.6vw,19px);letter-spacing:.12em;opacity:0;animation:spf .9s 1.5s ease forwards}
 .sp-sub span{display:inline-block}
+.sp-skip{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);min-width:140px;min-height:44px;padding:10px 22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;letter-spacing:.1em;cursor:pointer}
 @keyframes spf{to{opacity:1}}
 @keyframes spt{from{opacity:0;letter-spacing:.12em}to{opacity:1;letter-spacing:.01em}}
 @keyframes spr{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.sp-in *{animation:none!important;opacity:1!important}.sp-rule{width:100%}}
 </style>
 <script>
-/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短3.8秒見せ(副題が出そろう2.4秒目から約1.4秒読める)、記事の読み込みが済んだら消す。最長5.5秒。タップで閉じる */
+/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短3.6秒見せ(副題が出そろう2.4秒目から約1.2秒読める)、記事の読み込みが済んだら消す。最長5.3秒。タップで閉じる */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
 try{if(sessionStorage.getItem('bt-splash')){sp.remove();return}sessionStorage.setItem('bt-splash','1')}catch(e){}
 try{var d=new Date(),h=d.getHours(),w='日月火水木金土'[d.getDay()];
@@ -84,7 +85,7 @@ document.getElementById('spdate').textContent=d.getFullYear()+'年(令和'+(d.ge
 document.getElementById('sped').textContent=h<11?'朝刊':h<17?'昼版':'夕刊';
 fetch('news.json').then(function(r){return r.json()}).then(function(j){if(j&&j.items)document.getElementById('spn').textContent=j.items.length+'本'}).catch(function(){})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
-(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=3800)||Date.now()-t0>=5500)hide();else setTimeout(chk,100)})();
+(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=3600)||Date.now()-t0>=5300)hide();else setTimeout(chk,100)})();
 sp.addEventListener('click',hide)})();
 </script>
 
