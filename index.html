@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 (function(){var GA_ID='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 if(GA_ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',GA_ID)}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;
-var place=a.closest('.list')?'list':(a.closest('#fwp,.fw,.fwd')?'framework':'other');
+var place=a.closest('.list')?'list':(a.closest('.bk')?'book':a.closest('#fwp,.fw,.fwd')?'framework':'other');
 if(GA_ID)gtag('event','ad_click',{ad_name:a.dataset.ad||a.textContent.trim().slice(0,40),ad_place:place,transport_type:'beacon'})},true)
 // タブ切替・記事クリックの計測(2026-12-09 108行・D-047)。tab_select=業界タブ/theme_select=テーマ/article_open=記事を開いた/article_outbound=元記事へ
 document.addEventListener('click',function(e){if(!GA_ID||!e.target.closest)return;try{
@@ -168,6 +168,9 @@ sp.addEventListener('click',hide)})();
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
 .crumb{font-size:13px;color:var(--sub);margin:0}
 .adl{list-style:none}.adl a{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:6px 0;border:1px dashed var(--line);border-radius:6px;color:inherit;text-decoration:none;background:var(--soft)}.adl .pr{flex:none;font-size:11px;font-weight:700;color:#777;border:1px solid #bbb;border-radius:4px;padding:1px 5px;margin-top:2px}.adl b{display:block;font-size:15px}.adl small{display:block;color:#666;font-size:13px;margin-top:2px}.adl .go{margin-left:auto;flex:none;align-self:center;color:var(--acx);font-weight:700;font-size:13px}
+.bk{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#d9d9d9);font-size:13px;color:var(--sub)}.bk a{color:inherit;font-weight:700}.bk small{display:block;font-size:11px;margin-top:2px}.bk .pr,.fl .fln{flex:none;font-size:10px;font-weight:700;padding:1px 6px;border:1px solid currentColor}
+.tw{border-bottom:1px solid var(--line,#d9d9d9)}.tq{display:grid;gap:2px;width:100%;text-align:left;border:0;background:none;padding:12px 4px;min-height:44px;color:inherit;font:inherit;cursor:pointer}.tq b{font-family:var(--serif);font-size:16px}.tq span{font-size:13px;color:var(--sub)}.tb{padding:0 4px 12px;font-size:14px}.tb p{margin:0 0 8px}.tb p b{display:block;font-size:12px;color:var(--sub)}.tr small{display:block;color:var(--sub)}
+.fl{display:flex;gap:8px;align-items:stretch;margin:8px 0 12px}.fl .fln{align-self:flex-start;color:var(--sub)}.flr{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.flc{flex:0 0 220px;display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line,#d9d9d9);color:inherit;text-decoration:none;font-size:12px}.flc b{font-size:13px;line-height:1.4}.flc small,.flc span{color:var(--sub)}
 .fwmore{display:inline-block;margin:6px 0 4px;padding:10px 16px;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .sort{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -382,7 +385,7 @@ function saveUI(){try{localStorage.setItem('bt-ui',JSON.stringify(UI))}catch(e){
 applyUI();document.addEventListener('DOMContentLoaded',applyUI);
 let notifT=null;function notifLoop(upd){clearInterval(notifT);if(!(UI.notif&&'Notification' in window&&Notification.permission==='granted'))return;let last=upd;
   notifT=setInterval(()=>fetch('news.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.updated!==last){last=d.updated;try{new Notification('BizOrderに新しい記事が入りました',{body:'最終更新 '+d.updated+'。開いて確認してください。',icon:'icons/icon-192.png'})}catch(e){}}}).catch(()=>{}),30*60*1000)}
-const boot=(A,UPD,L)=>{
+const boot=(A,UPD,L,FL)=>{
 // 学びの辞典(learn.json):フレームワーク100個と19業界の基本・用語
 const FW=L.fw,FWN=new Map(FW.map(f=>[f.n,f])),INDB=L.ind,TERMD=new Map(),CATS=[...new Set(FW.map(f=>f.c))];
 for(const k in INDB)for(const [n,d] of INDB[k].t)TERMD.set(n,{d,k});
@@ -612,6 +615,7 @@ function renderMain(){
     if(fo===null){try{localStorage.setItem('bt-fu','0')}catch(e){}}
     $('forU').querySelector('summary').addEventListener('click',e=>{const o=!e.currentTarget.parentNode.open;try{localStorage.setItem('bt-fu',o?'1':'0')}catch(_){}})}
   else $('forU').innerHTML='';
+  if(!S.saved&&!S.hist&&!S.q&&(S.ind==='all'||isInd(S.ind)))$('forU').innerHTML+=flashHtml();
   S.n=12;drawList();
 }
 const IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){S.n+=10;drawList()}},{rootMargin:'600px'});
@@ -713,7 +717,7 @@ function showTerm(n){const t=TERMD.get(n);if(!t)return;markTm(n);$('tmx').innerH
 // 学ぶタブ
 // クイズは基本「表示する」。最初におすすめし、不要を選んだ人・チェックで外した人には出さない
 const quizOn=()=>P?P.quiz!==false:!ld('bt-noquiz',false);
-const LSEC=()=>['フレームワーク','業界の基本','学んだ帳',...(quizOn()?['クイズ']:[])];
+const LSEC=()=>['フレームワーク','業界の基本','ニュース用語','学んだ帳',...(quizOn()?['クイズ']:[])];
 const JOBCAT={plan:['戦略','会計・財務'],sales:['マーケティング','思考・問題解決'],mkt:['マーケティング','戦略'],store:['オペレーション・現場','組織・人材'],hr:['組織・人材','思考・問題解決'],acct:['会計・財務','戦略'],buy:['オペレーション・現場','会計・財務'],scm:['オペレーション・現場','思考・問題解決'],sys:['思考・問題解決','オペレーション・現場'],rd:['戦略','思考・問題解決'],legal:['思考・問題解決','組織・人材']};
 const ROLECAT={exec:['戦略','会計・財務'],mgr:['戦略','組織・人材'],store:['オペレーション・現場','組織・人材'],lead:['組織・人材','思考・問題解決'],staff:['思考・問題解決'],student:['戦略','マーケティング']};
 function recFw(){
@@ -721,6 +725,23 @@ function recFw(){
   const seen=new Map();A.forEach(a=>{if(a[9]&&READ.has(a[3]))seen.set(a[9].f,(seen.get(a[9].f)||0)+1)});
   return FW.map(f=>({f,sc:(seen.get(f.n)||0)*3+cats.filter(c=>c===f.c).length*2+(LB().fw[f.id]?-6:1)})).sort((x,y)=>y.sc-x.sc||x.f.id-y.f.id).filter((x,_,arr)=>{const c=arr.cnt||(arr.cnt={});c[x.f.c]=(c[x.f.c]||0)+1;return c[x.f.c]<=2}).slice(0,6).map(x=>x.f);
 }
+const KW=L.kw||[],KWC=[...new Set(KW.map(t=>t.c))],BK=L.bk||[];
+// 書籍・グッズ紹介(2026-12-13 100行①):フレームワークの詳細の下に1冊だけ。PR表示・rel=sponsored・外部の画像やスクリプトは読み込まない
+function bookHtml(id){const b=BK.find(x=>x.f.includes(id));if(!b)return '';return `<div class="bk"><span class="pr">PR</span><span>この考え方をもっと知る:<a href="${b.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b.t)}">${b.g==='g'?esc(b.t):'『'+esc(b.t)+'』'}</a>${b.a?`(${esc(b.a)})`:''}<small>楽天ブックス・楽天市場へ移動します</small></span></div>`}
+// ニュース用語(2026-12-13 100行②):1語=意味/ビジネスへの影響/探す言葉。関連記事は見出し・要約に「探す言葉」が入る新しい順3本
+let TC=-1,TO=-1;
+function termRel(k){return A.map((a,i)=>({i,a})).filter(x=>(x.a[3]+x.a[7]).includes(k)).sort((p,q)=>(q.a[5]>p.a[5])-(q.a[5]<p.a[5])).slice(0,3)}
+function termsHtml(){
+  const list=KW.map((t,j)=>({t,j})).filter(x=>TC<0||x.t.c===KWC[TC]);
+  let h=`<div class="lh"><h3>ニュース用語 100語</h3><p>新聞などで説明なしに出てくる言葉を「意味」と「ビジネスへの影響」の2行で。制度や仕組みの説明だけで、賛否や評価は書いていません。</p></div><div class="chips">${['すべて',...KWC].map((c,j)=>`<button data-tc="${j-1}" aria-pressed="${TC===j-1}">${esc(c)}</button>`).join('')}</div>`;
+  h+=list.map(({t,j})=>{const open=TO===j,rel=open?termRel(t.k):[];return `<div class="tw"><button class="tq" data-to="${j}" aria-expanded="${open}"><b>${esc(t.n)}</b><span>${esc(t.m)}</span></button>${open?`<div class="tb"><p><b>ビジネスへの影響</b>${esc(t.i)}</p>${rel.length?`<div class="tr"><small>関連する最近の記事</small>${rel.map(x=>`<button class="kwq" data-i="${x.i}">${esc(x.a[3])}</button>`).join('')}</div>`:''}</div>`:''}</div>`}).join('');
+  return h}
+// 速報枠(2026-12-13 99行):flash.json(見出しは自分の言葉・媒体名・元記事リンク。48時間で表示から外す)。0件なら何も出さない
+let FLASH=FL||[];
+function flashHtml(){const now=Date.now(),lim=48*3600*1000;let f=FLASH.filter(x=>x&&x.h&&/^https?:\/\//.test(x.u)&&(!x.at||now-Date.parse(x.at)<lim));
+  if(S.ind!=='all'){f=f.filter(x=>(x.k||[]).includes(S.ind))}else f=f.slice(0,5);
+  if(!f.length)return '';
+  return `<div class="fl"><span class="fln">速報</span><div class="flr">${f.map(x=>`<a class="flc" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><b>${esc(x.h)}</b><small>${esc(x.m)} ・ ${esc(x.d||'')}</small>${x.s?`<span>${esc(x.s)}</span>`:''}</a>`).join('')}</div></div>`}
 const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)}</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p>${LB().fw[f.id]?'<span class="ok">✓ 学んだ</span>':''}</button>`;
 function renderLearnPage(){
   READ=new Set(LRN.read);
@@ -737,6 +758,8 @@ function renderLearnPage(){
   }else if(S.ls===1){
     h=`<div class="lh"><h3>業界の基本</h3><p>業界の仕組み・大事な指標・最近の論点・用語をまとめています。</p></div><div class="lg">${IND.filter(i=>isInd(i.k)).map(i=>{const b=INDB[i.k],n=b.t.filter(t=>lb.tm[t[0]]).length;return `<button class="lc" data-ib="${i.k}" style="--ac:${i.c}"><span class="k">${esc(i.n)}</span><p>${esc(b.st)}</p><span class="ok">用語 ${n}/${b.t.length} 学んだ</span></button>`}).join('')}</div>`;
   }else if(S.ls===2){
+    h=termsHtml();
+  }else if(S.ls===3){
     const fl=FW.filter(f=>lb.fw[f.id]),tl=[...TERMD.keys()].filter(t=>lb.tm[t]);
     h=`<div class="lh"><h3>学んだ帳</h3><p>記事のノートや辞典で見たものが、自動でたまっていきます。</p></div>
     <div class="prog"><div><span>フレームワーク</span><b>${nf} / ${FW.length}</b><i><em style="width:${nf/FW.length*100}%"></em></i></div><div><span>業界用語</span><b>${nt} / ${TERMD.size}</b><i><em style="width:${nt/TERMD.size*100}%"></em></i></div></div>
@@ -778,7 +801,7 @@ function openFw(id){
   const arts=A.map((a,i)=>({a,i})).filter(({a})=>a[9]&&a[9].f===f.n).sort((x,y)=>DEP[y.i].t-DEP[x.i].t);
   $('pane').dataset.i='';$('pane').style.setProperty('--c','#2f5a55');
   $('pane').innerHTML=`<div class="ph"><span class="meta">${esc(f.c)}のフレームワーク</span><button class="x" id="close" aria-label="閉じる">×</button></div><h2>${esc(f.n)}</h2>
-  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>${FWDONE.includes(f.id)?`<p><a class="fwmore" href="fw/${f.id}.html" target="_blank" rel="noopener">もっと詳しく:使い方の手順と活用例を見る ›</a></p>`:''}${(()=>{const a=adPick(0,1);return a?`<ul style="padding:0;margin:14px 0 0">${adHtml(a)}</ul>`:''})()}
+  <div class="sum"><b>ひとことで</b><p>${esc(f.s)}</p></div><p style="font-size:16px;line-height:1.8">${esc(f.d)}</p>${FWDONE.includes(f.id)?`<p><a class="fwmore" href="fw/${f.id}.html" target="_blank" rel="noopener">もっと詳しく:使い方の手順と活用例を見る ›</a></p>`:''}${bookHtml(f.id)}${(()=>{const a=adPick(0,1);return a?`<ul style="padding:0;margin:14px 0 0">${adHtml(a)}</ul>`:''})()}
   <div class="rel"><h5>この考え方が出てくる記事(${arts.length}件)</h5>${arts.length?arts.slice(0,8).map(({a,i})=>`<button data-i="${i}"><span class="tag" style="--c:${col(a[0])}">${esc(IN(a[0]).n)}</span> ${esc(a[3])}</button>`).join(''):'<p class="lhint">今はまだありません。記事が増えると、ここに並びます。</p>'}</div>`;
   $('sheet').classList.add('on');$('close').onclick=close;
 }
@@ -849,6 +872,8 @@ document.addEventListener('click',e=>{
   else if(d.tm)showTerm(d.tm);
   else if(d.ls!==undefined){S.ls=+d.ls;QZ=null;render()}
   else if(d.lc!==undefined){S.lc=+d.lc;render()}
+  else if(d.tc!==undefined){TC=+d.tc;TO=-1;renderLearnPage()}
+  else if(d.to!==undefined){TO=TO===+d.to?-1:+d.to;renderLearnPage()}
   else if(d.qa!==undefined)answerQ(+d.qa);
   else if(d.qn){QZ=null;renderLearnPage()}
   else if(d.kwl){showRel(d.kwl)}
@@ -1040,7 +1065,7 @@ if(AUTH)AUTH.onAuthStateChanged(async u=>{
   if(pend>=0&&!saved.includes(pend)){saved.push(pend);storeSaved();pend=-1;toast('ログインして記事を保存しました')}else if(!was)toast(ACC.name+'さん、ようこそ');
   $('acc').classList.remove('on');cloudSave();render();
 });
-document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=2;QZ=null;render();toast('クイズを表示しない設定にしました')}});
+document.addEventListener('change',e=>{if(e.target.id==='qoff'&&e.target.checked){if(P){P.quiz=false;saveP()}else sv('bt-noquiz',true);S.ls=3;QZ=null;render();toast('クイズを表示しない設定にしました')}});
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();if(S.q){S.sort='deep';/* 上の検索窓は全記事から探す(タカさん指示) */S.ind='all';S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false}render()});
 $('iq').addEventListener('input',e=>{S.iq=e.target.value.trim();if(S.iq)S.sort='deep';render()});
 render();
@@ -1048,7 +1073,7 @@ if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return n
 $('upd').textContent=UPD||'';
 };
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-Promise.all([gj('news.json'),gj('learn.json')]).then(([d,l])=>{boot(d.items,d.updated,l);
+Promise.all([gj('news.json'),gj('learn.json'),gj('flash.json').catch(()=>({items:[]}))]).then(([d,l,fj])=>{boot(d.items,d.updated,l,fj.items||[]);
   try{if(UI.start==='last'){const k=localStorage.getItem('bt-lastind');if(k&&k!=='all'&&window.__isInd&&window.__isInd(k)&&document.querySelector('#ind [data-k="'+k+'"]'))window.__goInd(k)}}catch(e){}
   try{const seen=JSON.parse(localStorage.getItem('bt-seen')||'null'),urls=d.items.map(x=>x[6]);
     if(UI.newn&&seen&&seen.u!==d.updated){const old=new Set(seen.l||[]);const n=urls.filter(u=>!old.has(u)).length;if(n>0)setTimeout(()=>{const t=document.getElementById('toast');if(t){t.textContent='前回から新しい記事が'+n+'件増えました';t.style.display='block';setTimeout(()=>t.style.display='none',3500)}},800)}
