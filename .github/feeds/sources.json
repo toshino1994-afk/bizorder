@@ -9,13 +9,15 @@
   "name": "LOGISTICS TODAY",
   "ind": "logi",
   "site": "https://www.logi-today.com/",
-  "feed": "https://www.logi-today.com/feed/"
+  "feed": "https://www.logi-today.com/feed/",
+  "skip": "RSSなし(12/13 確認)"
  },
  {
   "name": "カーゴニュース",
   "ind": "logi",
   "site": "https://www.cargo-news.co.jp/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSに記事0件"
  },
  {
   "name": "トラックニュース",
@@ -33,7 +35,8 @@
   "name": "ニュースイッチ",
   "ind": "all",
   "site": "https://newswitch.jp/",
-  "feed": "https://newswitch.jp/rss"
+  "feed": "https://newswitch.jp/rss",
+  "skip": "RSSなし"
  },
  {
   "name": "ITmedia NEWS",
@@ -75,7 +78,8 @@
   "name": "TECH+(マイナビニュース)",
   "ind": "semi,it",
   "site": "https://news.mynavi.jp/techplus/",
-  "feed": "https://news.mynavi.jp/rss/techplus"
+  "feed": "https://news.mynavi.jp/rss/techplus",
+  "skip": "RSS応答なし"
  },
  {
   "name": "Car Watch",
@@ -129,7 +133,7 @@
   "name": "gamebiz",
   "ind": "ent",
   "site": "https://gamebiz.jp/",
-  "feed": ""
+  "feed": "https://gamebiz.jp/feed.rss"
  },
  {
   "name": "MarkeZine",
@@ -183,7 +187,8 @@
   "name": "外食.biz",
   "ind": "dine",
   "site": "https://gaisyoku.biz/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSに記事0件"
  },
  {
   "name": "日本インタビュ新聞",
@@ -195,7 +200,8 @@
   "name": "AnswersNews",
   "ind": "med",
   "site": "https://answers.and-pro.jp/pharmanews/",
-  "feed": ""
+  "feed": "",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "薬事日報",
@@ -213,19 +219,22 @@
   "name": "健美家",
   "ind": "est",
   "site": "https://www.kenbiya.com/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSなし"
  },
  {
   "name": "R.E.port",
   "ind": "est",
   "site": "https://www.re-port.net/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSなし"
  },
  {
   "name": "新建ハウジング",
   "ind": "est,cons",
   "site": "https://www.s-housing.jp/",
-  "feed": ""
+  "feed": "",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "日刊建設工業新聞",
@@ -279,7 +288,8 @@
   "name": "環境ビジネス",
   "ind": "ene",
   "site": "https://www.kankyo-business.jp/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSなし"
  },
  {
   "name": "HRプロ",
@@ -291,7 +301,8 @@
   "name": "日本の人事部",
   "ind": "hr",
   "site": "https://jinjibu.jp/",
-  "feed": ""
+  "feed": "",
+  "skip": "RSSなし"
  },
  {
   "name": "リセマム",
@@ -309,7 +320,8 @@
   "name": "EdTechZine",
   "ind": "hr",
   "site": "https://edtechzine.jp/",
-  "feed": "https://edtechzine.jp/rss/new/20/index.xml"
+  "feed": "https://edtechzine.jp/rss/new/20/index.xml",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "東洋経済オンライン",
@@ -333,7 +345,8 @@
   "name": "ビジネス+IT",
   "ind": "all",
   "site": "https://www.sbbit.jp/",
-  "feed": ""
+  "feed": "",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "財経新聞",
@@ -363,13 +376,15 @@
   "name": "ジェトロ",
   "ind": "trade",
   "site": "https://www.jetro.go.jp/biznews/",
-  "feed": ""
+  "feed": "",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "三菱商事",
   "ind": "trade",
   "site": "https://www.mitsubishicorp.com/jp/ja/",
-  "feed": ""
+  "feed": "",
+  "skip": "403=ボット拒否"
  },
  {
   "name": "三井物産",

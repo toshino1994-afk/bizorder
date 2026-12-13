@@ -95,6 +95,8 @@ def discover(site):
 
 
 def collect(src):
+    if src.get("skip"):
+        return "", [], "skip:" + src["skip"]
     tried = [src["feed"]] if src.get("feed") else []
     err = ""
     try:
