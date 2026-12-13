@@ -38,6 +38,43 @@ def svg(t,d):
         o.append(box(20,96,300,44,b))
         H=144
     return f'<svg viewBox="0 0 {W_} {H}" width="100%" role="img" aria-label="図解" style="max-width:420px;display:block;margin:0 auto">'+''.join(o)+'</svg>'
+
+# ---- だれにどう効く?(多面的な影響マップ。tools/kw_impact.txt: j|主体:+/-/~:説明;...)
+IMP={}
+if os.path.exists('tools/kw_impact.txt'):
+    for ln in open('tools/kw_impact.txt',encoding='utf8'):
+        ln=ln.strip()
+        if not ln or '|' not in ln:continue
+        j_,r=ln.split('|',1);IMP[int(j_)]=[x.split(':',2) for x in r.split(';') if x.count(':')>=2][:4]
+DIR={'+':('▲','#b4232a','#fdecec','プラス・増える'),'-':('▼','#1f5fa8','#e8f1fb','マイナス・減る'),'~':('◆','#6b5b16','#fbf5df','変化・両面')}
+def _wrap(t,n):
+    return [t[i:i+n] for i in range(0,len(t),n)][:3]
+def impact_svg(name,rows):
+    W_=340;cw=158;ch=92;o=[]
+    pos=[(4,4),(178,4),(4,154),(178,154)]
+    cx,cy=170,123
+    for (x,y) in pos:
+        ex=x+cw/2;ey=y+ch if y<100 else y
+        o.append(f'<line x1="{cx}" y1="{cy}" x2="{ex}" y2="{ey}" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="4 3"/>')
+    for (x,y),(who,d,txt) in zip(pos,rows):
+        sym,col,bg,_=DIR.get(d,DIR['~'])
+        o.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" fill="{bg}" stroke="{col}" stroke-width="1.5"/>')
+        o.append(f'<text x="{x+10}" y="{y+20}" font-size="14" font-weight="700" fill="{col}">{sym} {E(who)}</text>')
+        for i,l in enumerate(_wrap(txt,10)):
+            o.append(f'<text x="{x+10}" y="{y+42+i*18}" font-size="13.5" fill="#1a2238">{E(l)}</text>')
+    nm=name if len(name)<=9 else name[:8]+'…'
+    o.append(f'<rect x="{cx-70}" y="{cy-17}" width="140" height="34" rx="17" fill="#24365e"/><text x="{cx}" y="{cy+5}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">{E(nm)}</text>')
+    return f'<svg viewBox="0 0 {W_} 250" width="100%" role="img" aria-label="{E(name)}がだれにどう影響するかの図" style="max-width:520px;display:block;margin:0 auto">'+''.join(o)+'</svg>'
+def legend(rows):
+    used=[d for _,d,_ in rows]
+    return '<p class="lg">'+'　'.join(f'<span style="color:{DIR[k][1]}">{DIR[k][0]}</span>{DIR[k][3]}' for k in ('+','-','~') if k in used)+'</p>'
+def flow(t,d):
+    if t in('chain','timeline'):
+        return '<div class="fl">'+'<i>→</i>'.join(f'<span{" class=\"last\"" if i==len(d)-1 else ""}>{E(s)}</span>' for i,s in enumerate(d))+'</div>'
+    if t=='relation':
+        a,l,b=d;return f'<div class="fl"><span>{E(a)}</span><i>→ {E(l)} →</i><span class="last">{E(b)}</span></div>'
+    return svg(t,d)
+CSSX2='.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
 def quiz(j,qs):
     h='';
     for qi,(q,ch,a,ex) in enumerate(qs):
@@ -57,10 +94,13 @@ for w in W:
     ra=ra[:3]
     title=f'{name}とは?図でわかる意味・仕事への影響・確認クイズ | BizOrder'
     desc=f'{name}とは、{t["m"]}。図解・身近な例・業界別の影響・クイズ付きでやさしく解説します。'
-    h=head(title,desc,p).replace('</style>',CSSX+'</style>',1)
+    h=head(title,desc,p).replace('</style>',CSSX+CSSX2+'</style>',1)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(name)}とは</h1>\n'
     h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(t["m"])}。</p></div>\n'
-    h+=f'<h2>図で見る</h2><div class="box">{svg(w["t"],w["d"])}</div>\n'
+    rows=IMP.get(j)
+    h+='<h2>図で見る</h2>'
+    if rows: h+=f'<div class="box"><p class="sub">だれにどう効く?</p>{impact_svg(name,rows)}{legend(rows)}</div>\n'
+    h+=f'<div class="box" style="margin-top:12px"><p class="sub">しくみの流れ</p>{flow(w["t"],w["d"])}</div>\n'
     h+=f'<h2>身近な例</h2><div class="box"><p>{E(w["ex"])}</p></div>\n'
     h+='<h2>仕事への影響</h2><div class="box"><ul>'+''.join(f'<li><b>{E(a)}</b>:{E(b)}</li>' for a,b in w['imp'])+'</ul></div>\n'
     h+=f'<h2>よくある誤解</h2><div class="box"><p>{E(w["mis"])}</p></div>\n'
