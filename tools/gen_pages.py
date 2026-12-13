@@ -31,9 +31,95 @@ def head(title,desc,path,typ='article'):
 FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん</p></div></body></html>'
 def rel_articles(k,n=3):
     r=[a for a in A if k in a[3]+a[7]]
-    r.sort(key=lambda a:a[5],reverse=True);return r[:n]
+    r.sort(key=lambda a:a[5],reverse=True);out=[];seen=set()
+    for a in r:
+        if a[6] in seen:continue
+        seen.add(a[6]);out.append(a)
+        if len(out)>=n:break
+    return out
 def art(a):
     return f'<a class="art" href="{E(a[6])}" target="_blank" rel="noopener"><b>{E(a[3])}</b><small>{E(a[4])} ・ {E(a[5])}</small>'+(f'<span>{E(a[7][:110])}…</span>' if a[7] else '')+'</a>'
+# ---- 用語の詳しい解説(tools/kw_rich.json。無ければ従来の形)
+RICH={}
+if os.path.exists('tools/kw_rich.json'):
+    for o in json.load(open('tools/kw_rich.json',encoding='utf8')):RICH[int(o['j'])]=o
+NAME2J={t['n']:i for i,t in enumerate(KW)}
+CSS+='.one{font-size:18px;font-weight:700;background:#eef3ff;color:#1d3a7a;border-radius:12px;padding:14px 16px;margin:8px 0 6px}.fig{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px;margin:6px 0}.fig svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}.imp{margin:0;padding:0;list-style:none}.imp li{padding:6px 0;border-bottom:1px solid #f0f1f4}.imp b{color:#24365e;margin-right:8px}.mis{background:#fff8e6;border:1px solid #f1d48a;border-radius:14px;padding:14px 16px}.qz{border:1px solid #e5e7eb;border-radius:14px;padding:12px 16px;margin:10px 0}.qz p{margin:0 0 8px;font-weight:700}.qz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid #c9d1e3;border-radius:10px;background:#fff;font-size:15px;color:#1a2238;cursor:pointer}.qz button.ok{background:#e7f6ec;border-color:#3b8c5a}.qz button.ng{background:#fdecec;border-color:#c44}.qz .ex{display:none;font-size:14px;color:#3b4660;margin-top:6px}.qz.done .ex{display:block}'
+QJS='<script>document.querySelectorAll(".qz").forEach(function(q){var a=+q.dataset.a;q.querySelectorAll("button").forEach(function(b,i){b.onclick=function(){if(q.classList.contains("done"))return;q.classList.add("done");b.classList.add(i===a?"ok":"ng");q.querySelectorAll("button")[a].classList.add("ok");try{gtag("event","kw_quiz",{ok:i===a})}catch(e){}}})})</script>'
+def _w(t,n):
+    t=str(t or '');return [t[i:i+n] for i in range(0,len(t),n)][:2] or ['']
+def _txt(x,y,t,size,col,weight=400,n=14):
+    ls=_w(t,n);dy=size+3;y0=y-(len(ls)-1)*dy/2
+    return ''.join(f'<text x="{x}" y="{y0+i*dy:.0f}" font-size="{size}" fill="{col}" font-weight="{weight}" text-anchor="middle" dominant-baseline="central">{E(l)}</text>' for i,l in enumerate(ls))
+ARW='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#6b7a99" stroke-width="1.6"/></marker></defs>'
+def svg(g):
+    t=g.get('t');b=g.get('b') or []
+    if not b:return ''
+    W=340;o=[]
+    if t=='cause':
+        h=62;gap=26;y=6
+        for i,x in enumerate(b[:5]):
+            last=i==len(b[:5])-1
+            fill,st,tc=('#fde8e1','#d8714d','#7a2e14') if last else ('#eef3ff','#6f8fd1','#1d3a7a')
+            o.append(f'<rect x="20" y="{y}" width="300" height="{h}" rx="10" fill="{fill}" stroke="{st}"/>')
+            o.append(_txt(170,y+22,x[0],16,tc,700,16));o.append(_txt(170,y+46,x[1] if len(x)>1 else '',13,'#4a5670',400,20))
+            if not last:o.append(f'<line x1="170" y1="{y+h+2}" x2="170" y2="{y+h+gap-4}" stroke="#6b7a99" stroke-width="2" marker-end="url(#ar)"/>')
+            y+=h+gap
+        H=y-gap+8
+    elif t=='updown':
+        h=58;y=6
+        for x in b[:4]:
+            up=(x[1] if len(x)>1 else '')=='up';c,bg=('#c0392b','#fdecec') if up else ('#1f6fb2','#e8f1fb')
+            o.append(f'<rect x="10" y="{y}" width="320" height="{h}" rx="10" fill="{bg}" stroke="{c}"/>')
+            o.append(f'<text x="44" y="{y+h/2}" font-size="28" fill="{c}" font-weight="700" text-anchor="middle" dominant-baseline="central">{"↑" if up else "↓"}</text>')
+            o.append(_txt(200,y+20,x[0],16,'#1a2238',700,16));o.append(_txt(200,y+42,x[2] if len(x)>2 else '',13,'#4a5670',400,18))
+            y+=h+12
+        H=y
+    elif t=='actors':
+        h=40;y=6
+        for x in b[:4]:
+            o.append(f'<rect x="6" y="{y}" width="110" height="{h}" rx="8" fill="#eef3ff" stroke="#6f8fd1"/>'+_txt(61,y+h/2,x[0],14,'#1d3a7a',700,7))
+            o.append(f'<rect x="224" y="{y}" width="110" height="{h}" rx="8" fill="#e7f6ec" stroke="#3b8c5a"/>'+_txt(279,y+h/2,x[1] if len(x)>1 else '',14,'#1e5a36',700,7))
+            o.append(f'<line x1="118" y1="{y+h/2+8}" x2="220" y2="{y+h/2+8}" stroke="#6b7a99" stroke-width="2" marker-end="url(#ar)"/>')
+            o.append(_txt(170,y+h/2-8,x[2] if len(x)>2 else '',12,'#4a5670',400,8))
+            y+=h+18
+        H=y-10
+    elif t=='time':
+        n=len(b[:5]);y=14;step=54
+        o.append(f'<line x1="40" y1="{y}" x2="40" y2="{y+(n-1)*step}" stroke="#9aa3b5" stroke-width="3"/>')
+        for i,x in enumerate(b[:5]):
+            yy=y+i*step
+            o.append(f'<circle cx="40" cy="{yy}" r="8" fill="#24365e"/>')
+            o.append(f'<text x="60" y="{yy-9}" font-size="13" fill="#24365e" font-weight="700" dominant-baseline="central">{E(x[0])}</text>')
+            o.append(f'<text x="60" y="{yy+11}" font-size="14" fill="#1a2238" dominant-baseline="central">{E(x[1] if len(x)>1 else "")}</text>')
+        H=y+(n-1)*step+30
+    else:return ''
+    return f'<div class="fig"><svg viewBox="0 0 {W} {H:.0f}" role="img" aria-label="図解">{ARW}{"".join(o)}</svg></div>'
+def rich(t,j):
+    r=RICH.get(j)
+    if not r:return ''
+    h=''
+    if r.get('g'):h+='<h2>図で見る</h2>'+svg(r['g'])+'\n'
+    if r.get('ex'):h+=f'<h2>身近な例</h2><div class="box"><p>{E(r["ex"])}</p></div>\n'
+    if r.get('im'):h+='<h2>仕事への影響</h2><ul class="box imp">'+''.join(f'<li><b>{E(x[0])}</b>{E(x[1])}</li>' for x in r['im'] if len(x)>1)+'</ul>\n'
+    if r.get('mis'):h+=f'<h2>よくある誤解</h2><div class="mis">{E(r["mis"])}</div>\n'
+    if r.get('use'):h+=f'<h2>ニュースではこう使われる</h2><div class="box"><p>{E(r["use"])}</p></div>\n'
+    return h
+def quiz(j):
+    r=RICH.get(j)
+    if not r or not r.get('q'):return ''
+    h='<h2>確認クイズ</h2>'
+    for q in r['q'][:3]:
+        try:a=int(q[2])
+        except Exception:continue
+        if not(0<=a<len(q[1])):continue
+        h+=f'<div class="qz" data-a="{a}"><p>{E(q[0])}</p>'+''.join(f'<button type="button">{E(c)}</button>' for c in q[1])+f'<div class="ex">{E(q[3] if len(q)>3 else "")}</div></div>'
+    return h+'\n'
+def nxt(j):
+    r=RICH.get(j)
+    if not r:return ''
+    ls=[(NAME2J[n],n) for n in (r.get('nx') or []) if n in NAME2J and NAME2J[n]!=j][:3]
+    return ('<h2>次に読む</h2><div class="rel">'+''.join(f'<a href="{i}.html">{E(n)} ›</a>' for i,n in ls)+'</div>\n') if ls else ''
 # ---- 用語ページ
 os.makedirs('kw',exist_ok=True)
 cats=list(dict.fromkeys(t['c'] for t in KW))
@@ -45,12 +131,13 @@ for j,t in enumerate(KW):
     same=[(i,x) for i,x in enumerate(KW) if x['c']==t['c'] and i!=j][:8]
     ra=rel_articles(t['k'])
     h=head(title,desc,p)
-    h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(t["n"])}とは</h1><p class="lead">{E(t["m"])}</p>\n'
-    h+=f'<h2>意味</h2><div class="box"><p>{E(t["n"])}とは、{E(t["m"])}。</p></div>\n<h2>ビジネスへの影響</h2><div class="box"><p>{E(t["i"])}。</p></div>\n'
+    h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(t["n"])}とは</h1>'+(f'<p class="one">ひとことで:{E(RICH[j]["s"])}</p>' if RICH.get(j,{}).get('s') else f'<p class="lead">{E(t["m"])}</p>')+'\n'
+    h+=f'<h2>意味</h2><div class="box"><p>{E(t["n"])}とは、{E(t["m"])}。</p></div>\n<h2>ビジネスへの影響</h2><div class="box"><p>{E(t["i"])}。</p></div>\n'+rich(t,j)
     if ra: h+='<h2>最近の関連ニュース</h2>'+''.join(art(a) for a in ra)+'\n'
     h+=f'<!-- アフィリエイト枠(キャサリン担当・点検とタカさんOK後に中身を入れる)。分野={E(t["c"])}。中身が空なら表示されない -->\n<div class="aff" data-cat="{E(t["c"])}"></div>\n'
+    h+=quiz(j)+nxt(j)
     if same: h+='<h2>同じ分野の用語</h2><div class="rel">'+''.join(f'<a href="{i}.html">{E(x["n"])}</a>' for i,x in same)+'</div>\n'
-    h+=f'<div class="nav"><span>{("<a href=\"%d.html\">‹ %s</a>"%(j-1,E(KW[j-1]["n"]))) if j else ""}</span>{("<a href=\"%d.html\">%s ›</a>"%(j+1,E(KW[j+1]["n"]))) if j<len(KW)-1 else ""}</div>\n'+FOOT
+    h+=f'<div class="nav"><span>{("<a href=\"%d.html\">‹ %s</a>"%(j-1,E(KW[j-1]["n"]))) if j else ""}</span>{("<a href=\"%d.html\">%s ›</a>"%(j+1,E(KW[j+1]["n"]))) if j<len(KW)-1 else ""}</div>\n'+(QJS if RICH.get(j,{}).get('q') else '')+FOOT
     open(f'kw/{j}.html','w',encoding='utf8').write(h);urls.append((p,LAST))
 h=head(f'ニュース用語{len(KW)}語の解説一覧 | BizOrder',f'新聞・ニュースでよく出る経済・ビジネス用語{len(KW)}語を、意味とビジネスへの影響でわかりやすく解説。','/kw/','website')
 h+=f'<a class="top" href="../">← BizOrder トップへ</a>\n<h1>ニュース用語{len(KW)}語の解説</h1><p class="lead">意味とビジネスへの影響を、短く。</p>\n'
