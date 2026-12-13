@@ -159,15 +159,19 @@ def f_tree(p):
             o.append(box(cx-cw/2,y,cw,28,'#fff',LINE,8,1));o.append(FT(cx,y+18,g,cw-8,12,INK,anchor='middle',minsz=9.5,lh=11))
     return o,124+maxg*34+6,False
 def f_cycle(p):
-    it=kv(p);n=len(it);cx,cy,R=170,118,82;o=[]
+    it=kv(p);n=len(it);cx,cy,R=170,118,82;o=[];bw,bh=124,44
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#e5e7eb" stroke-width="10"/>')
     pts=[(cx+R*math.cos(-math.pi/2+2*math.pi*i/n),cy+R*math.sin(-math.pi/2+2*math.pi*i/n)) for i in range(n)]
-    for i in range(n):
-        a1=-math.pi/2+2*math.pi*(i+0.28)/n;a2=-math.pi/2+2*math.pi*(i+0.72)/n
-        o.append(arr(cx+R*math.cos(a1),cy+R*math.sin(a1),cx+R*math.cos(a2),cy+R*math.sin(a2),RED))
+    def edge(x,y,tx,ty,g=5):
+        dx,dy=tx-x,ty-y;k=min((bw/2+g)/abs(dx) if dx else 1e9,(bh/2+g)/abs(dy) if dy else 1e9)
+        return x+dx*k,y+dy*k
     for i,((l,v),(x,y)) in enumerate(zip(it,pts)):
-        o.append(box(x-62,y-22,124,44,'#fff' if i else '#eef3ff',NAVY));o.append(FT(x,y-3 if v else y+5,l,114,13,NAVY,700,'middle',minsz=10.5 if v else 11,lh=13))
-        if v:o.append(FT(x,y+13,v,114,11,SUB,minsz=9))
+        o.append(box(x-bw/2,y-bh/2,bw,bh,'#fff' if i else '#eef3ff',NAVY));o.append(FT(x,y-3 if v else y+5,l,bw-10,13,NAVY,700,'middle',minsz=10.5 if v else 11,lh=13))
+        if v:o.append(FT(x,y+13,v,bw-10,11,SUB,minsz=9))
+    for i in range(n):
+        (x1,y1),(x2,y2)=pts[i],pts[(i+1)%n]
+        sx,sy=edge(x1,y1,x2,y2);ex,ey=edge(x2,y2,x1,y1)
+        if math.hypot(ex-sx,ey-sy)>14:o.append(arr(sx,sy,ex,ey,RED))
     return o,cy+R+30,False
 def f_seesaw(p):
     it=kv(p);(la,lb),(ra,rb)=it[0],it[1];o=[]
