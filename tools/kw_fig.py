@@ -73,7 +73,8 @@ def _fmt(v,step):
     d=max(0,-math.floor(math.log10(step)+1e-9)) if step<1 else 1
     return f'{v:,.{d}f}'.rstrip('0').rstrip('.') if '.' in f'{v:.{d}f}' else f'{v:,.{d}f}'
 def _vfmt(v):
-    return f'{int(v):,}' if abs(v-int(v))<1e-9 else f'{v:,}'
+    v=round(v,2)
+    return f'{int(round(v)):,}' if abs(v-round(v))<1e-9 else f'{v:,}'
 def f_line(p):
     """縦軸に目盛りの数値、1本線なら各点に値も出す"""
     parts=p.split(';');xs=parts[0].split(',');ser=[[num(v) for v in s.split(',')] for s in parts[1:] if s and not s.startswith('#')]
@@ -135,7 +136,7 @@ def f_waterfall(p):
         x=36+i*(290/n)+(290/n-bw)/2;top=Y(max(a,b));h=abs(b-a)/sp*135
         col={'s':NAVY,'t':NAVY,'u':GRN,'d':RED}[k]
         o.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{max(h,2):.1f}" rx="3" fill="{col}"/>')
-        lab=str(int(b-a)) if k in 'ud' else str(int(b));lab=('+' if k=='u' else '')+lab
+        lab=_vfmt(round(b-a,1)) if k in 'ud' else _vfmt(round(b,1));lab=('+' if k=='u' else '')+lab
         ly=top-5 if b>=a and b>=0 else top+max(h,2)+14
         o.append(T(x+bw/2,ly,lab,12,col,700,'middle'));o.append(TWC(x+bw/2,yb+30,l,max(3,int((290/n-6)/12)),12,SUB,lh=14))
         if i<n-1:
