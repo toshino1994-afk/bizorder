@@ -173,6 +173,8 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
 .bk{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#d9d9d9);font-size:13px;color:var(--sub)}.bk a{color:inherit;font-weight:700}.bk small{display:block;font-size:11px;margin-top:2px}.bk .pr,.fl .fln{flex:none;font-size:10px;font-weight:700;padding:1px 6px;border:1px solid currentColor}
 .tw{border-bottom:1px solid var(--line,#d9d9d9)}.tq{display:grid;gap:2px;width:100%;text-align:left;border:0;background:none;padding:12px 4px;min-height:44px;color:inherit;font:inherit;cursor:pointer}.tq b{font-family:var(--serif);font-size:16px}.tq span{font-size:13px;color:var(--sub)}.tb{padding:0 4px 12px;font-size:14px}.tb p{margin:0 0 8px}.tb p b{display:block;font-size:12px;color:var(--sub)}.tr small{display:block;color:var(--sub)}
 .fl{display:flex;gap:8px;align-items:stretch;margin:8px 0 12px}.fl .fln{align-self:flex-start;color:var(--sub)}.flr{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.flc{flex:0 0 220px;display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line,#d9d9d9);color:inherit;text-decoration:none;font-size:12px}.flc b{font-size:13px;line-height:1.4}.flc small,.flc span{color:var(--sub)}
+.fp{display:grid;border-top:1px solid var(--line,#d9d9d9)}.fpi{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line,#d9d9d9);color:inherit;text-decoration:none}.fpi:hover b{text-decoration:underline}.fpt{font-size:12px;font-weight:700;color:#9b2c2c;padding-top:2px}.fpb{display:grid;gap:4px}.fpb b{font-size:16px;line-height:1.5}.fpb span{font-size:14px;line-height:1.6;color:var(--sub)}.fpb small{font-size:12px;color:var(--sub)}.fpb i{font-style:normal;border:1px solid var(--c);color:var(--c);padding:0 5px;margin-right:6px;font-size:11px}.fpn{font-size:12px;color:var(--sub);margin:8px 0}.fpe{padding:24px 0;color:var(--sub)}
+@media(prefers-color-scheme:dark){.fpt{color:#e08a8a}}
 .fwmore{display:inline-block;margin:6px 0 4px;padding:10px 16px;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .sort{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -388,11 +390,11 @@ function saveUI(){try{localStorage.setItem('bt-ui',JSON.stringify(UI))}catch(e){
 applyUI();document.addEventListener('DOMContentLoaded',applyUI);
 let notifT=null;function notifLoop(upd){clearInterval(notifT);if(!(UI.notif&&'Notification' in window&&Notification.permission==='granted'))return;let last=upd;
   notifT=setInterval(()=>fetch('news.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.updated!==last){last=d.updated;try{new Notification('BizOrderに新しい記事が入りました',{body:'最終更新 '+d.updated+'。開いて確認してください。',icon:'icons/icon-192.png'})}catch(e){}}}).catch(()=>{}),30*60*1000)}
-const boot=(A,UPD,L,FL)=>{
+const boot=(A,UPD,L,FL,FLU)=>{
 // 学びの辞典(learn.json):フレームワーク100個と19業界の基本・用語
 const FW=L.fw,FWN=new Map(FW.map(f=>[f.n,f])),INDB=L.ind,TERMD=new Map(),CATS=[...new Set(FW.map(f=>f.c))];
 for(const k in INDB)for(const [n,d] of INDB[k].t)TERMD.set(n,{d,k});
-const IND=[{k:'all',n:'トップ',c:'#1a2238'},{k:'kw',n:'キーワード',c:'#4b4a6e'},{k:'learn',n:'学ぶ',c:'#2f5a55'},
+const IND=[{k:'all',n:'トップ',c:'#1a2238'},{k:'flash',n:'速報',c:'#9b2c2c'},{k:'kw',n:'キーワード',c:'#4b4a6e'},{k:'learn',n:'学ぶ',c:'#2f5a55'},
 {k:'car',n:'自動車',c:'#2f4a6d'},{k:'ret',n:'小売',c:'#8a3b33'},{k:'food',n:'食品',c:'#85663a'},{k:'dine',n:'外食',c:'#7d3a4c'},
 {k:'logi',n:'運輸・物流',c:'#3e6159'},{k:'fin',n:'銀行・証券',c:'#1f2f52'},{k:'ins',n:'保険',c:'#4a5878'},{k:'est',n:'不動産',c:'#6b5a4a'},
 {k:'cons',n:'建設',c:'#76673f'},{k:'semi',n:'電機・半導体',c:'#3a5f6e'},{k:'it',n:'IT・通信',c:'#3d4a75'},{k:'ent',n:'ゲーム・エンタメ',c:'#74466a'},
@@ -465,7 +467,7 @@ function rec(a,i){
   const rel=s-DEP[i].t*0.2;
   return{s:s2,rel,w:rd?'既読':top&&top[0]>0?top[1]:''};
 }
-const S={only:!!UI.only,ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
+const S={only:!!UI.only,fg:-1,fi:'',ls:0,lc:-1,ind:'all',mid:-1,sub:-1,q:'',iq:'',saved:false,hist:false,n:12,kw:0,sort:'new',ik:''};
 // 試作版アカウント:この端末のブラウザ内だけに保存(公開版ではサーバー側のログインに置き換える)
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(/^(bt-saved-|bt-learn-|hs-prof)/.test(k))cloudSave()};
@@ -494,7 +496,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const IN=k=>IND.find(i=>i.k===k);
 const col=k=>IN(k).c;
-const isInd=k=>k!=='all'&&k!=='kw'&&k!=='learn';
+const isInd=k=>k!=='all'&&k!=='kw'&&k!=='learn'&&k!=='flash';
 const ago=d=>{if(!d)return '日付不明';const n=days(d);return n<=0?'今日':n<=6?n+'日前':d.slice(5).replace('-','/')};
 const subsOf=(k,m)=>m===5?SPEC[k].s:(OV[k]&&OV[k][m])||COM[m];
 const midN=(k,m)=>m===5?SPEC[k].n:MID[m];
@@ -571,6 +573,7 @@ function renderNav(){
   const sel=$('ind').querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
   let mids='';
   if((S.saved||S.hist))mids='';
+  else if(S.ind==='flash')mids=flashMids();
   else if(S.ind==='learn')mids=LSEC().map((n,j)=>`<button role="tab" aria-selected="${S.ls===j}" data-ls="${j}">${n}</button>`).join('');
   else if(S.ind==='kw')mids=KWS.map((k,j)=>`<button role="tab" aria-selected="${S.kw===j}" data-kw="${j}">${k.n} <small>${A.filter(a=>kwHit(a,j)).length}</small></button>`).join('');
   else{
@@ -579,6 +582,7 @@ function renderNav(){
   }
   $('mid').innerHTML=mids;
   $('subs').innerHTML=(!(S.saved||S.hist)&&isInd(S.ind)&&S.mid>=0)?['すべて',...subsOf(S.ind,S.mid)].map((t,j)=>`<button aria-pressed="${S.sub===j-1}" data-s="${j-1}">${esc(t)}</button>`).join(''):'';
+  if(S.ind==='flash'&&!(S.saved||S.hist))$('subs').innerHTML=flashSubs();
   if(S.ind==='learn'&&S.ls===0&&!(S.saved||S.hist))$('subs').innerHTML=['すべて',...CATS].map((c,j)=>`<button aria-pressed="${S.lc===j-1}" data-lc="${j-1}">${c}</button>`).join('');
   if(!(S.saved||S.hist)&&isInd(S.ind)){
     const pool=A.filter(a=>a[0]===S.ind);
@@ -593,6 +597,7 @@ function renderNav(){
 }
 function renderMain(){
   if(S.ind==='learn'&&!S.saved&&!S.hist){renderLearnPage();return}
+  if(S.ind==='flash'&&!S.saved&&!S.hist&&!S.q){renderFlashPage();return}
   $('sort').style.display='';
   READ=new Set(LRN.read);LLEN=LRN.read.length;LMAX=Math.max(1,...A.map(lscore));
   RS=S.ind==='all'&&!S.saved&&!S.hist&&(S.sort==='rec'||(S.sort!=='rec'&&(P||LRN.read.length)));
@@ -618,7 +623,6 @@ function renderMain(){
     if(fo===null){try{localStorage.setItem('bt-fu','0')}catch(e){}}
     $('forU').querySelector('summary').addEventListener('click',e=>{const o=!e.currentTarget.parentNode.open;try{localStorage.setItem('bt-fu',o?'1':'0')}catch(_){}})}
   else $('forU').innerHTML='';
-  if(!S.saved&&!S.hist&&!S.q&&(S.ind==='all'||isInd(S.ind)))$('forU').innerHTML+=flashHtml();
   S.n=12;drawList();
 }
 const IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){S.n+=10;drawList()}},{rootMargin:'600px'});
@@ -741,11 +745,27 @@ function termsHtml(){
   h+=list.map(({t,j})=>{const open=TO===j,rel=open?termRel(t.k):[];return `<div class="tw"><button class="tq" data-to="${j}" aria-expanded="${open}"><b>${esc(t.n)}</b><span>${esc(t.m)}</span></button>${open?`<div class="tb"><p><b>ビジネスへの影響</b>${esc(t.i)}</p><p><a class="kwp" href="/kw/${j}.html">「${esc(t.n)}」の解説ページを見る ›</a></p>${rel.length?`<div class="tr"><small>関連する最近の記事</small>${rel.map(x=>`<button class="kwq" data-i="${x.i}">${esc(x.a[3])}</button>`).join('')}</div>`:''}</div>`:''}</div>`}).join('');
   return h}
 // 速報枠(2026-12-13 99行):flash.json(見出しは自分の言葉・媒体名・元記事リンク。48時間で表示から外す)。0件なら何も出さない
-let FLASH=FL||[];
-function flashHtml(){const now=Date.now(),lim=48*3600*1000;let f=FLASH.filter(x=>x&&x.h&&/^https?:\/\//.test(x.u)&&(!x.at||now-Date.parse(x.at)<lim));
-  if(S.ind!=='all'){f=f.filter(x=>(x.k||[]).includes(S.ind))}else f=f.slice(0,5);
-  if(!f.length)return '';
-  return `<div class="fl"><span class="fln">速報</span><div class="flr">${f.map(x=>`<a class="flc" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><b>${esc(x.h)}</b><small>${esc(x.m)} ・ ${esc(x.d||'')}</small>${x.s?`<span>${esc(x.s)}</span>`:''}</a>`).join('')}</div></div>`}
+let FLASH=FL||[],FLUP=FLU||'';
+// 速報タブ(2026-12-13 タカさん決定A):業界タブ・トップには出さず、このタブに集約。新しい順・「◯分前」・業界グループ→業界で絞り込み
+const flAt=x=>Date.parse(x.at||'')||0;
+function flAll(){const now=Date.now(),lim=48*3600*1000;return FLASH.filter(x=>x&&x.h&&/^https?:\/\//.test(x.u)&&(!x.at||now-flAt(x)<lim)).sort((p,q)=>flAt(q)-flAt(p))}
+const flIn=(x,ks)=>(x.k||[]).some(k=>ks.includes(k));
+function flAgo(x){const t=flAt(x);if(!t)return x.d||'';const m=Math.floor((Date.now()-t)/60000);return m<1?'たった今':m<60?m+'分前':m<24*60?Math.floor(m/60)+'時間前':Math.floor(m/1440)+'日前'}
+function flashMids(){const f=flAll();const own=P&&!P.hideOwn?P.ind:'';
+  let h=`<button role="tab" aria-selected="${S.fg===-1&&!S.fi}" data-fg="-1">すべて <small>${f.length}</small></button>`;
+  if(own)h+=`<button role="tab" aria-selected="${S.fg===-2}" data-fg="-2">あなたの業界 <small>${f.filter(x=>flIn(x,[own])).length}</small></button>`;
+  return h+SECT.map(([n,ks],j)=>`<button role="tab" aria-selected="${S.fg===j}" data-fg="${j}">${esc(n)} <small>${f.filter(x=>flIn(x,ks)).length}</small></button>`).join('')}
+function flashSubs(){if(S.fg<0)return '';const f=flAll(),ks=SECT[S.fg][1];
+  return ['',...ks].map(k=>`<button aria-pressed="${S.fi===k}" data-fi="${k}">${k?esc(IN(k).n):'すべて'} <small>${k?f.filter(x=>flIn(x,[k])).length:f.filter(x=>flIn(x,ks)).length}</small></button>`).join('')}
+function renderFlashPage(){
+  $('sort').style.display='none';$('onlyg').hidden=true;$('forU').innerHTML='';$('list').innerHTML='';IO.disconnect();
+  let f=flAll();const own=P?P.ind:'';
+  if(S.fi)f=f.filter(x=>flIn(x,[S.fi]));else if(S.fg===-2&&own)f=f.filter(x=>flIn(x,[own]));else if(S.fg>=0)f=f.filter(x=>flIn(x,SECT[S.fg][1]));
+  const nm=S.fi?IN(S.fi).n:S.fg===-2&&own?'あなたの業界:'+IN(own).n:S.fg>=0?SECT[S.fg][0]:'';
+  $('crumb').innerHTML=`速報${nm?' › <b>'+esc(nm)+'</b>':''}<span class="crc"><i class="dot"> ・ </i>${f.length}件</span>`;
+  const lu=FLUP?`<p class="fpn">最終更新 ${esc(FLUP.slice(5,16).replace('-','/').replace('T',' '))} ・ 1日6回更新(6:37〜20:37)・ 48時間で入れ替え</p>`:'';
+  $('heroBox').innerHTML=lu+(f.length?`<div class="fp">${f.map(x=>`<a class="fpi" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><span class="fpt">${esc(flAgo(x))}</span><span class="fpb"><b>${esc(x.h)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}<small>${(x.k||[]).filter(k=>IND.some(i=>i.k===k)).map(k=>`<i style="--c:${col(k)}">${esc(IN(k).n)}</i>`).join('')}${esc(x.m||'')} ・ 元の記事を読む ›</small></span></a>`).join('')}</div><p class="fpn">見出しと要約はBizOrderが事実をもとに書いたものです。記事の本文は各媒体のサイトでお読みください。</p>`:`<p class="fpe">${nm?esc(nm)+'の':''}最新の速報を準備中です。速報は1日6回(6:37〜20:37)更新します。</p>`);
+}
 const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)}</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p>${LB().fw[f.id]?'<span class="ok">✓ 学んだ</span>':''}</button>`;
 function renderLearnPage(){
   READ=new Set(LRN.read);
@@ -821,7 +841,7 @@ function openIb(k){
   $('sheet').classList.add('on');$('close').onclick=close;
 }
 function close(){$('sheet').classList.remove('on')}
-window.__goInd=k=>goInd(k);$('onlyg').addEventListener('click',()=>{S.only=!S.only;render();window.scrollTo({top:0})});window.__isInd=k=>isInd(k)||k==='kw'||k==='learn';
+window.__goInd=k=>goInd(k);$('onlyg').addEventListener('click',()=>{S.only=!S.only;render();window.scrollTo({top:0})});window.__isInd=k=>isInd(k)||k==='kw'||k==='learn'||k==='flash';
 function goInd(k){S.ind=k;try{localStorage.setItem('bt-lastind',k)}catch(e){};S.mid=-1;S.sub=-1;S.ik='';S.iq='';S.saved=false;S.hist=false;S.sort='new';close();render();window.scrollTo({top:0})}
 new MutationObserver(()=>{$('pane').scrollTop=0}).observe($('pane'),{childList:true});
 /* タブの長押しで並べ替え(指に追従・端で自動スクロール) */
@@ -866,6 +886,8 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.k)goInd(d.k);
   else if(d.kw!==undefined){S.kw=+d.kw;render()}
+  else if(d.fg!==undefined){S.fg=+d.fg;S.fi='';render();window.scrollTo({top:0})}
+  else if(d.fi!==undefined){S.fi=d.fi;render();window.scrollTo({top:0})}
   else if(d.sort){S.sort=d.sort;render()}
   else if(d.m!==undefined){S.mid=+d.m;S.sub=-1;render();window.scrollTo({top:0})}
   else if(d.s!==undefined){S.sub=+d.s;render();window.scrollTo({top:0})}
@@ -1077,7 +1099,7 @@ if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return n
 $('upd').textContent=UPD||'';
 };
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-Promise.all([gj('news.json'),gj('learn.json'),gj('flash.json').catch(()=>({items:[]}))]).then(([d,l,fj])=>{boot(d.items,d.updated,l,fj.items||[]);
+Promise.all([gj('news.json'),gj('learn.json'),gj('flash.json').catch(()=>({items:[]}))]).then(([d,l,fj])=>{boot(d.items,d.updated,l,fj.items||[],fj.updated||'');
   try{if(UI.start==='last'){const k=localStorage.getItem('bt-lastind');if(k&&k!=='all'&&window.__isInd&&window.__isInd(k)&&document.querySelector('#ind [data-k="'+k+'"]'))window.__goInd(k)}}catch(e){}
   try{const seen=JSON.parse(localStorage.getItem('bt-seen')||'null'),urls=d.items.map(x=>x[6]);
     if(UI.newn&&seen&&seen.u!==d.updated){const old=new Set(seen.l||[]);const n=urls.filter(u=>!old.has(u)).length;if(n>0)setTimeout(()=>{const t=document.getElementById('toast');if(t){t.textContent='前回から新しい記事が'+n+'件増えました';t.style.display='block';setTimeout(()=>t.style.display='none',3500)}},800)}
