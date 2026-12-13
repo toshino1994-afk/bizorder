@@ -70,11 +70,11 @@ def legend(rows):
     return '<p class="lg">'+'　'.join(f'<span style="color:{DIR[k][1]}">{DIR[k][0]}</span>{DIR[k][3]}' for k in ('+','-','~') if k in used)+'</p>'
 def flow(t,d):
     if t in('chain','timeline'):
-        return '<div class="fl">'+'<i>→</i>'.join(f'<span{" class=\"last\"" if i==len(d)-1 else ""}>{E(s)}</span>' for i,s in enumerate(d))+'</div>'
+        return '<div class="fl">'+'<i>↓</i>'.join(f'<span{" class=\"last\"" if i==len(d)-1 else ""}>{E(s)}</span>' for i,s in enumerate(d))+'</div>'
     if t=='relation':
-        a,l,b=d;return f'<div class="fl"><span>{E(a)}</span><i>→ {E(l)} →</i><span class="last">{E(b)}</span></div>'
+        a,l,b=d;return f'<div class="fl"><span>{E(a)}</span><i>↓ {E(l)}</i><span class="last">{E(b)}</span></div>'
     return svg(t,d)
-CSSX2='.num .nv{font-size:17px;font-weight:700;color:#1a2238;margin:4px 0 2px;line-height:1.6}.num .ns{font-size:12px;color:#4a5670;margin:0 0 10px}.num .ns a{color:inherit}.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
+CSSX2='.num .nv{font-size:17px;font-weight:700;color:#1a2238;margin:4px 0 2px;line-height:1.6}.num .ns{font-size:12px;color:#4a5670;margin:0 0 10px}.num .ns a{color:inherit}.lg{font-size:13px;color:#4a5670;text-align:center;margin:6px 0 0}.fl{display:flex;flex-direction:column;align-items:center;gap:4px}.fl span{border:1.5px solid #24365e;border-radius:10px;padding:6px 10px;width:min(100%,280px);box-sizing:border-box;text-align:center;font-size:15px;color:#24365e;background:#fff}.fl span.last{background:#24365e;color:#fff;font-weight:700}.fl i{font-style:normal;color:#8f2a2a;font-weight:700;font-size:14px;line-height:1.2}.sub{font-size:15px;font-weight:700;color:#24365e;margin:4px 0 8px}'
 
 # ---- 関係の全体像(用語ごとの関係図。tools/kw_rel.txt: j|hub/ring|ノード,...|a>b:ラベル;...)
 import math
