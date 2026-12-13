@@ -193,26 +193,19 @@ def f_matrix(p):
     o.append(TW(22,y0+s*1.24-50,ya[0],1,12,SUB,anchor='middle',lh=14))
     return o,y0+s*1.24+26,False
 def f_flow(p):
-    q=p.split(';');nodes=q[0::2];labs=q[1::2];n=len(nodes);o=[];bw,bh=118,48;xs=(8,214);rowh=96
-    pos=[]
-    for i in range(n):
-        r=i//2;c=i%2
-        if r%2==1:c=1-c
-        pos.append((xs[c],8+r*rowh))
-    for i in range(n-1):
-        (x1,y1),(x2,y2)=pos[i],pos[i+1];lab=labs[i] if i<len(labs) else ''
-        if y1==y2:
-            if x2>x1:o.append(arr(x1+bw+2,y1+bh/2,x2-2,y2+bh/2))
-            else:o.append(arr(x1-2,y1+bh/2,x2+bw+2,y2+bh/2))
-            o.append(TW(170,y1+bh/2-16,lab,7,11.5,RED,700,'middle',13))
-        else:
-            cx=x1+bw/2;o.append(arr(cx,y1+bh+2,cx,y2-2))
-            o.append(TW(cx-10 if cx>170 else cx+10,y1+bh+22,lab,8,11.5,RED,700,'end' if cx>170 else 'start',13))
-    for i,(nd,(x,y)) in enumerate(zip(nodes,pos)):
-        end=i in(0,n-1);o.append(box(x,y,bw,bh,NAVY if end else '#eef3ff',NAVY))
-        ls=wrap(nd,8);y0=y+bh/2+5-(len(ls)-1)*8
-        for k,l in enumerate(ls[:2]):o.append(T(x+bw/2,y0+k*16,l,13,'#fff' if end else NAVY,700,'middle'))
-    return o,pos[-1][1]+bh+8,False
+    """縦一列(上→下)。矢印の右に説明"""
+    q=p.split(';');nodes=q[0::2];labs=q[1::2];n=len(nodes);o=[];bw=240;cx=W/2;x=cx-bw/2;y=4
+    for i,nd in enumerate(nodes):
+        end=i in(0,n-1);bh=36 if tw(nd,13)<=bw-16 else 44
+        o.append(box(x,y,bw,bh,NAVY if end else '#eef3ff',NAVY))
+        o.append(FT(cx,y+bh/2+5,nd,bw-16,13,'#fff' if end else NAVY,700,'middle',minsz=11,lh=15))
+        y+=bh
+        if i<n-1:
+            lab=labs[i] if i<len(labs) else '';g=34 if lab else 24
+            o.append(arr(cx,y+3,cx,y+g-3))
+            if lab:o.append(FT(cx+10,y+g/2+4,lab,W-cx-14,11.5,RED,700,'start',minsz=9.5,lh=12))
+            y+=g
+    return o,y+4,False
 def f_timeline(p):
     it=kv(p);n=len(it);o=[];x0,x1=24,316
     o.append(f'<line x1="{x0}" y1="60" x2="{x1}" y2="60" stroke="{NAVY}" stroke-width="3"/>');o.append(arr(x1-10,60,x1+8,60,NAVY,3))
