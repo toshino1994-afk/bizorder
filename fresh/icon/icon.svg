@@ -3,5 +3,5 @@
 <path d="M146 216 Q256 30 366 216" fill="none" stroke="#2f8f46" stroke-width="30" stroke-linecap="round"/>
 <path d="M56 206h400l-46 250H102z" fill="#fff"/>
 <rect x="56" y="206" width="400" height="34" fill="#2f8f46"/>
-<text x="256" y="408" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="150" fill="#111" letter-spacing="-4">BM</text>
+<text x="256" y="408" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="150" fill="#111" letter-spacing="-4">BF</text>
 </svg>

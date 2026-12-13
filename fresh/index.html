@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BizMarché(ビズマルシェ)｜外食・小売・食品のニュースが並ぶ市場</title>
+<title>BizFresh(ビズフレッシュ)｜外食・小売・食品のニュースが並ぶ市場</title>
 <link rel="icon" href="icon/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icon/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BizMarché">
-<meta name="claude:search" content="BizMarché(ビズマルシェ)。外食・小売・食品に関わるニュースを、新聞のような面立て(1面・総合・政治・経済・市場・出店・新商品・月次決算・M&A・業界トレンド・値上げ価格・地域・業界のことば)で毎日読むサイト。記事ごとに売れる理由・売れない理由の解説があり、業界のことばの用語集もある。白黒にグリーン1色、極太ゴシックの見出しの雑誌風デザイン。記事ごとに保存と共有(X・LINE・リンクのコピー)ができ、ログインすると保存した記事を別の端末でも見られる。">
+<meta name="apple-mobile-web-app-title" content="BizFresh">
+<meta name="claude:search" content="BizFresh(ビズフレッシュ)。外食・小売・食品に関わるニュースを、新聞のような面立て(1面・総合・政治・経済・市場・出店・新商品・月次決算・M&A・業界トレンド・値上げ価格・地域・業界のことば)で毎日読むサイト。記事ごとに売れる理由・売れない理由の解説があり、業界のことばの用語集もある。白黒にグリーン1色、極太ゴシックの見出しの雑誌風デザイン。記事ごとに保存と共有(X・LINE・リンクのコピー)ができ、ログインすると保存した記事を別の端末でも見られる。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#1b1f27,#e6e8ee);--sub:light-dark(#5b6270,#a3a9b6);--nv:light-dark(#24365e,#9fb4e3);--ln:light-dark(#d9dce3,#2c3444);--pn:light-dark(#f4f5f8,#171e2b);--ac:light-dark(#a8322b,#ef8a80)}
@@ -50,7 +50,7 @@ html{scroll-padding-top:96px}
 
 <div id="sp" aria-hidden="true"><div class="sp-in">
 <svg class="sp-mk" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 44 Q60 2 90 44" fill="none" style="stroke:var(--mk)" stroke-width="7" stroke-linecap="round"/><path d="M10 44h100l-12 50H22z" fill="#fff"/><rect x="10" y="44" width="100" height="9" style="fill:var(--mk)"/><path d="M40 60v26M60 60v26M80 60v26" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
-<h1 class="sp-title">BizMarché</h1>
+<h1 class="sp-title">BizFresh</h1>
 <div class="sp-rule"></div>
 <div class="sp-row"><span id="spdate"></span><span id="spn">外食・小売・食品</span></div>
 <p class="sp-sub">外食・小売・食品のニュースが並ぶ市場</p>
@@ -105,7 +105,7 @@ header h1 a{color:inherit;text-decoration:none;cursor:pointer}
 </style>
 <div class="mast"><header class="w">
   <div class="top"><span id="dt"></span><span class="ub"><button id="svb" hidden>保存 <b id="svn">0</b></button><button id="stb">設定</button><button id="acb" class="acc">ログイン</button></span></div>
-  <h1><a href="./" id="home" title="BizMarché(最新の紙面を読み込む)">BizMarché</a></h1>
+  <h1><a href="./" id="home" title="BizFresh(最新の紙面を読み込む)">BizFresh</a></h1>
   <p class="st">外食・小売・食品のニュースが並ぶ市場</p>
   <hr class="dl">
 </header></div>
@@ -239,7 +239,7 @@ footer{border-top:var(--dl);padding:12px 0 24px;font-size:13px;color:var(--sub)}
 footer p{margin:4px 0}
 </style>
 <footer class="w">
-  <p class="mc" style="color:var(--nv);font-size:16px">BizMarché(ビズマルシェ)</p>
+  <p class="mc" style="color:var(--nv);font-size:16px">BizFresh(ビズフレッシュ)</p>
   <p>記事の要約・解説は当サイトの独自の文章です。くわしくは各元記事をお読みください。</p>
   <p>姉妹サイト:<a href="https://bizorder.jp/">BizOrder</a>(19業界のビジネスニュース)</p>
 </footer>
@@ -417,7 +417,7 @@ function share(b){
   const box=b.closest('.ab'),old=box.querySelector('.shr');
   if(old){old.remove();b.setAttribute('aria-expanded','false');return}
   const a=REG[b.dataset.sh];if(!a)return;
-  const url=SITE+'#a-'+a.id,ttl=a.h+' | BizMarché',en=encodeURIComponent;
+  const url=SITE+'#a-'+a.id,ttl=a.h+' | BizFresh',en=encodeURIComponent;
   const d=document.createElement('div');d.className='shr';
   d.innerHTML=(navigator.share?'<button type="button" data-ss="n">共有…</button>':'')
     +`<a class="sx" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${en(ttl)}&url=${en(url)}">Xでポスト</a>`
@@ -513,7 +513,7 @@ function drawSet(){
     h=`<div class="srow"><span>アカウント<small>${ACC?esc(ACC.name)+'さんでログイン中'+(ACC.uid?'(保存した記事は別の端末とも同期されます)':''):'ログインしていません'}</small></span><button data-dact="acc">${ACC?'アカウント':'ログイン'}</button></div>
     <div class="srow"><span>読んだ記録<small>「読んだ」の印・連続日数・面ごとに読んだ数と、前に見た記事の記録を消します(各面に前の記事がまた出ます)。</small></span>${b('read','消す')}</div>
     <div class="srow"><span>この端末のデータ<small>設定・読んだ記録・保存した記事など、この端末に保存した情報をすべて消します(ログイン中の保存記事はアカウントに残ります)。</small></span>${b('all','すべて消す')}</div>
-    <h3 style="font-size:17px;margin:10px 0 0">BizMarchéについて</h3><div class="slinks"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者情報</a><a href="https://bizorder.jp/about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><a href="https://bizorder.jp/about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
+    <h3 style="font-size:17px;margin:10px 0 0">BizFreshについて</h3><div class="slinks"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者情報</a><a href="https://bizorder.jp/about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><a href="https://bizorder.jp/about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
     <p class="hint">記事の最終更新:${esc((D.upd||'').replace('T',' ').slice(0,16))}</p>`}
   $('setp').innerHTML=`<div class="fm"><div class="hd"><h2>設定</h2><button class="x" data-sc="1" aria-label="閉じる">×</button></div>
   <div class="stabs">${[['view','表示'],['paper','紙面'],['notice','お知らせ'],['data','その他']].map(([k,n])=>`<button data-stab="${k}" aria-pressed="${setTab===k}">${n}</button>`).join('')}</div>${h}

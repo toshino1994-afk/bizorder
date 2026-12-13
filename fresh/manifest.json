@@ -1,6 +1,6 @@
 {
- "name": "BizMarché(ビズマルシェ)",
- "short_name": "BizMarché",
+ "name": "BizFresh(ビズフレッシュ)",
+ "short_name": "BizFresh",
  "description": "外食・小売・食品のニュースが並ぶ市場",
  "start_url": "./",
  "display": "standalone",
