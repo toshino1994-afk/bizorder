@@ -765,8 +765,8 @@ function renderFlashPage(){
   if(S.fi)f=f.filter(x=>flIn(x,[S.fi]));else if(S.fg===-2&&own)f=f.filter(x=>flIn(x,[own]));else if(S.fg>=0)f=f.filter(x=>flIn(x,SECT[S.fg][1]));
   const nm=S.fi?IN(S.fi).n:S.fg===-2&&own?'あなたの業界:'+IN(own).n:S.fg>=0?SECT[S.fg][0]:'';
   $('crumb').innerHTML=`速報${nm?' › <b>'+esc(nm)+'</b>':''}<span class="crc"><i class="dot"> ・ </i>${f.length}件</span>`;
-  const lu=FLUP?`<p class="fpn">最終更新 ${esc(FLUP.slice(5,16).replace('-','/').replace('T',' '))} ・ 1日6回更新(6:37〜20:37)・ 48時間で入れ替え</p>`:'';
-  $('heroBox').innerHTML=lu+(f.length?`<div class="fp">${f.map(x=>`<a class="fpi" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><span class="fpt">${esc(flAgo(x))}</span><span class="fpb"><b>${esc(x.h)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}<small>${(x.k||[]).filter(k=>IND.some(i=>i.k===k)).map(k=>`<i style="--c:${col(k)}">${esc(IN(k).n)}</i>`).join('')}${esc(x.m||'')} ・ 元の記事を読む ›</small></span></a>`).join('')}</div><p class="fpn">見出しと要約はBizOrderが事実をもとに書いたものです。記事の本文は各媒体のサイトでお読みください。</p>`:`<p class="fpe">${nm?esc(nm)+'の':''}最新の速報を準備中です。速報は1日6回(6:37〜20:37)更新します。</p>`);
+  const lu=FLUP?`<p class="fpn">最終更新 ${esc(FLUP.slice(5,16).replace('-','/').replace('T',' '))} ・ 1日3回更新(朝・昼・晩)・ 48時間で入れ替え</p>`:'';
+  $('heroBox').innerHTML=lu+(f.length?`<div class="fp">${f.map(x=>`<a class="fpi" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><span class="fpt">${esc(flAgo(x))}</span><span class="fpb"><b>${esc(x.h)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}<small>${(x.k||[]).filter(k=>IND.some(i=>i.k===k)).map(k=>`<i style="--c:${col(k)}">${esc(IN(k).n)}</i>`).join('')}${esc(x.m||'')} ・ 元の記事を読む ›</small></span></a>`).join('')}</div><p class="fpn">見出しと要約はBizOrderが事実をもとに書いたものです。記事の本文は各媒体のサイトでお読みください。</p>`:`<p class="fpe">${nm?esc(nm)+'の':''}最新の速報を準備中です。速報は1日3回(朝・昼・晩)更新します。</p>`);
 }
 const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)}</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p>${LB().fw[f.id]?'<span class="ok">✓ 学んだ</span>':''}</button>`;
 function renderLearnPage(){
