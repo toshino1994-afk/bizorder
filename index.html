@@ -59,7 +59,7 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 </div><button type="button" class="sp-skip">スキップ ›</button></div>
 <style>
 /* 起動画面(案A1:アイコン・ロゴ・載せている記事の総数 2026-12-15 タカさん決定) */
-#splash{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#splash{contain:layout;position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
 #splash.out{opacity:0;visibility:hidden}
 .sp-in{text-align:center;padding:16px 16px 84px;width:min(560px,100vw)}
 .sp-ic{display:block;margin:0 auto;width:76px;height:76px;border-radius:17px;opacity:0;animation:spf .7s .1s ease forwards}
@@ -83,23 +83,29 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 @media (max-width:480px){.sp-sub span{display:block}}
 </style>
 <script>
-/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短4.1秒見せ、記事の読み込みが済み、本数が出てから2.7秒たったら消す。最長5.8秒。タップで閉じる */
+/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短4.1秒見せ、記事の読み込みが済み、本数が数え始めてから3.3秒たったら消す。最長5.8秒。タップで閉じる */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
 try{if(sessionStorage.getItem('bt-splash')){sp.remove();return}sessionStorage.setItem('bt-splash','1')}catch(e){}
 /* 本数:いま載せている記事の総数を、0から数え上げて出す(2026-12-15 タカさん決定)。その下に「うち新着○本」=記事が10本以上そろっている一番新しい日の本数(深夜の更新で日付が変わった直後の数本だけの日は飛ばす)。読み込めないときは本数の欄を出さない */
 var nAt=0;
-try{fetch('news.json').then(function(r){return r.json()}).then(function(j){var it=j&&j.items;if(!it||!it.length)throw 0;
+/* 記事データは1回だけ取りに行き、下の記事一覧と分け合う(window.__nj)。数え上げは、記事一覧の組み立てと書体の読み込みが落ち着いてから始める(途中で重い処理が割り込むと、数字が止まって見えるため)。待つのは最長2.6秒 */
+try{(window.__nj=fetch('news.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})).then(function(j){var it=j&&j.items;if(!it||!it.length)throw 0;
 var n=it.length,c={};it.forEach(function(x){c[x[5]]=(c[x[5]]||0)+1});
 var day=Object.keys(c).filter(function(k){return /^\d{4}-\d\d-\d\d$/.test(k)&&c[k]>=10}).sort().pop(),nw=document.getElementById('spnew');
 if(day&&nw)nw.innerHTML='うち新着<b>'+c[day]+'</b>本';
 var w=document.getElementById('spnw'),b=document.getElementById('spn');if(!w||!b)return;
 b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';
-var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,wait=Math.max(0,700-(Date.now()-t0));
-setTimeout(function(){nAt=Date.now();w.classList.add('on');setTimeout(function(){if(nw)nw.classList.add('on')},still?0:800);if(still)return;var s=nAt;b.textContent='0';
-var tm=setInterval(function(){var p=Math.min(1,(Date.now()-s)/1000);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');if(p>=1)clearInterval(tm)},33)},wait)
+w.classList.add('on');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){nAt=Date.now();nw.classList.add('on');return}
+b.textContent='0';var last=0,calm=0,el=0;
+requestAnimationFrame(function wait(now){var gap=last?now-last:99;last=now;calm=gap>45?0:calm+gap;
+var h=document.getElementById('heroBox'),age=Date.now()-t0,fr=!document.fonts||document.fonts.status==='loaded';
+if((age>=700&&h&&!h.querySelector('.empty')&&fr&&calm>=120)||age>=2600){nAt=Date.now();b.style.minWidth='';b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';b.textContent='0';requestAnimationFrame(tick)}else requestAnimationFrame(wait)});
+function tick(now){el+=Math.min(34,Math.max(0,now-last));last=now;var p=Math.min(1,el/1000);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');
+if(p>=.8)nw.classList.add('on');if(p<1)requestAnimationFrame(tick)}
 }).catch(function(){var e=document.getElementById('spcnt');if(e)e.style.display='none'})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
-(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=4100&&(!nAt||Date.now()-nAt>=2700))||Date.now()-t0>=5800)hide();else setTimeout(chk,100)})();
+(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=4100&&(!nAt||Date.now()-nAt>=3300))||Date.now()-t0>=5800)hide();else setTimeout(chk,100)})();
 sp.addEventListener('click',hide)})();
 </script>
 
@@ -1131,7 +1137,7 @@ if(!P&&!(function(){try{return localStorage.getItem('hs-skip')}catch(e){return n
 $('upd').textContent=UPD||'';
 };
 const gj=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-Promise.all([gj('news.json'),gj('learn.json'),gj('flash.json').catch(()=>({items:[]}))]).then(([d,l,fj])=>{boot(d.items,d.updated,l,fj.items||[],fj.updated||'');
+Promise.all([window.__nj?window.__nj.catch(()=>gj('news.json')):gj('news.json'),gj('learn.json'),gj('flash.json').catch(()=>({items:[]}))]).then(([d,l,fj])=>{boot(d.items,d.updated,l,fj.items||[],fj.updated||'');
   try{if(UI.start==='last'){const k=localStorage.getItem('bt-lastind');if(k&&k!=='all'&&window.__isInd&&window.__isInd(k)&&document.querySelector('#ind [data-k="'+k+'"]'))window.__goInd(k)}}catch(e){}
   try{const seen=JSON.parse(localStorage.getItem('bt-seen')||'null'),urls=d.items.map(x=>x[6]);
     if(UI.newn&&seen&&seen.u!==d.updated){const old=new Set(seen.l||[]);const n=urls.filter(u=>!old.has(u)).length;if(n>0)setTimeout(()=>{const t=document.getElementById('toast');if(t){t.textContent='前回から新しい記事が'+n+'件増えました';t.style.display='block';setTimeout(()=>t.style.display='none',3500)}},800)}
