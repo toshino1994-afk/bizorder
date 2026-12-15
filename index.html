@@ -72,9 +72,6 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 .sp-new b{font-size:30px;font-weight:800;margin:0 3px 0 6px}
 .sp-n b{display:inline-block;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .sp-n span{font-size:30px;margin-left:6px}
-.sp-n i{display:block;font-style:normal}
-.sp-n .sp-c{display:inline-block;overflow:hidden;vertical-align:bottom}
-.sp-n .sp-r{will-change:transform}
 .sp-title{margin:14px 0 0;font-family:var(--title);font-weight:700;font-size:clamp(34px,9.5vw,44px);line-height:1;letter-spacing:.01em;opacity:0;animation:spt 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
 .sp-sub{margin:26px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(15px,3.6vw,19px);letter-spacing:.12em;opacity:0;animation:spf .9s 1.5s ease forwards}
 .sp-sub span{display:inline-block}
@@ -100,25 +97,13 @@ var w=document.getElementById('spnw'),b=document.getElementById('spn');if(!w||!b
 b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';
 w.classList.add('on');
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){nAt=Date.now();nw.classList.add('on');return}
-/* 数字は1けたずつ縦の帯(空白・0〜9)にして、帯を動かして見せる。動きはブラウザの描画側が受け持つので、ほかの処理が割り込んでも止まらない。速さは最初から最後まで一定(終わりぎわに遅くすると1,200あたりで止まって見えるため。2026-12-15 タカさん指摘) */
-var MS=1000,N=60,last=0,calm=0,fin=n.toLocaleString('ja-JP');b.textContent='0';
+/* 速さは最初から最後まで一定(終わりぎわに遅くすると1,200あたりで止まって見えるため)。数字はふつうの文字を書きかえて出す(けたごとに帯を動かす方式は、iPhoneで十の位と一の位が消えたので使わない。2026-12-15 タカさん指摘) */
+var MS=1000,last=0,calm=0,el=0;b.textContent='0';
 requestAnimationFrame(function wait(now){var gap=last?now-last:99;last=now;calm=gap>45?0:calm+gap;
 var h=document.getElementById('heroBox'),age=Date.now()-t0,fr=!document.fonts||document.fonts.status==='loaded';
-if((age>=700&&h&&!h.querySelector('.empty')&&fr&&calm>=120)||age>=2600)roll();else requestAnimationFrame(wait)});
-function roll(){nAt=Date.now();b.style.minWidth='';
-if(!b.animate){b.textContent=fin;nw.classList.add('on');return}
-var fs=parseFloat(getComputedStyle(b).fontSize),H=Math.ceil(fs*1.4),L=fin.length,V=[],k,q;
-for(k=0;k<=N;k++){var t=Math.round(n*k/N).toLocaleString('ja-JP');while(t.length<L)t=' '+t;V.push(t)}
-b.textContent='';var cols=[];
-for(q=0;q<L;q++){var set=fin[q]===','?' ,':' 0123456789',c1=document.createElement('i'),st=document.createElement('i');c1.className='sp-c';st.className='sp-r';c1.style.height=H+'px';c1.style.margin=(fs-H)/2+'px 0';
-for(k=0;k<set.length;k++){var d=document.createElement('i');d.style.height=d.style.lineHeight=H+'px';d.textContent=set[k]===' '?'\u00a0':set[k];st.appendChild(d)}
-c1.appendChild(st);b.appendChild(c1);
-var y=function(ch){return 'translateY('+(-H*set.indexOf(ch))+'px)'},kf=[{transform:y(V[0][q]),offset:0}];
-for(k=1;k<=N;k++)if(V[k][q]!==V[k-1][q]){kf.push({transform:y(V[k-1][q]),offset:(k-.5)/N-.00001});kf.push({transform:y(V[k][q]),offset:(k-.5)/N})}
-if(kf[kf.length-1].offset<1)kf.push({transform:y(V[N][q]),offset:1});
-cols.push([st,kf])}
-cols.forEach(function(x){x[0].animate(x[1],{duration:MS,fill:'both',easing:'linear'})});
-nw.animate([{opacity:0},{opacity:1}],{duration:500,delay:MS,fill:'both',easing:'ease'})}
+if((age>=700&&h&&!h.querySelector('.empty')&&fr&&calm>=120)||age>=2600){nAt=Date.now();b.style.minWidth='';b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';b.textContent='0';requestAnimationFrame(tick)}else requestAnimationFrame(wait)});
+function tick(now){el+=Math.min(34,Math.max(0,now-last));last=now;var p=Math.min(1,el/MS);b.textContent=Math.round(n*p).toLocaleString('ja-JP');
+if(p<1)requestAnimationFrame(tick);else nw.classList.add('on')}
 }).catch(function(){var e=document.getElementById('spcnt');if(e)e.style.display='none'})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
 (function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=4100&&(!nAt||Date.now()-nAt>=3300))||Date.now()-t0>=5800)hide();else setTimeout(chk,100)})();
