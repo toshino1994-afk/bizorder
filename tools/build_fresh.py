@@ -51,8 +51,14 @@ def finish(items,flash):
   MINN=3
   today=_os.environ.get('BM_TODAY') or (_dt.datetime.utcnow()+_dt.timedelta(hours=9)).strftime('%Y-%m-%d')
   # 夜中〜朝の更新前など、当日の記事が1本もないときは、いちばん新しい日を当日とみなす(紙面が空になるのを防ぐ)
-  if not any(a['d']==today for a in items if not a.get('b')):
-    today=max([a['d'] for a in items if not a.get('b')] or [today])
+  # 更新が深夜2時の1回(朝刊)になったため、日付が変わった直後の記事が少しだけのときも前日を当日とみなす(2026-12-15)
+  if not _os.environ.get('BM_TODAY'):
+    ds=[a['d'] for a in items if not a.get('b') and a['d']<=today]
+    if ds:
+      top=_dt.date.fromisoformat(max(ds));today=max(ds)
+      for i in range(3):
+        d=(top-_dt.timedelta(days=i)).isoformat()
+        if sum(x>=d for x in ds)>=10: today=d;break
   T=_dt.date.fromisoformat(today)
   ago=lambda d:(T-_dt.date.fromisoformat(d)).days
   main=[a for a in items if not a.get('b')]

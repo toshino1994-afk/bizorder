@@ -336,7 +336,7 @@ function pick(){
 }
 function pageTop(i){
   const lst=PICK.top,t2=PICK.t2;
-  if(!lst)return `<section class="pg" id="p-top">${head('top','1面',i)}<p class="empty">前回から新しい記事はまだありません。見出しは朝・昼・夕方、要約つきの記事は毎日18時ごろに入れ替わります。</p></section>`;
+  if(!lst)return `<section class="pg" id="p-top">${head('top','1面',i)}<p class="empty">前回から新しい記事はまだありません。見出しは朝・昼・夕方、要約つきの記事は毎朝入れ替わります。</p></section>`;
   markRead(lst.id);
   const idx=VIS().filter(([c])=>c!=='top').map(([c,n])=>`<button data-go="${c}"><span>${n}</span><em>${c==='op'?'用語':c==='wk'?D.items.filter(a=>inSec(a)&&(a.wk||old(a))).length+'本':c==='fl'?(D.flash.length+D.items.filter(a=>a.b&&!a.sec).length)+'本':pool(c).length+'本'}</em></button>`).join('');
   return `<section class="pg" id="p-top">${head('top','1面',i)}<div class="grid1">${lead(lst,'lead',true)}
@@ -345,7 +345,7 @@ function pageTop(i){
 }
 function pageNews(c,n,i){
   const p=pool(c);
-  if(!p.length)return `<section class="pg" id="p-${c}">${head(c,n,i)}<p class="empty">前回から新しい記事はまだありません。見出しは朝・昼・夕方、要約つきの記事は毎日18時ごろに入れ替わります。前の記事は「この1週間」で読めます。</p></section>`;
+  if(!p.length)return `<section class="pg" id="p-${c}">${head(c,n,i)}<p class="empty">前回から新しい記事はまだありません。見出しは朝・昼・夕方、要約つきの記事は毎朝入れ替わります。前の記事は「この1週間」で読めます。</p></section>`;
   if(p[0].b)return `<section class="pg" id="p-${c}">${head(c,n,i,p.length+'本')}<ul class="hl">${p.slice(0,open[c]?p.length:8).map(row).join('')}</ul>${p.length>8&&!open[c]?`<button class="more" data-all="${c}">すべて見る(${p.length}本)</button>`:''}</section>`;
   const [a,...r]=p,lim=open[c]?r.length:5;
   return `<section class="pg" id="p-${c}">${head(c,n,i,p.length+'本')}<div class="pcols">${lead(a,'sl',false)}
@@ -516,7 +516,7 @@ function drawSet(){
     <div class="chips">${PAGES.map(([c,n])=>c==='top'?`<button disabled aria-pressed="true">1面</button>`:`<button data-hide="${c}" aria-pressed="${!UI.hide.includes(c)}">${n}</button>`).join('')}</div>
     <p><button class="lnk" data-hall="1">すべての面を出す</button></p>`;
   else if(setTab==='notice')h=srow('今週の旬','週に1回、サイトを開いたときに「今週の旬」をお知らせします。1面の「今週の旬」からはいつでも見られます。','shun',[[1,'お知らせする'],[0,'しない']])+srow('新着のお知らせ','サイトを開いたとき、前回見てから増えた記事の数をお知らせします。','newn',[[1,'お知らせする'],[0,'しない']])
-    +`<div class="srow"><span>更新の時間<small>見出しは朝・昼・夕方、要約つきの記事は毎日18時ごろに更新します。</small></span></div>`;
+    +`<div class="srow"><span>更新の時間<small>見出しは朝・昼・夕方、要約つきの記事は毎朝更新します。</small></span></div>`;
   else{const b=(k,t)=>`<button data-dact="${k}">${arm===k?'本当に消す':t}</button>`;
     h=`<div class="srow"><span>アカウント<small>${ACC?esc(ACC.name)+'さんでログイン中'+(ACC.uid?'(保存した記事は別の端末とも同期されます)':''):'ログインしていません'}</small></span><button data-dact="acc">${ACC?'アカウント':'ログイン'}</button></div>
     <div class="srow"><span>読んだ記録<small>「読んだ」の印・連続日数・面ごとに読んだ数と、前に見た記事の記録を消します(各面に前の記事がまた出ます)。</small></span>${b('read','消す')}</div>
