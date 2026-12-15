@@ -53,40 +53,48 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-in">
-<div class="sp-nb"><div class="sp-mimi">毎日<b id="sped">朝刊</b></div><h1 class="sp-title">BizOrder</h1><div class="sp-mimi">19業界<b id="spn">　</b></div></div>
-<div class="sp-rule"></div>
-<div class="sp-row"><span id="spdate"></span><span>毎朝更新</span></div>
+<img class="sp-ic" src="icons/icon-192.png" width="76" height="76" alt=""><h1 class="sp-title">BizOrder</h1>
+<div class="sp-cnt" id="spcnt"><p class="sp-lb">いま読めるニュース</p><p class="sp-n" id="spnw"><b id="spn"></b><span>本</span></p><p class="sp-lb">19業界から</p></div>
 <p class="sp-sub"><span>あなたの仕事に仕立てる、</span><span>ビジネスニュース</span></p>
 </div><button type="button" class="sp-skip">スキップ ›</button></div>
 <style>
-/* 起動画面(案C:新聞1面の題字・耳つき 2026-12-13 タカさん決定) */
+/* 起動画面(案A1:アイコン・ロゴ・載せている記事の総数 2026-12-15 タカさん決定) */
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
 #splash.out{opacity:0;visibility:hidden}
-.sp-in{text-align:center;padding:16px;width:min(560px,92vw)}
-.sp-nb{display:grid;grid-template-columns:minmax(58px,74px) minmax(0,1fr) minmax(58px,74px);align-items:center;gap:8px}
-.sp-mimi{border:1px solid var(--ink);font-family:var(--text);font-size:11px;line-height:1.5;padding:6px 2px;opacity:0;animation:spf .8s 1.3s ease forwards}
-.sp-mimi b{display:block;font-family:var(--serif);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
-.sp-title{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(32px,9.5vw,76px);line-height:1;letter-spacing:.01em;opacity:0;animation:spt 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
-.sp-rule{height:5px;margin:12px auto 6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);width:0;animation:spr .9s .6s cubic-bezier(.6,0,.2,1) forwards}
-.sp-row{display:flex;justify-content:space-between;gap:8px;font-family:var(--text);font-size:11px;letter-spacing:.04em;color:var(--sub);opacity:0;animation:spf .8s 1s ease forwards}
+.sp-in{text-align:center;padding:16px 16px 84px;width:min(560px,100vw)}
+.sp-ic{display:block;margin:0 auto;width:76px;height:76px;border-radius:17px;opacity:0;animation:spf .7s .1s ease forwards}
+.sp-cnt{margin-top:34px;transition:opacity .3s}
+.sp-lb{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.6;color:var(--sub)}
+.sp-n{margin:10px 0 8px;font-family:var(--serif);font-weight:800;font-size:clamp(80px,27vw,120px);line-height:1;color:light-dark(#24365e,#a9bbe0);white-space:nowrap;visibility:hidden}
+.sp-n.on{visibility:visible}
+.sp-n b{display:inline-block;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sp-n span{font-size:30px;margin-left:6px}
+.sp-title{margin:14px 0 0;font-family:var(--title);font-weight:700;font-size:clamp(34px,9.5vw,44px);line-height:1;letter-spacing:.01em;opacity:0;animation:spt 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
 .sp-sub{margin:26px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(15px,3.6vw,19px);letter-spacing:.12em;opacity:0;animation:spf .9s 1.5s ease forwards}
 .sp-sub span{display:inline-block}
 .sp-skip{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);min-width:140px;min-height:44px;padding:10px 22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;letter-spacing:.1em;cursor:pointer}
 @keyframes spf{to{opacity:1}}
 @keyframes spt{from{opacity:0;letter-spacing:.12em}to{opacity:1;letter-spacing:.01em}}
-@keyframes spr{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.sp-in *{animation:none!important;opacity:1!important}.sp-rule{width:100%}}
+@media (prefers-reduced-motion:reduce){.sp-in *{animation:none!important;opacity:1!important}}
+@media (max-height:560px){.sp-ic{width:52px;height:52px}.sp-cnt{margin-top:14px}.sp-n{font-size:64px}.sp-sub{display:none}}
+@media (max-width:480px){.sp-sub span{display:block}}
 </style>
 <script>
-/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短3.6秒見せ(副題が出そろう2.4秒目から約1.2秒読める)、記事の読み込みが済んだら消す。最長5.3秒。タップで閉じる */
+/* 起動画面:1回の訪問(タブを閉じるまで)で1度だけ。最短3.6秒見せ、記事の読み込みが済み、本数が出てから2.2秒たったら消す。最長5.3秒。タップで閉じる */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
 try{if(sessionStorage.getItem('bt-splash')){sp.remove();return}sessionStorage.setItem('bt-splash','1')}catch(e){}
-/* 更新は1日1回(深夜2時ごろ)なので、いつ開いても「朝刊」。日付は今日ではなく、最後に更新した日を出す(2026-12-15) */
-try{var sd=function(d){document.getElementById('spdate').textContent=d.getFullYear()+'年(令和'+(d.getFullYear()-2018)+'年)'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+'日月火水木金土'[d.getDay()]+'曜日付'};
-var d=new Date();if(d.getHours()<3)d.setDate(d.getDate()-1);sd(d);
-fetch('news.json').then(function(r){return r.json()}).then(function(j){if(!j)return;if(j.items)document.getElementById('spn').textContent=j.items.length+'本';var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(j.updated||'');if(m)sd(new Date(+m[1],m[2]-1,+m[3]))}).catch(function(){})}catch(e){}
+/* 本数:いま載せている記事の総数を、0から数え上げて出す(2026-12-15 タカさん決定)。読み込めないときは本数の欄を出さない */
+var nAt=0;
+try{fetch('news.json').then(function(r){return r.json()}).then(function(j){var it=j&&j.items;if(!it||!it.length)throw 0;
+var n=it.length;
+var w=document.getElementById('spnw'),b=document.getElementById('spn');if(!w||!b)return;
+b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,wait=Math.max(0,700-(Date.now()-t0));
+setTimeout(function(){nAt=Date.now();w.classList.add('on');if(still)return;var s=nAt;b.textContent='0';
+var tm=setInterval(function(){var p=Math.min(1,(Date.now()-s)/1000);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');if(p>=1)clearInterval(tm)},33)},wait)
+}).catch(function(){var e=document.getElementById('spcnt');if(e)e.style.display='none'})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
-(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=3600)||Date.now()-t0>=5300)hide();else setTimeout(chk,100)})();
+(function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=3600&&(!nAt||Date.now()-nAt>=2200))||Date.now()-t0>=5300)hide();else setTimeout(chk,100)})();
 sp.addEventListener('click',hide)})();
 </script>
 
