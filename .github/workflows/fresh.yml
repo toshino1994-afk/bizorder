@@ -1,7 +1,7 @@
 name: BizFresh の記事データ更新
 # BizOrderのnews.json+feedsブランチのcandidates.jsonから fresh/data.json を作り、main に置く。
 # 動くとき:①ニュース候補の収集が終わったあと(JST 5:23/10:23/16:23の後)
-#           ②クロのニュース更新(news.json)がmainに入ったあと(6:37/11:37/17:37の回)
+#           ②クロのニュース更新(news.json)がmainに入ったあと(毎日2:17の回)
 # 公開リポジトリなので無料。GITHUB_TOKENのpushでは他のworkflowは動かない(繰り返しにならない)。
 on:
   workflow_run:
