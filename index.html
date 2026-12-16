@@ -186,8 +186,8 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
   <div class="indline"></div>
   <div class="wrap"><nav class="mid" id="mid" role="tablist" aria-label="テーマ"></nav><div class="subs" id="subs" aria-label="トピック"></div><div class="ikw" id="ikw" aria-label="注目キーワード" hidden></div><label class="isrch" id="isrch" hidden><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="iq" type="search" placeholder="この業界の記事を探す" aria-label="この業界の記事を検索"><span>読みごたえ順で表示</span></label></div>
 </header>
-<div class="wrap sis" role="navigation" aria-label="姉妹サイト"><a href="/fresh/">BizFresh<small>外食・小売・食品のニュースを新聞の面立てで</small></a><a href="/kotoba/">ニュース用語図解<small>ニュースによく出ることばを図で</small></a></div>
-<style>.sis{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}.sis a{flex:1 1 220px;display:flex;flex-direction:column;border:1px solid var(--line,#d9dce3);padding:6px 10px;text-decoration:none;font-weight:700;font-size:14px;color:inherit}.sis a small{font-weight:400;font-size:12px;opacity:.75}</style>
+<style>/* 姉妹サイトの案内:記事3本目の後ろに1回だけ(タカさん 12/16 案1) */
+.sisl .sis{display:flex;gap:8px;padding:12px 0}.sis a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line,#d9dce3);padding:8px 10px;text-decoration:none;font-weight:700;font-size:14px;color:inherit}.sis a small{font-weight:400;font-size:12px;line-height:1.5;opacity:.75}</style>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
@@ -210,9 +210,9 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
 @media(max-width:480px){.sort button,.onlyg{padding:6px 8px;font-size:12.5px}}
 @media(max-width:600px){.crumb{flex:1 1 100%!important}.ctl{margin-left:0}}
 @media(max-width:360px){.cs{white-space:normal}}
-.cs,.crc{white-space:nowrap}.dot{font-style:normal}
-.qx{margin-left:10px;font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}.crl{margin-left:10px;font-size:13px;white-space:nowrap;color:inherit;text-decoration:underline}.kwp,.ibl a{font-size:14px;color:inherit;text-decoration:underline}.ibl{margin:12px 0 0}
-@media(max-width:860px){.crow{row-gap:8px;gap:8px}.crumb{flex:1 1 0;min-width:0;line-height:1.4}.crumb .crc{display:block;font-size:12px}.crumb .dot{display:none}.addtab{order:3;flex-basis:100%;margin-left:0}}
+.cs,.crc{white-space:nowrap}.crc{margin-right:10px}.dot{font-style:normal}
+.qx{margin-left:10px;font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}.crl{font-size:13px;white-space:nowrap;color:inherit;text-decoration:underline}.kwp,.ibl a{font-size:14px;color:inherit;text-decoration:underline}.ibl{margin:12px 0 0}
+@media(max-width:860px){.crow{row-gap:8px;gap:8px}.crumb{flex:1 1 0;min-width:0;line-height:1.4}.addtab{order:3;flex-basis:100%;margin-left:0}}
 .dep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .dn{font-weight:900;font-size:30px;line-height:1;color:light-dark(var(--c),color-mix(in srgb,var(--c) 35%,#fff));font-variant-numeric:tabular-nums}
 .dn small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:4px}
@@ -392,7 +392,7 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
 .adl small{color:var(--sub)}
 .pri[style*="--c:var(--ink)"]{color:var(--bg)}
 </style>
-<footer class="foot"><div class="wrap"><span>最終更新:<span id="upd">読み込み中</span>。毎日、深夜2時ごろにBizOrder編集部が実在のニュースを集めて要約しています。見出しと要約は編集部がまとめ直したもので、詳しくは元記事をご覧ください。</span><span>BizOrder(ビズオーダー)― あなたの業界・役職・仕事に合わせた、オーダーメイドのビジネスニュース</span><span>毎朝更新</span><span><a href="about.html" style="color:inherit">運営者情報・プライバシーポリシー・お問い合わせ</a></span></div></footer>
+<footer class="foot"><div class="wrap"><span>姉妹サイト:<a href="/fresh/" style="color:inherit">BizFresh</a> ・ <a href="/kotoba/" style="color:inherit">ニュース用語図解</a></span><span>最終更新:<span id="upd">読み込み中</span>。毎日、深夜2時ごろにBizOrder編集部が実在のニュースを集めて要約しています。見出しと要約は編集部がまとめ直したもので、詳しくは元記事をご覧ください。</span><span>BizOrder(ビズオーダー)― あなたの業界・役職・仕事に合わせた、オーダーメイドのビジネスニュース</span><span>毎朝更新</span><span><a href="about.html" style="color:inherit">運営者情報・プライバシーポリシー・お問い合わせ</a></span></div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の詳細"><div class="pane" id="pane"></div></div>
 <div class="sheet" id="acc" role="dialog" aria-modal="true" aria-label="アカウント"><div class="pane" id="accp"></div></div>
 <div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
@@ -633,7 +633,7 @@ function renderMain(){
   if(S.hist){const o=LRN.read;r.sort((x,y)=>o.indexOf(x.a[3])-o.indexOf(y.a[3]))}else r.sort(cmp);
   if(S.q&&!S.saved&&!S.hist){$('crumb').innerHTML=`<span class="cs"><b>「${esc(S.q)}」の検索結果</b></span> <span class="cs">(全業界)</span><span class="crc"><i class="dot"> ・ </i>${r.length}件</span><button class="qx" id="qx" type="button">× 検索をやめる</button>`}else{
   const p=S.q?['すべての記事']:S.hist?['読んだ記事(自動で分類)']:S.saved?['保存した記事']:(S.ind==='all'&&P&&S.mid<0)?['あなたへ','あなたの業界:'+IN(P.ind).n]:S.ind==='kw'?['キーワード',KWS[S.kw].n]:[IN(S.ind).n,S.mid>=0?midN(S.ind,S.mid):'',(isInd(S.ind)&&S.mid>=0&&S.sub>=0)?subsOf(S.ind,S.mid)[S.sub]:'',S.ik?'#'+S.ik:''].filter(Boolean);
-  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`+(isInd(S.ind)&&!S.q&&!S.saved&&!S.hist?`<a class="crl" href="/ind/${S.ind}.html">${esc(IN(S.ind).n)}の今週のまとめ ›</a>`:'');}
+  $('crumb').innerHTML=p.map((x,j)=>`<span class="cs">${j===p.length-1?`<b>${esc(x)}</b>`:esc(x)}${j<p.length-1?' ›':''}</span>`).join(' ')+(S.q?` ・「${esc(S.q)}」の検索結果`:'')+(S.iq&&isInd(S.ind)?` ・「${esc(S.iq)}」で検索`:'')+`<span class="crc"><i class="dot"> ・ </i>${r.length}件</span>`+(isInd(S.ind)&&!S.q&&!S.saved&&!S.hist?`<a class="crl" href="/ind/${S.ind}.html">今週のまとめ ›</a>`:'');}
   EMPTY=r.length?'':S.hist?'まだ読んだ記事がありません。記事を開くと、ここに自動で分類されて並びます。':S.saved?'保存した記事はまだありません。記事を開いて「保存」を押すとここに並びます。':(S.q?'「'+S.q+'」に合う記事はありませんでした。別の言葉で探してみてください。':'条件に合う記事がありません。分類か検索語を変えてみてください。');
   if(S.hist){const g=new Map();r.forEach(x=>{const k=IN(x.a[0]).n+'・'+midN(x.a[0],x.a[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(x.i)});FEED=[];g.forEach((v,k)=>{FEED.push({sep:k+'('+v.length+'件)'});v.forEach(i=>FEED.push({i}))})}
   else FEED=r.map(x=>({i:x.i}));
@@ -651,6 +651,7 @@ function renderMain(){
   S.n=12;drawList();
 }
 const IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){S.n+=10;drawList()}},{rootMargin:'600px'});
+const SIS='<li class="sisl"><nav class="sis" aria-label="姉妹サイト"><a href="/fresh/">BizFresh<small>外食・小売・食品のニュースを新聞の面立てで</small></a><a href="/kotoba/">ニュース用語図解<small>ニュースによく出ることばを図で</small></a></nav></li>';
 function drawList(){
   const dp=S.sort==='deep'&&!S.hist;
   const wy=e=>{const w=(RS||e.x)&&RC.get(e.i)?RC.get(e.i).w:(READ.has(A[e.i][3])?'既読':'');return w?`<span class="why">${esc(w)}</span> `:''};
@@ -660,7 +661,8 @@ function drawList(){
   else if(hero){const i=hero.i,a=A[i];$('heroBox').innerHTML=`<button class="hero${READ.has(a[3])?' rd':''}" data-i="${i}">${thumb(a,i)}<span>${wy(hero)}${metaHtml(a,i)}<h2>${esc(a[3])}</h2><p>${esc(a[7])}</p>${dp?depHtml(a,i):''}</span></button>`}
   else $('heroBox').innerHTML='';
   const shown=feed.slice(0,S.n);
-  let nArt=0;const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];nArt++;return (nArt>1&&nArt%10===1?adHtml(adPick((nArt/10|0)-1)):'')+`<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${UI.sum?`<p class="ls">${esc(a[7])}</p>`:''}${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
+  const sisAt=S.saved||S.hist||S.q?0:hero?3:4;/* 先頭の1本+一覧の2本=3本の後 */
+  let nArt=0;const items=shown.map(e=>{if(e.sep)return `<li class="sep">${esc(e.sep)}</li>`;const i=e.i,a=A[i];nArt++;return (nArt===sisAt?SIS:'')+(nArt>1&&nArt%10===1?adHtml(adPick((nArt/10|0)-1)):'')+`<li><button class="it${READ.has(a[3])?' rd':''}" data-i="${i}"><span>${wy(e)}${metaHtml(a,i)}<h3>${esc(a[3])}</h3>${UI.sum?`<p class="ls">${esc(a[7])}</p>`:''}${dp?depHtml(a,i):''}</span>${thumb(a,i)}</button></li>`}).join('');
   const total=feed.filter(e=>!e.sep).length+(hero?1:0);
   $('list').innerHTML=items+(S.n<feed.length?'<li class="more" id="more">続きを読み込んでいます…</li>':(total?`<li class="end">${total}件の記事をすべて表示しました。公開版では毎日新しい記事が追加されます。</li>`:''));
   IO.disconnect();const m=$('more');if(m)IO.observe(m);
