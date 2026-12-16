@@ -145,6 +145,18 @@ for c in cats:
     h+=f'<h2>{E(c)}</h2><div class="rel">'+''.join(f'<a href="{i}.html">{E(t["n"])}</a>' for i,t in enumerate(KW) if t['c']==c)+'</div>\n'
 open('kw/index.html','w',encoding='utf8').write(h+FOOT);urls.append(('/kw/',LAST))
 # ---- 業界ページ
+# 要点・影響・問いは news.json のオーダーノート(a[9])=自分たちの文章。ページは増やさない(B案1・12/16 タカさんOK)
+ICSS='.pt{margin:0;padding-left:1.4em}.pt li{margin:10px 0}.pt small{display:block;color:#4a5670;font-size:14px;line-height:1.7}.nt{margin:-6px 0 16px;padding:2px 4px 2px 14px;border-left:3px solid #c9d1e3;font-size:14px;line-height:1.7}.nt p{margin:3px 0}.nt b{color:#24365e;margin-right:6px}'
+MIT='<p class="small">「なぜ」「業界への影響」「考える問い」は、記事をもとにした当サイトの見立てです。実際の結果は変わることがあります。投資をすすめるものではありません。</p>\n'
+def note(a): return a[9] if len(a)>9 and isinstance(a[9],dict) else {}
+def points(arts,n=3):
+    r=sorted([a for a in arts if note(a).get('w') and note(a).get('i')],key=lambda a:(sum(a[8] or []),a[5]),reverse=True)
+    return r[:n]
+def art_n(a,skip=()):
+    o=note(a);x=''
+    if o.get('i') and a[6] not in skip: x+=f'<p><b>業界への影響</b>{E(o["i"])}</p>'
+    if o.get('q'): x+=f'<p><b>考える問い</b>{E(o["q"])}</p>'
+    return art(a)+(f'<div class="nt">{x}</div>' if x else '')
 # 広告(A8・PR表示):業界ページに1枠だけ。アプリ(index.htmlのADS)で掲載済みの案件と同じリンク・同じ文。用語ページ(/kw/)には出さない
 _A8='https://px.a8.net/svt/ejp?a8mat='
 AD={'est':('RSG不動産転職(不動産業界専門の転職支援)','不動産業界専門の転職エージェント。まずは無料で転職相談。対象地域・年齢は公式サイトで確認を。','4BIK89+4J4SJ6+4PCE+NTJWY',''),
@@ -168,12 +180,15 @@ for k,n in IND:
     if len(arts)<5: arts=sorted([a for a in A if a[0]==k],key=lambda a:a[5],reverse=True)[:10]
     h=head(f'{n}業界の最新ニュースと今週の動き | BizOrder',f'{n}業界の今週のニュース一覧と、業界の仕組み・大事な指標・最近の論点・用語をまとめました。',p)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">業界一覧</a>\n<p><span class="cat">{E(n)}</span></p><h1>{E(n)}業界の今週のニュース</h1><p class="lead">{E(LAST)}更新・{len(arts)}本</p>\n'
+    h=h.replace('</style>',ICSS+'</style>',1);pt=points(arts);sk={a[6] for a in pt}
+    if len(pt)==3: h+='<h2>今週の要点3つ</h2><ol class="box pt">'+''.join(f'<li><a href="{E(a[6])}" target="_blank" rel="noopener"><b>{E(a[3])}</b></a><small>{E(a[4])} ・ {E(a[5])}</small><small>なぜ:{E(note(a)["w"])}</small><small>業界への影響:{E(note(a)["i"])}</small></li>' for a in pt)+'</ol>\n'+MIT
+    else: sk=set()
     if b.get('st'): h+=f'<h2>業界のしくみ</h2><div class="box"><p>{E(b["st"])}</p></div>\n'
     if b.get('kpi'): h+='<h2>大事な指標</h2><ul class="box">'+''.join(f'<li>{E(x)}</li>' for x in b['kpi'])+'</ul>\n'
     if b.get('is'): h+='<h2>最近の論点</h2><ul class="box">'+''.join(f'<li>{E(x)}</li>' for x in b['is'])+'</ul>\n'
-    h+='<h2>今週の記事</h2>'+''.join(art(a) for a in arts[:5])+'\n'+ad_box(k)+''.join(art(a) for a in arts[5:])+'\n'+(FRL if k in FRESH else '')
+    h+='<h2>今週の記事</h2>'+''.join(art_n(a,sk) for a in arts[:5])+'\n'+ad_box(k)+''.join(art_n(a,sk) for a in arts[5:])+'\n'+(FRL if k in FRESH else '')
     if b.get('t'): h+='<h2>業界の用語</h2><ul class="box">'+''.join(f'<li><b>{E(x[0])}</b>:{E(x[1])}</li>' for x in b['t'])+'</ul>\n'
-    h+=f'<p class="small">業界ごとの記事に「考える問い」を付けて読めるのは、<a href="../">BizOrderのアプリ</a>です。</p>\n'+FOOT
+    h+=f'<p class="small">記事ごとに、ビジネスフレームワークへの当てはめまで読めるのは、<a href="../">BizOrderのアプリ</a>です。</p>\n'+FOOT
     open(f'ind/{k}.html','w',encoding='utf8').write(h);urls.append((p,LAST))
 h=head('業界別まとめ(19業界の今週のニュース) | BizOrder','自動車・小売・銀行・IT・医薬など19業界の今週のニュースと基本をまとめて確認できます。','/ind/','website')
 h+='<a class="top" href="../">← BizOrder トップへ</a>\n<h1>業界別まとめ</h1><p class="lead">19業界の今週のニュースと基本。</p><div class="rel">'+''.join(f'<a href="{k}.html">{E(n)}</a>' for k,n in IND)+'</div>\n'
@@ -189,4 +204,4 @@ if s2!=s: open('index.html','w',encoding='utf8').write(s2)
 print('kw',len(KW),'ind',len(IND),'sitemap',len(rows))
 # ---- 用語ページの新構成(図解・クイズ等)を上書き(237行。データがあれば必ず実行=新構成が消えないように)
 if os.path.exists('tools/kw_v2_data.py'):
-    import subprocess;subprocess.run([sys.executable,'tools/gen_kw_v2.py'],check=False)
+    import subprocess;subprocess.run([sys.executable,'tools/gen_kw_v2.py'],check=True)
