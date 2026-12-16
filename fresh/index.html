@@ -309,7 +309,8 @@ const rd=a=>S.read[a.id]?'<span class="rd">読んだ</span>':'';
 const isSv=id=>SV.some(x=>x.id===id);
 /* ===== 鮮度(タカさん 12/14 1:12):前回訪れたときに見た記事は、半日たったら各面に出さない ===== */
 const OLDH=12;let SEEN=(()=>{try{return JSON.parse(localStorage.getItem('bm-sn')||'{}')}catch(e){return {}}})(),PREV=Object.keys(SEEN).length>0,snT=null;
-const old=a=>!!(a&&SEEN[a.id]&&Date.now()-SEEN[a.id]>OLDH*36e5);
+/* 要約つきの当日記事は、次の朝の更新まで各面に残す(タカさん 12/16 案1)。短信は今までどおり半日で外す */
+const old=a=>!!(a&&(a.b||a.wk)&&SEEN[a.id]&&Date.now()-SEEN[a.id]>OLDH*36e5);
 const isNew=a=>PREV&&!SEEN[a.id];
 function seen(id){if(SEEN[id])return;SEEN[id]=Date.now();clearTimeout(snT);snT=setTimeout(()=>{const lim=Date.now()-8*864e5;for(const k in SEEN)if(SEEN[k]<lim)delete SEEN[k];try{localStorage.setItem('bm-sn',JSON.stringify(SEEN))}catch(e){}},800)}
 let PICK={top:null,t2:[]};
@@ -373,7 +374,7 @@ function pageFlash(i){
 function pageWeek(i){
   const w=D.items.filter(a=>inSec(a)&&(a.wk||(old(a)&&a!==PICK.top&&!PICK.t2.includes(a)))).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0),ds=[...new Set(w.map(a=>a.d))];
   if(!w.length)return `<section class="pg" id="p-wk">${head('wk','この1週間',i)}<p class="empty">いまはありません。</p></section>`;
-  return `<section class="pg" id="p-wk">${head('wk','この1週間',i,w.length+'本')}<p class="note">各面には、あなたがまだ見ていない当日の記事だけを載せています。前に見た記事、それより前の1週間の記事、当日の記事がまだ少ない面の記事はここにまとめています。</p>
+  return `<section class="pg" id="p-wk">${head('wk','この1週間',i,w.length+'本')}<p class="note">各面には、最新の要約つきの記事と、あなたがまだ見ていない短信を載せています。前に見た短信、それより前の1週間の記事、当日の記事がまだ少ない面の記事はここにまとめています。</p>
   ${ds.map(d=>{const a=w.filter(x=>x.d===d),k='wk'+d,lim=open[k]?a.length:8;return `<ul class="hl"><li class="dh">${md(d)}(${a.length}本)</li>${a.slice(0,lim).map(x=>row(x).replace('<div>',`<div><span class="tg">${PGN[x.c]||''}</span>`)).join('')}</ul>${a.length>8&&!open[k]?`<button class="more" data-all="${k}">${md(d)}の記事をすべて見る</button>`:''}`}).join('')}</section>`;
 }
 /* 広告(A8・PR表示):「業界のことば」の解説の下に1枠だけ。表示した用語の分野で出し分け(経済→オンスク/貿易→Bizmates/他→audiobook。同数なら経済→貿易→その他の順)。ニュース面には出さない(12/14 タカさん決定17:51 案2) */
