@@ -28,7 +28,7 @@ def head(title,desc,path,typ='article'):
 <title>{E(title)}</title><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="{typ}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/icons/icon-512.png"><meta property="og:site_name" content="BizOrder"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-v2.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-v2-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261213">
 <meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}{path}"><style>{CSS}</style></head><body><div class="wrap">
 '''
-FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん</p></div><script src="/share.js" defer></script></body></html>'
+FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん | <a href="/about.html">運営者情報・プライバシーポリシー</a> | <a href="/about.html#ads">広告について</a></p></div><script src="/share.js" defer></script></body></html>'
 def rel_articles(k,n=3):
     r=[a for a in A if k in a[3]+a[7]]
     r.sort(key=lambda a:a[5],reverse=True);out=[];seen=set()
@@ -145,6 +145,21 @@ for c in cats:
     h+=f'<h2>{E(c)}</h2><div class="rel">'+''.join(f'<a href="{i}.html">{E(t["n"])}</a>' for i,t in enumerate(KW) if t['c']==c)+'</div>\n'
 open('kw/index.html','w',encoding='utf8').write(h+FOOT);urls.append(('/kw/',LAST))
 # ---- 業界ページ
+# 広告(A8・PR表示):業界ページに1枠だけ。アプリ(index.htmlのADS)で掲載済みの案件と同じリンク・同じ文。用語ページ(/kw/)には出さない
+_A8='https://px.a8.net/svt/ejp?a8mat='
+AD={'est':('RSG不動産転職(不動産業界専門の転職支援)','不動産業界専門の転職エージェント。まずは無料で転職相談。対象地域・年齢は公式サイトで確認を。','4BIK89+4J4SJ6+4PCE+NTJWY',''),
+ 'cons':('RSG建設転職(建設業界専門の転職支援)','建設業界専門の転職エージェント。まずは無料で転職相談。対象地域・年齢は公式サイトで確認を。','4BIK89+42GNLE+4PCE+5YJRM',''),
+ 'eng':('Bizmates(ビジネス英会話)','ビジネスに特化したオンライン英会話。無料体験レッスンあり。','4BIMKT+DW44XE+2QEI+691UQ',''),
+ 'sik':('オンスク.JP(資格の学び放題)','スマホとパソコンで、いろいろな資格の講座を月額で。','4BIK89+4UG10Y+408S+60OXE','www18'),
+ 'plaud':('PLAUD NOTE(AIボイスレコーダー)','会議や商談を録音して、文字起こしと要約まで自動で。','4BIK89+555TWY+5J4W+5YZ76','www15'),
+ 'abk':('audiobook.jp(オーディオブック)','ビジネス書などを、耳で聴いて読めるサービス。','4BIK89+4MPE5U+3CJQ+64RJ6','')}
+ADK={'est':'est','cons':'cons','trade':'eng','trv':'eng','fin':'sik','ins':'sik','hr':'sik','it':'plaud','ad':'plaud'}
+def ad_box(k):
+    t,d,c,g=AD[ADK.get(k,'abk')]
+    return f'<div class="aff"><a href="{_A8}{c}" target="_blank" rel="nofollow sponsored noopener" data-ad="{E(t)}"><span class="pr">PR</span><b>{E(t)}</b></a><br><small>{E(d)}</small>'+(f'<img src="https://{g}.a8.net/0.gif?a8mat={c}" width="1" height="1" alt="" style="position:absolute;border:0;opacity:0">' if g else '')+'</div>\n'
+# 小売・食品・外食だけ、今週の記事の下にBizFreshへのリンク(P-20261216-ジョン-2)
+FRESH={'ret','food','dine'}
+FRL='<p><a href="/fresh/"><b>小売・食品・外食の見出しをもっと読む → BizFresh</b></a></p>\n'
 os.makedirs('ind',exist_ok=True)
 d0=(datetime.date.fromisoformat(LAST)-datetime.timedelta(days=7)).isoformat()
 for k,n in IND:
@@ -156,7 +171,7 @@ for k,n in IND:
     if b.get('st'): h+=f'<h2>業界のしくみ</h2><div class="box"><p>{E(b["st"])}</p></div>\n'
     if b.get('kpi'): h+='<h2>大事な指標</h2><ul class="box">'+''.join(f'<li>{E(x)}</li>' for x in b['kpi'])+'</ul>\n'
     if b.get('is'): h+='<h2>最近の論点</h2><ul class="box">'+''.join(f'<li>{E(x)}</li>' for x in b['is'])+'</ul>\n'
-    h+=f'<h2>今週の記事</h2>'+''.join(art(a) for a in arts)+'\n'
+    h+='<h2>今週の記事</h2>'+''.join(art(a) for a in arts[:5])+'\n'+ad_box(k)+''.join(art(a) for a in arts[5:])+'\n'+(FRL if k in FRESH else '')
     if b.get('t'): h+='<h2>業界の用語</h2><ul class="box">'+''.join(f'<li><b>{E(x[0])}</b>:{E(x[1])}</li>' for x in b['t'])+'</ul>\n'
     h+=f'<p class="small">業界ごとの記事に「考える問い」を付けて読めるのは、<a href="../">BizOrderのアプリ</a>です。</p>\n'+FOOT
     open(f'ind/{k}.html','w',encoding='utf8').write(h);urls.append((p,LAST))

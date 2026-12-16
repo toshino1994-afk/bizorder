@@ -114,13 +114,15 @@ def f_bar(p):
     for t in nt:o.append(TW(10,H,t,24,13,INK));H+=36
     return o,H,True
 def f_pie(p):
-    it=kv(p);tot=sum(num(v) for _,v in it) or 1;cx,cy,r=95,100,80;a=-math.pi/2;o=[]
+    it=[x for x in kv(p) if not x[0].startswith('#')];nt=[x[0][1:] for x in kv(p) if x[0].startswith('#')];tot=sum(num(v) for _,v in it) or 1;cx,cy,r=95,100,80;a=-math.pi/2;o=[]
     for i,(l,v) in enumerate(it):
         da=num(v)/tot*2*math.pi;b=a+da;lg=1 if da>math.pi else 0
         o.append(f'<path d="M{cx} {cy}L{cx+r*math.cos(a):.1f} {cy+r*math.sin(a):.1f}A{r} {r} 0 {lg} 1 {cx+r*math.cos(b):.1f} {cy+r*math.sin(b):.1f}Z" fill="{PAL[i%len(PAL)]}" stroke="#fff" stroke-width="2"/>');a=b
     for i,(l,v) in enumerate(it):
         y=30+i*30;o.append(f'<rect x="196" y="{y-11}" width="12" height="12" rx="2" fill="{PAL[i%len(PAL)]}"/>');o.append(TW(214,y,f'{l} {v}',9,13,INK,lh=15))
-    return o,200,True
+    H=204
+    for t in nt:o.append(TW(10,H,t,24,13,INK));H+=36
+    return o,(H if nt else 200),True
 def f_waterfall(p):
     it=kv(p);o=[];run=0;bars=[]
     for l,v in it:

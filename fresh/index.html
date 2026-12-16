@@ -52,6 +52,13 @@ html{scroll-padding-top:96px}
 .cs button.on{background:var(--mk);border-color:var(--mk);color:#fff}
 
 </style>
+<script>
+// アクセス解析(GA4・BizOrderと同じ測定ID)。広告のクリックは「ad_click」として数える(12/14 タカさん決定17:51 案2)
+(function(){var GA_ID='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+if(GA_ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',GA_ID)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;
+if(GA_ID)gtag('event','ad_click',{ad_name:a.dataset.ad||a.textContent.trim().slice(0,40),ad_place:'fresh_kotoba',transport_type:'beacon'})},true)})();
+</script>
 </head>
 <body>
 
@@ -169,6 +176,7 @@ main{padding:0 0 24px}
 .terms{display:grid;gap:0 24px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .term{padding:12px 0;border-bottom:1px solid var(--ln)}
+.fad{margin:18px 0 0;padding:0}.fad li{list-style:none;border:0;padding:0}.fad a{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px dashed var(--ln);background:var(--pn);color:inherit;text-decoration:none}.fad .prt{flex:none;font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--sub);padding:1px 5px;margin-top:2px}.fad b{display:block;font-size:15px}.fad small{display:block;color:var(--sub);font-size:13px;margin-top:2px}.fad .go{margin-left:auto;flex:none;align-self:center;color:var(--nv);font-weight:700;font-size:13px}
 .term b{font-family:var(--hf);font-size:18px;color:var(--nv)}
 .term p{margin:3px 0 0;font-size:14px}
 .term .im{color:var(--sub)}
@@ -240,6 +248,8 @@ body.nomo *,body.nomo *::before,body.nomo *::after{animation:none!important;tran
 <div class="sheet" id="set" role="dialog" aria-modal="true" aria-label="設定"><div class="pane" id="setp"></div></div>
 <div class="sheet" id="shun" role="dialog" aria-modal="true" aria-label="今週の旬"><div class="pane" id="shunp"></div></div>
 <div id="toast" role="status"></div>
+<style>#seo{border-top:1px solid var(--ln);padding:10px 16px 4px;font-size:13px;color:var(--sub)}#seo h2{font-size:15px;margin:0 0 4px}#seo ul{margin:0;padding-left:1.2em}#seo li{margin:2px 0}body.me #seo{display:none}</style>
+<!--SEO--><!--/SEO-->
 
 <style>
 footer{border-top:var(--dl);padding:12px 0 24px;font-size:13px;color:var(--sub)}
@@ -249,7 +259,7 @@ footer p{margin:4px 0}
   <p class="mc" style="color:var(--nv);font-size:16px">BizFresh(ビズフレッシュ)</p>
   <p>記事の要約・解説は当サイトの独自の文章です。くわしくは各元記事をお読みください。</p>
   <p>姉妹サイト:<a href="https://bizorder.jp/">BizOrder</a>(19業界のビジネスニュース)</p>
-  <p><a href="https://bizorder.jp/about.html">運営者情報</a> | <a href="https://bizorder.jp/about.html#privacy">プライバシーポリシー</a> | <a href="https://bizorder.jp/about.html#articles">記事の扱い</a> | <a href="https://bizorder.jp/about.html#contact">お問い合わせ</a></p>
+  <p><a href="https://bizorder.jp/about.html">運営者情報</a> | <a href="https://bizorder.jp/about.html#privacy">プライバシーポリシー</a> | <a href="https://bizorder.jp/about.html#ads">広告について</a> | <a href="https://bizorder.jp/about.html#articles">記事の扱い</a> | <a href="https://bizorder.jp/about.html#contact">お問い合わせ</a></p>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -366,6 +376,13 @@ function pageWeek(i){
   return `<section class="pg" id="p-wk">${head('wk','この1週間',i,w.length+'本')}<p class="note">各面には、あなたがまだ見ていない当日の記事だけを載せています。前に見た記事、それより前の1週間の記事、当日の記事がまだ少ない面の記事はここにまとめています。</p>
   ${ds.map(d=>{const a=w.filter(x=>x.d===d),k='wk'+d,lim=open[k]?a.length:8;return `<ul class="hl"><li class="dh">${md(d)}(${a.length}本)</li>${a.slice(0,lim).map(x=>row(x).replace('<div>',`<div><span class="tg">${PGN[x.c]||''}</span>`)).join('')}</ul>${a.length>8&&!open[k]?`<button class="more" data-all="${k}">${md(d)}の記事をすべて見る</button>`:''}`}).join('')}</section>`;
 }
+/* 広告(A8・PR表示):「業界のことば」の解説の下に1枠だけ。表示した用語の分野で出し分け(経済→オンスク/貿易→Bizmates/他→audiobook。同数なら経済→貿易→その他の順)。ニュース面には出さない(12/14 タカさん決定17:51 案2) */
+const FAD={eco:{t:'オンスク.JP(資格の学び放題)',d:'スマホとパソコンで、いろいろな資格の講座を月額で。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4UG10Y+408S+60OXE',g:'https://www18.a8.net/0.gif?a8mat=4BIK89+4UG10Y+408S+60OXE'},
+ trade:{t:'Bizmates(ビジネス英会話)',d:'ビジネスに特化したオンライン英会話。無料体験レッスンあり。',u:'https://px.a8.net/svt/ejp?a8mat=4BIMKT+DW44XE+2QEI+691UQ'},
+ etc:{t:'audiobook.jp(オーディオブック)',d:'ビジネス書などを、耳で聴いて読めるサービス。',u:'https://px.a8.net/svt/ejp?a8mat=4BIK89+4MPE5U+3CJQ+64RJ6'}};
+function opAd(p){const n={eco:0,trade:0,etc:0};p.forEach(t=>{const c=t.c||'';n[/経済の基本|物価・賃金|財政・税|金融・市場/.test(c)?'eco':/貿易・国際/.test(c)?'trade':'etc']++});
+  const k=n.eco>=n.trade&&n.eco>=n.etc?'eco':n.trade>=n.etc?'trade':'etc',a=FAD[k];
+  return `<ul class="fad" aria-label="広告"><li><a href="${a.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(a.t)}"><span class="prt">PR</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="go">見る ›</span></a>${a.g?`<img src="${a.g}" width="1" height="1" alt="" style="position:absolute;border:0;opacity:0">`:''}</li></ul>`}
 function pageOp(i){
   const seed=+(D.upd||'').slice(8,10)||0;
   const used=D.terms.filter(t=>t.u>0),rest=D.terms.filter(t=>!t.u);
@@ -373,7 +390,7 @@ function pageOp(i){
   const qs=PAGES.filter(([c])=>c!=='top'&&c!=='fl'&&c!=='wk').map(([c])=>pool(c).find(a=>a.q)).filter(Boolean).slice(0,5);
   return `<section class="pg" id="p-op">${head('op','業界のことば',i)}
   <p class="note">今日の記事に出てくる言葉と、外食・小売・食品で効く言葉です。</p>
-  <div class="terms">${pick.map(t=>`<div class="term"><b>${esc(t.n)}</b><p>${esc(t.m)}</p><p class="im">${esc(t.i)}</p><p><a href="https://bizorder.jp/kw/${t.j}.html" target="_blank" rel="noopener">図で見る(BizOrder) ›</a></p></div>`).join('')}</div>
+  <div class="terms">${pick.map(t=>`<div class="term"><b>${esc(t.n)}</b><p>${esc(t.m)}</p><p class="im">${esc(t.i)}</p><p><a href="https://bizorder.jp/kw/${t.j}.html" target="_blank" rel="noopener">図で見る(BizOrder) ›</a></p></div>`).join('')}</div>${opAd(pick)}
   <h3 style="font-size:19px;margin:22px 0 4px">今日の問い</h3><ul class="hl">${qs.map(a=>`<li><b class="q">${esc(a.q)}</b><div class="meta">${esc(a.h)}</div></li>`).join('')}</ul></section>`;
 }
 function paper(){

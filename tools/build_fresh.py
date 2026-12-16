@@ -161,7 +161,7 @@ used=collections.Counter(t for a in out for t in a['t'])
 kw=L['kw'];terms=[]
 for j,k in enumerate(kw):
   if re.search('小売|外食|食品|飲食',imp.get(j,'')) or used.get(k['n']):
-    terms.append({'j':j,'n':k['n'],'m':k['m'],'i':k['i'],'u':used.get(k['n'],0)})
+    terms.append({'j':j,'n':k['n'],'m':k['m'],'i':k['i'],'u':used.get(k['n'],0),'c':k.get('c','')})
 terms.sort(key=lambda t:-t['u'])
 # RSS候補(feedsブランチのcandidates.json)=見出しだけの短信として追加
 try:
@@ -183,3 +183,18 @@ fls=[f for f in fl['items'] if set(f.get('k',[]))&set(IND) or REL.search(f['h']+
 out,fls=finish(out,fls)
 json.dump({'v':3,'rep':getattr(finish,'report',{}),'upd':fl['updated'],'items':out,'flash':fls,'terms':terms},open(sys.argv[3] if len(sys.argv)>3 else 'data.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),len(fls),len(terms),collections.Counter(a['c'] for a in out))
+
+# 検索エンジン向け:index.htmlの<!--SEO-->〜<!--/SEO-->に当日の見出し30本を静的に書き出す(JSなしでも読める)
+try:
+  import html as _h, os as _os
+  ip=_os.path.join(_os.path.dirname(_os.path.abspath(sys.argv[3] if len(sys.argv)>3 else 'data.json')),'index.html')
+  NM=dict(top='1面',gen='総合',pol='政治・外交',eco='経済・政策',gm='グローバル市場',shop='出店・新業態',prod='新商品・販促',num='月次・決算',ma='M&A・経営',trd='業界・トレンド',com='値上げ・価格',reg='地域')
+  ls=sorted([a for a in out if a.get('u') and a.get('h')],key=lambda a:(a.get('d',''),a.get('sc',0)),reverse=True)[:30]
+  day=(fl.get('updated') or '')[:10]
+  li=''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a> <small>(%s・%s)</small></li>'%(_h.escape(a['u'],True),_h.escape(a['h']),_h.escape(a.get('m','')),_h.escape(NM.get(a.get('c'),'ニュース'))) for a in ls)
+  blk='<!--SEO--><section id="seo" class="w" aria-label="きょうの見出し"><h2>きょうの見出し(%s)</h2><ul>%s</ul></section><!--/SEO-->'%(_h.escape(day),li)
+  s=open(ip,encoding='utf-8').read()
+  s2=re.sub(r'<!--SEO-->.*?<!--/SEO-->',lambda m:blk,s,flags=re.S)
+  if s2!=s: open(ip,'w',encoding='utf-8').write(s2)
+  print('seo',len(ls))
+except Exception as e: print('seo skip',e)

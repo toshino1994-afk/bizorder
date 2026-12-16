@@ -186,6 +186,8 @@ a.logo{color:inherit;text-decoration:none;cursor:pointer}
   <div class="indline"></div>
   <div class="wrap"><nav class="mid" id="mid" role="tablist" aria-label="テーマ"></nav><div class="subs" id="subs" aria-label="トピック"></div><div class="ikw" id="ikw" aria-label="注目キーワード" hidden></div><label class="isrch" id="isrch" hidden><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="iq" type="search" placeholder="この業界の記事を探す" aria-label="この業界の記事を検索"><span>読みごたえ順で表示</span></label></div>
 </header>
+<div class="wrap sis" role="navigation" aria-label="姉妹サイト"><a href="/fresh/">BizFresh<small>外食・小売・食品のニュースを新聞の面立てで</small></a><a href="/kotoba/">ニュース用語図解<small>ニュースによく出ることばを図で</small></a></div>
+<style>.sis{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}.sis a{flex:1 1 220px;display:flex;flex-direction:column;border:1px solid var(--line,#d9dce3);padding:6px 10px;text-decoration:none;font-weight:700;font-size:14px;color:inherit}.sis a small{font-weight:400;font-size:12px;opacity:.75}</style>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-top:18px;padding-bottom:48px}
@@ -774,6 +776,8 @@ const flAt=x=>Date.parse(x.at||'')||0;
 function flAll(){const now=Date.now(),lim=48*3600*1000;return FLASH.filter(x=>x&&x.h&&/^https?:\/\//.test(x.u)&&(!x.at||now-flAt(x)<lim)).sort((p,q)=>flAt(q)-flAt(p))}
 const flIn=(x,ks)=>(x.k||[]).some(k=>ks.includes(k));
 function flAgo(x){const t=flAt(x);if(!t)return x.d||'';const m=Math.floor((Date.now()-t)/60000);return m<1?'たった今':m<60?m+'分前':m<24*60?Math.floor(m/60)+'時間前':Math.floor(m/1440)+'日前'}
+/* 速報の日付の見出し(きょう/きのう/それより前。日本時間) */
+function flDay(x){const t=flAt(x);if(!t)return 'それより前';const j=m=>Math.floor((m+324e5)/864e5),n=j(Date.now())-j(t);return n<1?'きょう':n===1?'きのう':'それより前'}
 function flashMids(){const f=flAll();const own=P&&!P.hideOwn?P.ind:'';
   let h=`<button role="tab" aria-selected="${S.fg===-1&&!S.fi}" data-fg="-1">すべて <small>${f.length}</small></button>`;
   if(own)h+=`<button role="tab" aria-selected="${S.fg===-2}" data-fg="-2">あなたの業界 <small>${f.filter(x=>flIn(x,[own])).length}</small></button>`;
@@ -787,7 +791,7 @@ function renderFlashPage(){
   const nm=S.fi?IN(S.fi).n:S.fg===-2&&own?'あなたの業界:'+IN(own).n:S.fg>=0?SECT[S.fg][0]:'';
   $('crumb').innerHTML=`速報${nm?' › <b>'+esc(nm)+'</b>':''}<span class="crc"><i class="dot"> ・ </i>${f.length}件</span>`;
   const lu=FLUP?`<p class="fpn">最終更新 ${esc(FLUP.slice(5,16).replace('-','/').replace('T',' '))} ・ 毎朝更新・ 48時間で入れ替え</p>`:'';
-  $('heroBox').innerHTML=lu+(f.length?`<div class="fp">${f.map(x=>`<a class="fpi" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><span class="fpt">${esc(flAgo(x))}</span><span class="fpb"><b>${esc(x.h)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}<small>${(x.k||[]).filter(k=>IND.some(i=>i.k===k)).map(k=>`<i style="--c:${col(k)}">${esc(IN(k).n)}</i>`).join('')}${esc(x.m||'')} ・ 元の記事を読む ›</small></span></a>`).join('')}</div><p class="fpn">見出しと要約はBizOrderが事実をもとに書いたものです。記事の本文は各媒体のサイトでお読みください。</p>`:`<p class="fpe">${nm?esc(nm)+'の':''}最新の速報を準備中です。速報は毎朝更新します。</p>`);
+  $('heroBox').innerHTML=lu+(f.length?`<div class="fp">${f.map((x,i)=>(i&&flDay(x)===flDay(f[i-1])?'':`<p class="fpn fpd"><b>${flDay(x)}</b> ${f.filter(y=>flDay(y)===flDay(x)).length}件</p>`)+`<a class="fpi" href="${esc(x.u)}" target="_blank" rel="noopener" data-fl="1"><span class="fpt">${esc(flAgo(x))}</span><span class="fpb"><b>${esc(x.h)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}<small>${(x.k||[]).filter(k=>IND.some(i=>i.k===k)).map(k=>`<i style="--c:${col(k)}">${esc(IN(k).n)}</i>`).join('')}${esc(x.m||'')} ・ 元の記事を読む ›</small></span></a>`).join('')}</div><p class="fpn">見出しと要約はBizOrderが事実をもとに書いたものです。記事の本文は各媒体のサイトでお読みください。</p>`:`<p class="fpe">${nm?esc(nm)+'の':''}最新の速報を準備中です。速報は毎朝更新します。</p>`);
 }
 const fwCard=f=>`<button class="lc" data-fw="${f.id}"><span class="k">${esc(f.c)}</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p>${LB().fw[f.id]?'<span class="ok">✓ 学んだ</span>':''}</button>`;
 function renderLearnPage(){
