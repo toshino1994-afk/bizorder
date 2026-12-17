@@ -195,7 +195,7 @@ h+='<a class="top" href="../">← BizOrder トップへ</a>\n<h1>業界別まと
 open('ind/index.html','w',encoding='utf8').write(h+FOOT);urls.append(('/ind/',LAST))
 # ---- sitemap(固定ページ+fw+kw+ind。fwは既存ファイルから自動)
 fw=sorted([f for f in os.listdir('fw') if f.endswith('.html') and f!='index.html'],key=lambda f:int(f[:-5]))
-rows=[('/',LAST),('/fresh/',LAST),('/kotoba/',LAST),('/about.html','2026-12-06'),('/fw/','2026-12-09')]+[(f'/fw/{f}','2026-12-06') for f in fw]+urls
+rows=[('/',LAST),('/fresh/',LAST),('/kotoba/',LAST),('/yougo/',LAST),('/about.html','2026-12-06'),('/fw/','2026-12-09')]+[(f'/fw/{f}','2026-12-06') for f in fw]+urls
 open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>\n' for p,d in rows)+'</urlset>\n')
 # ---- アプリ側の語数表記
 s=open('index.html',encoding='utf8').read()

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ビジネス用語図解|500語を図とクイズで覚える</title>
+<meta name="description" content="ビジネス用語500語を、1日5問のクイズと図で覚えて図鑑に集める無料サイト。SWOT・PDCA・マンダラートなどのフレームワークから、会計・営業・IT・心理まで。略語の意味、使い方、使用例3つつき。">
+<link rel="canonical" href="https://bizorder.jp/yougo/">
+<meta property="og:title" content="ビジネス用語図解|500語を図とクイズで覚える"><meta property="og:description" content="ビジネス用語500語を、1日5問のクイズと図で覚えて図鑑に集める無料サイト。SWOT・PDCA・マンダラートなどのフレームワークから、会計・営業・IT・心理まで。略語の意味、使い方、使用例3つつき。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/yougo/"><meta property="og:image" content="https://bizorder.jp/yougo/icon-512.png"><meta property="og:site_name" content="ビジネス用語図解"><meta name="twitter:card" content="summary">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ビジネス用語"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--ink:#1a2238;--navy:#24365e;--sub:#6b7280;--line:#e5e7eb;--ok:#2f7d4a;--ng:#8f2a2a;--paper:#f8f9fc;
+--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:clip;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:520px;margin:0 auto;padding:0 16px 48px}
+button{font-family:inherit;cursor:pointer}
+.top{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.logo{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.2;color:var(--ink);letter-spacing:.02em}
+.logo small{display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:2px}
+.home{all:unset;cursor:pointer;font:inherit}
+.nav{display:flex;align-items:center;gap:4px;border-top:3px double var(--navy);border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px 6px;font-size:15px;font-weight:700;color:var(--sub)}
+.nav button.on{color:var(--navy);border-bottom-color:var(--navy)}
+.nav a{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;padding:10px 4px}
+.navnote{font-size:12px;color:var(--sub);padding:4px 0}
+.streak{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;flex-shrink:0;text-align:right;line-height:1.3}
+.streak b{display:block;font-family:var(--serif);font-size:22px;color:var(--ng)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.h2{font-size:17px;font-weight:700;margin-bottom:8px;padding-left:10px;border-left:5px solid var(--navy);line-height:1.4}
+.big{width:100%;padding:13px;border-radius:10px;font-size:17px;font-weight:700;color:#fff;background:var(--navy);border:1px solid var(--navy);transition:background .15s}
+
+.big[disabled]{background:#fff;color:var(--ok);border-color:var(--ok);cursor:default}
+.sub{font-size:14px;color:var(--sub);line-height:1.75}
+.bar{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:8px;font-size:11px;font-weight:600;color:var(--sub);line-height:1.4}
+.bt{display:flex;align-items:center;gap:6px;margin-bottom:4px}.badge small{font-size:11px;color:var(--sub);font-family:system-ui,sans-serif}
+.zbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--navy)}.zbar .ghost{flex:none;font-size:12px;padding:6px 12px}
+.badge b{font-family:var(--serif);font-size:17px;color:var(--ink)}
+.badge.full{border-color:var(--navy);background:#f3f5fa}
+.seal{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:900;font-size:15px;flex-shrink:0}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1 1 30%;font-size:12px!important;padding:7px 6px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;border:1px solid var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;gap:8px}
+.dots{display:flex;gap:6px}
+.dots span{width:22px;height:4px;border-radius:2px;background:var(--line)}
+.dots span.ok{background:var(--ok)}.dots span.ng{background:var(--ng)}.dots span.now{background:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.qtext{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+.term{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ch{width:100%;text-align:left;padding:12px 14px;border-radius:10px;background:#fff;color:var(--navy);font-size:16px;font-weight:600;
+line-height:1.55;border:1px solid var(--navy);overflow-wrap:anywhere}
+
+.ch.ok{background:#e7f3ea;border-color:var(--ok);color:var(--ok)}
+.ch.ng{background:#fbeaea;border-color:var(--ng);color:var(--ng)}
+.ch[disabled]{cursor:default}
+.explain{margin-top:8px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.explain .v{font-family:var(--serif);font-weight:900;font-size:20px;margin-bottom:4px}
+.hintbox{font-size:14px;background:var(--paper);border:1px dashed #9aa3b5;border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row>*{flex:1 1 0}
+.ghost,.ghost.dark{padding:10px 12px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:14px;border:1px solid var(--navy);text-align:center;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{aspect-ratio:3/4;border-radius:10px;padding:0;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;
+overflow:hidden;text-align:left;width:100%;color:var(--ink)}
+.card .band{height:6px;flex-shrink:0}
+.card .no{font-size:10px;color:var(--sub);padding:6px 8px 0;font-weight:600}
+.card .nm{font-family:var(--serif);font-size:15px;font-weight:900;line-height:1.35;padding:2px 8px;flex:1;overflow-wrap:anywhere;word-break:break-all}
+.card .st{font-size:12px;letter-spacing:2px;color:#b8892a;padding:0 8px 7px}
+
+.card.unk{background:var(--paper);border-style:dashed;border-color:#c5cad6}
+.card.unk .nm{font-size:22px;color:#b3b9c6;display:grid;place-items:center}
+.modal{position:fixed;inset:0;background:rgba(26,34,56,.55);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.modal .panel{max-width:440px;width:100%;max-height:96vh;overflow:auto;margin:0}
+.result-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.result-cards .card{width:96px}
+.pop{animation:pop .4s ease-out both}
+@keyframes pop{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+.score{font-family:var(--serif);color:var(--navy);margin:0}.score b{font-size:44px;font-weight:900;line-height:1}.score span{font-size:18px;font-weight:700;margin-left:4px}
+.sheet{border-top:2px solid var(--navy);margin:8px 0 4px;text-align:left}
+.srow{display:flex;align-items:center;gap:10px;width:100%;padding:7px 4px;background:#fff;border:0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);text-align:left}
+.sn{font-family:var(--serif);font-weight:900;color:var(--sub);width:1.2em;flex-shrink:0}
+.sw{flex:1;font-weight:700;overflow-wrap:anywhere}.sr{flex-shrink:0;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff}
+.sr.o{background:var(--ok)}.sr.x{background:var(--ng)}
+.fig{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.flab{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;padding-left:8px;border-left:4px solid var(--navy);line-height:1.3}
+.fig svg text{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}
+.fig svg{max-height:190px}
+.nval{font-size:15px;font-weight:700;margin:6px 0 0;line-height:1.6}.fnote a{color:inherit}.fnote{font-size:11px;color:var(--sub,#4a5670);text-align:right;margin-top:4px}
+.fcap{font-size:14px;line-height:1.75;margin-top:8px;color:var(--ink)}
+.rel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rlab{font-size:12px;font-weight:700;color:var(--sub);margin-right:2px}
+.rchip{padding:4px 12px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
+
+.nw{white-space:nowrap}
+.bm{display:block;font-size:11px;color:#b8892a;font-weight:700}
+.how{margin-top:10px;font-size:13px;color:var(--ink);background:var(--paper);border-radius:10px;padding:8px 12px;line-height:1.7}
+.how summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.how ol{padding-left:1.4em;margin:6px 0}.how p{color:var(--sub)}
+.frow{display:flex;gap:8px;margin-top:8px}.frow select{flex:1 1 0;font:inherit;font-size:16px;padding:10px;border:1px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:600}.frow .big{flex:1 1 0;width:auto}
+.v{font-family:var(--serif);font-weight:900;font-size:19px}
+.qmini{font-size:13px;color:var(--sub);background:var(--paper);border-radius:10px;padding:8px 10px;margin-top:6px;line-height:1.6;overflow-wrap:anywhere}.qmini .a{font-weight:700;color:var(--ok)}
+.stick{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.newb{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:0 6px;vertical-align:2px}
+.howl{padding-left:1.4em;margin:6px 0 10px;font-size:14px;line-height:1.75}
+.qcount{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy)}.qcount .dots{gap:4px}.qcount .dots span{width:14px}
+.modal .explain{font-size:14px;margin-top:6px;line-height:1.65}.modal .term{font-size:22px;padding-right:40px}.modal .tag{margin-bottom:4px}
+.modal .panel{position:relative;padding:14px 16px}.xclose{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:22px;line-height:1}
+.fsec{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.flab2{font-weight:700;font-size:15px;color:var(--ink)}
+.zh{display:flex;align-items:center;gap:6px}.qbtn{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:14px;line-height:1;flex-shrink:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.tile{position:relative;display:flex;align-items:center;gap:5px;padding:6px 6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;overflow:hidden}
+
+.tile .seal{width:24px;height:24px;font-size:14px;border-radius:6px}
+.tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tn{font-size:10.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc{font-size:11px;color:var(--sub)}.tc b{font-family:var(--serif);font-size:16px;color:var(--ink)}.tc i{font-style:normal;color:#b8892a;font-weight:700;margin-left:4px}
+.tb{position:absolute;left:6px;right:6px;bottom:4px;height:3px;border-radius:2px;background:#eef0f4;overflow:hidden}.tb i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+@media(max-width:370px){.tn{font-size:9.5px}.tile .seal{width:22px;height:22px;font-size:13px}.tile{gap:4px;padding:5px 5px 9px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:var(--ink);font-size:12px;font-weight:600}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.big.sec{background:#fff;color:var(--navy)}
+.share{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;text-align:left}
+.slab{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;margin-right:4px}
+.sbtn{flex:1 1 auto;white-space:nowrap;text-align:center;padding:9px 8px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:var(--ink);border:1px solid #d1d5db;line-height:1.3}
+.sx{background:#000;color:#fff;border-color:#000}.sl{background:#06c755;color:#fff;border-color:#06c755}
+@media(max-width:480px){.share{gap:5px}.slab{display:none}.sbtn{padding:9px 6px;font-size:13px}.slong{display:none}}
+.marks{font-family:var(--serif);font-size:26px;font-weight:900;letter-spacing:8px;margin:6px 0}
+.marks .o{color:var(--ok)}.marks .x{color:var(--ng)}
+.ad{border:1px dashed #9aa3b5;border-radius:12px;padding:10px;text-align:center;color:var(--sub);font-size:12px;margin-top:10px;background:var(--paper)}
+.sister{display:flex;align-items:center;gap:12px;border:1px solid var(--navy);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);margin-bottom:16px}
+.sister b{display:block;font-family:var(--serif);font-size:16px;color:var(--navy)}.sister span{font-size:13px;color:var(--sub);line-height:1.6}
+.sister .go{margin-left:auto;font-size:18px;color:var(--navy);flex-shrink:0}
+.dev{margin-top:16px;padding:12px;border-radius:12px;background:var(--paper);border:1px dashed #c5cad6;font-size:12px;line-height:1.6;color:var(--sub)}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:12px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;
+font-weight:600;font-size:13px;z-index:20;max-width:90vw;text-align:center}
+a{color:var(--navy)}
+.hidden{display:none!important}
+
+@media (hover:hover){.big:hover{background:#1b2a4b}.ch:hover:not([disabled]){background:#f3f5fa}button.card:hover{border-color:var(--navy)}.srow:hover{background:#f3f5fa}.rchip:hover{background:#f3f5fa}.tile:hover{border-color:var(--navy)}.big.sec:hover{background:#f3f5fa}.sbtn:hover{background:#f6f7f9}.sx:hover{background:#222}.sl:hover{background:#05b34c}}
+.mwrap{position:relative;max-width:440px;width:100%;display:flex;max-height:96vh}.mwrap .panel{flex:1}.mwrap .xclose{z-index:1}.modal .tag{margin-right:44px}
+.sh{font-size:15px;font-weight:700;margin:20px 0 6px;padding-left:9px;border-left:4px solid var(--navy);line-height:1.4}
+.sp{font-size:14px;line-height:1.8;margin-bottom:6px;overflow-wrap:anywhere}.sp .ok{color:var(--ok)}.sp .no{color:var(--ng)}
+.stp{padding-left:1.5em;font-size:14px;line-height:1.7}.stp li{margin:4px 0;overflow-wrap:anywhere}.try{background:var(--paper);border-radius:10px;padding:8px 12px 8px 2.1em}
+.exb{font-size:14px;line-height:1.7;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}.exb b{display:block;color:var(--navy);font-size:13px}
+.tip{font-size:13.5px;line-height:1.75;background:var(--paper);border-radius:10px;padding:8px 12px;margin-top:8px;overflow-wrap:anywhere}.tip b{display:block;color:var(--navy);font-size:12px}
+.ry{font-size:13.5px;line-height:1.7;border:1px solid var(--navy);border-radius:10px;padding:8px 12px;margin:6px 0 8px;overflow-wrap:anywhere}.ry b{display:block;color:var(--navy);font-size:12px}
+.kwl{border-top:1px solid var(--line)}.kwr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;background:#fff;border:0;border-bottom:1px solid var(--line);text-decoration:none;text-align:left;color:var(--ink);font-size:13px;line-height:1.5}
+.kwr b{flex:0 0 34%;color:var(--navy);overflow-wrap:anywhere}.kwr span{flex:1}.kwr small{display:block;font-size:12px;color:var(--sub);margin-top:2px}.kwr i{font-style:normal;color:var(--navy);font-weight:700}
+.adc{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}.adc .pr{flex:none;font-size:11px;font-weight:700;color:#666;border:1px solid #bbb;border-radius:4px;padding:1px 5px}.adc b{display:block;font-size:14px}.adc small{display:block;color:var(--sub);font-size:12px;margin-top:2px;line-height:1.5}.adc .go{margin-left:auto;flex:none;color:var(--navy);font-weight:700;font-size:13px}
+.sis{margin-top:20px}
+.stick{display:flex;gap:8px}.stick .ghost{flex:0 0 38%;border-radius:10px}.stick .big{flex:1}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #6f8fc2;outline-offset:2px}
+@media(max-height:700px){.qpanel{padding:12px 14px;margin-bottom:0}.qpanel .fig{margin-top:6px;padding:6px 8px}.qpanel .rel{display:none}}
+.inst{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;padding:10px 14px;background:#fff;border:1px solid var(--navy);border-radius:14px;text-align:left;color:var(--sub);font-size:12.5px;line-height:1.5}.inst img{border-radius:9px;flex:none}.inst b{display:block;font-size:15px;color:var(--navy)}.inst i{margin-left:auto;font-style:normal;color:var(--navy);font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+let TERMS = [];
+const CATS = {
+"戦略":{c:"#24365e",e:"戦"},"マーケティング":{c:"#8f2a2a",e:"マ"},"会計・財務":{c:"#6b4c2f",e:"会"},
+"組織・人材":{c:"#2f7d4a",e:"組"},"思考・問題解決":{c:"#2f5d8a",e:"思"},"オペレーション・現場":{c:"#9a6b16",e:"現"},
+"新規事業・IT":{c:"#2f6f73",e:"新"},"営業・伝え方":{c:"#3b4a6b",e:"営"},"心理・行動":{c:"#5b3f6e",e:"心"}};
+const SHORT={"マーケティング":"マーケ","思考・問題解決":"思考・解決","オペレーション・現場":"現場","新規事業・IT":"新規・IT","営業・伝え方":"営業"};
+const DAILY = 5;
+const BOX_DAYS = [0,1,3,7,14]; // 箱1〜4の次の出題までの日数。箱4に入ると「覚えた」
+const KEY = "bizyougo-zukan-v01";
+
+// ---------- 保存(壊れても動くように) ----------
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return s}catch(e){}
+  return {cards:{},offset:0,last:null,streak:0,best:0,done:{},hints:0}}
+let S = load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ---------- 日付 ----------
+function today(){const d=new Date(Date.now()+S.offset*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayNum(s){return Math.round(Date.parse(s+"T00:00:00Z")/864e5)}
+function seedRand(seed){let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- 今日の5問(忘れかけ優先→新しい語) ----------
+function buildToday(){
+  const t=today(),dn=dayNum(t),r=seedRand(dn*7919);
+  const due=TERMS.filter(w=>S.cards[w.id]&&S.cards[w.id].box<4&&S.cards[w.id].due<=dn).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due);
+  const miss=(S.miss||[]).map(id=>TERMS.find(w=>w.id===id)).filter(w=>w&&!S.cards[w.id]);
+  const fresh=[...miss,...shuffle(TERMS.filter(w=>!S.cards[w.id]&&!miss.includes(w)),r)];
+  const known=shuffle(TERMS.filter(w=>S.cards[w.id]&&!due.includes(w)),r);
+  let pick=[...due.slice(0,3),...fresh,...due.slice(3),...known].slice(0,DAILY);
+  return pick.map((w,i)=>makeQ(w,r,i));
+}
+function makeQ(w,r,i){
+  const st=S.cards[w.id];
+  const type = (!st || r()<.5) ? "name" : "deep";
+  if(type==="name"){ // 説明→どの言葉?
+    const others=shuffle(TERMS.filter(x=>x.id!==w.id&&x.cat===w.cat&&!w.rel.includes(x.id)&&!x.rel.includes(w.id)),r).slice(0,2);
+    const opts=shuffle([w,...others],r);
+    return {w,type,text:"「"+w.one+"」",ask:"これはどの言葉?",opts:opts.map(o=>o.name),ans:opts.indexOf(w),exp:w.e};
+  }
+  const q=w.q[Math.floor(r()*w.q.length)];
+  const idx=shuffle([0,1,2],r);
+  return {w,type,text:q[0],ask:null,opts:idx.map(k=>q[1][k]),ans:idx.indexOf(q[2]),exp:q[3]};
+}
+
+// ---------- 状態 ----------
+let mode="daily", fCat="all", view="home", quiz=null, qi=0, answered=null, results=[], hintShown=false, newly=[];
+
+function stars(id){const c=S.cards[id];if(!c)return 0;return Math.min(3,c.box-1+ (c.box>=4?1:0))}
+function caught(){return Object.keys(S.cards).length}
+function mastered(){return Object.values(S.cards).filter(c=>c.box>=4).length}
+function playedToday(){return !!S.done[today()]}
+
+function answer(k){
+  if(answered!==null)return;
+  answered=k; const q=quiz[qi], ok=k===q.ans, dn=dayNum(today());
+  results.push(ok);
+  const c=S.cards[q.w.id];
+  if(ok){
+    if(!c){S.cards[q.w.id]={box:1,due:dn+BOX_DAYS[1],seen:1};newly.push(q.w.id)}
+    else if(c.box<4&&c.due<=dn){c.box++;c.due=dn+BOX_DAYS[c.box];c.seen++;c.up=1}
+    else{c.seen++;c.up=0}
+  }else if(c){c.box=1;c.due=dn+1;c.seen++}
+  else{S.miss=S.miss||[];if(!S.miss.includes(q.w.id))S.miss.push(q.w.id)}
+  if(ok&&S.miss)S.miss=S.miss.filter(id=>id!==q.w.id);
+  save(); render();
+}
+function next(){
+  qi++; answered=null; hintShown=false;
+  if(qi>=quiz.length){finish();return}
+  render();
+}
+function finish(){
+  const t=today(), y=dayNum(t)-1;
+  if(mode==="free"){S.free=S.free||{};S.free[t]=(S.free[t]||0)+results.length;save();view="result";render();return}
+  if(!S.done[t]){
+    S.streak = (S.last && dayNum(S.last)===y) ? S.streak+1 : 1;
+    S.best=Math.max(S.best,S.streak); S.last=t;
+    S.done[t]=results.map(x=>x?1:0).join("");
+  }
+  save(); view="result"; render();
+}
+function buildFree(){
+  const r=Math.random, dn=dayNum(today());
+  const pool=TERMS.filter(w=>fCat==="all"||w.cat===fCat);
+  const due=shuffle(pool.filter(w=>S.cards[w.id]&&S.cards[w.id].box<4&&S.cards[w.id].due<=dn),r);
+  const miss=pool.filter(w=>(S.miss||[]).includes(w.id)&&!S.cards[w.id]);
+  const fresh=shuffle(pool.filter(w=>!S.cards[w.id]&&!miss.includes(w)),r);
+  const rest=shuffle(pool.filter(w=>S.cards[w.id]&&!due.includes(w)),r).sort((a,b)=>S.cards[a.id].box-S.cards[b.id].box);
+  return [...due.slice(0,2),...miss.slice(0,1),...fresh,...due.slice(2),...rest].slice(0,DAILY).map((w,i)=>makeQ(w,r,i));
+}
+function startFree(){mode="free";quiz=buildFree();qi=0;answered=null;results=[];newly=[];hintShown=false;view="quiz";render()}
+function start(){mode="daily";quiz=buildToday();qi=0;answered=null;results=[];newly=[];hintShown=false;view="quiz";render()}
+
+function hint(){ // リワード広告の代わり(試作)
+  hintShown=true;S.hints++;save();render();
+}
+const SHARE_URL="https://bizorder.jp/yougo/";
+function shareText(){
+  const d=S.done[today()]||"", n=d.split("").filter(x=>x==="1").length;
+  const r=d.split("").map(x=>x==="1"?"🟩":"🟥").join("");
+  return "ビジネス用語図解 "+(+today().slice(5,7))+"/"+(+today().slice(8))+"\n今日の5問:"+n+"/"+d.length+"問正解 "+r+"\n図鑑 "+caught()+"/"+TERMS.length+"語・連続"+S.streak+"日\n#ビジネス用語図解";
+}
+function shareRow(){
+  const txt=shareText(), full=txt+(SHARE_URL?"\n"+SHARE_URL:"");
+  const x="https://x.com/intent/post?text="+encodeURIComponent(txt)+(SHARE_URL?"&url="+encodeURIComponent(SHARE_URL):"");
+  const line="https://line.me/R/share?text="+encodeURIComponent(full);
+  return `<div class="share"><span class="slab">この結果を共有</span><button class="sbtn" onclick="nativeShare()">共有…</button><a class="sbtn sx" href="${x}" target="_blank" rel="noopener">Xでポスト</a><a class="sbtn sl" href="${line}" target="_blank" rel="noopener">LINEで送る</a><button class="sbtn" onclick="copyShare()"><span class="slong">結果を</span>コピー</button></div>`;
+}
+function nativeShare(){
+  const txt=shareText();
+  if(navigator.share){navigator.share(SHARE_URL?{text:txt,url:SHARE_URL}:{text:txt}).catch(e=>{if(e&&e.name!=="AbortError")copyShare()})}
+  else copyShare();
+}
+function copyShare(){
+  const t=shareText();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("結果をコピーしました"),()=>toast(t));
+}
+let toastT;function toast(m){let el=document.querySelector(".toast");if(!el){el=document.createElement("div");el.className="toast";document.body.appendChild(el)}
+  el.textContent=m;el.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add("hidden"),2200)}
+
+// ---------- 画面 ----------
+function cardHTML(w,cls=""){
+  const has=!!S.cards[w.id];
+  if(!has)return `<div class="card unk ${cls}"><span class="no">No.${String(TERMS.indexOf(w)+1).padStart(2,"0")}</span><span class="nm">?</span></div>`;
+  const s=stars(w.id);
+  return `<button class="card ${cls}" onclick="openCard(${w.id})"><span class="band" style="background:${CATS[w.cat].c}"></span>
+  <span class="no">No.${String(TERMS.indexOf(w)+1).padStart(2,"0")}</span><span class="nm">${w.name}</span>
+  <span class="st">${"★".repeat(s)}${"☆".repeat(3-s)}</span></button>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function figSVG(t,d){ // BizOrderの用語ページと同じ図(chain/timeline/updown/relation)
+  if(!t||!d)return "";
+  const NV="#24365e",RD="#8f2a2a",o=[];let H=0;
+  const box=(x,y,w,h,s,f="#fff",st=NV,c=NV,b=false)=>{const L=[...String(s)].reduce((a,ch)=>a+(ch.charCodeAt(0)<256?.55:1),0),fs=Math.min(15,Math.floor((w-14)/L*10)/10);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}" stroke="${st}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${fs}" fill="${c}"${b?' font-weight="700"':""}>${esc(s)}</text>`};
+  const arrow=(x,y1,y2)=>`<path d="M${x} ${y1}V${y2-6}" stroke="${RD}" stroke-width="2"/><path d="M${x-6} ${y2-9}L${x} ${y2}L${x+6} ${y2-9}Z" fill="${RD}"/>`;
+  if(t==="chain"||t==="timeline"){let y=2;const n=d.length;
+    d.forEach((s,i)=>{const last=i===n-1;o.push(box(20,y,300,36,(t==="timeline"?(i+1)+". ":"")+s,last?NV:"#fff",NV,last?"#fff":NV,last));if(!last)o.push(arrow(170,y+36,y+52));y+=52});
+    H=n*36+(n-1)*16+4}
+  else if(t==="updown"){const [a,ai,b,bi]=d,rows=Math.max(ai.length,bi.length);H=40+rows*46+4;
+    o.push(box(6,2,160,36,a,NV,NV,"#fff",true),box(174,2,160,36,b,RD,RD,"#fff",true));
+    ai.forEach((s,i)=>o.push(box(6,44+i*46,160,40,s)));bi.forEach((s,i)=>o.push(box(174,44+i*46,160,40,s,"#fff",RD,RD)))}
+  else{const [a,l,b]=d;o.push(box(20,2,300,36,a,NV,NV,"#fff",true),arrow(170,38,78),`<text x="182" y="63" font-size="14" fill="${RD}">${esc(l)}</text>`,box(20,78,300,36,b));H=116}
+  return `<svg viewBox="0 0 340 ${H}" width="100%" role="img" aria-label="図解" style="max-width:420px;display:block;margin:0 auto">${o.join("")}</svg>`;
+}
+function figHTML(w){ // BizOrder用語ページの新しい図(fs=SVG, fc=図の説明, fn=数値はイメージ)
+  const s=w.fs||figSVG(w.t,w.d);if(!s)return "";
+  return `<div class="fig"><p class="flab">図で見る${w.fc?`:${esc(w.fc)}`:""}</p>${s}${w.fn?`<p class="fnote">${typeof w.fn==="string"?esc(w.fn):"※数値はイメージです(実際の値ではありません)"}</p>`:""}</div>`;
+}
+function numHTML(w){ // 数字で見る(num=[[文,出典名,URL]])
+  if(!w.num||!w.num.length)return "";
+  return `<div class="fig"><p class="flab">数字で見る</p>${w.num.map(n=>`<p class="nval">${esc(n[0])}</p><p class="fnote">出典:${n[2]?`<a href="${esc(n[2])}" target="_blank" rel="noopener">${esc(n[1])}</a>`:esc(n[1])}</p>`).join("")}</div>`;
+}
+function relHTML(w){
+  const rel=(w.rel||[]).filter(id=>S.cards[id]).map(id=>TERMS.find(x=>x.id===id)).filter(Boolean);
+  if(!rel.length)return "";
+  return `<div class="rel"><span class="rlab">関連用語</span>${rel.map(r=>`<button class="rchip" onclick="openCard(${r.id})">${r.name}</button>`).join("")}</div>`;
+}
+function nextDue(id){const c=S.cards[id];if(!c)return "";const d=c.due-dayNum(today());return d<=0?"次に出たとき正解すると★が増えます":"★が増えるのは "+d+"日後 に出る問題から"}
+function showHow(){
+  const m=document.createElement("div");m.className="modal";m.onclick=e=>{if(e.target===m)m.remove()};
+  m.innerHTML=`<div class="panel pop"><div class="h2">「覚えた」になるまで</div>
+  <ol class="howl"><li>問題に正解すると、図鑑に入る(★0)</li><li>その言葉は<b>1日後・3日後・7日後</b>に、もう一度出る</li><li>そこで正解するたびに★が1つ増える。★3つで「覚えた」</li></ol>
+  <p class="sub">早くても11日かかります。日をあけて思い出すほうが、記憶に残るためです。同じ日に何度正解しても★は増えません。まちがえると★0に戻ります。</p>
+  <div class="row"><button class="ghost" onclick="this.closest('.modal').remove()">とじる</button></div></div>`;
+  document.body.appendChild(m);
+}
+let BOOKS={}, BOOKC={}, DETAIL=null, detailP=null; // くわしい中身は、画面が出たあとに読む(最初を軽くするため)
+function loadDetail(){return detailP||(detailP=fetch("detail.json").then(r=>r.json()).then(d=>{TERMS.forEach(w=>Object.assign(w,d.t[w.id]));BOOKS=d.b;BOOKC=d.c;DETAIL=1;if((view==="quiz"&&answered!==null)||view==="result")render()}).catch(()=>{detailP=null}))}
+function secs(w){
+  const S=(t,b)=>b?`<h3 class="sh">${t}</h3>${b}`:"", li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  const rel=(w.rel||[]).map(id=>TERMS.find(x=>x.id===id)).filter(Boolean).map(r=>`<button class="kwr" onclick="openCard(${r.id})"><b>${r.name}</b><span>${r.one}</span><i>›</i></button>`).join("");
+  const kw=w.kw.map(k=>`<a class="kwr" href="https://bizorder.jp/kw/${k[2]}.html" target="_blank" rel="noopener"><b>${k[0]}</b><span>${k[1]}<small>仕事への影響:${k[3]}</small></span><i>›</i></a>`).join("");
+  return S("くわしい説明",w.d.map(x=>`<p class="sp">${x}</p>`).join(""))
+  +(w.w?S("使う場面",`<p class="sp"><b class="ok">向いている:</b>${w.w}</p><p class="sp"><b class="no">向かない:</b>${w.nw}</p>`):"")
+  +(w.st?S("使い方の手順",`<ol class="stp">${li(w.st)}</ol>`):"")+(w.pt?S("使うときのポイント",`<ol class="stp">${li(w.pt)}</ol>`):"")
+  +(w.tr?S("例でやってみる",`<ol class="stp try">${li(w.tr)}</ol>`):"")
+  +S("使用例",w.ex.map(x=>`<div class="exb"><b>${x[0]}</b>${x[1]}</div>`).join(""))
+  +S("よくある失敗",`<ul class="stp">${li(w.ms)}</ul>${w.k?`<p class="tip"><b>防ぐコツ</b>${w.k}</p>`:""}`)
+  +S("関連する言葉",rel?`<div class="kwl">${rel}</div>`:"")
+  +S("ニュースに出る関連用語",`<div class="kwl">${kw}</div>`)
+  +(w.bk?`<h3 class="sh">もっと学べる本</h3>${w.bk.map(b=>bookHTML(b,"yougo_card")).join("")}`:"");
+}
+function openCard(id){
+  const w=TERMS.find(x=>x.id===id), s=stars(id);
+  document.querySelectorAll(".modal").forEach(x=>x.remove());
+  if(!DETAIL){toast("読み込んでいます…");loadDetail().then(()=>DETAIL?openCard(id):toast("読み込めませんでした。もう一度押してください"));return}
+  const m=document.createElement("div");m.className="modal";m.onclick=e=>{if(e.target===m)m.remove()};
+  m.innerHTML=`<div class="mwrap"><button class="xclose" aria-label="とじる" onclick="this.closest('.modal').remove()">×</button><div class="panel pop" role="dialog" aria-modal="true" aria-label="${w.name}"><span class="tag" style="background:${CATS[w.cat].c}">${w.cat}</span>
+  <div class="term">${w.name}</div>${S.cards[id]?`<div class="st" style="color:#b8892a;margin-bottom:6px">${"★".repeat(s)}${"☆".repeat(3-s)} ${s>=3?"覚えた!":"あと"+(3-s)+"回の正解で覚えた"}</div>${s<3?`<p class="sub" style="margin:-4px 0 8px">${nextDue(w.id)}</p>`:""}`:`<p class="sub" style="margin-bottom:6px">まだ図鑑に入っていません。正解すると入ります。</p>`}
+  ${w.ry?`<p class="ry"><b>何の略?</b>${w.ry}</p>`:""}
+  <p class="explain"><b>ひとことで:</b>${w.one}</p>
+  ${figHTML(w)}${w.g?`<p class="tip"><b>図の見方</b>${w.g}</p>`:""}${secs(w)}
+  <div class="row">${w.b?`<a class="ghost" href="https://bizorder.jp/fw/${w.id}.html" target="_blank" rel="noopener">BizOrderで読む ›</a>`:""}<button class="ghost" onclick="this.closest('.modal').remove()">とじる</button></div></div></div>`;
+  document.body.appendChild(m);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=[...document.querySelectorAll(".modal")].pop();if(m)m.remove()}});
+// 本の紹介(広告)。BizOrderの「学ぶ」と同じ提携リンク。結果画面に1つと、合うカードに1つだけ
+function bookHTML(t,place){const b=BOOKS[t];if(!b)return "";return `<a class="adc" href="${esc(b[2])}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b[0])}" data-place="${place}"><span class="pr">PR</span><span><b>『${esc(b[0])}』</b><small>${esc(b[1])}|楽天ブックスで見る</small></span><span class="go">見る ›</span></a>`}
+function resultBook(){ // 解いた5問の言葉に合う本→なければ、いちばん多い分野の本
+  const qs=quiz||[],hit=qs.find(q=>q.w.bk);if(hit)return bookHTML(hit.w.bk[0],"yougo_result");
+  const n={};qs.forEach(q=>n[q.w.cat]=(n[q.w.cat]||0)+1);const c=mode==="free"&&fCat!=="all"?fCat:Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return bookHTML(BOOKC[c],"yougo_result")}
+const SISTERS=[["ニュース用語図解","ニュースに出る言葉を、1日5問で","https://bizorder.jp/kotoba/"],["BizOrder","業界に合わせたビジネスニュース","https://bizorder.jp/"],["BizFresh","外食・小売・食品のニュース","https://bizorder.jp/fresh/"]];
+function sisterHTML(){return `<div class="sis"><div class="h2">姉妹サイト</div>${SISTERS.map(s=>`<a class="kwr" href="${s[2]}" target="_blank" rel="noopener"><b>${s[0]}</b><span>${s[1]}</span><i>›</i></a>`).join("")}</div>`}
+// ---------- ホーム画面に追加 ----------
+let installEv=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;if(view==="home")render()});
+addEventListener("appinstalled",()=>{installEv=null;toast("ホーム画面に追加しました");if(view==="home")render()});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+function installHTML(){return isApp()?"":`<button class="inst" onclick="addHome()"><img src="icon-192.png" width="40" height="40" alt=""><span><b>ホーム画面に追加</b>アプリのように、すぐ開けます</span><i>›</i></button>`}
+function addHome(){
+  if(installEv){const e=installEv;installEv=null;e.prompt();return}
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
+  const st=ios?["画面の下(または上)の<b>共有ボタン</b>(四角から上向きの矢印)を押す。見えないときは「…」の中","メニューを下へ動かし、<b>「ホーム画面に追加」</b>を押す","右上の<b>「追加」</b>を押す"]
+    :and?["ブラウザの右上の<b>「︙」</b>を押す","<b>「ホーム画面に追加」</b>か<b>「アプリをインストール」</b>を押す","<b>「追加」</b>か「インストール」を押す"]
+    :["ChromeかEdgeで、このページを開く","アドレス欄の右にある<b>インストールの印</b>を押す","スマホで使うときは、スマホのブラウザで同じページを開く"];
+  const m=document.createElement("div");m.className="modal";m.onclick=e=>{if(e.target===m)m.remove()};
+  m.innerHTML=`<div class="panel pop" role="dialog" aria-modal="true" aria-label="ホーム画面に追加"><div class="h2">ホーム画面に追加</div><ol class="howl">${st.map(x=>`<li>${x}</li>`).join("")}</ol><p class="sub">${ios?"図鑑の記録は、ブラウザとは別になります。先に追加してから始めるのがおすすめです。":"図鑑の記録は、この端末の中だけに残ります。"}</p><div class="row"><button class="ghost" onclick="this.closest('.modal').remove()">とじる</button></div></div>`;
+  document.body.appendChild(m);
+}
+let zTab="all", zOnly=true, zMax=60;
+function render(){
+  const A=document.getElementById("app"), t=today();
+  const head=`<div class="top"><div class="logo"><button class="home" onclick="view='home';render()">ビジネス用語図解</button>${view==="quiz"?"":`<small>${t.slice(0,4)}年${+t.slice(5,7)}月${+t.slice(8)}日 ・ 1日1分でビジネスの言葉を覚える</small>`}</div><div class="streak">連続<b>${S.streak}日</b></div></div>`+(view==="quiz"?`<nav class="nav"><button onclick="quitQuiz()">‹ やめる</button><span class="navnote">${mode==="free"?"答えは図鑑に残ります":"今日の5問は最初からに"}</span><span class="qcount">${qi+1}/${quiz.length}<span class="dots">${quiz.map((_,i)=>`<span class="${i<results.length?(results[i]?"ok":"ng"):(i===qi?"now":"")}"></span>`).join("")}</span></span></nav>`:
+  `<nav class="nav">${[["home","ホーム"],["zukan","図鑑"]].map(([v,l])=>`<button class="${(view===v||(v==="home"&&view==="result"))?"on":""}" onclick="view='${v}';zMax=60;render()">${l}</button>`).join("")}<a href="https://bizorder.jp/" target="_blank" rel="noopener">BizOrder ›</a></nav>`);
+  if(view==="home"){
+    const done=playedToday(), c=caught(), m=mastered();
+    const catStat=Object.keys(CATS).map(k=>{const all=TERMS.filter(w=>w.cat===k),col=all.filter(w=>S.cards[w.id]).length,got=all.filter(w=>S.cards[w.id]&&S.cards[w.id].box>=4).length;
+      return `<div class="badge ${got===all.length?"full":""}"><div class="bt"><span class="seal" style="background:${CATS[k].c}">${CATS[k].e}</span><b>${col}<small>/${all.length}</small></b></div>${k}<span class="bm">覚えた ${got}</span></div>`}).join("");
+    A.innerHTML=head+`
+    <div class="panel"><div class="h2">今日の5問 <span class="sub">${t.slice(5).replace("-","/")}</span></div>
+      ${done?"":`<p class="sub" style="margin-bottom:10px">約1分。正解した言葉が図鑑に入ります。</p>`}
+      <button class="big" ${done?"disabled":""} onclick="start()">${done?"今日はクリア。また明日":"今日の5問をはじめる"}</button>
+      ${done?shareRow():""}
+      <div class="fsec"><span class="flab2">好きなだけ解く</span><span class="sub" style="font-size:12px">${(S.free&&S.free[t])?`今日 ${S.free[t]}問`:"5問ずつ何回でも"}</span></div>
+      <div class="frow"><select id="fcat" onchange="fCat=this.value">${["all",...Object.keys(CATS)].map(k=>`<option value="${k}" ${fCat===k?"selected":""}>${k==="all"?"すべての分野":k}</option>`).join("")}</select>
+      <button class="big sec" onclick="startFree()">5問を解く</button></div>
+    </div>
+    <div class="panel"><div class="h2 zh">あなたの図鑑 <span class="sub"><b style="color:var(--navy)">${c}</b>/${TERMS.length}語・<span style="color:#b8892a">★${m}</span></span><button class="qbtn" onclick="showHow()" aria-label="★の増え方">?</button></div>
+      <div class="tiles">${Object.keys(CATS).map(k=>{const all=TERMS.filter(w=>w.cat===k),col=all.filter(w=>S.cards[w.id]).length,got=all.filter(w=>S.cards[w.id]&&S.cards[w.id].box>=4).length,C=CATS[k].c;
+        return `<button class="tile" onclick="zTab='${k}';zOnly=false;zMax=60;view='zukan';render()"><span class="seal" style="background:${C}">${CATS[k].e}</span><span class="tx"><span class="tn">${SHORT[k]||k}</span><span class="tc"><b>${col}</b>/${all.length}${got?`<i>★${got}</i>`:""}</span></span>
+        <span class="tb"><i style="width:${col/all.length*100}%;background:${C};opacity:.35"></i><i style="width:${got/all.length*100}%;background:${C}"></i></span></button>`}).join("")}</div>
+    </div>`;
+  }
+  else if(view==="zukan"){
+    const catStat=Object.keys(CATS).map(k=>{const all=TERMS.filter(w=>w.cat===k),col=all.filter(w=>S.cards[w.id]).length,got=all.filter(w=>S.cards[w.id]&&S.cards[w.id].box>=4).length;
+      return `<div class="badge ${got===all.length?"full":""}"><div class="bt"><span class="seal" style="background:${CATS[k].c}">${CATS[k].e}</span><b>${col}<small>/${all.length}</small></b></div>${k}<span class="bm">覚えた ${got}</span></div>`}).join("");
+    const inCat=TERMS.filter(w=>zTab==="all"||w.cat===zTab), got=inCat.filter(w=>S.cards[w.id]);
+    const list=(zOnly?got:inCat), shown=list.slice(0,zMax);
+    A.innerHTML=head+`<details class="how" style="margin:0 0 12px"><summary>分野ごとの集めた数・覚えた数</summary><div class="badges" style="margin-top:8px">${catStat}</div></details><div class="tabs">${["all",...Object.keys(CATS)].map(k=>`<button class="tab ${zTab===k?"on":""}" onclick="zTab='${k}';zMax=60;render()">${k==="all"?"すべて":k}</button>`).join("")}</div>
+    <div class="zbar"><span>${zTab==="all"?"すべて":zTab}:${got.length}/${inCat.length}語</span>
+    <button class="ghost" onclick="zOnly=!zOnly;zMax=60;render()">${zOnly?"まだの言葉も表示":"集めた言葉だけ表示"}</button></div>
+    ${shown.length?`<div class="grid">${shown.map(w=>cardHTML(w)).join("")}</div>`:`<p class="sub" style="padding:24px 0;text-align:center">この分野の言葉はまだ集めていません。毎日の5問で出てきます。</p>`}
+    ${list.length>zMax?`<div class="row"><button class="ghost" onclick="zMax+=60;render()">もっと見る(残り${list.length-zMax}語)</button></div>`:""}`;
+  }
+  else if(view==="quiz"){
+    const q=quiz[qi], cat=CATS[q.w.cat];
+    const dots=quiz.map((_,i)=>`<span class="${i<results.length?(results[i]?"ok":"ng"):(i===qi?"now":"")}"></span>`).join("");
+    const isNew=!S.cards[q.w.id]&&answered===null;
+    let body="";
+    if(answered===null){
+      body=`<span class="tag" style="background:${cat.c}">${q.w.cat}${isNew?" ・ 新しい言葉":""}</span>`;
+      if(q.type==="name") body+=`<div class="qtext">${q.text}</div><p class="sub" style="margin:4px 0 8px">${q.ask}</p>`;
+      else body+=`<div class="term">${q.w.name}</div><div class="qtext" style="margin-bottom:8px">${q.text}</div>`;
+      if(hintShown) body+=`<p class="hintbox">ヒント:${q.type==="name"?"頭の文字は「"+q.w.name[0]+"」、"+q.w.name.replace(/\(.*/,"").length+"文字の言葉":q.w.one}</p>`;
+      body+=`<div class="choices">${q.opts.map((o,k)=>`<button class="ch" onclick="answer(${k})">${o}</button>`).join("")}</div>`;
+      if(!hintShown) body+=`<div class="row"><button class="ghost dark" onclick="hint()">ヒントを見る</button></div>`;
+    }else{
+      const ok=answered===q.ans;
+      body=`<div class="v" style="color:${ok?"var(--ok)":"var(--ng)"}">${ok?(newly.includes(q.w.id)?"正解。図鑑に入りました":(S.cards[q.w.id].up?"正解。★が1つ増えました":"正解")):"不正解"}</div>
+      ${ok?"":`<p class="qmini">あなたの答え:${q.opts[answered]}<br><span class="a">正解:${q.opts[q.ans]}</span></p>`}
+      <div class="explain"><b>${q.w.name}</b>:${q.exp}${ok&&!newly.includes(q.w.id)&&!S.cards[q.w.id].up&&S.cards[q.w.id].box<4?`<span class="sub" style="display:block">${nextDue(q.w.id).replace("★が増えるのは","★が増えるのは、")}</span>`:""}</div>
+      ${figHTML(q.w)}${numHTML(q.w)}
+      ${ok?relHTML(q.w):""}`;
+    }
+    A.innerHTML=head+`<div class="panel qpanel">${body}</div>${answered!==null?`<div class="stick"><button class="ghost" onclick="openCard(${quiz[qi].w.id})">くわしく見る</button><button class="big" onclick="next()">${qi+1<quiz.length?"次へ":"結果を見る"}</button></div>`:""}`;
+  }
+  else if(view==="result"){
+    const n=results.filter(x=>x).length;
+    const got=newly.map(id=>TERMS.find(w=>w.id===id));
+    A.innerHTML=head+`<div class="panel" style="text-align:center">
+      <p class="sub" style="font-weight:700;color:var(--navy)">${mode==="free"?"好きなだけ解く"+(fCat==="all"?"":"(" +fCat+")"):"今日の結果"}</p>
+      <div class="score"><b>${n}</b><span>/ ${quiz.length}問 正解</span></div>
+      <p class="sub">${n===quiz.length?"全問正解です。":"まちがえた言葉は、明日また出ます。"} ${mode==="free"?"今日 "+S.free[today()]+"問":"連続"+S.streak+"日"}</p>
+      <div class="sheet">${quiz.map((q,i)=>`<button class="srow" onclick="openCard(${q.w.id})"><span class="sn">${i+1}</span><span class="sw">${q.w.name}${newly.includes(q.w.id)?'<span class="newb">図鑑に追加</span>':""}</span><span class="sr ${results[i]?"o":"x"}">${results[i]?"正解":"不正解"}</span></button>`).join("")}</div>
+      ${mode==="free"?`<div class="row"><button class="big" onclick="startFree()">続けて5問</button></div>`:shareRow()}
+      <div class="row"><button class="ghost dark" onclick="view='zukan';zMax=60;render()">図鑑を見る</button><button class="ghost dark" onclick="view='home';render()">ホームへ</button></div>${resultBook()}</div>`;
+    document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
+  }
+  if(view==="home")A.insertAdjacentHTML("beforeend",installHTML()+sisterHTML());
+  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>図鑑の記録は、この端末の中だけに保存します。<br>本の紹介(PR)には、アフィリエイト広告を利用しています。<a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a></div>');
+  window.scrollTo(0,0);
+}
+function quitQuiz(){view="home";quiz=null;render()}
+function confirmReset(){S={cards:{},offset:0,last:null,streak:0,best:0,done:{},hints:0};save();view="home";toast("最初からにしました");return true}
+{const A=document.getElementById("app");A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">読み込み中…</p>';
+fetch("terms.json").then(r=>r.json()).then(d=>{TERMS=d;render();loadDetail()}).catch(()=>{A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">言葉のデータを読み込めませんでした。再読み込みしてください。</p>'})}
+</script>
+</body>
+</html>

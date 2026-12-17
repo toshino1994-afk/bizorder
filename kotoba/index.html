@@ -147,6 +147,7 @@ a{color:var(--navy)}
 .hidden{display:none!important}
 
 @media (hover:hover){.big:hover{background:#1b2a4b}.ch:hover:not([disabled]){background:#f3f5fa}button.card:hover{border-color:var(--navy)}.srow:hover{background:#f3f5fa}.rchip:hover{background:#f3f5fa}.tile:hover{border-color:var(--navy)}.big.sec:hover{background:#f3f5fa}.sbtn:hover{background:#f6f7f9}.sx:hover{background:#222}.sl:hover{background:#05b34c}}
+.sis{margin-top:20px}.sisr{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;line-height:1.5}.sisr b{flex:0 0 34%;color:var(--navy);overflow-wrap:anywhere}.sisr span{flex:1}.sisr i{font-style:normal;color:var(--navy);font-weight:700}
 </style>
 </head>
 <body>
@@ -401,9 +402,12 @@ function render(){
       <div class="row"><button class="ghost dark" onclick="view='zukan';zMax=60;render()">図鑑を見る</button><button class="ghost dark" onclick="view='home';render()">ホームへ</button></div></div>`;
     document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
   }
+  if(view==="home")A.insertAdjacentHTML("beforeend",sisterHTML());
   if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder</div>');
   window.scrollTo(0,0);
 }
+const SISTERS=[["ビジネス用語図解","フレームワークから会計・IT・心理まで500語","/yougo/"],["BizOrder","業界に合わせたビジネスニュース","/"],["BizFresh","外食・小売・食品のニュース","/fresh/"]];
+function sisterHTML(){return `<div class="sis"><div class="h2">姉妹サイト</div>${SISTERS.map(s=>`<a class="sisr" href="https://bizorder.jp${s[2]}" target="_blank" rel="noopener"><b>${s[0]}</b><span>${s[1]}</span><i>›</i></a>`).join("")}</div>`}
 function quitQuiz(){view="home";quiz=null;render()}
 function confirmReset(){S={cards:{},offset:0,last:null,streak:0,best:0,done:{},hints:0};save();view="home";toast("最初からにしました");return true}
 {const A=document.getElementById("app");A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">読み込み中…</p>';
