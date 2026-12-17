@@ -1,5 +1,5 @@
 // ビジネス用語図解:電波がなくても開けるようにする。いつも新しい版を先に取りに行き、取れないときだけ控えを使う
-const C="yougo-v1", F=["./","terms.json","detail.json","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="yougo-v2", F=["./","terms.json","detail.json","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("yougo-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
