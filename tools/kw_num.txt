@@ -4,7 +4,7 @@
 2|名目GDPは前年度比4.6%増(2025年度)。実質の1.2%増より大きい|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
 3|日銀の推計では、潜在成長率は足もと「0%台半ばから後半」(2026年10月)|日本銀行『経済・物価情勢の展望』2026年10月@https://www.boj.or.jp/mopo/outlook/gor2610b.pdf
 4|日銀の推計では、需給ギャップは「0%台半ばのプラス」(2026年4〜6月期)|日本銀行『経済・物価情勢の展望』2026年10月@https://www.boj.or.jp/mopo/outlook/gor2610b.pdf
-6|大企業製造業の業況判断DIはプラス24(2026年9月調査)。非製造業はプラス35|日本銀行『短観』2026年9月調査@https://www.boj.or.jp/statistics/tk/yoshi/tk2609.htm
+6|大企業製造業の業況判断DIはプラス27(2026年12月調査)。非製造業はプラス36|日本銀行『全国企業短期経済観測調査(2026年12月)』@https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2612.pdf
 7|鉱工業生産指数は102.0(2025年、2020年=100)。前年より0.8%上昇|経済産業省『鉱工業指数』2025年12月分速報@https://www.meti.go.jp/statistics/tyo/iip/result/pdf/reference/b2020_202512refsj.pdf
 8|船舶・電力を除く民需の機械受注は約11.6兆円(2025年度)。前年度比8.6%増|内閣府『機械受注統計調査』令和8年3月実績@https://www.esri.cao.go.jp/jp/stat/juchu/2026/2603juchu-1.pdf
 9|家計の消費支出は約344.3兆円(2025年度、名目)。名目GDP679.5兆円の約半分|内閣府『2025年度国民経済計算年次推計』@https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf
@@ -92,7 +92,7 @@
 102|輸入物価指数(円ベース)は207.2(2026年11月、2020年=100)。|日本銀行『企業物価指数(2026年11月速報)』@https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf
 103|企業の設備投資は55兆5159億円(2024年度)。前年度より7.9%増えた。|財務省『法人企業統計調査 令和6年度』@https://www.mof.go.jp/pri/reference/ssc/results/r6.pdf
 104|新しく建て始めた住宅は71万1171戸(2025年度)。前年度より12.9%減った。|国土交通省『建築着工統計調査報告 令和7年度計』@https://www.mlit.go.jp/report/press/content/kencha714.pdf
-105|大企業・製造業の業況判断DIはプラス24(2026年9月短観)。|日本銀行『全国企業短期経済観測調査(2026年9月)』@https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2609.pdf
+105|大企業・製造業の業況判断DIはプラス27(2026年12月短観)。|日本銀行『全国企業短期経済観測調査(2026年12月)』@https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2612.pdf
 107|日本の時間当たり労働生産性は60.1ドル(2024年)。OECD38か国中28位。|日本生産性本部『労働生産性の国際比較2025』@https://kyodonewsprwire.jp/prwfile/release/M106914/202512191380/_prw_PA1fl_D6ogRP65.pdf
 108|総人口は約1億2269万人(2026年10月1日、概算値)。1年で53万人減った。|総務省統計局『人口推計 2026年10月報』@https://www.stat.go.jp/data/jinsui/pdf/202610.pdf
 109|65歳以上の人は3622万人で、総人口の29.4%(2025年10月1日)。|内閣府『令和8年版高齢社会白書』@https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_1.html

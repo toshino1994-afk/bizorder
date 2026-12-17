@@ -145,6 +145,8 @@ def quiz(j,qs):
     return h
 CSSX='.qz{border:1px solid #e5e7eb;border-radius:14px;padding:12px 16px;margin:12px 0}.qz b{display:block;margin-bottom:6px}.qz button{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:10px 12px;margin:6px 0;border:1px solid #24365e;border-radius:10px;background:#fff;color:#24365e;cursor:pointer}.qz button.ok{background:#e7f3ea;border-color:#2f7d4a}.qz button.ng{background:#fbeaea;border-color:#8f2a2a}.rs{font-size:15px;color:#374151;margin:6px 0 0}'
 JS='<script>document.querySelectorAll(".qz").forEach(function(q){var a=+q.dataset.a;q.querySelectorAll("button").forEach(function(b){b.onclick=function(){if(q.dataset.done)return;q.dataset.done=1;q.querySelectorAll("button").forEach(function(x,i){if(i==a)x.className="ok"});if(+b.dataset.i!=a)b.className="ng";q.querySelector(".rs").hidden=false}})})</script>'
+# 検索で6〜11位の10語だけ、題・説明文・最初の答えを差しかえる(12/17 タカさんOK・案1)。tools/kw_seo.json: {j:{t:題,d:説明文,a:答え}}
+SEO=json.load(open('tools/kw_seo.json',encoding='utf8')) if os.path.exists('tools/kw_seo.json') else {}
 for w in W:
     j=w['j'];t=KW[j];name=t['n'];p=f'/kw/{j}.html'
     seen=set();ra=[]
@@ -154,9 +156,11 @@ for w in W:
     ra=ra[:3]
     title=f'{name}とは?'+('' if j in NOFIG else '図でわかる')+'意味・仕事への影響・確認クイズ | BizOrder'
     desc=f'{name}とは、{t["m"]}。'+('' if j in NOFIG else '図解・')+'身近な例・業界別の影響・クイズ付きでやさしく解説します。'
+    so=SEO.get(str(j))
+    if so: title=so['t']+' | BizOrder';desc=so['d']
     h=head(title,desc,p).replace('</style>',CSSX+CSSX2+'</style>',1)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">ニュース用語一覧</a>\n<p><span class="cat">{E(t["c"])}</span></p><h1>{E(name)}とは</h1>\n'
-    h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(t["m"])}。</p></div>\n'
+    h+=f'<h2>ひとことで</h2><div class="box"><p><b>{E(w["one"])}</b></p><p>{E(so["a"] if so else t["m"]+"。")}</p></div>\n'
     h+=numbox(j)
     rows=IMP.get(j)
     nf=j in NOFIG
