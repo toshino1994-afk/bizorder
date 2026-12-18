@@ -54,7 +54,7 @@ else if(d.i!==undefined){var hh=b.querySelector('h2,h3'),tg=b.querySelector('.ta
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-in">
 <img class="sp-ic" src="icons/icon-192.png" width="76" height="76" alt=""><h1 class="sp-title">BizOrder</h1>
-<div class="sp-cnt" id="spcnt"><p class="sp-lb">19業界のニュース</p><p class="sp-n" id="spnw"><b id="spn"></b><span>本</span></p><p class="sp-new" id="spnew">　</p></div>
+<div class="sp-cnt" id="spcnt"><p class="sp-lb">19業界のニュース</p><p class="sp-n" id="spnw"><b id="spn" data-n="1494" data-nw="82"></b><span>本</span></p><p class="sp-new" id="spnew">　</p></div>
 <p class="sp-sub"><span>あなたの仕事に仕立てる、</span><span>ビジネスニュース</span></p>
 </div><button type="button" class="sp-skip">スキップ ›</button></div>
 <style>
@@ -89,11 +89,11 @@ try{if(sessionStorage.getItem('bt-splash')){sp.remove();return}sessionStorage.se
 /* 本数:いま載せている記事の総数を、0から数え上げて出す(2026-12-15 タカさん決定)。その下に「うち新着○本」=記事が10本以上そろっている一番新しい日の本数(深夜の更新で日付が変わった直後の数本だけの日は飛ばす)。読み込めないときは本数の欄を出さない */
 var nAt=0;
 /* 記事データは1回だけ取りに行き、下の記事一覧と分け合う(window.__nj)。数え上げは、記事一覧の組み立てと書体の読み込みが落ち着いてから始める(途中で重い処理が割り込むと、数字が止まって見えるため)。待つのは最長2.6秒 */
-try{(window.__nj=fetch('news.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})).then(function(j){var it=j&&j.items;if(!it||!it.length)throw 0;
-var n=it.length,c={};it.forEach(function(x){c[x[5]]=(c[x[5]]||0)+1});
-var day=Object.keys(c).filter(function(k){return /^\d{4}-\d\d-\d\d$/.test(k)&&c[k]>=10}).sort().pop(),nw=document.getElementById('spnew');
-if(day&&nw)nw.innerHTML='うち新着<b>'+c[day]+'</b>本';
-var w=document.getElementById('spnw'),b=document.getElementById('spn');if(!w||!b)return;
+/* 本数は index.html に書きこんだ数(data-n・data-nw。毎朝の更新で tools/gen_pages.py が書く)を先に使う。記事データ(約1.8MB)の到着を待たないので、電波が弱くても出る(2026-12-18 タカさん指摘:4Gで本数が出なかった)。書きこみがないときだけ記事データから数える */
+var spb=document.getElementById('spn'),dn=spb&&+spb.getAttribute('data-n'),dnw=spb&&+spb.getAttribute('data-nw');
+function spGo(n,nwc){var nw=document.getElementById('spnew');
+if(nwc&&nw)nw.innerHTML='うち新着<b>'+nwc+'</b>本';
+var w=document.getElementById('spnw'),b=spb;if(!w||!b)return;
 b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';
 w.classList.add('on');
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){nAt=Date.now();nw.classList.add('on');return}
@@ -103,8 +103,13 @@ requestAnimationFrame(function wait(now){var gap=last?now-last:99;last=now;calm=
 var h=document.getElementById('heroBox'),age=Date.now()-t0,fr=!document.fonts||document.fonts.status==='loaded';
 if((age>=700&&h&&!h.querySelector('.empty')&&fr&&calm>=120)||age>=2600){nAt=Date.now();b.style.minWidth='';b.textContent=n.toLocaleString('ja-JP');b.style.minWidth=b.offsetWidth+'px';b.textContent='0';requestAnimationFrame(tick)}else requestAnimationFrame(wait)});
 function tick(now){el+=Math.min(34,Math.max(0,now-last));last=now;var p=Math.min(1,el/MS);b.textContent=Math.round(n*p).toLocaleString('ja-JP');
-if(p<1)requestAnimationFrame(tick);else nw.classList.add('on')}
-}).catch(function(){var e=document.getElementById('spcnt');if(e)e.style.display='none'})}catch(e){}
+if(p<1)requestAnimationFrame(tick);else nw.classList.add('on')}}
+try{window.__nj=fetch('news.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+if(dn>0)spGo(dn,dnw);
+else window.__nj.then(function(j){var it=j&&j.items;if(!it||!it.length)throw 0;
+var c={};it.forEach(function(x){c[x[5]]=(c[x[5]]||0)+1});
+var day=Object.keys(c).filter(function(k){return /^\d{4}-\d\d-\d\d$/.test(k)&&c[k]>=10}).sort().pop();
+spGo(it.length,day?c[day]:0)}).catch(function(){var e=document.getElementById('spcnt');if(e)e.style.display='none'})}catch(e){}
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},800)}
 (function chk(){var hb=document.getElementById('heroBox'),ok=hb&&!hb.querySelector('.empty');if((ok&&Date.now()-t0>=4100&&(!nAt||Date.now()-nAt>=3300))||Date.now()-t0>=5800)hide();else setTimeout(chk,100)})();
 sp.addEventListener('click',hide)})();

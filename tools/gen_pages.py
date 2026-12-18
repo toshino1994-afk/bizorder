@@ -200,6 +200,13 @@ open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF
 # ---- アプリ側の語数表記
 s=open('index.html',encoding='utf8').read()
 s2=re.sub(r'ニュース用語 \d+語','ニュース用語 ${KW.length}語',s) if 'ニュース用語 100語' in s else s
+# ---- 起動画面の本数(記事の総数と「うち新着」)を index.html に書きこむ。記事データの到着を待たずに出すため(2026-12-18)
+try:
+    _it=json.load(open('news.json',encoding='utf8'))['items'];_c={}
+    for _x in _it: _c[_x[5]]=_c.get(_x[5],0)+1
+    _d=sorted(k for k in _c if isinstance(k,str) and re.fullmatch(r'\d{4}-\d\d-\d\d',k) and _c[k]>=10)
+    s2=re.sub(r'<b id="spn" data-n="\d*" data-nw="\d*">',f'<b id="spn" data-n="{len(_it)}" data-nw="{_c[_d[-1]] if _d else ""}">',s2)
+except Exception as _e: print('splash count skip',_e)
 if s2!=s: open('index.html','w',encoding='utf8').write(s2)
 print('kw',len(KW),'ind',len(IND),'sitemap',len(rows))
 # ---- 用語ページの新構成(図解・クイズ等)を上書き(237行。データがあれば必ず実行=新構成が消えないように)
