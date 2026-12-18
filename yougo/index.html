@@ -167,6 +167,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #6f8
 @media(max-height:700px){.qpanel{padding:12px 14px;margin-bottom:0}.qpanel .fig{margin-top:6px;padding:6px 8px}.qpanel .rel{display:none}}
 .inst{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;padding:10px 14px;background:#fff;border:1px solid var(--navy);border-radius:14px;text-align:left;color:var(--sub);font-size:12.5px;line-height:1.5}.inst img{border-radius:9px;flex:none}.inst b{display:block;font-size:15px;color:var(--navy)}.inst i{margin-left:auto;font-style:normal;color:var(--navy);font-weight:700;font-size:16px}
 </style>
+<script>
+(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:location.pathname.split('/')[1]||'page',transport_type:'beacon'})},true)})();
+</script>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -462,7 +467,7 @@ function render(){
     document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
   }
   if(view==="home")A.insertAdjacentHTML("beforeend",installHTML()+sisterHTML());
-  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>図鑑の記録は、この端末の中だけに保存します。<br>本の紹介(PR)には、アフィリエイト広告を利用しています。<a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a></div>');
+  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>図鑑の記録は、この端末の中だけに保存します。<br>本の紹介(PR)には、アフィリエイト広告を利用しています。<a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><br>本文の商品名・方法名は、各社・各権利者の商標または登録商標の場合があります。</div>');
   window.scrollTo(0,0);
 }
 function quitQuiz(){view="home";quiz=null;render()}

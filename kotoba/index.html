@@ -149,6 +149,11 @@ a{color:var(--navy)}
 @media (hover:hover){.big:hover{background:#1b2a4b}.ch:hover:not([disabled]){background:#f3f5fa}button.card:hover{border-color:var(--navy)}.srow:hover{background:#f3f5fa}.rchip:hover{background:#f3f5fa}.tile:hover{border-color:var(--navy)}.big.sec:hover{background:#f3f5fa}.sbtn:hover{background:#f6f7f9}.sx:hover{background:#222}.sl:hover{background:#05b34c}}
 .sis{margin-top:20px}.sisr{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;line-height:1.5}.sisr b{flex:0 0 34%;color:var(--navy);overflow-wrap:anywhere}.sisr span{flex:1}.sisr i{font-style:normal;color:var(--navy);font-weight:700}
 </style>
+<script>
+(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:location.pathname.split('/')[1]||'page',transport_type:'beacon'})},true)})();
+</script>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -156,9 +161,10 @@ a{color:var(--navy)}
 let TERMS = [];
 const CATS = {
 "経済の基本":{c:"#24365e",e:"経"},"金融・市場":{c:"#2f5d8a",e:"金"},"企業・投資":{c:"#3b4a6b",e:"企"},
-"業界の言葉":{c:"#9a6b16",e:"業"},"物価・賃金":{c:"#8f2a2a",e:"物"},"財政・税":{c:"#6b4c2f",e:"財"},
-"社会保障・労働":{c:"#2f7d4a",e:"社"},"貿易・国際":{c:"#2f6f73",e:"貿"},"政治のしくみ":{c:"#5b3f6e",e:"政"}};
-const SHORT={"社会保障・労働":"社会保障","政治のしくみ":"政治"};
+"財政・税":{c:"#6b4c2f",e:"財"},"物価・賃金":{c:"#8f2a2a",e:"物"},"貿易・国際":{c:"#2f6f73",e:"貿"},
+"政治・法律":{c:"#5b3f6e",e:"政"},"社会・労働":{c:"#2f7d4a",e:"社"},"地理・資源":{c:"#5a6b2a",e:"地"},
+"業界の言葉":{c:"#9a6b16",e:"業"}};
+const SHORT={};
 const DAILY = 5;
 const BOX_DAYS = [0,1,3,7,14]; // 箱1〜4の次の出題までの日数。箱4に入ると「覚えた」
 const KEY = "kotoba-zukan-v01";
@@ -202,8 +208,8 @@ function makeQ(w,r,i){
 let mode="daily", fCat="all", view="home", quiz=null, qi=0, answered=null, results=[], hintShown=false, newly=[];
 
 function stars(id){const c=S.cards[id];if(!c)return 0;return Math.min(3,c.box-1+ (c.box>=4?1:0))}
-function caught(){return Object.keys(S.cards).length}
-function mastered(){return Object.values(S.cards).filter(c=>c.box>=4).length}
+function caught(){return TERMS.filter(w=>S.cards[w.id]).length}
+function mastered(){return TERMS.filter(w=>S.cards[w.id]&&S.cards[w.id].box>=4).length}
 function playedToday(){return !!S.done[today()]}
 
 function answer(k){
@@ -329,8 +335,8 @@ function openCard(id){
   ${figHTML(w)}${numHTML(w)}
   <p class="explain"><b>身近な例:</b>${w.ex}</p>
   <p class="explain"><b>よくある誤解:</b>${w.mis}</p>
-  <div class="row"><a class="ghost" style="flex-basis:100%" href="https://bizorder.jp/kw/${w.id}.html" target="_blank" rel="noopener">BizOrderで仕事への影響を読む ›</a>
-  </div></div>`;
+  ${w.kw?`<div class="row"><a class="ghost" style="flex-basis:100%" href="https://bizorder.jp/kw/${w.id}.html" target="_blank" rel="noopener">BizOrderで仕事への影響を読む ›</a>
+  </div>`:""}</div>`;
   document.body.appendChild(m);
 }
 let zTab="all", zOnly=true, zMax=60;
