@@ -76,7 +76,7 @@ main{padding:18px 0 40px}
 .card dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:0;font-size:14px}
 .card dt{color:var(--mute)}
 .card dd{margin:0}
-.tbd{color:var(--mute);font-style:italic}
+.tbd{color:var(--mute)}
 .fl{margin:6px 0 0;padding-left:1.1em;display:grid;gap:6px}details summary{cursor:pointer;color:var(--acc);min-height:0;line-height:1.6;display:list-item}.card details{margin:0;padding:0}.card details>summary{margin:0}.card dd>div{margin:0;line-height:1.6}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 
