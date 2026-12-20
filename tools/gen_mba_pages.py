@@ -69,6 +69,9 @@ OUT.mkdir(exist_ok=True); (OUT/'s').mkdir(exist_ok=True); (OUT/'area').mkdir(exi
 
 def topbar():
     return f'<div class="top"><div class="wrap"><b><a href="/{DIR}/" style="color:inherit">{e(SITE)}</a><em>by {BRAND}</em></b><a href="/{DIR}/#list">比較表</a><a href="/{DIR}/#fac">講師</a><a href="/{DIR}/#prep">予備校</a><a href="https://bizorder.jp/">{BRAND} ›</a></div></div>'
+FUJI_AD = '<section class="box"><h3>ビジネス誌を定期購読で読む<span class="pr">PR</span></h3><p class="src" style="margin:0 0 6px">各校とは関係のない広告です(Fujisan.co.jp)。</p><ul class="links"><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIV7W+5B45YQ+13X8+5ZU2A" rel="nofollow sponsored noopener" target="_blank">週刊ダイヤモンド</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIV7W+5B45YQ+13X8+5ZU2A" alt="" style="position:absolute"></li><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIV7W+5B45YQ+13X8+609HU" rel="nofollow sponsored noopener" target="_blank">PRESIDENT(プレジデント)</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIV7W+5B45YQ+13X8+609HU" alt="" style="position:absolute"></li></ul></section>'
+
+
 def page(title, desc, url, crumb, body):
     return (head(title, desc, url, f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/{DIR}/style.css">\n{stack_js}\n' + jld(crumbs(crumb)) + '\n')
             + '</head>\n<body>\n' + topbar() + '\n' + body + '\n' + footer + '\n</body>\n</html>\n')
@@ -90,7 +93,7 @@ for i, s in enumerate(S):
             f'<div id="dBody" style="padding:14px 0 30px">{d}{lead}'
             f'<section class="box"><h3>ほかのスクールと比べる</h3><ul class="links"><li><a href="/{DIR}/#list">31件(MBA22校+単科・短期講座)の比較表を見る</a></li>{areas}</ul>'
             f'<h3 style="margin-top:14px">近くのスクール</h3><ul class="links">' + ''.join(f'<li><a href="/{DIR}/s/{t["slug"]}.html">{e(t["n"])}</a></li>' for t in same) + '</ul>'
-            f'<p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">ビジネス用語図解</a>(500語を図で解説)へ。</p></section></div></main>')
+            f'<p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">ビジネス用語図解</a>(500語を図で解説)へ。</p></section>' + FUJI_AD + '</div></main>')
     url = f'{BASE}s/{s["slug"]}.html'
     (OUT/'s'/f'{s["slug"]}.html').write_text(page(ttl(f'{s["n"]}の学費・入試・講師'), short_desc(s), url,
         [(BRAND,'https://bizorder.jp/'),(SITE,BASE),(s['n'],url)], body), encoding='utf-8')
