@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社会人のビジネススクール比較</title>
+<meta name="claude:search" content="社会人向けのビジネススクールを、MBAの大学院から短期講座まで同じ14の項目で比べるサイトです。受け方・費用・給付金・力を入れている分野で絞り込み、費用順に並べ替えられます。MBA予備校の比較も載せています。">
+<meta name="description" content="社会人向けビジネススクールを、MBA大学院から短期講座まで同じものさし(学位・費用・給付金・受け方・場所・分野・講師・キャリア・入試など14項目)で比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:#24365e;--navy:#24365e;--bg:light-dark(#f8f9fc,#0d1322);--panel:light-dark(#fff,#151d31);--ink:light-dark(#1a2238,#e6e9f2);--mute:light-dark(#6b7280,#9aa3b8);--line:light-dark(#e5e7eb,#26304a);--acc:#8f2a2a;--gold:#b08d57;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+button,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.axes li{opacity:1!important;transform:none!important}#intro{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;display:grid;place-items:center;animation:introOut .6s ease 2.1s forwards}
+#intro .in{text-align:center;display:grid;gap:14px;justify-items:center}
+#intro small{letter-spacing:.3em;font-size:12px;color:#c9d2e8;opacity:0;animation:up .6s ease .2s forwards}
+#intro b{font-family:var(--serif);font-size:clamp(26px,5vw,42px);opacity:0;animation:up .7s ease .45s forwards}
+#intro i{display:block;height:2px;width:0;background:var(--gold);animation:line .9s cubic-bezier(.6,0,.2,1) .9s forwards}
+#intro .ticks{display:flex;gap:6px}
+#intro .ticks span{width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transform:scale(.4);animation:dot .3s ease forwards}
+#intro button{position:absolute;right:16px;bottom:16px;background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;min-height:36px;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes line{to{width:min(260px,60vw)}}
+@keyframes dot{to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px;font-size:14px;flex-wrap:wrap}
+.top b{font-family:var(--serif);font-size:clamp(22px,3.2vw,30px);color:var(--navy);margin-right:auto;letter-spacing:.04em}
+.top b em{font-style:normal;color:var(--mute);font-size:14px;font-family:system-ui,sans-serif;margin-left:10px;letter-spacing:0}
+.top a{color:var(--navy);text-decoration:none}
+:root[data-theme=dark] .top a{color:#b9c6e8}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;border:1px solid #ffffff1f;box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05}
+.hero{position:relative;z-index:1;padding:40px 0 44px;display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.hero small{color:var(--gold);letter-spacing:.2em;font-size:12px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);margin:10px 0 14px}
+.hero p{color:#d5dcef;max-width:34em;margin:0}
+.stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stats div{border-left:2px solid var(--gold);padding-left:12px}
+.stats b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1}
+.stats span{font-size:12px;color:#c9d2e8}
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.axes li{background:#ffffff10;border:1px solid #ffffff1a;padding:9px 12px;border-radius:6px;opacity:0;transform:translateY(8px);animation:up .5s ease forwards}
+.axes li b{color:var(--gold);font-family:var(--serif);margin-right:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="intro" aria-hidden="true"><div class="in"><small>BIZORDER</small><b>ビジネススクール比較</b><i></i><div class="ticks"><span style="animation-delay:1.20s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.32s"></span><span style="animation-delay:1.38s"></span><span style="animation-delay:1.44s"></span><span style="animation-delay:1.50s"></span><span style="animation-delay:1.56s"></span><span style="animation-delay:1.62s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.74s"></span></div></div><button type="button" id="skip">スキップ ›</button></div>
+<div class="top"><div class="wrap"><b>ビジネススクール比較<em>by BizOrder</em></b><a href="#list">比較表</a><a href="#fac">講師</a><a href="#prep">予備校</a><a href="#books">独学の本</a><a href="https://bizorder.jp/">BizOrder ›</a></div></div>
+<header>
+<div class="wrap">
+<div class="hero">
+<div>
+<small>FOR WORKING PROFESSIONALS</small>
+<h1>通える。選べる。<br>比べられる。</h1>
+<p style="color:var(--gold);margin:0 0 12px;font-size:15px">通える場所から選べる、社会人のビジネススクール比較。MBAも単科講座も、同じものさしで。</p>
+<p>社会人向けのビジネススクールを、学位が取れる大学院から1科目から受けられる講座まで、同じものさしで並べました。通える場所(サテライト校含む)・専門分野・費用・給付金で絞り込めます。</p>
+<div class="stats"><div><b id="st-n">0</b><span>掲載スクール・講座</span></div><div><b>14</b><span>比べる項目</span></div><div><b id="st-a">0</b><span>通える地域</span></div></div>
+</div>
+<ul class="axes" id="axes">
+<li style="animation-delay:2.35s"><b>1</b>得られるもの(学位・認証)</li><li style="animation-delay:2.40s"><b>2</b>費用の総額・給付金</li>
+<li style="animation-delay:2.45s"><b>3</b>受け方</li><li style="animation-delay:2.50s"><b>4</b>場所・校舎(サテライト含む)</li>
+<li style="animation-delay:2.55s"><b>5</b>時間の合わせやすさ</li><li style="animation-delay:2.60s"><b>6</b>力を入れている分野</li>
+<li style="animation-delay:2.65s"><b>7</b>講師</li><li style="animation-delay:2.70s"><b>8</b>一緒に学ぶ人たち</li>
+<li style="animation-delay:2.75s"><b>9</b>修了後のキャリア</li><li style="animation-delay:2.80s"><b>10</b>入りやすさ</li>
+<li style="animation-delay:2.85s"><b>11</b>試験の形式</li><li style="animation-delay:2.90s"><b>12</b>試験の日程</li>
+<li style="animation-delay:2.95s"><b>13</b>学び方</li><li style="animation-delay:3.00s"><b>14</b>サポート(学習・キャリア・費用)</li>
+</ul>
+</div>
+</div>
+</header>
+
+<style>
+.filters{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;align-items:end}
+.filters label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.filters select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.filters .chk{flex-direction:row;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:15px;cursor:pointer}.filters .chk input{width:20px;height:20px;accent-color:var(--acc)}
+.filters .count{margin-left:auto;font-size:14px}
+@media(max-width:600px){.filters{position:static}}
+.filters .count b{color:var(--acc);font-size:20px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.pgs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pg{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;padding:12px;display:grid;gap:8px;align-content:start}
+.pg h4{margin:0;font-family:var(--serif);font-size:16px}
+.pg dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 8px;margin:0;font-size:14px}
+.pg dt{color:var(--mute)}.pg dd{margin:0}
+</style>
+<div class="filters" id="list">
+<div class="wrap">
+<label>専門分野<select id="f-sp"></select></label>
+<label>種類<select id="f-tanka"><option value="">すべて</option><option value="mba">MBA(学位)だけ</option><option value="tanka">単科・短期講座だけ</option></select></label>
+<label>通える場所<select id="f-area"><option value="">すべて</option><option>東京</option><option>神奈川</option><option>茨城</option><option>宮城</option><option>愛知</option><option>京都</option><option>大阪</option><option>兵庫</option><option>福岡</option><option value="オンライン">オンラインで受けられる</option></select></label>
+<label>受け方<select id="f-fmt"><option value="">すべて</option><option>全日</option><option>夜間</option><option>土日</option><option>オンライン</option></select></label>
+<label>費用の総額<select id="f-cost"><option value="">すべて</option><option value="50">50万円以下</option><option value="200">200万円以下</option><option value="999">200万円超</option></select></label>
+<label>給付金<select id="f-kyufu"><option value="">すべて</option><option value="1">対象あり</option></select></label>
+<label>並び順<select id="f-sort"><option value="">おすすめ順</option><option value="cost">費用が安い順</option></select></label>
+<div class="count"><b id="cnt">0</b> 件</div>
+</div>
+</div>
+
+<style>
+main{padding:18px 0 40px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:18px;box-shadow:0 1px 2px #1a22380d;transition:box-shadow .2s,transform .2s;display:grid;gap:10px;align-content:start}
+.card:hover{box-shadow:0 8px 24px #1a22381a;transform:translateY(-2px)}
+.card h3{font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:light-dark(#e8edf7,#1b2850)}
+.tag.mba{background:var(--navy);color:#fff}.tag.short{background:var(--acc);color:#fff}
+.card dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:0;font-size:14px}
+.card dt{color:var(--mute)}
+.card dd{margin:0}
+.tbd{color:var(--mute);font-style:italic}
+.fl{margin:6px 0 0;padding-left:1.1em;display:grid;gap:6px}details summary{cursor:pointer;color:var(--acc);min-height:0;line-height:1.6;display:list-item}.card details{margin:0;padding:0}.card details>summary{margin:0}.card dd>div{margin:0;line-height:1.6}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+<p class="note">表の中の「-」は、公式サイトに記載がない、または公表されていない項目です。学費は各校が公表している最新年度(2025〜2027年度入学)の値です。倍率は各校の公表値または予備校の比較記事(アガルート)の値で、出典は各校の「詳しく」に書いています。「力を入れている分野」は、公式サイトの看板講座や専任教員の専門をもとにした編集部の判断です。「おすすめ順」は学位が取れるMBA→短期講座の順の掲載順で、広告の有無で順番や内容を変えることはありません。出願の前には必ず各校の募集要項で確認してください。</p>
+<div class="cards" id="cards" style="margin-top:14px"></div>
+</main>
+
+<style>
+#fac{padding:30px 0 36px}
+#fac h2{font-size:clamp(24px,3.5vw,34px)}
+#fac .bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#fac input{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);flex:1 1 260px}
+#fac table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
+#fac th,#fac td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#fac th{background:light-dark(#e8edf7,#1b2850)}
+</style>
+<section id="fac" class="wrap">
+<h2>講師を専門とスクールで探す</h2>
+<p class="note">「専門」か「スクール」を選ぶと、当てはまる講師が出ます(両方選ぶと絞り込めます)。各校の公式サイトに載っている主に専任の教員で、2026年12月時点です。氏名のリンクから、その講師の公式プロフィール(経歴・研究)を開けます。経歴は公式ページを編集部が短くまとめたものです。正確な内容はリンク先でご確認ください。掲載の訂正・停止はページ下のお問い合わせから受け付けています。</p>
+<div class="bar"><select id="f-fsp" aria-label="専門分野で絞り込む" style="font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"></select><select id="f-fsc" aria-label="スクールで絞り込む" style="font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);flex:1 1 260px"></select></div>
+<div class="scroll"><table class="stack"><thead><tr><th>学校</th><th>氏名・役職</th><th>専門</th><th>経歴</th></tr></thead><tbody id="facBody"></tbody></table></div>
+</section>
+<style>
+#prep{background:var(--band);color:#fff;padding:34px 0 40px}
+#prep h2{font-size:clamp(24px,3.5vw,34px)}
+#prep p{color:#cfd8f0;max-width:44em}
+.prep{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:18px}
+.prep div{background:rgba(255,255,255,.07);border-radius:10px;padding:16px}
+.prep h3{font-size:18px;margin-bottom:6px}
+.prep ul{margin:0;padding-left:1.2em;font-size:14px;color:#dfe5f5}
+.pr{display:inline-block;font-size:11px;border:1px solid var(--gold);color:var(--gold);padding:0 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.slot{margin-top:10px;font-size:13px;color:#9fb0d8}
+footer{padding:24px 16px 40px;font-size:13px;color:var(--mute)}
+.sis{display:grid;gap:0;margin-bottom:16px;border-top:2px solid var(--navy)}.sis b{font-family:var(--serif);color:var(--ink);font-size:16px;padding:12px 0}.sis a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}.sis a span{font-weight:400;color:var(--mute)}
+</style>
+<section id="prep">
+<div class="wrap">
+<h2>MBAの入試対策 ― 予備校を比べる</h2>
+<p>国内MBAの入試は、研究計画書・小論文・面接と対策する項目が多くあります。働きながら受けられる主な予備校3社です。</p>
+<div class="prep" id="prepList"></div>
+</div>
+</section>
+<style>
+#books{padding:34px 0 40px}#books h2{font-size:clamp(24px,3.5vw,34px)}
+#books .grp{margin-top:18px}#books .grp h3{font-size:17px;border-left:3px solid var(--gold);padding-left:10px;margin-bottom:10px}
+.bk{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.bk article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.bk b{font-family:var(--serif);font-size:16px;line-height:1.4}.bk small{color:var(--mute)}.bk p{margin:0;font-size:14px}
+.bk .buy{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.bk .buy a{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;text-decoration:none;color:var(--ink);min-height:32px}
+.bk .buy a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<section id="books" class="wrap">
+<h2>独学で受ける人へ ― 評判の本</h2>
+<p class="note">予備校を使わずに準備する人向けに、受験対策の比較記事でよく挙がる本を、入試で問われる順(研究計画書→小論文→面接→経営学の基礎)に並べました。版は購入前に最新のものを確かめてください。</p>
+<div id="bookList"></div>
+<div class="grp"><h3>通勤中に耳で学ぶ</h3><div class="bk"><article><b>オーディオブックでビジネス書を聴く<span class="pr">PR</span></b><p>待ち時間や移動中に、経営学の基礎やビジネス書を耳で学べる。働きながら受験する人向け。</p><div class="buy" id="adAudio"><span class="tbd">広告リンクは準備中(audiobook.jp)</span></div></article></div></div>
+<p class="note">書籍サイトへのリンクは、提携後に広告リンク(PR)に切り替えます。</p>
+</section>
+<style>
+.sn{color:var(--ink);text-decoration:none}.sn:hover{color:var(--acc)}.sn small{font:13px system-ui,sans-serif;color:var(--acc);white-space:nowrap}
+#detail{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;overscroll-behavior:contain}#detail[hidden]{display:none}
+#detail .dh{position:sticky;top:0;background:var(--navy);color:#fff;z-index:1}#detail .dh .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+#detail .dh button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+#detail .dh b{font-family:var(--serif);font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dBody{padding:20px 16px 60px;display:grid;gap:18px}
+#dBody h2{font-size:clamp(22px,3.4vw,30px)}#dBody h3{font-size:18px;margin-bottom:8px;border-left:3px solid var(--gold);padding-left:10px}
+#dBody .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+#dBody .ov{display:grid;gap:8px}#dBody .ov p{margin:0}#dBody .ov span{color:var(--mute);font-size:13px;display:block}
+#dBody table{width:100%;border-collapse:collapse;font-size:14px}#dBody th,#dBody td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+#dBody .ax th{width:9em;color:var(--mute);font-weight:600}#dBody .ax th b{color:var(--gold);font-family:var(--serif);margin-right:6px}
+#dBody .ft{margin:0;padding-left:1.2em}#dBody .src{font-size:12px;color:var(--mute)}
+@media(max-width:600px){#dBody .ax th{width:auto;display:block;border:0;padding-bottom:0}#dBody .ax td{display:block}}
+</style>
+<div id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dh"><div class="wrap"><button type="button" id="dClose">‹ 一覧に戻る</button><b id="dTop"></b></div></div><div class="wrap" id="dBody"></div></div>
+<footer class="wrap"><div class="sis"><b>姉妹サイト</b><a href="https://bizorder.jp/">BizOrder<span>業界に合わせたビジネスニュース</span></a><a href="https://bizorder.jp/fresh/">BizFresh<span>外食・小売・食品のニュース</span></a><a href="https://bizorder.jp/kotoba/">ニュース用語図解<span>1日1分でニュースの言葉を覚える</span></a><a href="https://bizorder.jp/yougo/">ビジネス用語図解<span>ビジネスの言葉500語を図で覚える</span></a><a href="https://bizorder.jp/about.html">運営者情報・プライバシーポリシー・お問い合わせ</a></div>本ページにはプロモーション(広告)を含みます。広告には「PR」と表示し、広告の有無で掲載順や評価を変えることはありません。掲載情報は変わることがあります。必ず各校の公式サイトで最新情報をご確認ください。<br>学校関係者・講師の方へ:掲載内容の訂正、講師情報の掲載停止のご依頼は<a href="https://bizorder.jp/about.html">運営者情報のお問い合わせ</a>から受け付けています。確認のうえ速やかに対応します。</footer>
+
+<script src="fac.js"></script>
+<script>
+{
+const T='-';
+const S=[
+{n:'名古屋商科大学ビジネススクール(NUCB)',tanka:1,t:'MBA',deg:'MBA(学位)',cert:'AACSB・EQUIS・AMBA',cost:333,costT:'約333万円(2年。入学金+授業料。比較記事の値で、履修モデルにより変わる)',ky:1,kyT:'対象(最大128万円)',fmt:['全日','土日','オンライン'],time:'全日制・土日集中・オンラインから選べる',style:'全授業でケースメソッド',entry:null,fields:['経営戦略','ファイナンス・会計','事業承継','グローバル'],ar:['愛知','東京','大阪','オンライン'],loc:'本校:名古屋(丸の内)/校舎:東京(丸ビル)・大阪(うめきた)/オンライン',fac:{sum:'教員の8割が実務経験のある研究者',list:[]}},
+{n:'慶應義塾大学ビジネス・スクール(KBS)',t:'MBA',deg:'MBA(学位)',cert:'AACSB・EQUIS',cost:443,costT:'約443万円(2年。在籍基本料6万円+授業料215万円/年。2025年度の公式学費表)',ky:0,fmt:['全日'],time:'全日制(2年)',style:'ケースメソッド',entry:'倍率2.49倍(2025年度)',fields:['経営戦略','マーケティング','ファイナンス・会計','人と組織・リーダーシップ'],ar:['神奈川'],loc:'横浜・日吉キャンパス(協生館)'},
+{n:'一橋大学(HUB)',t:'MBA',deg:'MBA(学位)',cert:'AACSB',cost:157,costT:'約157万円(2年。入学料28.2万円+授業料64.296万円×2)',ky:0,fmt:['全日','夜間','土日'],time:'平日昼(国立)/平日夜間・土曜(千代田)',style:'ゼミは最大10人程度の少人数',entry:'倍率5.37倍(2025年度)。夜間は実務経験2年以上',fields:['経営戦略','マーケティング','ファイナンス・会計'],ar:['東京'],loc:'全日制:国立キャンパス/夜間・土曜:千代田キャンパス'},
+{n:'早稲田大学ビジネススクール(WBS)',t:'MBA',deg:'MBA(学位)',cert:'AACSB・EQUIS',cost:380,costT:'夜間主 380万円(2年)/全日制 約332万円(1年)。2027年度入学',ky:1,kyT:'令和8年4月入学から対象',fmt:['全日','夜間','土日'],time:'全日制(1年)/夜間主(2年・平日夜間と土曜)',style:'講義+ゼミ+プロジェクト',entry:'倍率約4.31倍(2025年度)',fields:['ファイナンス・会計','グローバル'],ar:['東京'],loc:'東京・西早稲田'},
+{n:'京都大学 経営管理大学院',t:'MBA',deg:'MBA(学位)',cert:null,cost:135,costT:'約135万円(2年。国立の標準額:入学料28.2万円+授業料53.58万円/年)',ky:0,fmt:['全日','夜間'],time:'全日/夜間',style:'4つのプログラムから1つを選んで深める',entry:'倍率5.12倍(2025年度)',fields:['ファイナンス・会計','起業・新規事業','グローバル'],ar:['京都'],loc:'京都・吉田キャンパス'},
+{n:'神戸大学 MBA',t:'MBA',deg:'MBA(学位)',cert:null,cost:135,costT:'約135万円(2年。国立の標準額)。1年半で修了すると約109万円',ky:0,fmt:['土日'],time:'土曜集中',style:'チームで企業の課題を研究するプロジェクト方式',entry:'倍率約3.37倍(2025年度)',fields:['人と組織・リーダーシップ','ファイナンス・会計','マーケティング'],ar:['兵庫'],loc:'神戸・六甲台キャンパス'},
+{n:'グロービス経営大学院',tanka:1,t:'MBA',deg:'MBA(学位)',cert:null,cost:333,costT:'333万円(2年。入学金8万円+受講料325万円。2025年度以降入学の公式値)',ky:1,kyT:'一般教育訓練+専門実践教育訓練の指定講座',fmt:['夜間','土日','オンライン'],time:'長期履修で最長5年まで延ばせる',style:'ディスカッション中心(オンラインもリアルタイム)',entry:'倍率は非公開',exam:'書類審査と面接',sched:'5月・9月・1月(2024年度入学の例。同じ年度に複数回は出願できない)',fields:['起業・新規事業'],ar:['東京','大阪','愛知','福岡','宮城','神奈川','茨城','オンライン'],loc:'校舎:東京・大阪・名古屋・福岡/特設(一部科目):仙台・横浜・水戸/オンライン'},
+{n:'青山学院大学(ABS)',t:'MBA',deg:'MBA(学位)',cert:null,cost:342,costT:'342万円(2年。2026年度入学:1年次186.8万円+2年次154.8万円)',ky:1,kyT:'専門実践(イブニングコース・最大128万円)',fmt:['夜間','土日'],time:'夜間/土日',style:'講義+ケースメソッド',entry:'倍率 推定2〜3倍',fields:['マーケティング','人と組織・リーダーシップ','グローバル'],ar:['東京'],loc:'東京・青山キャンパス(表参道駅から徒歩5分)'},
+{n:'筑波大学 ビジネス科学',t:'MBA',deg:'MBA(学位)',cert:null,cost:135,costT:'約135万円(2年。国立の標準額:入学料28.2万円+授業料53.58万円/年)',ky:0,fmt:['夜間','土日'],time:'夜間/土日',style:'ケースメソッドとデータ分析',entry:null,fields:['データサイエンス','マーケティング'],ar:['東京'],loc:'東京キャンパス(文京区・茗荷谷)'},
+{n:'東京都立大学 都立大ビジネススクール',t:'MBA',deg:'修士(経営学)',cert:null,cost:132,costT:'約132万円(2年。入学料28.2万円+授業料52.08万円×2)。都民は入学料が半額で約118万円',ky:0,fmt:['夜間','土日'],time:'平日の夜間と土曜が中心',style:'専任教員による少人数教育',entry:'経営学プログラムの募集は30名程度(倍率は非公表)',exam:'書類+筆答試問・口頭試問',sched:'9月と2月の年2回(2026年度入学の例)',fields:['経営戦略','マーケティング','人と組織','ファイナンス・会計','データサイエンス'],ar:['東京'],loc:'丸の内サテライトキャンパス(東京駅すぐ)'},
+{n:'明治大学ビジネススクール(MBS)',t:'MBA',deg:'経営管理修士(専門職)',cert:'EFMD Accredited MBA(2018年に旧EPAS取得)',cost:279,costT:'約279万円(2年。2027年度入学:1年次159.3万円+2年次139.3万円)',ky:1,kyT:'専門実践(最大128万円)',fmt:['夜間','土日'],time:'平日夜間・土曜(2年)',style:null,entry:'定員85名',fields:['事業承継','起業・新規事業'],ar:['東京'],loc:'東京・御茶ノ水(神田駿河台)',fac:{sum:'専任13名・特任2名・助教1名、客員3名、非常勤49名(2016年度)',list:[{n:'吉田 麻友美',pos:'客員教授',sp:'ESG・人財戦略',car:'テスホールディングス取締役(ESG・女性活躍推進担当兼人財戦略本部長)'}]}},
+{n:'立命館大学ビジネススクール',t:'MBA',deg:'MBA(学位)',cert:null,cost:304,costT:'約304万円(2年。入学金20万円+授業料142.04万円×2)',ky:0,fmt:['夜間','土日'],time:'平日夜間・土日(遠隔授業もあり)',style:'ケースメソッドを使う授業が多い',entry:'倍率の公表なし',fields:['起業・新規事業','人と組織・リーダーシップ'],ar:['大阪'],loc:'大阪梅田キャンパスで平日夜・土日に開講(事務局はOIC・茨木)'},
+{n:'法政大学ビジネススクール(イノベーション・マネジメント研究科)',tanka:1,t:'MBA',deg:'MBA(学位)',cert:null,cost:312,costT:'2年制 約312万円/1年制 約292万円(2027年度入学)',ky:1,kyT:'専門実践(2年で最大128万円、1年で最大64万円)',fmt:['夜間','土日','オンライン'],time:'1年制と2年制から選べる。平日夜間・土曜中心、オンデマンド科目あり',style:'プロジェクト・メソッド',entry:null,fields:['起業・新規事業'],ar:['東京'],loc:'東京・千代田区(市ケ谷・新一口坂校舎)',extra:'中小企業診断士養成課程あり'},
+{n:'中央大学ビジネススクール(CBS)',tanka:1,t:'MBA',deg:'MBA(学位)',cert:'AMBA(2022年取得・2025年更新)',cost:340,costT:'340万円(2年。入学金30万円+在学料125万円・施設費30万円/年)',ky:1,kyT:'専門実践(最大128万円)',fmt:['土日','オンライン'],time:'平日はオンライン、土日は対面のハイブリッド(2年)',style:'アクション&リフレクション、企業の実課題に取り組むフィールドラーニング',entry:null,exam:'一般入試・企業等推薦入試',sched:'11月・1月・2月(2026年4月入学)',fields:['経営戦略','マーケティング','ファイナンス・会計','人と組織'],ar:['東京','オンライン'],loc:'東京・駿河台キャンパス(御茶ノ水・神保町)。平日の授業はオンライン',extra:'5分野:経営戦略・マーケティング・ファイナンス・人的資源管理・企業法務'},
+{n:'立教大学ビジネススクール(RBS)',t:'MBA',deg:'修士(経営管理学)',cert:null,cost:231,costT:'約231万円(2年。入学金22.5万円+授業料104.3万円×2。2025年度の額)',ky:0,fmt:['夜間','土日'],time:'平日夜間・土曜のパートタイム(2年)',style:'基礎→応用→課題研究の3層',entry:'定員90名',fields:['起業・新規事業'],ar:['東京'],loc:'東京・池袋キャンパス',net:'学生の約80%が社会人'},
+{n:'同志社ビジネススクール(DBS)',t:'MBA',deg:'MBA(学位)',cert:'AMBA(2023年)',cost:298,costT:'約298万円(2年で修了する場合の標準。2026年度)',ky:1,kyT:'専門実践(2年履修のみ・最大128万円)',fmt:['夜間','土日','オンライン'],time:'平日夜間・土曜(一部ウェブ)',style:'企業の課題を研究するプロジェクト方式',entry:null,fields:['イノベーション','マーケティング','事業承継'],ar:['京都','大阪'],loc:'本校:京都・今出川/大阪サテライト(梅田)'},
+{n:'関西学院大学ビジネススクール(IBA)',tanka:1,t:'MBA',deg:'経営管理修士(専門職)',cert:null,cost:219,costT:'約219万円(2年。入学金20万円+1学期49.75万円×4。2026年度入学)',ky:1,kyT:'専門実践(2年で最大約110万円)',fmt:['夜間','土日'],time:'土日・平日夜間(2年)',style:'ケーススタディ・グループワーク',entry:'定員100名(企業経営戦略コース約70名)',fields:['マーケティング','ファイナンス・会計','起業・新規事業'],ar:['兵庫','大阪'],loc:'西宮上ケ原キャンパス/大阪梅田キャンパス(茶屋町)',extra:'中小企業診断士養成プログラムあり'},
+{n:'事業構想大学院大学',t:'MBA',deg:'事業構想修士(専門職)※MBAではない',cert:null,cost:340,costT:'340万円(入学金20万円+授業料年160万円×2年)',ky:1,kyT:'教育訓練給付金が使える(諸条件あり)',fmt:['オンライン'],time:'2年。対面とオンラインのハイフレックス(一定の対面参加を推奨)',style:'修士論文の代わりに「事業構想計画書」をつくる',entry:null,exam:'書類選考・筆記(小論文)・面接',sched:'10月・12月・1月・2月(2027年度入学)。2月の後期選考は地域校のみ',fields:['起業・新規事業','事業承継'],ar:['東京','宮城','愛知','大阪','福岡','オンライン'],loc:'東京(南青山)・仙台・名古屋・大阪・福岡の5校舎',fac:{sum:'専任20名・兼任80名(2025年9月)',list:[
+{n:'田中 里沙',pos:'学長・教授',sp:'マーケティング、社会分析',car:'「宣伝会議」編集長、取締役副社長'},
+{n:'竹安 聡',pos:'教授(大阪校統括)',sp:'構想計画、新規事業、ブランディング',car:null},
+{n:'井手 隆司',pos:'教授(福岡校統括)',sp:'構想計画、マーケティング、事業戦略',car:null},
+{n:'谷野 豊',pos:'教授(仙台校統括)',sp:'発着想、健康・医療',car:null},
+{n:'竹川 享志',pos:'教授(名古屋校統括)',sp:'リスクマネジメント、ファイナンス・会計',car:null},
+{n:'渡邊 信彦',pos:'教授',sp:'構想計画、新規事業、DX・デジタル',car:null},
+{n:'丸尾 聰',pos:'教授',sp:'事業承継、イノベーション、起業',car:null},
+{n:'野口 恭平',pos:'教授',sp:'知財、マーケティング、ブランディング、グローバル',car:null},
+{n:'坂本 剛',pos:'教授',sp:'構想計画、新規事業、起業',car:null},
+{n:'岸波 宗洋',pos:'教授',sp:'フィールドリサーチ、新規事業、事業戦略',car:null}]}},
+{n:'ビジネス・ブレークスルー大学院(BBT)',t:'MBA',deg:'MBA(学位)',cert:'AACSB',cost:332,costT:'約310万〜332万円(2年。比較記事の値。正確な額は公式の募集要項で)',ky:1,kyT:'専門実践教育訓練の指定講座',fmt:['オンライン'],time:'完全オンライン',style:'RTOCS(企業トップの立場で考える演習)',entry:'倍率の公表なし(定員は春秋で200名)',fields:['経営戦略','起業・新規事業','グローバル'],ar:['オンライン'],loc:'オンラインのみ'},
+{n:'SBI大学院大学',t:'MBA',deg:'MBA(学位)',cert:null,cost:286,costT:'約286万円(2年。初年度148万円+2年次138万円。2026年秋入学から)',ky:0,fmt:['オンライン'],time:'完全オンライン(通信制)・自分のペースで学べる',style:'経営学+「人間学」。最後に事業計画書をつくる',entry:'倍率の公表なし',fields:['起業・新規事業'],ar:['オンライン'],loc:'オンラインのみ'},
+{n:'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)',t:'MBA',deg:'経営管理修士(専門職)・MBA',cert:null,cost:320,costT:'320万円(2年。入学金20万円+授業料125万円・施設設備金25万円/年)',ky:0,fmt:['夜間','土日','オンライン'],time:'平日(昼・夜間)と一部の土曜',style:null,entry:null,fields:['起業・新規事業','事業承継'],ar:['オンライン'],loc:'新潟本校(新潟市)/オンライン履修可(演習は学期に3回対面)',extra:'2026年4月に事業創造大学院大学から校名変更'},
+{n:'K.I.T.虎ノ門大学院',t:'MBA',deg:'MBA(学位)',cert:null,cost:null,costT:'入学金6万円+基礎授業料20万円+1単位7万円(22単位を超えた分は3.5万円)。総額は取る単位数で変わる',ky:1,kyT:'専門実践(最大56万円)',fmt:['夜間','土日'],time:'1年制・平日夜と週末',style:'少人数',entry:'倍率の公表なし',fields:['知財','起業・新規事業'],ar:['東京'],loc:'東京・虎ノ門'},
+{n:'グロービス 単科生',t:'短期講座',deg:'なし(1科目から受講)',cert:null,cost:15.1,costT:'15.1万円/1科目(入学金2.3万円+受講料12.8万円)',ky:0,fmt:['夜間','土日','オンライン'],time:'1科目から。特設キャンパスでは土曜開講',style:'ディスカッション中心',entry:null,fields:null,ar:['東京','大阪','愛知','福岡','宮城','神奈川','茨城','オンライン'],loc:'本科と同じ校舎+特設(仙台・横浜・水戸)/オンライン'},
+{n:'名商大ビジネススクール MBA単科',t:'短期講座',deg:'なし(1科目から受講)',cert:'本科と同じ三大国際認証校の授業',cost:8,costT:'1科目 約8万〜30万円(2025年度。49科目)',ky:0,fmt:['土日','オンライン'],time:'土日の2日間で1科目が終わる',style:'ケースメソッド',entry:'入試なし。原則として3年以上の実務経験(科目による)。1科目25名まで',fields:['経営戦略','マーケティング','ファイナンス・会計','事業承継'],ar:['愛知','東京','大阪','オンライン'],loc:'名古屋・東京・大阪/全科目オンラインあり'},
+{n:'法政 マネージャーのためのMBA講座(履修証明)',t:'短期講座',deg:'履修証明書(本課程に進むと最大10単位まで認定)',cert:null,cost:23.5,costT:'23.5万円(登録料1万円+履修料22.5万円。2024年度)',ky:0,fmt:['夜間','土日'],time:'MBAの授業を3〜4科目(6〜8単位)受ける',style:'経営戦略・マーケティング・人材組織などの科目から選ぶ',entry:'書類選考。原則3年以上の実務経験',fields:['人と組織','経営戦略','マーケティング'],ar:['東京'],loc:'法政大学ビジネススクールと同じ'},
+{n:'関学 MBAレベル・リカレントプログラム',t:'短期講座',deg:'科目等履修(分野ごとに3〜4科目)',cert:null,cost:32,costT:'32万円(4科目8単位。3科目なら24万円。2025年度)',ky:0,fmt:['夜間','土日'],time:'分野ごとの3〜4科目をMBAの授業で受ける',style:null,entry:'3年以上の実務経験、25歳以上など',fields:['経営戦略','マーケティング','ファイナンス・会計'],ar:['兵庫','大阪'],loc:'大阪梅田キャンパス・西宮上ケ原キャンパス'},
+{n:'中央大学ビジネススクール 単科コース',t:'短期講座',deg:'なし(1科目から)',cert:null,cost:7.8,costT:'1科目(2単位)6.8万円+登録料1万円',ky:0,fmt:['土日','オンライン'],time:'MBAコースの授業を科目等履修生として受ける',style:null,entry:null,fields:null,ar:['東京','オンライン'],loc:'駿河台キャンパス/平日はオンライン'},
+{n:'BBT オープンカレッジ',t:'短期講座',deg:'なし',cert:null,cost:null,ky:0,fmt:['オンライン'],time:null,style:null,entry:null,fields:null,ar:['オンライン'],loc:'オンライン'},
+{n:'慶應ビジネス・スクール 短期セミナー',t:'短期講座',deg:'なし',cert:'KBS(AACSB・EQUIS)の教員が担当',cost:null,ky:0,fmt:['全日','土日'],time:'合宿型(7泊8日)の経営幹部セミナー・高等経営学講座と、土曜3日間の週末集中セミナー',style:'ケースメソッド',entry:'経営幹部セミナーは部長・課長、高等経営学講座は役員・部長クラスが対象',fields:['経営戦略','人と組織・リーダーシップ','マーケティング','ファイナンス・会計'],ar:['神奈川','京都','大阪'],loc:'週末集中は日吉キャンパス/合宿は京都・伊豆・大阪のホテル'},
+{n:'日経ビジネススクール',t:'短期講座',deg:'なし',cert:null,cost:null,ky:0,fmt:['オンライン'],time:'公開講座・オンライン講座・オンデマンド講座(2026年12月時点、オンデマンドと個人の新規申込は一時停止中)',style:null,entry:'申し込みで受講',fields:null,ar:['オンライン'],loc:'オンライン中心'},
+{n:'慶應丸の内シティキャンパス',t:'短期講座',deg:'なし',cert:null,cost:null,ky:0,fmt:['夜間','オンライン'],time:'ビジネスコアプログラム・先端プログラム・夕学講演会など。すべてオンラインでも受講できる',style:'MBA領域はビジネススクールの教授陣が担当',entry:'申し込みで受講',fields:['人と組織・リーダーシップ','経営戦略'],ar:['東京','オンライン'],loc:'東京・丸の内(東京駅丸の内南口から徒歩3分)/オンライン'}
+];
+const L=t=>t.trim().split('\n').map(r=>{const[n,pos,sp,car]=r.split('|');return{n:n.trim(),pos:pos||'',sp:sp||'',car:car||null}});
+const X={
+'名古屋商科大学ビジネススクール(NUCB)':{netU:'https://mba.nucba.ac.jp/career/alumni.html',fac:{url:'https://mba.nucba.ac.jp/faculty/',sum:'専任教員の多くが実務経験のある研究者(客員を除き約60名)',list:L(`岩澤 誠一郎|研究科長・教授|行動経済学、行動ファイナンス
+宮島 英昭|研究科長補佐・教授|企業統治、企業金融、M&A
+辻 正雄|研究科長補佐・教授|管理会計、企業価値評価、財務諸表分析
+加藤 和彦|研究科長補佐・教授|経営戦略、国際経営戦略、DX戦略
+Rebecca Chunghee Kim|研究科長補佐・教授|Global CSR、リーダーシップ、ファミリービジネス
+Louie Wong|研究科長補佐・教授|経営情報システム、デジタル
+横山 研治|研究科長(渉外)・教授|ファミリービジネス、経営戦略
+髙木 晴夫|教授|組織行動、リーダーシップ、ケースメソッド教育|慶應ビジネス・スクール教授、法政大学教授を経て2018年から。ハーバードDBA
+伊藤 武彦|教授|リーダーシップ開発、組織行動|富士総研、マーサー・ジャパン名古屋所長を経て現職
+竹内 伸一|教授|ケースメソッド教育
+根来 龍之|教授|デジタル戦略、プラットフォーム戦略
+磯辺 剛彦|教授|経営戦略、中堅企業論
+栗本 博行|教授|経営戦略、事業承継
+加登 豊|教授|管理会計、戦略的コストマネジメント
+国保 祥子|教授|組織管理、組織行動、人材育成
+大林 厚臣|教授|経済学、リスクマネジメント、イノベーション
+東海林 和雄|教授|不正会計、利益調整、企業倒産、租税法
+本橋 潤子|教授|企業倫理、人材開発
+古賀 健太郎|教授|管理会計
+三宅 光頼|教授|戦略・組織・人事
+瀧野 一洋|教授|金融経済学、数理ファイナンス、金融工学
+小林 伸行|教授|財務会計
+佐野 哲哉|教授|会計学、財務会計
+金子 智朗|教授|財務会計、管理会計
+長沢 雄次|教授|ベンチャー経営、経営戦略、マーケティング
+矢本 成恒|教授|技術経営戦略、イノベーション・マネジメント
+内古閑 宏|教授|経営戦略、技術経営
+小山 龍介|教授|ビジネスモデル、イノベーション
+植田 統|教授|企業再生、経営戦略、グローバル経営
+小林 武|教授|ファイナンス、応用計量経済学
+大槻 奈那|教授|金融システム、国際金融、金融市場
+芳賀 裕子|教授|経営戦略、多角化戦略、M&A
+齊木 乃里子|教授|マーケティング戦略、ブランド戦略
+Toshihiko Ted Katagi|教授|マーケティング、インターネットビジネス戦略
+澤谷 由里子|教授|サービスデザイン、イノベーション・マネジメント
+牧田 幸裕|教授|経営戦略、マーケティング、デジタルマーケティング
+北原 康富|教授|意思決定、クリエイティブ・シンキング
+阿部 博友|教授|コーポレートガバナンス、ビジネス倫理
+竹内 茂樹|教授|租税法、国際課税
+中村 信行|教授|租税法
+矢野 厚登|教授|税法学、医療経営
+Dan Qin|教授|意思決定理論、行動経済学
+原田 泰|教授|経済学
+山蔦 真之|教授|哲学、倫理学
+Ralf Boscheck|教授|経営戦略、経済学、規制
+Nigel Denscombe|教授|事業計画、戦略マネジメント
+Hoe Chin Goi|教授|起業、ダイナミック・ケイパビリティ
+Ricardo Lim|教授|デザイン思考、定量分析
+Frendy|教授|コーポレートガバナンス、資本市場
+M. Mohsin Hakeem|教授|国際ビジネス、戦略マネジメント
+Tak Yin Hui|教授|人的資源管理、組織
+Kuok Kei Law|教授|ナレッジマネジメント、人的資源管理
+Xinyang Wei|教授|エネルギー・環境経済学
+Lian Liu|准教授|ESG、東アジア金融市場
+Sung Soo Eric Kim|准教授|AI戦略、半導体戦略、組織と意思決定
+小川 晶露|准教授|法学
+Jeeyoon Jeong|専任講師|組織行動、人的資源管理
+Minjeong Ham|専任講師|情報システム、定量分析`)}},
+'慶應義塾大学ビジネス・スクール(KBS)':{netU:'https://www.kbs.keio.ac.jp/graduate/mba/voices.html',fac:{url:'https://www.kbs.keio.ac.jp/faculty/index.html',sum:'専任教員約25名。全員がケースメソッドで教える',list:L(`中村 洋|研究科委員長・校長・教授|ヘルスケア・医薬品制度、中小企業のDX
+岡田 正大|教授|企業戦略
+清水 勝彦|教授|戦略意思決定、M&A
+劉 慶紅|教授|企業倫理、経営戦略
+浅川 和宏|教授|国際的イノベーション
+井上 哲浩|教授|マーケティング・サイエンス
+坂下 玄哲|教授|消費者行動、小売マネジメント
+大西 浩志|准教授|デジタルマーケティング
+多田 伶|准教授|顧客体験マネジメント
+林 洋一郎|教授|ダイバーシティ・マネジメント、組織心理
+山尾 佐智子|教授|国際人材管理
+大藪 毅|専任講師|人的資源管理
+太田 康広|教授|会計
+村上 裕太郎|教授|会計
+木村 太一|専任講師|管理会計
+小幡 績|教授|ファイナンス
+齋藤 卓爾|教授|コーポレートガバナンス
+高橋 大志|教授|ファイナンス
+林 高樹|教授|計量ファイナンス
+芦澤 美智子|准教授|スタートアップ・エコシステム
+坂爪 裕|教授|生産方式・改善活動|アクセンチュア、さくら総研を経て現職
+稲田 周平|准教授|生産システム
+後藤 励|教授|健康経済学・医療経済学
+武田 史子|教授|応用実証経済学
+渡邊 直樹|教授|`)}},
+'一橋大学(HUB)':{netU:'https://www.ba.hub.hit-u.ac.jp/voices/',fac:{url:'https://www.ba.hub.hit-u.ac.jp/faculty/',sum:'専門分野別に約60名(経営・マーケティング・会計・ファイナンス・ホスピタリティなど)'}},
+'早稲田大学ビジネススクール(WBS)':{netU:'https://www.waseda.jp/fcom/wbs/about/students',fac:{url:'https://www.waseda.jp/fcom/wbs/faculty/alphabet',sum:'国内最大級の教員陣。コンサル・金融・事業会社出身の実務家も多い',list:L(`池上 重輔|研究科長・教授|国際経営、経営戦略、グローバル・リーダーシップ|BCG、MARS JAPAN、ソフトバンクECで新規事業統括
+淺羽 茂|教授|経営戦略|学習院大学教授、組織学会会長
+入山 章栄|教授|経営戦略、国際経営|三菱総研、ニューヨーク州立大学助教授
+菅野 寛|教授|総合経営、オペレーション|BCGパートナー
+杉田 浩章|教授|総合経営、変革戦略、新規事業|BCG元日本代表
+佐藤 克宏|教授|経営戦略、コーポレートファイナンス|日本開発銀行、マッキンゼー・パートナー
+本田 桂子|教授|企業価値創造型経営、コーポレートガバナンス|マッキンゼー・シニアパートナー、MIGA長官
+長内 厚|教授|技術経営、競争戦略|ソニー、神戸大学准教授
+牧 兼充|准教授|技術経営、イノベーション
+田村 泰一|准教授|新規事業マネジメント、技術経営戦略|文部科学省、経済産業省
+長谷川 博和|教授|新規事業、ベンチャー、ファミリービジネス|グローバルVC会長、野村総研
+東出 浩教|教授|アントレプレナーシップ、クリエイティビティ
+COAD, Alex|教授|企業成長、起業、イノベーション
+川上 智子|教授|マーケティング、イノベーション|関西大学教授
+澁谷 覚|教授|マーケティング、消費者行動|東京電力、東北大学・学習院大学教授
+イネステーラー 笠 章子|教授|人材・組織、マーケティング|Sisley Japan社長、大塚HD常務執行役員
+杉浦 正和|教授|人材・組織マネジメント|日産、ベイン、シティバンク
+竹内 規彦|教授|組織行動、人材マネジメント、キャリア|青山学院大学准教授
+内藤 知加恵|准教授|総合経営、人材・組織|NHK
+堀江 徹|教授|グローバル経営、人材・組織|EYジャパン、ヘイグループ
+伊藤 秀史|教授|組織の経済学、契約理論|一橋大学教授、日本経済学会会長
+蟻川 靖浩|准教授|企業経済学、コーポレートガバナンス
+薄井 彰|教授|会計学|日本会計研究学会会長
+清水 信匡|教授|管理会計、コストマネジメント
+西山 茂|教授|会計学、企業財務|公認会計士、トーマツ
+LAU, David|准教授|情報開示、会計監査、ガバナンス|勅許会計士
+内田 交謹|教授|コーポレートファイナンス・ガバナンス|九州大学教授、日本ファイナンス学会会長
+鈴木 一功|教授|コーポレートファイナンス、M&A
+伊藤 敬介|教授|証券投資、クオンツ分析|日本CFA協会会長
+竹原 均|教授|アセットプライシング、ポートフォリオ管理
+中里 大輔|教授|金融工学、数理ファイナンス
+西出 勝正|教授|金融・証券市場の数理モデル
+根本 直子|教授|金融、サステナブル投資|日本銀行、S&Pグローバル
+樋原 伸彦|准教授|金融仲介、イノベーションのファイナンス|世界銀行コンサルタント
+張 明恩|准教授|市場流動性、不動産投資
+柴崎 暁|教授|商法、金融法
+斉藤 賢爾|教授|ブロックチェーン|日立ソフトウェア、慶應特任講師
+伊藤 友則|研究院教授|コーポレートファイナンス、M&A|東京銀行、UBS証券投資銀行本部長
+尾崎 弘之|研究院教授|スタートアップ経営、オープンイノベーション|野村證券、ゴールドマン・サックス
+沼上 幹|研究院教授|経営戦略、経営組織|一橋大学副学長、組織学会会長
+三品 和広|研究院教授|経営戦略|神戸大学教授`)}},
+'京都大学 経営管理大学院':{netU:'https://www.gsm.kyoto-u.ac.jp/admissions/interview_students/',fac:{url:'https://www.gsm.kyoto-u.ac.jp/faculty/',sum:'専任教員22名(2024年1月)。経済・経営・工学・情報の文理融合',list:L(`澤邉 紀生|教授|会計学、管理会計
+Asli M. Colpan|教授|経営戦略、企業統治、国際経営
+砂川 伸幸|教授|コーポレートファイナンス、企業価値評価
+関口 倫紀|教授|
+若林 直樹|教授|
+山内 裕|教授|
+山田 仁一郎|教授|
+松井 啓之|教授|
+山田 忠史|教授|
+市川 温|教授|
+肥後 陽介|教授|
+山本 貴士|教授|
+大庭 哲治|教授|
+安達 貴教|教授|
+William Baber|教授|
+Spring H. Han|教授|
+山田 和郎|准教授|
+LIU Ting|准教授|人的資源管理、組織行動|広島市立大学専任講師を経て現職
+天野 良明|准教授|
+Yang, Michelle I-Chieh|准教授|`)}},
+'神戸大学 MBA':{netU:'https://mba.kobe-u.ac.jp/about/voice/',fac:{url:'https://b.kobe-u.ac.jp/people/',sum:'経営学研究科(経営学・会計学・商学)の教員が担当。研究者が中心'}},
+'グロービス経営大学院':{netU:'https://mba.globis.ac.jp/student/',fac:{url:'https://mba.globis.ac.jp/faculty/',sum:'教員は全員が実務家。下の一覧は基本科目8科目の担当講師の一部(公式の科目別ページから抜粋・2026年12月時点)。名前から各講師の紹介ページへ。担当は期・キャンパスで変わるので公式で確認を'}},
+'青山学院大学(ABS)':{fac:{url:'https://www.aoyamabs.jp/faculty/index.html',sum:'専任18名(特任・助教を含む)。実務家と研究者のバランス型'}},
+'筑波大学 ビジネス科学':{netU:'https://www.gssm.otsuka.tsukuba.ac.jp/voice/master_voice/',fac:{url:'https://www.gssm.otsuka.tsukuba.ac.jp/master_professor/',sum:'データ分析・統計・ORに強い教員陣',list:L(`猿渡 康文|教授|OR(問題解決学)
+立本 博文|教授|経営企画、科学的思考
+佐藤 忠彦|教授|統計モデルによる消費者行動分析
+尾崎 幸謙|教授|統計手法による関連性分析
+牧本 直樹|教授|確率論、ビジネスの不確実性
+山田 雄二|教授|ファイナンス
+津田 和彦|教授|自然言語処理、ネット上のデータ分析
+西尾 チヅル|教授|環境マーケティング
+佐藤 秀典|准教授|経営組織論
+伴 正隆|准教授|統計モデルによるマーケティング意思決定
+吉田 光男|准教授|顧客行動のデータ分析
+池田 めぐみ|助教|職場学習
+趙 夢茹|助教|デジタル環境における人間行動`)}},
+'東京都立大学 都立大ビジネススクール':{fac:{url:'https://www.biz.tmu.ac.jp/bs/',sum:'専任18名(2025年4月)。データサイエンス・数理の教員が多い'}},
+'明治大学ビジネススクール(MBS)':{netU:'https://www.meiji.ac.jp/mbs/students_and_alumuni.html',fac:{url:'https://www.meiji.ac.jp/mbs/faculty/faculty-list.html',sum:'専任・特任20名(マネジメント/マーケティング/アカウンティング/ファイナンス・不動産/ビジネス・ローの5領域)',list:L(`鈴木 孝直|研究科長・専任教授|アカウンティング(税法)
+岡 俊子|専任教授|マネジメント
+許 佑旭|専任教授|マネジメント
+沼田 優子|専任教授|マネジメント
+野田 稔|専任教授|マネジメント
+藤岡 資正|専任教授|マネジメント
+首藤 明敏|専任教授|マーケティング
+白鳥 和生|専任教授|マーケティング
+戸谷 圭子|専任教授|マーケティング
+鳥山 正博|専任教授|マーケティング
+山口 不二夫|専任教授|アカウンティング
+王 京穂|専任教授|ファイナンス・不動産
+サントス・ミゲル|専任教授|ファイナンス・不動産
+山村 能郎|専任教授|ファイナンス・不動産
+熊谷 健一|専任教授|ビジネス・ロー
+中山 知己|専任教授|ビジネス・ロー
+安達 幸裕|特任教授|マネジメント
+池田 義典|特任教授|アカウンティング(税法)
+江﨑 純子|特任教授|アカウンティング(税法)
+吉田 愛|特任准教授|ビジネス・ロー
+吉田 麻友美|客員教授|ESG・人財戦略|テスホールディングス取締役(ESG・女性活躍推進、人財戦略本部長)`)}},
+'立命館大学ビジネススクール':{netU:'https://www.ritsumei.ac.jp/mba/introduce/voice-students/',fac:{url:'https://www.ritsumei.ac.jp/mba/faculty',sum:'専任29名。経営に加えて観光マネジメントの教員が多い',list:L(`穴井 宏和|教授|起業、デジタルイノベーション、DX
+河瀬 誠|教授|事業戦略、技術戦略、新規事業、海外戦略
+森本 大|教授|経営戦略、ビジネス創造
+山本 真司|教授|戦略コンサルティング、戦略経営
+水野 由香里|教授|経営戦略、イノベーション
+肥塚 浩|教授|経営戦略、介護経営
+重谷 陽一|教授|競争戦略、エアライン・交通経営
+吉岡 郁栄|教授|市場分析、企業分析、経営戦略
+山田 政弘|教授|ファミリービジネス、事業再生、M&A、DX
+小菅 竜介|教授|マーケティング、サービスマネジメント
+増田 紀美子|教授|マーケティング、ブランド、商品開発
+永田 稔|教授|人的資源管理、リーダーシップ、キャリア
+二階堂 忠春|教授|リーダーシップ、キャリア開発、コーチング
+樋口 知比呂|教授|組織行動、リーダーシップ、人的資源管理
+前田 東岐|准教授|組織論、経営管理論
+奥村 陽一|教授|会計学、企業分析
+田中 伸|教授|財務会計、コーポレートガバナンス
+谷口 学|教授|財務会計、管理会計
+橋本 正明|教授|ファイナンス
+村上 啓二|教授|ファイナンス、リスクマネジメント、企業価値評価
+牧田 正裕|教授|サービスマネジメント、観光まちづくり
+石崎 祥之|教授|観光マーケティング、宿泊経営
+宮口 直人|教授|旅館経営、会計、観光マーケティング
+横山 健一郎|教授|ホテル・リゾート経営
+西本 恵子|教授|MICE、デスティネーション・マネジメント
+三木 健治|教授|観光政策、観光まちづくり
+山田 雄一|教授|観光地マネジメント、地域ブランディング
+大島 知典|准教授|サービスマネジメント、観光マーケティング
+永井 隼人|准教授|旅行者行動、観光マーケティング`)}},
+'法政大学ビジネススクール(イノベーション・マネジメント研究科)':{netU:'https://www.im.i.hosei.ac.jp/graduate-intro/',fac:{url:'https://www.im.i.hosei.ac.jp/im/professor/',sum:'専任14名。中小企業・診断士の実務家が多い',list:L(`玄場 公規|研究科長・教授|
+石島 隆|教授|
+坂本 和子|教授|
+高田 朝子|教授|
+丹下 英明|教授|
+都丸 孝之|教授|
+豊田 裕貴|教授|
+並木 雄二|教授|
+松本 敦則|教授|
+山﨑 泰明|教授|
+山田 久|教授|
+PECHTER, Kenneth|教授|
+岩瀬 敦智|准教授|
+大塚 有希子|准教授|`)}},
+'中央大学ビジネススクール(CBS)':{netU:'https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/mylife/',netL:'在校生の紹介(My Life×CBS) ›',fac:{url:'https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/teacher/',sum:'専任・特任16名。戦略・マーケ・人事・会計・法務の5分野',list:L(`遠山 亮子|教授|国際経営戦略、イノベーション・マネジメント
+露木 恵美子|教授|組織論、戦略論、ベンチャービジネス
+犬飼 知徳|教授|経営戦略、経営組織
+生稲 史彦|教授|経営戦略、技術経営、イノベーション
+新藤 晴臣|教授|コーポレート・アントレプレナーシップ
+竹田 陽子|教授|イノベーションの戦略と組織
+真野 俊樹|教授|医療経済学、医療経営学
+阿部 誠|教授|マーケティング・サイエンス、消費者行動
+金 雲鎬|教授|マーケティング戦略、デジタルマーケティング
+島貫 智行|教授|戦略的人的資源管理、ダイバーシティ
+高村 静|教授|人的資源管理、組織行動、キャリア
+宮永 雅好|教授|企業会計、ファイナンス、M&A、ESG
+杉浦 宣彦|教授|企業法務、金融法、IT関連法
+八尋 俊英|特任教授|企業・行政の変革、ガバナンス
+石﨑 篤史|特任教授|企業会計、経営・財務分析
+伊藤 亜紀|特任教授|企業法務、金融法`)}},
+'立教大学ビジネススクール(RBS)':{fac:{url:'https://business-school.rikkyo.ac.jp/faculty/index.html',sum:'専任21名(2026年度)。研究者と実務家が半々',list:L(`青淵 正幸|教授|企業価値評価、経営分析、会計学
+秋野 晶二|特別専任教授|工業経営、生産管理
+郭 洋春|特別専任教授|開発経済学、アジア経済
+斎藤 明|教授|消費者行動、サービスデザイン
+庄司 貴行|教授|経営組織、人的資源管理、ホテル資産運用
+高岡 美佳|教授|流通システム、小売経営
+野田 健太郎|教授|財務会計、CSR、事業継続計画|日本政策投資銀行
+山中 伸彦|教授|組織理論
+大山 利男|准教授|フードシステム論
+安田 直樹|准教授|組織行動、経営戦略|大手損保
+足立 充|教授|ホテルマネジメント|三井不動産ホテルマネジメント社長
+阿部 博秀|教授|マーケティング、ブランディング|東京ガス、ハイアット日本代表
+相原 孝夫|教授|人材評価、組織開発|マーサー副社長、人事コンサル会社設立
+有井 哲夫|教授|エネルギー経済学|ENEOS
+片山 郁夫|教授|経営戦略、サステナビリティ|SOMPOで総務・CSR部門長
+小林 正典|教授|不動産政策、都市政策|国土交通省
+杉本 ゆかり|教授|医療マーケティング、消費者意思決定
+高桑 健太郎|教授|競争戦略、プラットフォーム戦略|大手調査会社
+早野 潔|教授|ファイナンス、経営戦略|三井物産
+藻谷 ゆかり|教授|起業、事業承継|ハーバードMBA、紅茶輸入会社を起業
+内田 彬浩|助教|データサイエンス|コンサル会社を起業`)}},
+'同志社ビジネススクール(DBS)':{netU:'https://bs.doshisha.ac.jp/bs/outline/interview/index.html',netL:'修了生インタビュー ›',fac:{url:'https://bs.doshisha.ac.jp/bs/prof/list.html',sum:'専任18名+客員(ビジネス専攻・グローバル経営研究専攻)',list:L(`井上 福子|教授|
+児玉 俊洋|教授|
+高広 伯彦|教授|
+崔 裕眞|教授|
+野瀬 義明|教授|
+藤原 浩一|教授|
+文 世一|教授|
+森 良弘|教授|
+山下 貴子|教授|
+梅田 昭夫|教授|
+飯塚 まり|教授|
+Arif Iqball|教授|
+殷 勇|教授|
+大串 葉子|教授|
+須貝 フィリップ|教授|
+吉田 悦章|教授|
+奥平 寛子|准教授|
+正田 ヴェラ パオラ|准教授|`)}},
+'関西学院大学ビジネススクール(IBA)':{fac:{url:'https://iba.kwansei.ac.jp/bs/faculty/',sum:'専任15名+任期制の実務家教員4名'}},
+'事業構想大学院大学':{netU:'https://www.mpd.ac.jp/masters/students',netL:'在校生の紹介 ›',netU2:'https://www.mpd.ac.jp/masters/alumni',fac:{url:'https://www.mpd.ac.jp/faculty'}},
+'ビジネス・ブレークスルー大学院(BBT)':{netU:'https://www.ohmae.ac.jp/voices/',fac:{url:'https://www.ohmae.ac.jp/program/lecturer/',sum:'学長は大前研一氏。実務家講師が科目ごとに担当(主な講師のみ掲載)',list:L(`大前 研一|学長|経営戦略、新資本論、イノベーション
+門永 宗之助|副学長|企業参謀、戦略立案
+大原 達朗|研究科長|財務分析、管理会計
+朝比奈 一郎||社会変革型リーダー
+阿竹 敬之||コーポレートファイナンス
+安藤 祐介||経営戦略のためのAIリスキリング
+伊藤 政宏||M&Aと経営
+稲田 知己||経営戦略、問題解決
+今枝 昌宏||経営分析
+今川 智美||マーケティング、組織行動・人的資本経営
+岩下 仁||異文化マネジメント
+鵜澤 慎一郎||デジタル時代の人事戦略
+遠藤 直紀||UXデザイン、グロース戦略
+大津 広一||財務会計
+垣堺 淳||企業ガバナンスと倫理
+金倉 佐知子||管理会計
+川上 真史||戦略的人材マネジメント
+川上 昌直||デジタル時代の経営戦略
+川﨑 稔||マーケティング
+小杉 俊哉||組織行動、リーダーシップ`)}},
+'SBI大学院大学':{netU:'https://www.sbi-u.ac.jp/students',fac:{url:'https://www.sbi-u.ac.jp/curriculum/professorate',sum:'専任18名。金融・ファイナンスの実務家が多い',list:L(`小林 英幸|研究科長・教授|オペレーションズ・マネジメント、事業計画
+宮迫 純|研究科長(渉外)・教授|組織行動、組織変革
+重田 孝夫|教授|組織行動、生成AIのビジネス活用
+吉田 宣也|教授|ベンチャー経営、グローバル経営戦略
+佐々木 一人|教授|マーケティング、AIによる業務・組織変革
+幸田 博人|教授|金融・資本市場
+上田 亮子|教授|コーポレート・ガバナンス
+柴崎 健|教授|財務会計、管理会計
+宮内 惇至|教授|ファイナンス
+山岸 洋一|教授|ファイナンス
+髙島 修|教授|マクロ経済学
+山﨑 達雄|教授|世界経済、為替政策
+細沼 藹芳|教授|中国企業論
+太齋 利幸|教授|問題解決技法
+盧 暁斐|教授|会社法
+三光寺 由実子|准教授|財務会計
+松木 知徳|准教授|経営組織
+沖吉 真実|講師|統計学、データサイエンス、生成AI`)}},
+'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':{netU:'https://kaishi.ac.jp/graduate-school/voice/',fac:{url:'https://kaishi.ac.jp/graduate-school/faculty/fulltime/',sum:'専任20名。元国税庁など税・会計の実務家が多い',list:L(`黒田 達也|学長・教授|
+唐木 宏一|副学長・研究科長・教授|
+富山 栄子|副学長・教授|
+宮﨑 淳|副学長・教授|
+五月女 政義|教授|
+浅野 浩美|教授|
+一守 靖|教授|
+大野 雅人|教授|
+岸田 伸幸|教授|
+駒宮 史博|教授|
+権田 和雄|教授|
+里見 泰啓|教授|
+杉本 等|教授|
+鈴木 広樹|教授|
+田島 秀則|教授|
+藤巻 一男|教授|
+平野 秀輔|教授|
+水谷 年宏|教授|
+山崎 広道|教授|
+金 紅花|准教授|`)}},
+'K.I.T.虎ノ門大学院':{netU:'https://www.kanazawa-it.ac.jp/tokyo/im/profile.html',fac:{url:'https://www.kanazawa-it.ac.jp/tokyo/im/teacher.html',sum:'50名超。知的財産・法律の実務家が多いのが特徴(主な専任のみ掲載)',list:L(`酒井 宏明|研究科長・教授|知的財産|弁理士、特許事務所代表
+三谷 宏治|教授|経営・MBA|INSEAD MBA
+山田 英二|教授|経営・MBA|ハーバードMBA、キャップジェミニ
+村上 敏也|教授|経営学
+上野 善信|教授|技術経営(MOT)|MIT MOT、バリューグリッド研究所社長
+野村 恭彦|教授|イノベーション|Slow Innovation代表
+伊藤 俊幸|教授|地域研究・経営|複数企業の社外取締役
+北谷 賢司|教授|メディア経営、電気通信法|DAZN Japan会長
+加藤 浩一郎|教授|知的財産|弁理士
+杉光 一成|教授|知的財産科学
+棚橋 祐治|教授|知的財産・法律|弁護士・弁理士
+市村 直也|教授|法律|弁護士
+大橋 卓生|教授|法律|弁護士
+高橋 真木子|教授|技術と社会
+石井 大貴|准教授|メディアデザイン|LOCOK代表`)}},
+'グロービス 単科生':{netU:'https://mba.globis.ac.jp/student/',fac:{url:'https://mba.globis.ac.jp/faculty/',sum:'本科と同じ実務家教員'}},
+'名商大ビジネススクール MBA単科':{netU:'https://mba.nucba.ac.jp/career/alumni.html',fac:{url:'https://mba.nucba.ac.jp/faculty/',sum:'本科と同じ教員(上のNUCBの講師一覧を参照)'}},
+'法政 マネージャーのためのMBA講座(履修証明)':{fac:{url:'https://www.im.i.hosei.ac.jp/im/professor/',sum:'法政大学ビジネススクールの教員'}},
+'中央大学ビジネススクール 単科コース':{fac:{url:'https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/teacher/',sum:'CBSの教員(上の中央大学の講師一覧を参照)'}},
+'BBT オープンカレッジ':{fac:{url:'https://www.ohmae.ac.jp/program/lecturer/',sum:'BBTの講師陣'}},
+'慶應ビジネス・スクール 短期セミナー':{fac:{url:'https://www.kbs.keio.ac.jp/faculty/index.html',sum:'KBSの教員'}}
+};
+S.forEach(s=>{const x=X[s.n];if(!x)return;const{fac,...r}=x;Object.assign(s,r);if(fac)s.fac={...(s.fac||{}),...fac,list:fac.list||s.fac?.list||[]};});
+{const nn=x=>String(x).replace(/[\s　]/g,'');Object.entries(window.FAC||{}).forEach(([k,a])=>{const s=S.find(z=>z.n===k);if(!s)return;s.fac=s.fac||{};const L0=s.fac.list||[];const m=new Map(L0.map(f=>[nn(f.n),f]));a.forEach(([n,pos,sp,car,u])=>{const f=m.get(nn(n));if(f){if(!f.sp&&sp)f.sp=sp;if(!f.car&&car)f.car=car;if(u&&!f.u)f.u=u;if(!f.pos&&pos)f.pos=pos}else{const g={n,pos:pos||'',sp:sp||'',car:car||null,u:u||''};L0.push(g);m.set(nn(n),g)}});s.fac.list=L0;});}
+const AG='予備校の比較記事(アガルート)';
+const D={
+'名古屋商科大学ビジネススクール(NUCB)':{url:'https://mba.nucba.ac.jp/',mis:'生涯学び続けるリーダーの国際的な学びの場',who:'事業戦略・全社戦略を担い、変革を起こせる人',ft:['国内で唯一、三大国際認証をすべて取得','全授業がケースメソッドの討論型','教員の約8割が実務経験者'],car:'公式の進路統計はなし。修了生は製造・医薬・IT・コンサル・士業など多様(修了生の声より)',entry:'入りやすい部類。倍率は例年1.3倍程度(比較記事の試算)',exam:'課題エッセイ3題(各約1,000字)+面接。給費生はケースの筆記も',sched:'4月・9月入学の年2回。選考日は複数ある',src:AG},
+'慶應義塾大学ビジネス・スクール(KBS)':{url:'https://www.kbs.keio.ac.jp/',mis:'新しい構想を描き、実現できるリーダーを育てる',who:'ビジョンを生み、形にして実行できる人',ft:['日本初の2年制MBA。ケースメソッドが中心','多様な学生が学び合う','実務経験と体系的な知識を結びつける'],car:'コンサル約3割・金融/保険約2割・情報通信・製造の順。大手コンサルへの就職が多い(全日制)',entry:'難関。倍率は2.5〜4.9倍で推移(2026年度 全日制2.64倍)',exam:'1次:書類(志願者調書)/2次:小論文(120分)+面接',sched:'秋期(出願は8月下旬〜9月、試験10月)と春期(出願は12月下旬〜1月、試験2月)の年2回',src:'公式サイト・'+AG},
+'一橋大学(HUB)':{url:'https://www.ba.hub.hit-u.ac.jp/programs/',mis:'知識と論理で、本質的な解決策と経営の構想力を育てる',who:'深い洞察と高い視点で経営の中核を担う人',ft:['都心で平日夜・土曜に日本語でMBA(経営管理プログラム)','専任教員と客員教授が理論と実務の両面で指導','少人数のワークショップ'],car:'在籍者は大企業の会社員が多い。公式の進路統計は公表されていない',entry:'最難関クラス。倍率は4.75〜6.1倍(2026年度 6.1倍・経営管理プログラム)',exam:'1次:書類+小論文(90分)/2次:口述(約20分)。出願時に研究テーマが必要',sched:'秋(9月下旬出願→1次10月→2次11月)と冬(1月上旬出願→1次1月末→2次2月)の年2回',src:'公式サイト・'+AG},
+'早稲田大学ビジネススクール(WBS)':{url:'https://www.waseda.jp/fcom/wbs/',mis:'理論と実務を行き来し、実践に役立つ経営の知を届ける',who:'世界的な視野と倫理観を持ち、不確実な中で決めて実行するリーダー',ft:['実務家と研究者がバランスよく在籍','留学生を含む多様な学生(国内最大級の規模)','講義・ゼミ・プロジェクトで実際の経営課題に取り組む'],car:'公式サイトの「修了後の進路」ページで業界別の進路を公開',entry:'最難関の一つ。夜間主MBAは約3.8倍(2026年度)',exam:'1次:書類(課題エッセイ。英語スコアは任意)/2次:面接(職務・志望動機中心)',sched:'秋募集(9月出願・11月面接)と冬募集(12月出願・2月面接)の年2回。4月入学',src:'公式サイト・'+AG},
+'京都大学 経営管理大学院':{url:'https://www.gsm.kyoto-u.ac.jp/',mis:'理論と実践の融合',who:'主体的にビジネスを実践できる人',ft:['4つのプログラムから1つを選ぶ','経済・経営・工学・情報の文理融合','企業や公的機関との寄附講座・研究センター'],car:'金融・コンサル約3割・メーカー約四分の一、次いでサービス・IT(小規模なアンケート)',entry:'難関。一般選抜は5〜8.5倍、社会人特別選抜は2倍台',exam:'一般:英語スコア+小論文+専門の筆答(経営・経済・会計・数学から1つ)/社会人特別:英語スコア+学修計画書+面接',sched:'年1回。一般は11月頃(10月出願)、社会人特別は1月頃(11月出願)',src:AG},
+'神戸大学 MBA':{url:'https://mba.kobe-u.ac.jp/',mis:'学理と実際の調和',who:'日本のビジネス界を引っ張り、海外でも活躍できる人',ft:['社会人5〜6人のチームで企業の課題を研究するプロジェクト方式','働きながら学び、経験を交換する','研究に基づく教育。修士論文を書く(多くは1年半で修了)'],car:'公式の進路統計は公表されていない。在学生の多くは企業に勤めながら学ぶ',entry:'倍率は例年2倍超(2026年度 約3.2倍)',exam:'書類(研究計画書)+小論文+口述。英語の筆記は2025年度から廃止',sched:'年1回。出願は11月→筆記12月→口述1月',src:'公式サイト・'+AG},
+'グロービス経営大学院':{url:'https://mba.globis.ac.jp/',mis:'「創造と変革」の担い手を育てる',who:'志を持ち、時代をリードするリーダー',ft:['教員は100%現役の実務家','国内最大級のMBAコミュニティ(在校生・卒業生1万人超)','単科から始められ、オンラインも選べる'],car:'転職・起業・昇進につなげた例が多い(卒業生アンケートでは約95%が処遇・キャリアに良い変化)',entry:'倍率は非公開。出願者の約9割が単科の受講経験者',exam:'書類(課題エッセイ3問)+オンライン面接',sched:'年3回(5月・9月・1月)。同じ年度に受けられるのは1回だけ',src:'公式サイト・'+AG},
+'青山学院大学(ABS)':{url:'https://www.aoyamabs.jp/',mis:'社会的責任を果たす創造的リーダーを育てる',who:'地球市民として行動できる創造的なリーダー',ft:['必修9分野で基礎から学べる','体験型の「青山アクション・ラーニング」','EFMD認証。海外校との交流や寄附講座が多い'],car:'在学生(夜間)は情報通信が最多、次いでサービス・医薬品。職種は営業・マーケティング・経営企画が上位',exam:'書類+面接',sched:'年3回(おおむね9月・11月・1月出願、面接は翌月)',src:'公式パンフレット2026'},
+'筑波大学 ビジネス科学':{url:'https://www.gssm.otsuka.tsukuba.ac.jp/',mis:'経営学とアナリティクス(データ分析)の融合',ft:['ケースメソッドと学術研究の両立','茗荷谷で平日夜・土曜に対面授業','英語だけで学ぶMBA(国際経営プロフェッショナル専攻)もある'],car:'公式の進路統計は公表されていない',entry:'倍率は例年2倍以上(2025年度 約3.6倍)',exam:'書類+小論文+面接',sched:'年1回。9月出願→11月試験',src:AG},
+'明治大学ビジネススクール(MBS)':{url:'https://www.meiji.ac.jp/mbs/',mis:'経営を極め、世界に新しい価値を生む力を養う',who:'海外も視野に組織を率いる、実務に強いプロ',ft:['経営理論と実務を体系的に学ぶ','平日夜間・土曜で働きながら通える','国内MBAで初めてEFMDの国際認証'],car:'統計なし。税理士試験の科目免除に対応。人脈が仕事につながった声が多い',entry:'倍率約2.5倍(2025年度)。合格率は約4割',exam:'書類(研究計画書 A4で5〜8枚)+面接(10〜15分)。原則フルタイム2年以上の実務経験',sched:'4月入学・9月入学の年2回',src:'公式サイト・'+AG},
+'立命館大学ビジネススクール':{url:'https://www.ritsumei.ac.jp/mba/',mis:'多様な人が交わる場から挑戦と創造を生み、関西から世界へ',who:'ビジネスを創造するリーダー',ft:['経営に加え観光マネジメントも学べる','大阪梅田で平日夜・土日に開講','ケースメソッドを使う授業が多い'],src:'公式サイト'},
+'法政大学ビジネススクール(イノベーション・マネジメント研究科)':{url:'https://www.im.i.hosei.ac.jp/',mis:'「ビジネス・イノベーター」を育てる',who:'リスクを踏まえつつ、大胆な発想と行動でビジネスにイノベーションを起こせる人',ft:['昼間の1年制MBAがある','中小企業診断士の登録養成課程','英語で学ぶGMBA(1.5年)'],car:'2025年度修了生:在職中21・就職19・起業16・自営7など。診断士コース(1年)は修了で登録でき、起業14人と独立が多い',exam:'書類+小論文など(企業派遣は小論文免除)',sched:'年4回(10月・11月・1月・2月に試験)。2027年度入学の例',src:'公式サイト'},
+'中央大学ビジネススクール(CBS)':{mis:'「行動する知性」としてのチェンジ・リーダーを育てる',who:'自分を変え、組織を変え、社会を変える人(経営者・起業家・中間管理職など)',url:'https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/',ft:['戦略・マーケ・人事・財務・法務の5分野','討論と振り返りを重んじる授業','実企業の課題に取り組むフィールドラーニング(AMBA認証)'],car:'在校生は平均42.6歳、課長級以上が約7割。社内での昇進を目指す人が多い',entry:'倍率約2倍(2026年4月入学)。定員80名',exam:'書類(経歴書・志願理由書)+面接(約20分)。一般と企業推薦',sched:'4月入学は11月・1月・2月、9月入学は7月に選考',src:'公式サイト・'+AG},
+'立教大学ビジネススクール(RBS)':{url:'https://business-school.rikkyo.ac.jp/',mis:'「ビジネスクリエーター」を育てる',ft:['ビジネスシミュレーションと事業計画づくりが中核','平日夜間・土曜のパートタイム','池袋駅から徒歩7分'],entry:'国内MBAでは中程度。倍率約1.5倍(2026年度)',exam:'課題エッセイ+書類+口頭試問',sched:'秋(9月頃)と春(2月頃)の年2回',src:AG},
+'同志社ビジネススクール(DBS)':{mis:'良心教育を土台に、伝統からイノベーションを生む次世代のリーダーを育てる',who:'企業や組織の持続的な発展を進められる人。中小企業の起業・成長・承継を目指す人も',url:'https://bs.doshisha.ac.jp/',ft:['中小企業・地域経営・イノベーションを重視','関西で唯一のMOT(技術経営)コース','修了はプロジェクト研究の「ソリューション・レポート」'],entry:'倍率約2倍(2025年度)。定員30名',exam:'1次:書類/2次:口述。筆記なし',sched:'秋(7〜8月出願・9月口述)と春(1月出願・2月口述)の年2回',src:'公式サイト・'+AG},
+'関西学院大学ビジネススクール(IBA)':{url:'https://iba.kwansei.ac.jp/bs/',netU:'https://iba.kwansei.ac.jp/bs/message/',mis:'実践力と判断力で、社会にイノベーションを起こす人を育てる',who:'高い専門力でビジネスを生み出す社会人',ft:['夜間と週末に開講','大阪梅田キャンパスが中心','ケーススタディとグループワーク'],exam:'書類+筆記+面接',sched:'秋学期(6月試験)と春学期(11月・2月試験)の年3回',src:'公式サイト'},
+'事業構想大学院大学':{url:'https://www.mpd.ac.jp/',mis:'構想力を持つ人を育て、社会に貢献する',who:'自ら考えて動き、新事業や地域の課題を形にできる人',ft:['事業の根っこから発想し、実行できる計画にする','全国5校舎で同じカリキュラム','平日夜間と土曜に開講'],car:'社内の新規事業・起業・事業承継・地域活性が中心(修了生の事例より)',src:'公式サイト'},
+'ビジネス・ブレークスルー大学院(BBT)':{url:'https://www.ohmae.ac.jp/',mis:'実務で使える戦略の力と意思決定の力を身につける',ft:['100%オンラインで働きながら学べる','今まさに動いている企業の事例で考える「RTOCS」','国内外どこからでも受講できる'],car:'統計はなし。転身・起業の体験談が多い',entry:'倍率は非公開。定員は春秋あわせて200名',exam:'1次:書類/2次:口頭試問(Zoom・約20分)',sched:'年4期(11月・12月・1月・2月に出願締切)。2027年4月入学の例',src:'公式サイト'},
+'SBI大学院大学':{url:'https://www.sbi-u.ac.jp/',who:'次の時代を担う起業家・リーダーとしての判断の軸を持つ人',ft:['中国古典を通した「人間学」','修了時に事業計画をつくり発表する','MBA本科・Pre-MBA・単科の3コース'],src:'公式サイト'},
+'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':{exam:'書類+面接(区分により記述試験・課題審査)',url:'https://kaishi.ac.jp/graduate-school/',mis:'起業家・後継者・組織の中で挑戦する人を育てる',who:'国籍や年齢を問わず、経営の中核を担う人',ft:['MBAと専門分野を組み合わせられる','オンラインで履修できる','平日夜間と土曜が中心'],car:'統計はなし。修了生の起業の事例あり',sched:'2026年4月入学は国内5回(9月・11月・1月・2月・3月に試験)',src:'公式サイト'},
+'K.I.T.虎ノ門大学院':{url:'https://www.kanazawa-it.ac.jp/tokyo/',who:'経営と知的財産の両面から変革を実現できる人',ft:['1年で修了できる','土曜・平日夜が中心','オンライン授業も併用'],car:'2023年度修了生(回答19名)の約76%がキャリアに効果あり、約55%が年収アップと回答',exam:'口述試験(自己PR15分+面接15分)+書類',sched:'2027年春入学は3期(試験は11月・2月・3月)',src:'公式サイト'},
+'グロービス 単科生':{url:'https://mba.globis.ac.jp/',exam:'入試なし(申し込みで受講)',car:'本科への入学前に試す人が多い(本科出願者の約9割が単科経験者)',entry:'入試がなく、もっとも入りやすい'}
+};
+S.forEach(s=>{const d=D[s.n];if(d)Object.assign(s,d);});
+const PG={
+'慶應義塾大学ビジネス・スクール(KBS)':[
+{n:'MBAプログラム(修士課程)',tg:['全日制','平日9:00〜16:30','2年','日吉'],who:'キャリアの転換や、経営全般を基礎から集中して学びたい人',ft:'授業の約3分の2がケースメソッド。経営の諸分野を全体の立場から判断する力を養う',exam:'1次:書類(志願者調書)/2次:小論文+面接',sched:'秋期・春期の年2回(2027年度入試も実施)',u:'https://www.kbs.keio.ac.jp/graduate/mba/application.html'},
+{n:'Executive MBA(EMBA)',tg:['主に土曜','50単位','日吉'],who:'職務経験15年以上で、今の職責を続けながら経営幹部を目指す人',ft:'企業で職責を担う人どうしが、自社の課題を持ち寄って学び合う',exam:'企業推薦(方式A)は書類+面接。個人出願(方式B)は書類のあと筆記+面接',sched:'出願2026/12/4〜12/16、試験2027/1/31、発表2/3',u:'https://www.kbs.keio.ac.jp/pdf/2027_emba_yoko.pdf'}],
+'一橋大学(HUB)':[
+{n:'経営管理プログラム(MBA)',tg:['平日夜・土曜','2年','日本語','千代田'],who:'働きながら学び、企業・金融機関などで将来の中核を担いたい人',ft:'平日18:20〜22:00と土曜に開講。ゼミは最大10人程度の少人数',exam:'1次:書類+小論文/2次:口述',sched:'秋と冬の年2回'},
+{n:'ホスピタリティ・マネジメント・プログラム(HMP)',tg:['平日夜・土曜','日本語','千代田'],who:'ホスピタリティ・観光業界のリーダーを目指す人',ft:'経営管理プログラムの中の観光MBA。2027年4月に第1期が入学',exam:'1次:書類+小論文(90分)、2次:口述(20分)',sched:'第2期:出願2027/1/4〜1/8、小論文1/31、口述2/14、発表2/18',u:'https://www.sba.hub.hit-u.ac.jp/admission/guidebook/asset/8-1_2027.pdf'},
+{n:'金融戦略・経営財務プログラム(MBA)',tg:['夜間','社会人向け','千代田'],who:'金融・財務のプロを目指す社会人',ft:'ファイナンスとデータ分析が軸。M&A・ガバナンス・資産運用・リスク管理、フィンテックやPEの科目も',exam:'1次:書類審査、2次:口述(面接)。筆記なし',sched:'冬期:出願2027/1/4〜1/12(必着)、口述2/7',u:'https://www.fs.hub.hit-u.ac.jp/admission/exam/'},
+{n:'経営分析プログラム(修士・経営)',tg:['平日昼のフルタイム','2年','国立'],who:'20〜30代の実務経験者や学部新卒',ft:'経営戦略やファイナンスの分析手法を深く学び、英語の授業も集中して受ける',exam:'書類選考+口述試験',sched:'一般選考は9月に口述(2027年度は9/13)。企業派遣は11月・2月',u:'https://www.sba.hub.hit-u.ac.jp/admission/guidebook/asset/6-1_2027.pdf'},
+{n:'国際経営戦略コース(英語)',tg:['英語'],who:'英語でMBAを学びたい人',ft:'旧ICS。授業はすべて英語',exam:'書類選考のあと面接(英語)',sched:'第2回:出願2026/11/9〜2027/2/4、面接3/18、結果4/2',u:'https://www.ics.hub.hit-u.ac.jp/admissions/mba/apply.html'}],
+'早稲田大学ビジネススクール(WBS)':[
+{n:'夜間主MBA',tg:['平日夜・土曜','2年','日本語','4月入学'],who:'働きながらMBAを取りたい人',ft:'ファイナンス、人材・組織などの「コンセントレーション」で特定分野を深められる',exam:'1次:書類/2次:面接(2024〜2026年は筆記なし)',sched:'2027年4月入学:秋募集(9/16〜24出願・11/22面接)、冬募集(12/7〜14出願・2/14面接)',u:'https://www.waseda.jp/fcom/wbs/admission'},
+{n:'全日制MBA',tg:['平日昼','1年','日本語','4月入学'],who:'仕事を離れ、1年で集中してMBAを取りたい人',ft:'経営全般を1年で学ぶジェネラリスト向け',exam:'1次:書類/2次:面接',sched:'夜間主MBAと同じ日程',u:'https://www.waseda.jp/fcom/wbs/admission'},
+{n:'International MBA(IMBA)',tg:['英語','平日昼','2年'],who:'英語で学びたい人・留学生',ft:'授業は英語。世界各国からの学生と学ぶ',exam:'英語の入試(別ページ)',sched:'9月入学',u:'https://www.waseda.jp/fcom/wbs/en/applicants/admission'},
+{n:'MSc in Finance',tg:['英語','平日昼','2年'],who:'金融の専門職を目指す人',ft:'学位はファイナンス修士(専門職)',exam:'英語の入試(別ページ)',sched:'9月入学',u:'https://www.waseda.jp/fcom/wbs/en/applicants/admission'},
+{n:'早稲田-ナンヤン ダブルMBA',tg:['英語','14か月'],who:'アジアで活躍したい人',ft:'シンガポールの南洋理工大学と早稲田の2つのMBAを取れる',exam:'英語の入試(別ページ)',sched:'7月入学(シンガポールで開始)。出願は南洋理工大学側のラウンド制',u:'https://www.waseda.jp/fcom/wbs/en/applicants/why/ntu'}],
+'京都大学 経営管理大学院':[
+{n:'日本語プログラム(MBA・2年)',tg:['日本語','2年','吉田'],who:'学部卒業生と社会人',ft:'4つの領域から選ぶ:ビジネスリーダーシップ/サービス・観光・アート/プロジェクト・オペレーションズマネジメント/ファイナンス・会計',exam:'一般選抜=主に筆記/特別選抜=実務経験3年以上を評価',sched:'年1回(一般は秋、特別選抜は冬)'},
+{n:'1年半コース(10月入学)',tg:['1年半','10月入学'],who:'公認会計士・税理士・証券アナリストなど、ファイナンス・会計の資格と実務経験がある人',ft:'資格と経験を生かして短い期間でMBAを取る',exam:'特別選抜(資格と職務経験3年以上が条件)',sched:'春に出願'},
+{n:'観光経営科学コース',tg:['日本語'],who:'観光分野の実務経験3年以上の人など',ft:'観光の経営を専門に学ぶ',exam:'2024年度入試から独立の募集なし。社会人は特別選抜(書類+面接)で入学',sched:'特別選抜:出願2026/11/4〜11/10、面接2027/1/9(締切済)'},
+{n:'英語プログラム(International MBA)',tg:['英語'],who:'英語で学びたい人・留学生',ft:'授業は英語',exam:'書類+ビデオエッセイ(英語)',sched:'2027年入学:出願2026/8/17〜8/28(締切済)',u:'https://www.gsm.kyoto-u.ac.jp/en/admissions/guidelines/international'},
+{n:'京都大学・コーネル大学 国際連携コース',tg:['英語','2年'],who:'ホスピタリティ業界のリーダーを目指す人',ft:'2年で京大のMBAとコーネル大学のMMH(ホスピタリティ経営修士)の2つの学位を取る',exam:'京大とコーネル大学の両方に合格が必要',sched:'2027年入学の第2回出願は2026/11/16〜12/1(締切済)',u:'https://www.gsm.kyoto-u.ac.jp/en/admissions/guidelines/cornell'}],
+'筑波大学 ビジネス科学':[
+{n:'経営学学位プログラム(博士前期・修士)',tg:['平日夜・土曜','日本語','茗荷谷'],who:'働きながら経営学を学び、研究も深めたい社会人',ft:'ケースメソッドと学術研究の両立。データ分析(アナリティクス)に強い',exam:'研究計画書(30点)+小論文(20点)+口述(50点)',sched:'2027年度:11/7に小論文、11/7〜8に口述、12/4発表'},
+{n:'国際経営プロフェッショナル専攻(MBA-IB)',tg:['英語','2年','定員30','茗荷谷'],who:'国際企業の本社や海外拠点で中心的に働きたい人(実務経験が前提)',ft:'英語だけで学ぶMBA',exam:'書類(エッセイ・推薦状など)+英語力+面接',sched:'2027年4月入学:8/25〜9/11出願、10/16に1次発表、11/8に面接(国内)'},
+{n:'法学学位プログラム(博士前期)',tg:['日本語','茗荷谷'],who:'企業法務などを学びたい社会人',ft:'同じビジネス科学研究群の法学系',exam:'研究計画書+口述試験',sched:'例年9月に試験(出願は7月)。定員に満たないと2月に二次募集',u:'https://www.blaw.gsbs.tsukuba.ac.jp/'},
+{n:'法曹専攻(法科大学院)',tg:['日本語','茗荷谷'],who:'法曹を目指す社会人',ft:'社会人向けの夜間の法科大学院',exam:'1次:筆記(未修は論文、既修は法律科目)、2次:口述',sched:'出願2026/7/18〜8/3、筆記9/13・9/20、口述10/18、発表11/5',u:'https://www.lawschool.tsukuba.ac.jp/'}],
+'東京都立大学 都立大ビジネススクール':[
+{n:'経営学プログラム(MBA)',tg:['平日夜・土曜','丸の内'],who:'経営全般を学びたい社会人',ft:'出願時に「教育研究プロジェクト」(戦略・組織・会計・データサイエンスなど)を選び、修士論文まで書く',exam:'下の11を参照',sched:'下の12を参照'},
+{n:'ファイナンスプログラム(修士・ファイナンス)',tg:['平日夜・土曜','丸の内','10名程度'],who:'金融の実務家・学部卒業生',ft:'投資運用・デリバティブ・リスク管理を深く学ぶ。Bloombergなどの金融データが使える',exam:'書類(研究計画書など)+口頭試問',sched:'9月と2月の年2回(4月入学)'}],
+'青山学院大学(ABS)':[
+{n:'MBA イブニングコース',tg:['平日夜・土曜','2年','青山'],who:'実務経験3年以上で、在職中の人',ft:'必修9科目で基礎を固め、修士論文の代わりに実践型の「青山アクション・ラーニング」',exam:'書類+面接(日曜のみ)',sched:'2027年度:1期 8/31〜9/8出願・10/3〜4面接/2期 11/2〜11出願・12/5〜6面接/3期 1/8〜19出願・2/6〜7面接'},
+{n:'MBA デイタイムコース',tg:['平日昼','2年','青山'],who:'仕事を離れて学びたい人(実務経験は不問・3年以上が望ましい)',ft:'イブニングと同じカリキュラムを昼間に学ぶ',exam:'書類+面接',sched:'イブニングと同じ3期'}],
+'立命館大学ビジネススクール':[
+{n:'経営管理専攻 マネジメントプログラム',tg:['社会人','大阪梅田','募集40名'],who:'ビジネスを創造するリーダーを目指す社会人',ft:'専門能力を総合的に磨く。ケースメソッドの授業が多い',exam:'社会人入試(一般/企業等推薦・自己推薦)など。論述試験(60分)のある方式も',sched:'秋と冬に試験',u:'https://www.ritsumei.ac.jp/mba/admission/point'},
+{n:'経営管理専攻 キャリア形成プログラム',tg:['学部卒・留学生','大阪いばらき','募集40名'],who:'学部を出たばかりの人・留学生',ft:'ビジネスの基礎から学び、キャリアをつくる',exam:'書類+筆記(論述)+面接',sched:'2月:出願2027/1/7〜1/21、筆記2/13・面接2/14、発表2/25',u:'https://www.ritsumei.ac.jp/mba/admission/point'},
+{n:'観光マネジメント専攻 観光事業マネジメントプログラム',tg:['社会人','大阪梅田','オンライン可'],who:'観光業界でビジネスを創る社会人',ft:'2024年4月開設。観光の経営を専門に学ぶ',exam:'社会人入試など(論述試験あり)',sched:'秋と冬に試験',u:'https://www.ritsumei.ac.jp/mba/admission/point'},
+{n:'観光マネジメント専攻 観光事業キャリア形成プログラム',tg:['学部卒・留学生','大阪いばらき'],who:'観光業界を目指す学部卒業生・留学生',ft:'企業連携のプロジェクトやフィールドワーク',exam:'書類+筆記(論述)+面接',sched:'2月:出願2027/1/7〜1/21、筆記2/13・面接2/14、発表2/25',u:'https://www.ritsumei.ac.jp/mba/admission/point'}],
+'法政大学ビジネススクール(イノベーション・マネジメント研究科)':[
+{n:'MBAコース 2年制',tg:['平日夜・土曜(昼もあり)','2年'],who:'働きながら学ぶ社会人',ft:'修了までに事業計画などの成果物をまとめるプロジェクト型',exam:'書類+小論文など',sched:'年4回(10月・11月・1月・2月)',u:'https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf'},
+{n:'MBAコース 1年制',tg:['昼間','1年'],who:'仕事を離れて1年で集中して学びたい人',ft:'昼間に開講する1年制MBA',exam:'書類+小論文など',sched:'年4回',u:'https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf'},
+{n:'中小企業診断士登録養成課程(SMEC)',tg:['1年'],who:'中小企業診断士になりたい人',ft:'修了で中小企業診断士に登録できる。修了生の起業・独立が多い',exam:'口述(15分)+志望理由書・職務経歴書。診断士1次試験の合格が条件',sched:'年4回。第3回:出願2027/1/13〜1/20・試験1/31、第4回:出願2/3〜2/10・試験2/21',u:'https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf'},
+{n:'GMBAコース(英語)',tg:['英語','1.5年'],who:'英語で学びたい人・留学生',ft:'すべて英語で学ぶ',exam:'-',sched:'9月入学(1.5年)。例年1月上旬から出願受付',u:'https://www.im.i.hosei.ac.jp/gmba/about/welcome-to-hosei/'}],
+'同志社ビジネススクール(DBS)':[
+{n:'ビジネス専攻(日本語MBA)',tg:['平日夜間・土曜','一部ウェブ','京都・大阪'],who:'働きながら学ぶ社会人',ft:'中小企業・地域経営に強い。関西で唯一のMOT(技術経営)コースもある',exam:'1次:書類/2次:口述',sched:'秋と春の年2回'},
+{n:'グローバル経営研究専攻(GMBA)',tg:['英語のみ','平日昼','京都'],who:'就業経験のある留学生など',ft:'授業はすべて英語。世界90か国以上の出身者が学ぶ',exam:'書類審査+面接(英語・オンライン)',sched:'年7回。次は12/22締切(面接1/19〜21)、以降2/2・3/9・3/30・4/23・6/8締切',u:'https://gmba.doshisha.ac.jp/en/admissions_and_scholarships/how-to-apply.html'}],
+'関西学院大学ビジネススクール(IBA)':[
+{n:'経営戦略専攻 企業経営戦略コース',tg:['夜間・週末','2年','大阪梅田','約70名'],who:'自分の仕事の課題を解決したい社会人',ft:'就業経験を土台に、仕事に直結した課題を見つけて解く。中小企業診断士の養成プログラムも',exam:'書類+筆記+面接',sched:'秋学期(6月試験)・春学期(11月・2月試験)',u:'https://iba.kwansei.ac.jp/dl/admission/youkou_2026fall_2027spring.pdf'},
+{n:'経営戦略専攻 国際経営コース',tg:['英語','2年','約30名'],who:'英語でビジネスをしたい人・留学生',ft:'経営の知識に加え、英語でビジネスを進める力を養う',exam:'書類+英語の小論文+英語の面接',sched:'第2次:出願2027/1/13〜1/20、試験2/13、発表2/19',u:'https://iba.kwansei.ac.jp/dl/admission/youkou_2026fall_2027spring.pdf'},
+{n:'会計専門職専攻(アカウンティングスクール)',tg:['2年','50名'],who:'公認会計士などの会計専門職を目指す人',ft:'学位は会計修士(専門職)',exam:'A方式:書類+面接/B方式:書類+筆記(財務・管理会計)+面接',sched:'A方式第2次:出願2027/1/13〜1/20、試験2/13(B方式は1/10試験)',u:'https://iba.kwansei.ac.jp/dl/admission/youkou_2026fall_2027spring.pdf'}],
+'名古屋商科大学ビジネススクール(NUCB)':[
+{n:'MBA',tg:['土日','日本語/英語','名古屋・東京・大阪'],who:'実務経験3年以上で、事業戦略を担いたい人',ft:'全科目ケースメソッドの週末MBA',exam:'課題エッセイ+面接',sched:'4月・9月入学'},
+{n:'Executive MBA',tg:['土日','名古屋・東京・大阪'],who:'実務経験8年以上(目安)の管理職・経営者',ft:'経験豊富なマネジャー向けの週末MBA',exam:'課題エッセイ+面接',sched:'4月・9月入学'},
+{n:'MSc in Management',tg:['英語'],who:'英語で学びたい人',ft:'英語で学ぶ経営の修士',exam:'書類+小論文+面接(英語)',sched:'出願締切10/24(試験10/30〜31)・12/12(試験12/18〜19)',u:'https://mba.nucba.ac.jp/en/admission/information/'},
+{n:'MSc in Business Analytics',tg:['英語'],who:'データ分析を経営に生かしたい人',ft:'ビジネス分析の修士',exam:'書類審査のあと選考(英語)',sched:'出願締切10/24(試験10/30〜31)・12/12(試験12/18〜19)',u:'https://mba.nucba.ac.jp/en/admission/information/'},
+{n:'MSc in Taxation & Accounting',tg:[],who:'税の専門家を目指す人',ft:'税理士などの養成',exam:'-',sched:'-'}],
+'グロービス経営大学院':[
+{n:'日本語MBA(本科)',tg:['平日夜・週末','東京・大阪・名古屋・福岡・仙台・オンライン'],who:'働きながら学ぶ社会人',ft:'単科で試してから本科へ進める。テクノベートMBA・エグゼクティブMBAの選択肢も',exam:'書類(課題エッセイ)+面接',sched:'年3回'},
+{n:'英語MBA Full-time',tg:['英語','全日'],who:'英語で集中して学びたい人・留学生',ft:'東京で英語のフルタイムMBA',exam:'書類選考+オンライン面接(30分)',sched:'2027年入学:2/16締切(面接3/6〜7)・4/13締切(面接5/8〜9)',u:'https://www.globis.ac.jp/admission-fees/how-to-apply-to-mba/'},
+{n:'英語MBA Part-time & Online',tg:['英語','パートタイム','オンライン'],who:'働きながら英語でMBAを取りたい人',ft:'オンラインでも受講できる英語MBA',exam:'書類選考+オンライン面接(30分)',sched:'2/16・4/13・7/6締切(面接は約3週間後)',u:'https://www.globis.ac.jp/admission-fees/how-to-apply-to-mba/'}]
+};
+Object.entries(PG).forEach(([k,v])=>{const s=S.find(z=>z.n===k);if(s)s.pg=v;});
+const PGSRC='公式サイト・募集要項(2026年12月時点)。一部は予備校の比較記事';
+const SC={
+'グロービス 単科生':{sched:'年4期(1月・4月・7月・10月期)。科目ごとに申し込む',fields:['経営戦略','マーケティング','ファイナンス・会計','人と組織・リーダーシップ'],mis:'本科と同じ授業を1科目から試せる',extra:'短い「ナノ単科」もある(例:生成AIの科目は6週間・0.5単位・4万円、オンライン)',src:'公式サイト'},
+'名商大ビジネススクール MBA単科':{url:'https://mba.nucba.ac.jp/premba/',mis:'三大国際認証校のMBA授業を1科目から受けられる',exam:'入試なし(申し込み)',sched:'通年で開講。科目ごとに申し込む(2025年度は49科目)',car:'学位は出ない。本科(MBA)へ進む前の体験にも使える',net:'全国からオンラインで参加(2024年度のべ受講者約1,300人)',src:'公式サイト・リクルート『カレッジマネジメント』'},
+'中央大学ビジネススクール 単科コース':{url:'https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/',exam:'書類審査(科目等履修生として出願)',entry:'書類審査のみ',sched:'前期・後期の年2回募集。3か月のミニセメスターごとに科目を登録',fields:['経営戦略','マーケティング','ファイナンス・会計','人と組織'],lrn:'MBAコースの授業に正規生と一緒に参加する',car:'修得した単位は、MBAコース入学後に認定される場合がある',net:'正規生(平均42.6歳・課長級以上が約7割)と同じ教室',sup:{s:'平日の授業はオンライン'},src:'公式サイト'},
+'法政 マネージャーのためのMBA講座(履修証明)':{url:'https://www.im.i.hosei.ac.jp/',exam:'書類選考',sched:'4月開始(募集は年度の初め)',lrn:'正規生と同じMBAの授業を3〜4科目受ける',car:'修了で履修証明書。本課程に進むと最大10単位まで認定',net:'後継経営者・人材育成担当・マネージャー候補など',src:'公式の募集要項(2024年度)'},
+'関学 MBAレベル・リカレントプログラム':{url:'https://iba.kwansei.ac.jp/bs/',exam:'書類選考(検定料1.4万円)',sched:'春学期から(2025年度は2月に出願)',lrn:'MBAの授業に正規生と一緒に参加し、単位を修得する',car:'将来の本研究科への入学を考える人向け。本学の卒業生は受講料が半額',net:'正規生(社会人)と同じ教室',src:'公式の募集要項(2025年度)'},
+'慶應ビジネス・スクール 短期セミナー':{url:'https://www.kbs.keio.ac.jp/seminar/',exam:'申し込み(企業からの派遣が中心)',sched:'2027年は高等経営学講座が7月、経営幹部セミナーが8〜9月と11月',lrn:'ケースを予習→グループ討議→クラス討議の慶應型ケースメソッド',car:'学位は出ない。異業種の管理職との人脈ができる',net:'異業種の部長・課長・役員クラス。セミナー修了生は1万8千人超',sup:{s:'合宿形式で学習に集中できる'},src:'公式サイト'},
+'日経ビジネススクール':{url:'https://school.nikkei.co.jp/',exam:'なし(申し込み)',sched:'講座ごとに随時',fields:['経営戦略','DX・デジタル','グローバル'],lrn:'ビジネス・英語・テクノロジーの3領域を、新人から経営者までの階層別に学ぶ',car:'学位は出ない。テーマを絞って短期間で学ぶ',src:'公式サイト'},
+'慶應丸の内シティキャンパス':{url:'https://www.keiomcc.com/',exam:'なし(申し込み)',sched:'プログラムごとに随時',lrn:'少人数の対話型プログラムと講演会(夕学講演会)',car:'学位は出ない。キャリア自律・組織開発・交渉力などをテーマ別に学べる',src:'公式サイト'},
+'BBT オープンカレッジ':{deg:'なし',time:'オンラインで自分のペースで学ぶ',exam:'なし(申し込み)',sched:'随時',fields:['経営戦略'],lrn:'「問題解決力トレーニングプログラム」など。演習と添削フィードバックをくり返す',car:'学位は出ない。問題解決力トレーニングプログラムは2001年開講で受講者1万4千人超',src:'公式の発表'}};
+S.forEach(s=>{const d=SC[s.n];if(d)Object.assign(s,d);});
+const SC2={"グロービス 単科生": {"who": "MBAに関心があり、まず1科目から試したい社会人"}, "名商大ビジネススクール MBA単科": {"who": "原則3年以上の実務経験がある社会人。本科(MBA)の前に試したい人"}, "法政 マネージャーのためのMBA講座(履修証明)": {"mis": "職場で生きるマネジメント手法を身につける", "who": "後継経営者・社員教育の担当者・マネージャーを目指す人"}, "関学 MBAレベル・リカレントプログラム": {"mis": "大学院の授業で、新しい知識やスキルを学び足す", "who": "将来、経営戦略研究科への入学を考えている社会人(学士の学位が原則)"}, "中央大学ビジネススクール 単科コース": {"mis": "MBAコースと同じ授業を1科目から受けられる", "who": "入学前に授業を試したい社会人"}, "BBT オープンカレッジ": {"url": "https://www.lt-empower.com/", "mis": "ビジネスに必要な「考える力(問題解決力)」を鍛える", "who": "若手から管理職・経営者まで、論理的思考と問題解決を学びたい人", "costT": "1コース 約3万〜39万円(例:問題解決の基本 20.3万円、問題解決ベーシック思考コース 38.5万円。税込)", "entry": "申し込みのみ(BBT大学・大学院の在学生は受講不可)", "net": "2001年開講で受講者は延べ1万4千人超"}, "慶應ビジネス・スクール 短期セミナー": {"mis": "慶應型ケースメソッドと異業種の議論で、経営の実践力を養う", "who": "部長・課長クラス(経営幹部セミナー)、役員・部長クラス(高等経営学講座)", "costT": "経営幹部セミナー 59.4万円(税込)+宿泊費 約21.7万〜29.3万円(2027年の予定)"}, "日経ビジネススクール": {"mis": "テーマを絞った短期講座で、実務の知識とスキルを学ぶ", "who": "新入社員・若手から管理職・経営層まで(講座ごとに対象を表示)", "costT": "1講座 約4万〜10万円(例:1日講座4.4万円、新規事業推進コース9.9万円。税込)", "net": "企業からの派遣が中心(現在は法人申し込みのみ受付)"}, "慶應丸の内シティキャンパス": {"mis": "わたし・仲間・講師が学びあう「未来協創の場」", "who": "次世代の経営人材・マネジャー・リーダー", "costT": "ビジネスコアプログラム 1つ16.5万〜18.2万円/夕学講演会 1講演5,500円(税込)", "net": "年間約2万人・500社が学ぶ"}};S.forEach(s=>{const d=SC2[s.n];if(d)Object.assign(s,d);});
+const LS={
+'名古屋商科大学ビジネススクール(NUCB)':{lrn:'全授業がケースメソッド。週末の2週連続(計4日)で1科目が終わる集中型で、東京・名古屋・大阪の3校合同の授業もある',sup:{c:'業界別の修了生ネットワーク(事業承継・ファイナンスなど)。キャリア支援のページあり',m:'教育訓練給付金(最大128万円)。会社向けの人材開発支援助成金の案内も'}},
+'慶應義塾大学ビジネス・スクール(KBS)':{lrn:'1学年約100人を12のグループに分け、ケースを使って「グループ討論→クラス討論」を毎日くり返す。学期ごとに中間・期末試験があり、予習は必須。1年目は経営の主要8分野の必修、2年目はゼミで修士論文を書き、専門科目を選ぶ(年60科目以上、他研究科の科目も可)',sup:{c:'専門スタッフによる応募書類の指導、就職ガイダンス、企業説明会、求人・インターンの紹介、修了生情報の提供',m:'奨学制度あり(内容は入試要項で確認)'}},
+'一橋大学(HUB)':{lrn:'平日夜間・土曜に、研究者である専任教員の講義と、実務家教員の講義を組み合わせて学ぶ。少人数のワークショップで教員と学生が議論する'},
+'早稲田大学ビジネススクール(WBS)':{lrn:'講義で知識を身につけ、ゼミに所属して修士論文やプロジェクトをまとめる。夜間主はファイナンス、人材・組織などの重点分野(コンセントレーション)を選べる',sup:{m:'令和8年4月入学から教育訓練給付金の対象'}},
+'京都大学 経営管理大学院':{lrn:'4つのプログラム(リーダーシップ、サービス、ファイナンス・会計など)から1つを選び、その分野を体系的に学ぶ。企業や公的機関の寄附講座もある',sup:{s:'1年半で修了できるコースがある'}},
+'神戸大学 MBA':{lrn:'1年目は必須のコア科目5つと、社会人5〜6人のチームで企業の課題を調べて発表する「ケースプロジェクト研究」「テーマプロジェクト研究」。2年目はゼミで修士論文に集中し、多くは1年半で修了する',sup:{s:'チームで経験を交換し、教員の支援を受けながら進める',m:'教育訓練給付金の案内、「神戸大学MBA多様性推進基金」あり'}},
+'グロービス経営大学院':{lrn:'ケースを使った討論が中心で、教員は全員が現役の実務家。科目ごと・授業ごとにキャンパスかオンライン(リアルタイム)かを選べる。単科から始めて本科に進める',sup:{s:'長期履修で最長5年まで延ばせる',c:'卒業後も同窓会や卒業生向け講座で学び続けられる',m:'教育訓練給付金(一般・専門実践)の指定講座'}},
+'青山学院大学(ABS)':{lrn:'1年目は必修9分野で経営の基礎を学び直し、選択科目(企業の寄附講座や海外研修も)で専門を深める。最後は実践型の「青山アクション・ラーニング」で学びをまとめる',sup:{s:'授業評価の公開、演習室、2024年開館の新図書館',c:'修了生のキャリア事例の紹介、修了生が語るキャリアフォーラム',m:'専門実践教育訓練給付金(最大128万円)。給付・貸与の奨学金あり'}},
+'筑波大学 ビジネス科学':{lrn:'ケースメソッドに加えて、統計やデータ分析を使う学術的な研究を重んじる。茗荷谷で平日夜・土曜に対面で学ぶ'},
+'明治大学ビジネススクール(MBS)':{lrn:'平日夜間・土曜に、経営理論と実務を体系的に学ぶ。マネジメント・マーケティング・会計・ファイナンスと不動産・ビジネス法の5領域から選ぶ',sup:{c:'税理士試験の科目免除に対応'}},
+'立命館大学ビジネススクール':{lrn:'多くの授業でケースメソッドを使い、分析の道具を「なぜ使うか」まで考える。経営と観光の2専攻。大阪梅田で平日夜・土日に開講し、遠隔授業もある'},
+'法政大学ビジネススクール(イノベーション・マネジメント研究科)':{lrn:'実務の課題をテーマにして、修了までに事業計画などの成果物をまとめる「プロジェクト・メソッド」。平日夜間・土曜が中心で、オンデマンド科目もある',sup:{s:'1年制と2年制から選べる。昼間の1年制MBAも',c:'中小企業診断士の登録養成課程あり'}},
+'中央大学ビジネススクール(CBS)':{lrn:'議論して、学んだことを毎回振り返る「アクション&リフレクション」が基本。実際の企業の課題に取り組むフィールドラーニングもある。平日はオンライン、土日は対面',sup:{s:'平日の授業はオンラインで受けられる',m:'教育訓練給付金。修了後に賃金が上がれば追加支給の条件あり'}},
+'立教大学ビジネススクール(RBS)':{lrn:'基礎→応用→課題研究の3段階で学ぶ。ビジネスシミュレーションと事業計画づくりが中心。平日夜間・土曜のパートタイム'},
+'同志社ビジネススクール(DBS)':{lrn:'企業の課題を研究するプロジェクトを「ソリューション・レポート」にまとめるのが修了の柱。中小企業・地域経営・イノベーションに強く、MOT(技術経営)コースもある',sup:{s:'標準2年。3年かけて修了もできる'}},
+'関西学院大学ビジネススクール(IBA)':{lrn:'ケーススタディとグループワークを中心に、夜間と週末に大阪梅田で学ぶ',sup:{c:'中小企業診断士の養成プログラムあり'}},
+'事業構想大学院大学':{lrn:'修士論文の代わりに「事業構想計画書」をつくる。事業の根っこから発想し、構想を練り、実行できる計画に落とし込む。対面とオンラインを選べるハイフレックス',sup:{s:'全国5校舎で同じカリキュラム。所属校舎を選べる',m:'教育訓練給付金が使える(諸条件あり)'}},
+'ビジネス・ブレークスルー大学院(BBT)':{lrn:'100%オンライン。今まさに動いている企業を題材に「自分がその企業のトップならどうするか」を考える「RTOCS」が特徴',sup:{s:'国内外どこからでも、自分の時間に合わせて受講できる'}},
+'SBI大学院大学':{lrn:'通信制で自分のペースで学ぶ。経営学に加え、中国古典から判断の軸を学ぶ「人間学」がある。修了時に事業計画をつくって発表する',sup:{s:'MBA本科・Pre-MBA・単科の3コースから選べる'}},
+'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':{lrn:'MBAの学びに専門分野を組み合わせる。平日夜間と土曜が中心',sup:{s:'オンラインで履修でき、住んでいる場所を問わない'}},
+'K.I.T.虎ノ門大学院':{lrn:'1年で修了できる少人数のプログラム。経営に加え、知的財産・法律の実務家から学べる',sup:{s:'土曜・平日夜に加え、オンライン授業も併用',c:'修了生調査で約4分の3がキャリアへの効果を実感'}},
+'グロービス 単科生':{lrn:'本科と同じ、ケースを使った討論中心の授業を1科目から受けられる',sup:{s:'キャンパスかオンラインかを選べる'}},
+'名商大ビジネススクール MBA単科':{lrn:'本科と同じケースメソッドの授業を、土日の2日間で1科目受けられる',sup:{s:'全科目オンラインでも受講できる'}}
+};
+S.forEach(s=>{const d=LS[s.n];if(d)Object.assign(s,d);});
+const UQ={
+'名古屋商科大学ビジネススクール(NUCB)':['国内で唯一、三大国際認証をすべて持つ','全科目がケースメソッド。「討論で鍛える」を例外なく徹底','名古屋・東京・大阪のどこでも週末集中で同じ質の授業'],
+'慶應義塾大学ビジネス・スクール(KBS)':['日本初の2年制MBA。全日制で毎日ケース討論を重ねる密度は国内でも特に高い','経営の8分野を必修で網羅し、修士論文まで書く「総合力×専門性」','コンサル・金融への転身に強い'],
+'一橋大学(HUB)':['国立の研究力を土台に、都心で夜・土曜に日本語で学べる','少人数のワークショップで、本質的な解決策を論理で詰める','倍率6倍前後の難関を突破した同期と学べる'],
+'早稲田大学ビジネススクール(WBS)':['国内最大級の教員陣と学生数。人脈の広さが最大の財産','コンサル・経営者出身の実務家と、世界水準の研究者の両方から学べる','重点分野(ファイナンス、人材・組織など)を選んで深められる'],
+'京都大学 経営管理大学院':['工学・情報の教員もいる文理融合','サービス・ホスピタリティなど他校に少ないプログラムと、コーネル大学との連携','国立なので学費が安い'],
+'神戸大学 MBA':['「現場の課題を六甲台で解く」プロジェクト方式。社会人チームで実企業の課題を研究する','修士論文まで書き上げる研究型で、多くは1年半で修了','国立で学費が安い'],
+'グロービス経営大学院':['教員は全員が現役の実務家','国内最大のMBAコミュニティ。起業・新規事業の仲間が見つかる','単科で試せ、授業ごとにキャンパスとオンラインを選べる柔軟さ'],
+'青山学院大学(ABS)':['必修9分野で基礎から学び直せ、経営の未経験者も入りやすい','体験型の「青山アクション・ラーニング」で学びを実践につなげる','社会的責任・SDGsを重視。女性の比率が高め'],
+'筑波大学 ビジネス科学':['経営学とデータ分析の融合。統計・ORに強い教員陣','「データで決める力」を国立の学費で身につけられる','英語だけで学ぶMBAも併設'],
+'東京都立大学 都立大ビジネススクール':['東京駅すぐの丸の内サテライトで学べる','専任教員による少人数教育。データサイエンスの分野も','公立で学費が抑えられ、都民は入学金が半額'],
+'明治大学ビジネススクール(MBS)':['国内MBAで初めてEFMDの国際認証','税理士試験の科目免除に対応。会計・税法に強い','事業承継・起業を目指す人に向く'],
+'立命館大学ビジネススクール':['経営と観光の2専攻を持つ珍しい構成','観光・サービス業の経営を専門に学べる','大阪梅田で通いやすい'],
+'法政大学ビジネススクール(イノベーション・マネジメント研究科)':['中小企業診断士の登録養成課程があり、MBAと診断士を一緒に狙える','昼間の1年制MBAがある','自分の事業計画をまとめるプロジェクト型'],
+'中央大学ビジネススクール(CBS)':['平日オンライン＋土日対面で、忙しい管理職でも通いやすい','在校生は課長級以上が約7割。同じ立場の仲間と学べる','企業法務まで含む5分野とAMBA認証'],
+'立教大学ビジネススクール(RBS)':['「ビジネスクリエーター」を育てる。事業計画づくりが中核','ホテル・不動産・人事など大企業の元経営者が教員に多い','池袋駅から徒歩7分'],
+'同志社ビジネススクール(DBS)':['関西で唯一のMOT(技術経営)コース','中小企業・地域経営・イノベーションに強い','論文ではなく「ソリューション・レポート」で実践的にまとめる'],
+'関西学院大学ビジネススクール(IBA)':['大阪梅田で夜間・週末に学べる','中小企業診断士の養成プログラムがある','ケースとグループワーク中心の実践型'],
+'事業構想大学院大学':['学位はMBAではなく「事業構想修士」','論文の代わりに事業構想計画書を書き、新規事業を立ち上げる準備ができる','全国5校舎で同じ学び'],
+'ビジネス・ブレークスルー大学院(BBT)':['完全オンラインで世界のどこからでも学べる','学長は大前研一氏。RTOCSで毎回「トップの視点」を鍛える','AACSB認証'],
+'SBI大学院大学':['通信制で自分のペースで学べる','中国古典の「人間学」という他にない科目','事業計画をつくって発表して修了。起業志向に向く'],
+'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':['新潟本校に加えオンラインで履修でき、住む場所を問わない','起業・事業承継を目指す人向け','MBAに専門分野を組み合わせられる'],
+'K.I.T.虎ノ門大学院':['1年で修了できる','知的財産・法律の実務家から学べる珍しいMBA','虎ノ門で少人数'],
+'グロービス 単科生':['入試なしで本科と同じ授業を体験できる','合えばそのまま本科へ進める'],
+'名商大ビジネススクール MBA単科':['三大国際認証校の授業を土日2日で1科目試せる','オンラインでも受けられる']};
+S.forEach(s=>{if(UQ[s.n])s.uq=UQ[s.n];});
+const GL={'ケースメソッド':'実在の企業の事例(ケース)を事前に読み込み、授業では「自分が経営者ならどうするか」を全員で討論する学び方。講義を聞くのではなく、発言して考える力を高める。予習の量が多い','ケーススタディ':'企業の事例を分析し、課題と解決策を考える学び方','プロジェクト':'チームや個人で実際の課題に取り組み、調査・提案・発表までを行う学び方','フィールドラーニング':'教室を出て、実際の企業の課題に取り組む学び方','ハイフレックス':'同じ授業を、教室でもオンラインでも受けられる形','ワークショップ':'少人数で手を動かし、議論しながら進める授業','ゼミ':'教員1人のもとに少人数が集まり、研究テーマを深める授業','修士論文':'自分で問いを立て、調べて、答えをまとめる論文。書くための時間がかなり要る'};
+const gl=t=>Object.keys(GL).filter(k=>(t||'').includes(k)).map(k=>`<li><b>${k}</b>:${GL[k]}</li>`).join('');
+const sup=s=>{const u=s.sup||{};const r=[['学習の支え',u.s],['キャリア支援',u.c],['費用の支え',u.m||(s.ky?s.kyT:null)]];return r.map(([k,x])=>`${k}:${x?esc(x):`<span class="tbd">${T}</span>`}`).join('<br>');};
+const P=[
+{n:'アガルート',pts:['完全オンライン','研究計画書の添削が無制限・Zoomで個別指導','合格すると条件つきで全額返金かお祝い金'],ad:1},
+{n:'河合塾KALS',pts:['新宿本校の通学+オンライン','料金 276,925円〜412,775円(税込・Web申込の割引後)','個別カウンセリングは回数無制限'],ad:0},
+{n:'START X',pts:['複数の大学院を受けても追加料金なし','289,000円〜','24時間以内に対応'],ad:0}
+];
+const K={'経営戦略':['経営戦略','事業戦略'],'マーケティング':['マーケティング'],'ブランディング':['ブランディング'],'ファイナンス・会計':['ファイナンス','会計'],'リスクマネジメント':['リスクマネジメント'],'ESG・サステナビリティ':['ESG','サステナ'],'人と組織・リーダーシップ':['人と組織','人的資源','人財','リーダーシップ','マネジメント'],'DX・デジタル':['DX','デジタル','データサイエンス'],'起業・新規事業':['起業','新規事業','構想計画'],'イノベーション':['イノベーション'],'事業承継':['事業承継','ファミリービジネス'],'グローバル':['グローバル'],'知財':['知財'],'地域活性':['地域活性'],'健康・医療':['健康・医療']};
+const opts='<option value="">すべて</option>'+Object.keys(K).map(k=>`<option>${k}</option>`).join('');
+const hit=(t,k)=>!k||K[k].some(w=>t.includes(w));
+const txt=s=>[...(s.fields||[]),...(s.fac?.list||[]).map(f=>f.sp+' '+(f.car||'')),s.style||'',s.extra||''].join(' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fn=f=>f.u?`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)} ›</a>`:esc(f.n);
+const v=x=>x==null||x===''||(Array.isArray(x)&&!x.length)?`<span class="tbd">${T}</span>`:esc(Array.isArray(x)?x.join('・'):x);
+const $=i=>document.getElementById(i);
+function card(s){
+return `<article class="card"><div class="tags"><span class="tag ${s.t==='MBA'?'mba':'short'}">${esc(s.t)}</span>${s.tanka?'<span class="tag short">単科あり</span>':''}${s.fmt.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
+<h3><a class="sn" href="#s-${S.indexOf(s)}">${esc(s.n)} <small>詳しく ›</small></a></h3><dl>
+<dt>1 得られるもの</dt><dd>${v(s.deg)}${s.cert?' / '+esc(s.cert):''}</dd>
+<dt>2 費用・給付金</dt><dd>${v(s.costT)}<br>給付金:${s.ky?esc(s.kyT):`<span class="tbd">${T}</span>`}</dd>
+<dt>3 受け方</dt><dd>${v(s.fmt)}</dd>
+<dt>4 場所・校舎</dt><dd>${v(s.loc)}</dd>
+<dt>5 時間</dt><dd>${v(s.time)}</dd>
+<dt>6 力を入れる分野</dt><dd>${v(s.fields)}</dd>
+<dt>7 講師</dt><dd>${s.fac?(s.fac.sum?esc(s.fac.sum):'')+(s.fac.list?.length?`<details><summary>講師一覧(${s.fac.list.length}人)</summary><ul class="fl">${s.fac.list.map(f=>`<li><b>${fn(f)}</b> ${esc(f.pos)}${f.sp?'<br>専門:'+esc(f.sp):''}${f.car?'<br>経歴:'+esc(f.car):''}</li>`).join('')}</ul></details>`:'')+(s.fac.url?`<div><a href="${esc(s.fac.url)}" target="_blank" rel="noopener">公式の教員紹介 ›</a></div>`:''):v(null)}</dd>
+<dt>8 学ぶ仲間</dt><dd>${s.net?esc(s.net)+'<br>':''}${s.netU?`<a href="${esc(s.netU)}" target="_blank" rel="noopener">${esc(s.netL||'在校生・修了生の声 ›')}</a>`:''}${s.netU2?` / <a href="${esc(s.netU2)}" target="_blank" rel="noopener">修了生の紹介 ›</a>`:''}${!s.net&&!s.netU?`<span class="tbd">${T}</span>`:''}</dd>
+<dt>9 キャリア</dt><dd>${v(s.car)}</dd>
+<dt>10 入りやすさ</dt><dd>${v(s.entry)}</dd>
+<dt>11 試験形式</dt><dd>${v(s.exam)}</dd>
+<dt>12 試験日程</dt><dd>${v(s.sched)}</dd>
+<dt>13 学び方</dt><dd>${v(s.lrn||s.style)}</dd>
+<dt>14 サポート</dt><dd>${sup(s)}</dd>
+</dl></article>`;
+}
+function draw(){
+const fsp=$('f-sp').value,fa=$('f-area').value,tk=$('f-tanka').value,ff=$('f-fmt').value,fc=$('f-cost').value,fk=$('f-kyufu').value,so=$('f-sort').value;
+let r=S.filter(s=>(!fa||s.ar.includes(fa))&&hit(txt(s),fsp)&&(!tk||(tk==='mba'?s.t==='MBA':s.t==='短期講座'))&&(!ff||s.fmt.includes(ff))&&(!fk||s.ky)&&(!fc||(s.cost!=null&&(fc==='999'?s.cost>200:s.cost<=+fc))));
+if(so==='cost')r=[...r].sort((a,b)=>(a.cost??1e9)-(b.cost??1e9));
+$('cnt').textContent=r.length;
+$('cards').innerHTML=r.length?r.map(card).join(''):'<div class="empty">条件に合うスクールがありません。条件をゆるめてください。</div>';
+}
+const B=[
+{g:'研究計画書',t:'新版 国内MBA受験のための研究計画書の書き方',a:'鄭龍権 ほか',p:'晶文社(2020年)',d:'河合塾KALSの講師が、テーマ選びから完成までの進め方を解説。合否を左右しやすい書類の定番'},
+{g:'研究計画書',t:'国内MBA研究計画書の書き方 大学院別対策と合格実例集',a:'飯野一',p:'',d:'大学院ごとの対策と合格した実例で、書き方の形をつかむ'},
+{g:'小論文',t:'国内MBA受験の小論文対策 基礎知識マスター編',a:'飯野一',p:'中央経済社',d:'小論文で問われる経営学の知識をそろえる'},
+{g:'小論文',t:'国内MBA受験の小論文対策 実践的合格答案作成編',a:'飯野一',p:'中央経済社',d:'制限時間内に合格レベルの答案を書く練習用'},
+{g:'面接',t:'国内MBA受験の面接 大学院のタイプ別FAQ',a:'飯野一',p:'中央経済社',d:'大学院のタイプごとによく聞かれる質問と答え方'},
+{g:'経営学の基礎',t:'ゼミナール経営学入門',a:'伊丹敬之・加護野忠男',p:'日本経済新聞出版',d:'小論文対策の土台として挙がることが多い、経営学の入門書'},
+{g:'経営学の基礎',t:'ストーリーとしての競争戦略',a:'楠木建',p:'東洋経済新報社',d:'競争戦略'},
+{g:'経営学の基礎',t:'コトラーのマーケティング5.0',a:'フィリップ・コトラー ほか(恩藏直人 監訳)',p:'朝日新聞出版',d:'マーケティング'},
+{g:'経営学の基礎',t:'教養としての「会計」',a:'金子智朗',p:'日本実業出版社',d:'会計'},
+{g:'経営学の基礎',t:'実況 ファイナンス教室',a:'グロービス',p:'PHP研究所',d:'ファイナンス'},
+{g:'経営学の基礎',t:'組織行動論の考え方・使い方 第2版',a:'服部泰宏',p:'有斐閣',d:'組織・人材'},
+{g:'経営学の基礎',t:'起業原論',a:'東出浩教 ほか',p:'中央経済社',d:'起業・新規事業'},
+{g:'経営学の基礎',t:'イノベーターのためのサイエンスとテクノロジーの経営学',a:'牧兼充',p:'東洋経済新報社',d:'技術経営・イノベーション'},
+{g:'経営学の基礎',t:'新版 問題解決プロフェッショナル',a:'齋藤嘉則',p:'ダイヤモンド社',d:'論理的な考え方(小論文・研究計画書にも)'}];
+const AD={amazon:'',rakuten:''};
+const bl=(t,k)=>k==='amazon'?'https://www.amazon.co.jp/s?k='+encodeURIComponent(t)+(AD.amazon?'&tag='+AD.amazon:''):'https://books.rakuten.co.jp/search?sitem='+encodeURIComponent(t);
+$('bookList').innerHTML=[...new Set(B.map(b=>b.g))].map(g=>`<div class="grp"><h3>${g}</h3><div class="bk">${B.filter(b=>b.g===g).map(b=>`<article><b>${esc(b.t)}</b><small>${esc(b.a)}${b.p?' / '+esc(b.p):''}</small><p>${esc(b.d)}</p><div class="buy"><a href="${bl(b.t,'amazon')}" target="_blank" rel="noopener nofollow sponsored">Amazonで見る ›</a><a href="${bl(b.t,'rakuten')}" target="_blank" rel="noopener nofollow sponsored">楽天ブックスで見る ›</a></div></article>`).join('')}</div></div>`).join('');
+$('prepList').innerHTML=P.map(p=>`<div><h3>${esc(p.n)}${p.ad?'<span class="pr">PR</span>':''}</h3><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.ad?'<div class="slot">広告リンクはA8の提携承認後に設置</div>':''}</div>`).join('');
+['f-sp','f-area','f-tanka','f-fmt','f-cost','f-kyufu','f-sort'].forEach(i=>$(i).addEventListener('change',draw));
+addEventListener('claude:export',e=>e.detail.setRows('#cards',S.map(s=>({名前:s.n,区分:s.t,場所:s.loc||T,費用:s.costT||T,受け方:s.fmt.join('・')||T}))));
+$('f-sp').innerHTML=opts;$('f-fsp').innerHTML=opts.replace('<option value="">すべて</option>','<option value="">専門を選ぶ</option>');
+{const PO={'慶應義塾大学ビジネス・スクール(KBS)':'神奈川','中央大学ビジネススクール(CBS)':'東京','神戸大学 MBA':'兵庫','青山学院大学(ABS)':'東京','開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':'オンライン'};
+const ORD=['東京','神奈川','茨城','宮城','愛知','京都','大阪','兵庫','福岡','オンライン'];
+const pf=s=>PO[s.n]||s.ar[0]||'オンライン';
+const G={};S.filter(s=>s.fac?.list?.length).forEach(s=>{(G[pf(s)]??=[]).push(s.n)});
+$('f-fsc').innerHTML='<option value="">スクールを選ぶ</option>'+ORD.filter(p=>G[p]).map(p=>`<optgroup label="${p==='オンライン'?'オンライン中心':p}">${G[p].map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`).join('');}
+const F=S.flatMap(s=>(s.fac?.list||[]).map(f=>({...f,sc:s.n})));
+function drawFac(){const q=$('f-fsc').value,k=$('f-fsp').value;if(!q&&!k){$('facBody').innerHTML='<tr><td colspan="4" style="color:var(--mute)">専門かスクールを選ぶと、ここに講師が出ます</td></tr>';return}const r=F.filter(f=>(!q||f.sc===q)&&hit([f.sp,f.car||''].join(' '),k));$('facBody').innerHTML=r.length?r.map(f=>`<tr><td>${esc(f.sc)}</td><td>${fn(f)}<br><small>${esc(f.pos)}</small></td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td><td>${f.car?esc(f.car):'<span class="tbd">-</span>'}</td></tr>`).join(''):'<tr><td colspan="4">該当する講師がいません</td></tr>';}
+$('f-fsc').addEventListener('change',drawFac);$('f-fsp').addEventListener('change',drawFac);drawFac();
+draw();
+function detail(i){const s=S[i];if(!s){close_();return}
+const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
+const row=(n,k,h)=>`<tr><th><b>${n}</b>${k}</th><td>${h}</td></tr>`;
+const fl=s.fac?.list||[];
+const fac=(s.fac?.sum?esc(s.fac.sum):'')+(fl.length?`<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>氏名</th><th>役職</th><th>専門</th><th>経歴</th></tr></thead><tbody>${fl.map(f=>`<tr><td>${fn(f)}</td><td>${esc(f.pos)}</td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td><td>${f.car?esc(f.car):'-'}</td></tr>`).join('')}</tbody></table></div>`:'')+(s.fac?.url?'<br>'+a(s.fac.url,'公式の教員紹介 ›'):'');
+const net=(s.net?esc(s.net)+'<br>':'')+[a(s.netU,s.netL||'在校生・修了生の声 ›'),a(s.netU2,'修了生の紹介 ›')].filter(Boolean).join(' / ');
+$('dTop').textContent=s.n;
+$('dBody').innerHTML=`<div><div class="tags" style="margin-bottom:8px"><span class="tag ${s.t==='MBA'?'mba':'short'}">${esc(s.t)}</span>${s.tanka?'<span class="tag short">単科あり</span>':''}${s.fmt.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div><h2 id="dTitle">${esc(s.n)}</h2>${s.url?'<p style="margin:6px 0 0">'+a(s.url,'公式サイト ›')+'</p>':''}</div>
+<section class="box"><h3>このスクールの概要</h3><div class="ov"><p><span>理念・目指すところ</span>${v(s.mis)}</p><p><span>育てたい人物像</span>${v(s.who)}</p><div><span style="color:var(--mute);font-size:13px">特徴</span>${s.ft?.length?`<ul class="ft">${s.ft.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:v(null)}</div></div></section>
+${s.pg?.length?`<section class="box"><h3>学科・コース別の特徴と入試(${s.pg.length}コース)</h3><div class="pgs">${s.pg.map(p=>`<article class="pg"><h4>${esc(p.n)}</h4>${p.tg?.length?`<div class="tags">${p.tg.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<dl><dt>向いている人</dt><dd>${v(p.who)}</dd><dt>特徴</dt><dd>${v(p.ft)}</dd><dt>試験の形式</dt><dd>${v(p.exam)}</dd><dt>試験の日程</dt><dd>${v(p.sched)}</dd></dl>${p.u?'<p style="margin:6px 0 0">'+a(p.u,'このコースの公式ページ ›')+'</p>':''}</article>`).join('')}</div><p class="src" style="margin:8px 0 0">出典:${PGSRC}。年度で変わるので、必ず公式の募集要項で確認してください。</p></section>`:(s.t==='MBA'?`<section class="box"><h3>学科・コース</h3><p style="margin:0">社会人向けのMBAコースは1つです。試験の形式・日程は下の11・12を見てください。</p></section>`:'')}
+<section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3>${s.uq?.length?`<ul class="ft">${s.uq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="src" style="margin:8px 0 0">面接や志望理由書では、この特色と自分の経験・やりたいことを結びつけると「なぜこの学校か」が伝わりやすくなります。</p>`:v(null)}</section>
+<section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
+${row(1,'得られるもの',v(s.deg)+(s.cert?'<br>国際認証など:'+esc(s.cert):''))}
+${row(2,'費用・給付金',v(s.costT)+'<br>教育訓練給付金:'+(s.ky?esc(s.kyT):`<span class="tbd">${T}</span>`))}
+${row(3,'受け方',v(s.fmt))}
+${row(4,'場所・校舎',v(s.loc))}
+${row(5,'時間',v(s.time))}
+${row(6,'力を入れる分野',v(s.fields)+(s.extra?'<br>'+esc(s.extra):'')+'<br><small class="src">公式サイトの看板講座・専任教員の専門をもとにした編集部の判断です</small>')}
+${row(7,'講師',fac||v(null))}
+${row(8,'一緒に学ぶ人たち',net||v(null))}
+${row(9,'修了後のキャリア',v(s.car))}
+${row(10,'入りやすさ',v(s.entry))}
+${row(11,'試験の形式',v(s.exam))}
+${row(12,'試験の日程',v(s.sched)+(s.sched?'<br><small class="src">例年の傾向です。年度で変わるので、必ず公式の募集要項で確認してください。</small>':''))}
+${row(13,'学び方',v(s.lrn||s.style)+(s.extra?'<br>'+esc(s.extra):'')+(gl((s.lrn||'')+(s.style||''))?`<ul class="ft" style="margin-top:8px;font-size:13px;color:var(--mute)">${gl((s.lrn||'')+(s.style||''))}</ul>`:''))}
+${row(14,'サポート',sup(s))}
+</tbody></table></section>
+<p class="src">出典:${esc(s.src||'各校の公式サイト・比較記事')}(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「-」は公式サイトで公表されていない項目です。</p>`;
+$('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';$('dClose').focus();}
+function close_(){$('detail').hidden=true;document.body.style.overflow='';}
+function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m)detail(+m[1]);else close_();}
+$('dClose').addEventListener('click',()=>{const i=(location.hash.match(/^#s-(\d+)$/)||[])[1];history.replaceState(null,'',location.pathname+location.search+'#list');close_();const c=document.querySelector(`a.sn[href="#s-${i}"]`);c&&c.focus();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('detail').hidden)$('dClose').click();});
+addEventListener('hashchange',route);route();
+{const it=$('intro');let seen=false;try{seen=sessionStorage.getItem('bs-intro')==='1';sessionStorage.setItem('bs-intro','1')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)it.remove();else{$('skip').addEventListener('click',()=>it.remove());setTimeout(()=>it.remove(),2800)}}
+const cu=(el,n)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n;return}let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),2500)};
+cu($('st-n'),S.length);cu($('st-a'),new Set(S.flatMap(s=>s.ar).filter(a=>a!=='オンライン')).size);
+}
+</script>
+</body>
+</html>
