@@ -753,7 +753,7 @@ function noteHtml(a,i){
   return `<div class="tn"><h4>オーダーノート<small>この記事から学べること</small></h4>
   <ol class="pts"><li><b>何が起きた</b>${esc(a[3])}</li><li><b>なぜ</b>${esc(n.w)}</li><li><b>業界への影響</b>${esc(n.i)}</li></ol>
   ${(n.t||[]).filter(t=>TERMD.has(t)).length?`<div class="tt"><b>業界用語</b>${n.t.filter(t=>TERMD.has(t)).map(t=>`<button class="tm" data-tm="${esc(t)}">${esc(t)}</button>`).join('')}<div id="tmx"></div></div>`:''}
-  ${f?`<div class="fwc"><span class="fcat">${esc(f.c)}のフレームワーク</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p><p class="ap"><b>この記事では</b>${esc(n.a)}</p><button class="kwq" data-fw="${f.id}">「${esc(f.n)}」をくわしく見る ›</button></div>`:''}
+  ${f?`<div class="fwc"><span class="fcat">${esc(f.c)}のフレームワーク</span><b>${esc(f.n)}</b><p>${esc(f.s)}</p><p class="ap"><b>この記事では</b>${esc(n.a)}</p><button class="kwq" data-fw="${f.id}">「${esc(f.n)}」をくわしく見る ›</button></div>${bookHtml(f.id,'この話を深める1冊')}`:''}
   <div class="qq"><b>考えてみよう</b>${esc(n.q)}</div></div>`;
 }
 function showTerm(n){const t=TERMD.get(n);if(!t)return;markTm(n);$('tmx').innerHTML=`<p><b>${esc(n)}</b>:${esc(t.d)}</p><button class="kwq" data-ib="${t.k}">${esc(IN(t.k).n)}の基本を見る ›</button>`}
@@ -770,7 +770,7 @@ function recFw(){
 }
 const KW=L.kw||[],KWC=[...new Set(KW.map(t=>t.c))],BK=L.bk||[];
 // 書籍・グッズ紹介(2026-12-13 100行①):フレームワークの詳細の下に1冊だけ。PR表示・rel=sponsored・外部の画像やスクリプトは読み込まない
-function bookHtml(id){const b=BK.find(x=>x.f.includes(id));if(!b)return '';return `<div class="bk"><span class="pr">PR</span><span>この考え方をもっと知る:<a href="${b.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b.t)}">${b.g==='g'?esc(b.t):'『'+esc(b.t)+'』'}</a>${b.a?`(${esc(b.a)})`:''}<small>楽天ブックス・楽天市場へ移動します</small></span></div>`}
+function bookHtml(id,lb){const fc=(FW.find(x=>x.id===id)||{}).c;const b=BK.find(x=>x.f.includes(id))||BK.find(x=>x.c&&x.c===fc);if(!b)return '';return `<div class="bk"><span class="pr">PR</span><span>${lb||'この考え方をもっと知る'}:<a href="${b.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b.t)}">${b.g==='g'?esc(b.t):'『'+esc(b.t)+'』'}</a>${b.a?`(${esc(b.a)})`:''}<small>楽天ブックス・楽天市場へ移動します</small></span></div>`}
 // ニュース用語(2026-12-13 100行②):1語=意味/ビジネスへの影響/探す言葉。関連記事は見出し・要約に「探す言葉」が入る新しい順3本
 let TC=-1,TO=-1;
 function termRel(k){return A.map((a,i)=>({i,a})).filter(x=>(x.a[3]+x.a[7]).includes(k)).sort((p,q)=>(q.a[5]>p.a[5])-(q.a[5]<p.a[5])).slice(0,3)}
