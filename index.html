@@ -463,7 +463,7 @@ const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const days=d=>{if(!d)return 90;const [y,m,dd]=d.split('-').map(Number);return Math.round((TODAY-new Date(y,m-1,dd))/864e5)};
 const txt=a=>a[3]+a[7];
 const kwHit=(a,k)=>KWS[k].w.some(w=>txt(a).includes(w));
-function heroLead(t){t=String(t||'');const k=t.indexOf('。');let r=k>0?t.slice(0,k+1):t;if(r.length>60)r=r.slice(0,58)+'…';else if(r.length<t.length)r=r.slice(0,-1)+'…';return r}
+function heroLead(t){t=String(t||'');return t.length>72?t.slice(0,71)+'…':t}
 const ROLES=[['exec','経営者・役員'],['mgr','部長・管理職'],['store','店長・現場責任者'],['lead','主任・リーダー'],['staff','一般社員'],['student','学生・就活中']];
 const AGES=[['20','20代以下'],['30','30代'],['40','40代'],['50','50代以上']];
 // 役職・年齢ごとに、どの中分類を優先するか [企業・経営,業界動向,テクノロジー,キャリア,ライフスタイル,業界ならでは]
@@ -1215,7 +1215,7 @@ M.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouche
 .hero{padding-bottom:18px;border-bottom:1px solid var(--ink)}
 .hero h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.3;letter-spacing:0;margin:8px 0 12px}
 .hero p{font-family:var(--text);color:light-dark(#1a1a1a,#e6e6e6);font-size:18px;font-weight:500;line-height:1.9;max-width:44em;column-count:2;column-gap:28px;column-rule:1px solid var(--line)}
-.hero p{column-count:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero p{column-count:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .list li{border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
 .it{padding:16px 0}
