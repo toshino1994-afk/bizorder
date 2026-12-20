@@ -59,6 +59,8 @@ header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px
 .axes li{background:#ffffff10;border:1px solid #ffffff1a;padding:9px 12px;border-radius:6px;opacity:0;transform:translateY(8px);animation:up .5s ease forwards}
 .axes li b{color:var(--gold);font-family:var(--serif);margin-right:8px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.axbtn{display:none;margin-top:16px;background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;min-height:40px;cursor:pointer}
+@media(max-width:760px){.hero{padding:24px 0 22px;gap:14px}.hero .long{display:none}.axes{display:none}.axes.open{display:grid}.axes.open li{animation-delay:0s!important}.axbtn{display:inline-block}}
 </style>
 <div id="intro" aria-hidden="true"><div class="in"><small>BIZORDER</small><b>ビジネススクール比較</b><i></i><div class="ticks"><span style="animation-delay:1.20s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.32s"></span><span style="animation-delay:1.38s"></span><span style="animation-delay:1.44s"></span><span style="animation-delay:1.50s"></span><span style="animation-delay:1.56s"></span><span style="animation-delay:1.62s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.74s"></span></div></div><button type="button" id="skip">スキップ ›</button></div>
 <div class="top"><div class="wrap"><b>ビジネススクール比較<em>by BizOrder</em></b><a href="#list">比較表</a><a href="#fac">講師</a><a href="#prep">予備校</a><a href="#books">独学の本</a><a href="https://bizorder.jp/">BizOrder ›</a></div></div>
@@ -69,8 +71,9 @@ header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px
 <small>FOR WORKING PROFESSIONALS</small>
 <h1>通える。選べる。<br>比べられる。</h1>
 <p style="color:var(--gold);margin:0 0 12px;font-size:15px">通える場所から選べる、社会人のビジネススクール比較。MBAも単科講座も、同じものさしで。</p>
-<p>社会人向けのビジネススクールを、学位が取れる大学院から1科目から受けられる講座まで、同じものさしで並べました。通える場所(サテライト校含む)・専門分野・費用・給付金で絞り込めます。</p>
+<p class="long">社会人向けのビジネススクールを、学位が取れる大学院から1科目から受けられる講座まで、同じものさしで並べました。通える場所(サテライト校含む)・専門分野・費用・給付金で絞り込めます。</p>
 <div class="stats"><div><b id="st-n">0</b><span>掲載スクール・講座</span></div><div><b>14</b><span>比べる項目</span></div><div><b id="st-a">0</b><span>通える地域</span></div></div>
+<button type="button" class="axbtn" aria-expanded="false" aria-controls="axes" onclick="var a=document.getElementById('axes'),o=a.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'比べる14項目を閉じる ▲':'比べる14項目を見る ▼'">比べる14項目を見る ▼</button>
 </div>
 <ul class="axes" id="axes">
 <li style="animation-delay:2.35s"><b>1</b>得られるもの(学位・認証)</li><li style="animation-delay:2.40s"><b>2</b>費用の総額・給付金</li>
