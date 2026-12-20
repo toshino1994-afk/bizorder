@@ -66,7 +66,8 @@ def finish(items,flash):
   rank=lambda a:(ago(a['d'])<=0,ago(a['d'])<=1,B(a),a['d'])
   # 1面トップ=3業界の記事で、当日→前日→点数の順
   c3=[a for a in main if k3(a) and fresh(a)] or [a for a in main if k3(a)]
-  if c3: max(c3,key=rank)['c']='top'
+  # 12/20:トップはいちばん新しい日付を優先(土日など新しい日の記事が少ないと、一昨日の記事がトップに残っていたため)
+  if c3: max(c3,key=lambda a:(a['d'],)+rank(a))['c']='top'
   # 1面「きょうの主な記事」=総合・出店・月次・新商品の各面から1本(当日→前日→3業界→点数)
   for c in ('gen','shop','num','prod'):
     p=[a for a in main if a['c']==c and fresh(a)]
