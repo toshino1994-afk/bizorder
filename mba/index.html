@@ -813,6 +813,7 @@ const UQ={
 'グロービス 単科生':['入試なしで本科と同じ授業を体験できる','合えばそのまま本科へ進める'],
 '名商大ビジネススクール MBA単科':['三大国際認証校の授業を土日2日で1科目試せる','オンラインでも受けられる']};
 S.forEach(s=>{if(UQ[s.n])s.uq=UQ[s.n];});
+const SLM={"名古屋商科大学ビジネススクール(NUCB)": "nucb", "慶應義塾大学ビジネス・スクール(KBS)": "kbs", "一橋大学(HUB)": "hub", "早稲田大学ビジネススクール(WBS)": "wbs", "京都大学 経営管理大学院": "kyoto", "神戸大学 MBA": "kobe", "グロービス経営大学院": "globis", "青山学院大学(ABS)": "abs", "筑波大学 ビジネス科学": "tsukuba", "東京都立大学 都立大ビジネススクール": "tmu", "明治大学ビジネススクール(MBS)": "meiji", "立命館大学ビジネススクール": "ritsumeikan", "法政大学ビジネススクール(イノベーション・マネジメント研究科)": "hosei", "中央大学ビジネススクール(CBS)": "chuo", "立教大学ビジネススクール(RBS)": "rikkyo", "同志社ビジネススクール(DBS)": "doshisha", "関西学院大学ビジネススクール(IBA)": "kwansei", "事業構想大学院大学": "mpd", "ビジネス・ブレークスルー大学院(BBT)": "bbt", "SBI大学院大学": "sbi", "開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)": "kaishi", "K.I.T.虎ノ門大学院": "kit", "グロービス 単科生": "globis-tanka", "名商大ビジネススクール MBA単科": "nucb-tanka", "法政 マネージャーのためのMBA講座(履修証明)": "hosei-manager", "関学 MBAレベル・リカレントプログラム": "kwansei-recurrent", "中央大学ビジネススクール 単科コース": "chuo-tanka", "BBT オープンカレッジ": "bbt-opencollege", "慶應ビジネス・スクール 短期セミナー": "kbs-seminar", "日経ビジネススクール": "nikkei-bs", "慶應丸の内シティキャンパス": "keio-mcc"};S.forEach(s=>{s.slug=SLM[s.n]||''});
 const GL={'ケースメソッド':'実在の企業の事例(ケース)を事前に読み込み、授業では「自分が経営者ならどうするか」を全員で討論する学び方。講義を聞くのではなく、発言して考える力を高める。予習の量が多い','ケーススタディ':'企業の事例を分析し、課題と解決策を考える学び方','プロジェクト':'チームや個人で実際の課題に取り組み、調査・提案・発表までを行う学び方','フィールドラーニング':'教室を出て、実際の企業の課題に取り組む学び方','ハイフレックス':'同じ授業を、教室でもオンラインでも受けられる形','ワークショップ':'少人数で手を動かし、議論しながら進める授業','ゼミ':'教員1人のもとに少人数が集まり、研究テーマを深める授業','修士論文':'自分で問いを立て、調べて、答えをまとめる論文。書くための時間がかなり要る'};
 const gl=t=>Object.keys(GL).filter(k=>(t||'').includes(k)).map(k=>`<li><b>${k}</b>:${GL[k]}</li>`).join('');
 const sup=s=>{const u=s.sup||{};const r=[['学習の支え',u.s],['キャリア支援',u.c],['費用の支え',u.m||(s.ky?s.kyT:null)]];return r.map(([k,x])=>`${k}:${x?esc(x):`<span class="tbd">${T}</span>`}`).join('<br>');};
@@ -831,7 +832,7 @@ const v=x=>x==null||x===''||(Array.isArray(x)&&!x.length)?`<span class="tbd">${T
 const $=i=>document.getElementById(i);
 function card(s){
 return `<article class="card"><div class="tags"><span class="tag ${s.t==='MBA'?'mba':'short'}">${esc(s.t)}</span>${s.tanka?'<span class="tag short">単科あり</span>':''}${s.fmt.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
-<h3><a class="sn" href="#s-${S.indexOf(s)}">${esc(s.n)} <small>詳しく ›</small></a></h3><dl>
+<h3><a class="sn" href="${s.slug?`/mba/s/${s.slug}.html`:`#s-${S.indexOf(s)}`}">${esc(s.n)} <small>詳しく ›</small></a></h3><dl>
 <dt>1 得られるもの</dt><dd>${v(s.deg)}${s.cert?' / '+esc(s.cert):''}</dd>
 <dt>2 費用・給付金</dt><dd>${v(s.costT)}<br>給付金:${s.ky?esc(s.kyT):`<span class="tbd">${T}</span>`}</dd>
 <dt>3 受け方</dt><dd>${v(s.fmt)}</dd>
@@ -915,10 +916,12 @@ ${row(14,'サポート',sup(s))}
 <p class="src">出典:${esc(s.src||'各校の公式サイト・比較記事')}(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「公式に記載なし」は、公式サイトで公表されていない項目です。</p>`;
 $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';$('dClose').focus();}
 function close_(){$('detail').hidden=true;document.body.style.overflow='';}
-function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m)detail(+m[1]);else close_();}
+const OLD=["nucb", "kbs", "hub", "wbs", "kyoto", "kobe", "globis", "abs", "tsukuba", "tmu", "meiji", "ritsumeikan", "hosei", "chuo", "rikkyo", "doshisha", "kwansei", "mpd", "bbt", "sbi", "kaishi", "kit", "globis-tanka", "nucb-tanka", "hosei-manager", "kwansei-recurrent", "chuo-tanka", "bbt-opencollege", "kbs-seminar", "nikkei-bs", "keio-mcc"];
+function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m&&OLD[+m[1]]){location.replace('/mba/s/'+OLD[+m[1]]+'.html');return}if(m)detail(+m[1]);else close_();}
 $('dClose').addEventListener('click',()=>{const i=(location.hash.match(/^#s-(\d+)$/)||[])[1];history.replaceState(null,'',location.pathname+location.search+'#list');close_();const c=document.querySelector(`a.sn[href="#s-${i}"]`);c&&c.focus();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('detail').hidden)$('dClose').click();});
 addEventListener('hashchange',route);route();
+{const K_='mba-list',ids=['f-sp','f-area','f-tanka','f-fmt','f-cost','f-kyufu','f-sort'];document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.sn');if(!a||a.getAttribute('href').startsWith('#'))return;try{sessionStorage.setItem(K_,JSON.stringify({t:Date.now(),y:scrollY,f:ids.map(i=>$(i).value)}))}catch(_){}});let st=null;try{st=JSON.parse(sessionStorage.getItem(K_)||'null');sessionStorage.removeItem(K_)}catch(_){}if(st&&Date.now()-st.t<18e5&&!location.hash.startsWith('#s-')){ids.forEach((i,k)=>{const o=$(i);if(o&&st.f[k]!=null&&[...o.options].some(x=>x.value===st.f[k]))o.value=st.f[k]});draw();if('scrollRestoration' in history)history.scrollRestoration='manual';requestAnimationFrame(()=>scrollTo(0,st.y))}addEventListener('pageshow',e=>{if(e.persisted)try{sessionStorage.removeItem(K_)}catch(_){}});}
 {const it=$('intro');let seen=false;try{seen=sessionStorage.getItem('bs-intro')==='1';sessionStorage.setItem('bs-intro','1')}catch(e){}
 if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)it.remove();else{$('skip').addEventListener('click',()=>it.remove());setTimeout(()=>it.remove(),2800)}}
 const cu=(el,n)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n;return}let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),2500)};

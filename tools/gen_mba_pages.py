@@ -229,6 +229,30 @@ h = h.replace('</head>', jld({"@context":"https://schema.org","@type":"ItemList"
               + '\n' + jld(crumbs([(BRAND,'https://bizorder.jp/'),(SITE,BASE)])) + '\n' + GA_JS + '\n</head>', 1)
 h = h.replace('<small>BIZORDER</small><b>ビジネススクール比較</b>', f'<small>BIZORDER</small><b>{e(SITE)}</b>', 1)
 h = h.replace('<b>ビジネススクール比較<em>by BizOrder</em></b>', f'<b>{e(SITE)}<em>by {BRAND}</em></b>', 1)
+# 一覧の「詳しく」→学校別ページへ(連絡帳438行)。mba_src は変えず、ここで差し替える
+# ・slug は学校名で引く(並びが変わっても別の学校へ飛ばない)
+# ・旧URL /mba/#s-N は、公開時(2026-12)の並び OLD で学校ページへ転送(以後この表は変えない)
+# ・戻ったとき絞り込みと位置を復元(sessionStorage・30分・try/catch。bfcache=pageshow はそのまま)
+OLD = ['nucb','kbs','hub','wbs','kyoto','kobe','globis','abs','tsukuba','tmu','meiji','ritsumeikan','hosei','chuo','rikkyo','doshisha','kwansei','mpd','bbt','sbi','kaishi','kit',
+       'globis-tanka','nucb-tanka','hosei-manager','kwansei-recurrent','chuo-tanka','bbt-opencollege','kbs-seminar','nikkei-bs','keio-mcc']
+SLMAP = {s['n']: s['slug'] for s in S}
+def rep1(h, a, b):
+    assert h.count(a) == 1, ('差し替え先が見つからない/複数', a[:60]); return h.replace(a, b, 1)
+h = rep1(h, "S.forEach(s=>{if(UQ[s.n])s.uq=UQ[s.n];});",
+         "S.forEach(s=>{if(UQ[s.n])s.uq=UQ[s.n];});\nconst SLM=" + json.dumps(SLMAP, ensure_ascii=False) + ";S.forEach(s=>{s.slug=SLM[s.n]||''});")
+h = rep1(h, '<a class="sn" href="#s-${S.indexOf(s)}">', '<a class="sn" href="${s.slug?`/' + DIR + '/s/${s.slug}.html`:`#s-${S.indexOf(s)}`}">')
+h = rep1(h, "function route(){const m=location.hash.match(/^#s-(\\d+)$/);if(m)detail(+m[1]);else close_();}",
+         "const OLD=" + json.dumps(OLD) + ";\nfunction route(){const m=location.hash.match(/^#s-(\\d+)$/);if(m&&OLD[+m[1]]){location.replace('/" + DIR + "/s/'+OLD[+m[1]]+'.html');return}if(m)detail(+m[1]);else close_();}")
+FS = "['f-sp','f-area','f-tanka','f-fmt','f-cost','f-kyufu','f-sort']"
+h = rep1(h, "addEventListener('hashchange',route);route();",
+         "addEventListener('hashchange',route);route();\n"
+         "{const K_='mba-list',ids=" + FS + ";"
+         "document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.sn');if(!a||a.getAttribute('href').startsWith('#'))return;"
+         "try{sessionStorage.setItem(K_,JSON.stringify({t:Date.now(),y:scrollY,f:ids.map(i=>$(i).value)}))}catch(_){}});"
+         "let st=null;try{st=JSON.parse(sessionStorage.getItem(K_)||'null');sessionStorage.removeItem(K_)}catch(_){}"
+         "if(st&&Date.now()-st.t<18e5&&!location.hash.startsWith('#s-')){ids.forEach((i,k)=>{const o=$(i);if(o&&st.f[k]!=null&&[...o.options].some(x=>x.value===st.f[k]))o.value=st.f[k]});draw();"
+         "if('scrollRestoration' in history)history.scrollRestoration='manual';requestAnimationFrame(()=>scrollTo(0,st.y))}"
+         "addEventListener('pageshow',e=>{if(e.persisted)try{sessionStorage.removeItem(K_)}catch(_){}});}")
 # 検索エンジン向け:学校別・地域別ページへの普通のリンク(JSなしでも読める)
 idx = ('<section class="wrap" id="schools" style="padding:10px 16px 30px"><h2 style="font-size:clamp(22px,3.2vw,30px)">学校別・地域別のページ</h2>'
        '<p class="note">各校の学費・入試・コース・講師を1ページにまとめています。</p><h3 style="margin:14px 0 8px;font-size:17px">条件から探す</h3><ul class="links">' + ANGLE_LINKS + f'<li><a href="/{DIR}/c/">条件の一覧</a></li></ul>' + '<h3 style="margin:14px 0 8px;font-size:17px">地域から探す</h3><ul class="links">'
