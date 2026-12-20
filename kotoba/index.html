@@ -410,7 +410,7 @@ function render(){
     document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
   }
   if(view==="home")A.insertAdjacentHTML("beforeend",sisterHTML());
-  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder</div>');
+  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="#" onclick="window.A2HS&&A2HS.open(\'foot\');return false">ホーム画面に追加</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder</div>');
   window.scrollTo(0,0);
 }
 const SISTERS=[["ビジネス用語図解","フレームワークから会計・IT・心理まで500語","/yougo/"],["BizOrder","業界に合わせたビジネスニュース","/"],["BizFresh","外食・小売・食品のニュース","/fresh/"]];
@@ -420,5 +420,6 @@ function confirmReset(){S={cards:{},offset:0,last:null,streak:0,best:0,done:{},h
 {const A=document.getElementById("app");A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">読み込み中…</p>';
 fetch("terms.json").then(r=>r.json()).then(d=>{TERMS=d;render()}).catch(()=>{A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">言葉のデータを読み込めませんでした。再読み込みしてください。</p>'})}
 </script>
+<script src="/a2hs.js?v=1" data-site="kotoba" data-name="ニュース用語図解" defer></script>
 </body>
 </html>

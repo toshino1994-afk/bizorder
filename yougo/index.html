@@ -467,7 +467,7 @@ function render(){
     document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
   }
   if(view==="home")A.insertAdjacentHTML("beforeend",installHTML()+sisterHTML());
-  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>図鑑の記録は、この端末の中だけに保存します。<br>本の紹介(PR)には、アフィリエイト広告を利用しています。<a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><br>本文の商品名・方法名は、各社・各権利者の商標または登録商標の場合があります。</div>');
+  if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="#" onclick="window.A2HS&&A2HS.open(\'foot\');return false">ホーム画面に追加</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>図鑑の記録は、この端末の中だけに保存します。<br>本の紹介(PR)には、アフィリエイト広告を利用しています。<a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><br>本文の商品名・方法名は、各社・各権利者の商標または登録商標の場合があります。</div>');
   window.scrollTo(0,0);
 }
 function quitQuiz(){view="home";quiz=null;render()}
@@ -475,5 +475,6 @@ function confirmReset(){S={cards:{},offset:0,last:null,streak:0,best:0,done:{},h
 {const A=document.getElementById("app");A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">読み込み中…</p>';
 fetch("terms.json").then(r=>r.json()).then(d=>{TERMS=d;render();loadDetail()}).catch(()=>{A.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">言葉のデータを読み込めませんでした。再読み込みしてください。</p>'})}
 </script>
+<script src="/a2hs.js?v=1" data-site="yougo" data-name="ビジネス用語図解" defer></script>
 </body>
 </html>

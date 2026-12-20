@@ -539,6 +539,7 @@ function drawSet(){
     h=`<div class="srow"><span>アカウント<small>${ACC?esc(ACC.name)+'さんでログイン中'+(ACC.uid?'(保存した記事は別の端末とも同期されます)':''):'ログインしていません'}</small></span><button data-dact="acc">${ACC?'アカウント':'ログイン'}</button></div>
     <div class="srow"><span>読んだ記録<small>「読んだ」の印・連続日数・面ごとに読んだ数と、前に見た記事の記録を消します(各面に前の記事がまた出ます)。</small></span>${b('read','消す')}</div>
     <div class="srow"><span>この端末のデータ<small>設定・読んだ記録・保存した記事など、この端末に保存した情報をすべて消します(ログイン中の保存記事はアカウントに残ります)。</small></span>${b('all','すべて消す')}</div>
+    <div class="srow"><span>ホーム画面に追加<small>アプリのように1タップで開けます。追加の方法を見られます。</small></span><button type="button" onclick="window.A2HS&&A2HS.open('set')">方法を見る</button></div>
     <h3 style="font-size:17px;margin:10px 0 0">BizFreshについて</h3><div class="slinks"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者情報</a><a href="https://bizorder.jp/about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://bizorder.jp/about.html#ads" target="_blank" rel="noopener">広告について</a><a href="https://bizorder.jp/about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
     <p class="hint">記事の最終更新:${esc((D.upd||'').replace('T',' ').slice(0,16))}</p>`}
   $('setp').innerHTML=`<div class="fm"><div class="hd"><h2>設定</h2><button class="x" data-sc="1" aria-label="閉じる">×</button></div>
@@ -632,5 +633,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('paper').textContent='記事を読み込めませんでした。'});
 }
 </script>
+<script src="/a2hs.js?v=1" data-site="bizfresh" data-name="BizFresh" defer></script>
 </body>
 </html>

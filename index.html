@@ -1013,6 +1013,7 @@ function drawSet2(){
     <div class="srow"><span>読んだ記事の履歴<small>「既読」の印と、読んだ記事の一覧を消します。</small></span><button data-dact="read">消す</button></div>
     <div class="srow"><span>関心の学習<small>記事を開いて覚えた関心を消して、おすすめをやり直します。</small></span><button data-dact="learn">リセット</button></div>
     <div class="srow"><span>この端末のデータ<small>設定・保存した記事・履歴など、この端末に保存した情報をすべて消します(ログイン中の保存記事はアカウントに残ります)。</small></span><button data-dact="all">すべて消す</button></div>
+    <div class="srow"><span>ホーム画面に追加<small>アプリのように1タップで開けます。追加の方法を見られます。</small></span><button type="button" onclick="window.A2HS&&A2HS.open('set')">方法を見る</button></div>
     <h3>BizOrderについて</h3><div class="slinks"><a href="about.html" target="_blank" rel="noopener">運営者情報</a><a href="about.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a><a href="about.html#ads" target="_blank" rel="noopener">広告について</a><a href="about.html#contact" target="_blank" rel="noopener">お問い合わせ</a></div>
     <p class="hint">記事の最終更新:${esc(UPD||'')}</p>`;
   $('setp').innerHTML=`<div class="fm"><div class="ph"><h2>設定</h2><button class="x" data-sc="1" aria-label="閉じる">×</button></div>${setTabs()}${h}<p class="hint" style="margin-top:14px">表示とお知らせの設定は、この端末にすぐ反映・保存されます。</p></div>`;
@@ -1268,5 +1269,6 @@ M.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouche
 /* 新聞の日付欄(デザイン:伝統的な新聞風 2026-12-13) */
 (function(){try{var d=new Date(),w='日月火水木金土'[d.getDay()];document.getElementById('dline').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日('+w+')　毎朝更新'}catch(e){}})();
 </script>
+<script src="/a2hs.js?v=1" data-site="bizorder" data-name="BizOrder" defer></script>
 </body>
 </html>
