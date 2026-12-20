@@ -88,7 +88,7 @@ for i, s in enumerate(S):
     areas = ''.join(f'<li><a href="/{DIR}/area/{AREA[a]}.html">{e(AREA_T[a])}スクール</a></li>' for a in s['ar'] if a in AREA)
     body = (f'<main class="wrap"><nav class="crumb"><a href="https://bizorder.jp/">{BRAND}</a> › <a href="/{DIR}/">{e(SITE)}</a> › {e(s["n"])}</nav>'
             f'<div id="dBody" style="padding:14px 0 30px">{d}{lead}'
-            f'<section class="box"><h3>ほかのスクールと比べる</h3><ul class="links"><li><a href="/{DIR}/#list">31校の比較表を見る</a></li>{areas}</ul>'
+            f'<section class="box"><h3>ほかのスクールと比べる</h3><ul class="links"><li><a href="/{DIR}/#list">31件(MBA22校+単科・短期講座)の比較表を見る</a></li>{areas}</ul>'
             f'<h3 style="margin-top:14px">近くのスクール</h3><ul class="links">' + ''.join(f'<li><a href="/{DIR}/s/{t["slug"]}.html">{e(t["n"])}</a></li>' for t in same) + '</ul>'
             f'<p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">ビジネス用語図解</a>(500語を図で解説)へ。</p></section></div></main>')
     url = f'{BASE}s/{s["slug"]}.html'
@@ -201,7 +201,7 @@ for sl, h1, lead, cond, by_cost, tips in ANG:
             f'<p class="lead">{e(lead)}{e(summ)}({UPD}時点。学費は各校の公表値)</p>'
             f'<section class="box"><h3>一覧(学費の安い順)</h3><ul class="sl">' + ''.join(li(s) for s in L) + '</ul></section>'
             f'<section class="box"><h3>選び方のポイント</h3><ul class="ft">' + ''.join(f'<li>{e(t)}</li>' for t in tips) + '<li>出願の前に、必ず各校の募集要項で最新の情報を確かめてください。</li></ul></section>'
-            f'<section class="box"><h3>ほかの条件で探す</h3><ul class="links"><li><a href="/{DIR}/#list">31校の比較表(絞り込み)</a></li>' + ''.join(f'<li><a href="/{DIR}/c/{m[0]}.html">{e(m[1])}</a></li>' for m in near) + f'<li><a href="/{DIR}/c/">条件の一覧</a></li></ul></section></div></main>')
+            f'<section class="box"><h3>ほかの条件で探す</h3><ul class="links"><li><a href="/{DIR}/#list">31件(MBA22校+単科・短期講座)の比較表(絞り込み)</a></li>' + ''.join(f'<li><a href="/{DIR}/c/{m[0]}.html">{e(m[1])}</a></li>' for m in near) + f'<li><a href="/{DIR}/c/">条件の一覧</a></li></ul></section></div></main>')
     il = jld({"@context":"https://schema.org","@type":"ItemList","name":h1,"itemListElement":[{"@type":"ListItem","position":i+1,"name":s['n'],"url":f"{BASE}s/{s['slug']}.html"} for i,s in enumerate(L)]})
     (OUT/'c'/f'{sl}.html').write_text(page(title, desc, url, [(BRAND,'https://bizorder.jp/'),(SITE,BASE),('条件から探す',BASE+'c/'),(h1,url)], body).replace('</head>', il+'\n</head>',1), encoding='utf-8')
 url = f'{BASE}c/'
