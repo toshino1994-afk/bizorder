@@ -770,7 +770,7 @@ function recFw(){
 }
 const KW=L.kw||[],KWC=[...new Set(KW.map(t=>t.c))],BK=L.bk||[];
 // 書籍・グッズ紹介(2026-12-13 100行①):フレームワークの詳細の下に1冊だけ。PR表示・rel=sponsored・外部の画像やスクリプトは読み込まない
-function bookHtml(id,lb){const fc=(FW.find(x=>x.id===id)||{}).c;const b=BK.find(x=>x.f.includes(id))||BK.find(x=>x.c&&x.c===fc);if(!b)return '';return `<div class="bk"><span class="pr">PR</span><span>${lb||'この考え方をもっと知る'}:<a href="${b.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b.t)}">${b.g==='g'?esc(b.t):'『'+esc(b.t)+'』'}</a>${b.a?`(${esc(b.a)})`:''}<small>楽天ブックス・楽天市場へ移動します</small></span></div>`}
+function bookHtml(id,lb){const fc=(FW.find(x=>x.id===id)||{}).c;const b=BK.find(x=>x.f.includes(id))||(lb&&BK.find(x=>x.c&&x.c===fc));if(!b)return '';return `<div class="bk"><span class="pr">PR</span><span>${lb||'この考え方をもっと知る'}:<a href="${b.u}" target="_blank" rel="nofollow sponsored noopener" data-ad="${esc(b.t)}">${b.g==='g'?esc(b.t):'『'+esc(b.t)+'』'}</a>${b.a?`(${esc(b.a)})`:''}<small>楽天ブックス・楽天市場へ移動します</small></span></div>`}
 // ニュース用語(2026-12-13 100行②):1語=意味/ビジネスへの影響/探す言葉。関連記事は見出し・要約に「探す言葉」が入る新しい順3本
 let TC=-1,TO=-1;
 function termRel(k){return A.map((a,i)=>({i,a})).filter(x=>(x.a[3]+x.a[7]).includes(k)).sort((p,q)=>(q.a[5]>p.a[5])-(q.a[5]<p.a[5])).slice(0,3)}
