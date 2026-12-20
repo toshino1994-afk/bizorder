@@ -134,7 +134,7 @@ main{padding:18px 0 40px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 </style>
 <main class="wrap">
-<details class="howto"><summary>この表の見方</summary><ul><li>「-」は、公式サイトに記載がない項目です。</li><li>学費は、各校が公表している最新年度(2025〜2027年度入学)の値です。</li><li>倍率は、各校の公表値か予備校の比較記事(アガルート)の値です。出典は各校の「詳しく」にあります。</li><li>「力を入れている分野」は、看板講座や専任教員の専門をもとにした編集部の判断です。</li><li>「おすすめ順」は、MBA→短期講座の掲載順です。広告の有無で順番や内容は変えません。</li><li>出願の前に、必ず各校の募集要項を確認してください。</li></ul></details><style>.howto{margin:12px 0 0;font-size:13px;color:var(--mute)}.howto summary{cursor:pointer;color:var(--acc);min-height:32px;display:list-item}.howto ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px;line-height:1.6}</style>
+<details class="howto"><summary>この表の見方</summary><ul><li>「公式に記載なし」は、公式サイトで公表されていない項目です。わかりしだい追記します。</li><li>学費は、各校が公表している最新年度(2025〜2027年度入学)の値です。</li><li>倍率は、各校の公表値か予備校の比較記事(アガルート)の値です。出典は各校の「詳しく」にあります。</li><li>「力を入れている分野」は、看板講座や専任教員の専門をもとにした編集部の判断です。</li><li>「おすすめ順」は、MBA→短期講座の掲載順です。広告の有無で順番や内容は変えません。</li><li>出願の前に、必ず各校の募集要項を確認してください。</li></ul></details><style>.howto{margin:12px 0 0;font-size:13px;color:var(--mute)}.howto summary{cursor:pointer;color:var(--acc);min-height:32px;display:list-item}.howto ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px;line-height:1.6}</style>
 <div class="cards" id="cards" style="margin-top:14px"></div>
 </main>
 
@@ -210,7 +210,7 @@ footer{padding:24px 16px 40px;font-size:13px;color:var(--mute)}
 <script src="fac.js"></script>
 <script>
 {
-const T='-';
+const T='公式に記載なし';
 const S=[
 {n:'名古屋商科大学ビジネススクール(NUCB)',tanka:1,t:'MBA',deg:'MBA(学位)',cert:'AACSB・EQUIS・AMBA',cost:333,costT:'約333万円(2年。入学金+授業料。比較記事の値で、履修モデルにより変わる)',ky:1,kyT:'対象(最大128万円)',fmt:['全日','土日','オンライン'],time:'全日制・土日集中・オンラインから選べる',style:'全授業でケースメソッド',entry:null,fields:['経営戦略','ファイナンス・会計','事業承継','グローバル'],ar:['愛知','東京','大阪','オンライン'],loc:'本校:名古屋(丸の内)/校舎:東京(丸ビル)・大阪(うめきた)/オンライン',fac:{sum:'教員の8割が実務経験のある研究者',list:[]}},
 {n:'慶應義塾大学ビジネス・スクール(KBS)',t:'MBA',deg:'MBA(学位)',cert:'AACSB・EQUIS',cost:443,costT:'約443万円(2年。在籍基本料6万円+授業料215万円/年。2025年度の公式学費表)',ky:0,fmt:['全日'],time:'全日制(2年)',style:'ケースメソッド',entry:'倍率2.49倍(2025年度)',fields:['経営戦略','マーケティング','ファイナンス・会計','人と組織・リーダーシップ'],ar:['神奈川'],loc:'横浜・日吉キャンパス(協生館)'},
@@ -765,6 +765,17 @@ const LS={
 '名商大ビジネススクール MBA単科':{lrn:'本科と同じケースメソッドの授業を、土日の2日間で1科目受けられる',sup:{s:'全科目オンラインでも受講できる'}}
 };
 S.forEach(s=>{const d=LS[s.n];if(d)Object.assign(s,d);});
+// 2026-12-20 クロ:空欄の補い(公式サイト・厚労省の指定講座の情報から)
+const FIX={
+'立命館大学ビジネススクール':{ky:1,kyT:'対象(専門実践。最大128万円)',exam:'書類+面接(社会人向けの方式は筆記なし。入学時に3年以上の職業経験が必要)',sched:'年3回(9月・11月・2月に試験。2027年4月入学の例)'},
+'SBI大学院大学':{ky:1,kyT:'対象(専門実践。厚生労働省の指定講座)',exam:'小論文2問+オンライン面接(約30分)',sched:'4月入学と10月入学。それぞれ年2回募集(例:出願11月→試験12月、出願1月→試験2月)',car:'修了演習で自分の事業計画をつくり発表する。修了後の事業化を支える制度(SBI-Uベンチャーチャレンジ)がある',sup:{m:'教育訓練給付金(専門実践)の対象。長期履修制度あり'}},
+'開志創造大学大学院 事業創造研究科(旧 事業創造大学院大学)':{ky:1,kyT:'対象(夜間の課程が専門実践の指定講座)'},
+'神戸大学 MBA':{ky:1,kyT:'対象(専門実践の指定講座)'},
+'一橋大学(HUB)':{kyT:'経営管理プログラムは公式の案内なし(同じ研究科の金融戦略・経営財務プログラムは専門実践の対象)'},
+'慶應義塾大学ビジネス・スクール(KBS)':{kyT:'MBAプログラムは公式の案内なし(同じ研究科のEMBAプログラムは専門実践の対象)'},
+'筑波大学 ビジネス科学':{kyT:'経営学学位プログラムは公式の案内なし(英語の国際経営プロフェッショナル専攻は専門実践の対象)'}
+};
+S.forEach(s=>{const f=FIX[s.n];if(!f)return;const{sup,...r}=f;Object.assign(s,r);if(sup)s.sup={...(s.sup||{}),...sup};});
 const UQ={
 '名古屋商科大学ビジネススクール(NUCB)':['国内で唯一、三大国際認証をすべて持つ','全科目がケースメソッド。「討論で鍛える」を例外なく徹底','名古屋・東京・大阪のどこでも週末集中で同じ質の授業'],
 '慶應義塾大学ビジネス・スクール(KBS)':['日本初の2年制MBA。全日制で毎日ケース討論を重ねる密度は国内でも特に高い','経営の8分野を必修で網羅し、修士論文まで書く「総合力×専門性」','コンサル・金融への転身に強い'],
@@ -868,7 +879,7 @@ function detail(i){const s=S[i];if(!s){close_();return}
 const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
 const row=(n,k,h)=>`<tr><th><b>${n}</b>${k}</th><td>${h}</td></tr>`;
 const fl=s.fac?.list||[];
-const hc=fl.some(f=>f.car);const fac=(s.fac?.sum?esc(s.fac.sum):'')+(fl.length?`<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>氏名</th><th>役職</th><th>専門</th>${hc?'<th>経歴</th>':''}</tr></thead><tbody>${fl.map(f=>`<tr><td>${fn(f)}</td><td>${esc(f.pos)}</td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td>${hc?`<td>${f.car?esc(f.car):'-'}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'')+(s.fac?.url?'<br>'+a(s.fac.url,'公式の教員紹介 ›'):'');
+const hc=fl.some(f=>f.car);const fac=(s.fac?.sum?esc(s.fac.sum):'')+(fl.length?`<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>氏名</th><th>役職</th><th>専門</th>${hc?'<th>経歴</th>':''}</tr></thead><tbody>${fl.map(f=>`<tr><td>${fn(f)}</td><td>${esc(f.pos)}</td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td>${hc?`<td>${f.car?esc(f.car):''}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'')+(s.fac?.url?'<br>'+a(s.fac.url,'公式の教員紹介 ›'):'');
 const net=(s.net?esc(s.net)+'<br>':'')+[a(s.netU,s.netL||'在校生・修了生の声 ›'),a(s.netU2,'修了生の紹介 ›')].filter(Boolean).join(' / ');
 $('dTop').textContent=s.n;
 $('dBody').innerHTML=`<div><div class="tags" style="margin-bottom:8px"><span class="tag ${s.t==='MBA'?'mba':'short'}">${esc(s.t)}</span>${s.tanka?'<span class="tag short">単科あり</span>':''}${s.fmt.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div><h2 id="dTitle">${esc(s.n)}</h2>${s.url?'<p style="margin:6px 0 0">'+a(s.url,'公式サイト ›')+'</p>':''}</div>
@@ -877,7 +888,7 @@ ${s.pg?.length?`<section class="box"><h3>学科・コース別の特徴と入試
 <section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3>${s.uq?.length?`<ul class="ft">${s.uq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="src" style="margin:8px 0 0">面接や志望理由書では、この特色と自分の経験・やりたいことを結びつけると「なぜこの学校か」が伝わりやすくなります。</p>`:v(null)}</section>
 <section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
 ${row(1,'得られるもの',v(s.deg)+(s.cert?'<br>国際認証など:'+esc(s.cert):''))}
-${row(2,'費用・給付金',v(s.costT)+'<br>教育訓練給付金:'+(s.ky?esc(s.kyT):`<span class="tbd">${T}</span>`))}
+${row(2,'費用・給付金',v(s.costT)+'<br>教育訓練給付金:'+(s.kyT?esc(s.kyT):`<span class="tbd">${T}</span>`))}
 ${row(3,'受け方',v(s.fmt))}
 ${row(4,'場所・校舎',v(s.loc))}
 ${row(5,'時間',v(s.time))}
@@ -891,7 +902,7 @@ ${row(12,'試験の日程',v(s.sched)+(s.sched?'<br><small class="src">例年の
 ${row(13,'学び方',v(s.lrn||s.style)+(s.extra?'<br>'+esc(s.extra):'')+(gl((s.lrn||'')+(s.style||''))?`<ul class="ft" style="margin-top:8px;font-size:13px;color:var(--mute)">${gl((s.lrn||'')+(s.style||''))}</ul>`:''))}
 ${row(14,'サポート',sup(s))}
 </tbody></table></section>
-<p class="src">出典:${esc(s.src||'各校の公式サイト・比較記事')}(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「-」は公式サイトで公表されていない項目です。</p>`;
+<p class="src">出典:${esc(s.src||'各校の公式サイト・比較記事')}(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「公式に記載なし」は、公式サイトで公表されていない項目です。</p>`;
 $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';$('dClose').focus();}
 function close_(){$('detail').hidden=true;document.body.style.overflow='';}
 function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m)detail(+m[1]);else close_();}
