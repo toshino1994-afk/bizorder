@@ -109,7 +109,7 @@ header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px
 <label>専門分野<select id="f-sp"></select></label>
 <label>種類<select id="f-tanka"><option value="">すべて</option><option value="mba">MBA(学位)だけ</option><option value="tanka">単科・短期講座だけ</option></select></label>
 <label>通える場所<select id="f-area"><option value="">すべて</option><option>東京</option><option>神奈川</option><option>茨城</option><option>宮城</option><option>愛知</option><option>京都</option><option>大阪</option><option>兵庫</option><option>福岡</option><option value="オンライン">オンラインで受けられる</option></select></label>
-<label>受け方<select id="f-fmt"><option value="">すべて</option><option>全日</option><option>夜間</option><option>土日</option><option>オンライン</option></select></label>
+<label>受け方<select id="f-fmt"><option value="">すべて</option><option>全日</option><option>夜間</option><option>土日</option><option>オンライン</option><option value="全日+オンライン">全日+オンライン(併用)</option><option value="夜間+オンライン">夜間+オンライン(併用)</option></select></label>
 <label>費用の総額<select id="f-cost"><option value="">すべて</option><option value="50">50万円以下</option><option value="200">200万円以下</option><option value="999">200万円超</option></select></label>
 <label>給付金<select id="f-kyufu"><option value="">すべて</option><option value="1">対象あり</option></select></label>
 <label>並び順<select id="f-sort"><option value="">おすすめ順</option><option value="cost">費用が安い順</option></select></label>
@@ -811,7 +811,7 @@ return `<article class="card"><div class="tags"><span class="tag ${s.t==='MBA'?'
 }
 function draw(){
 const fsp=$('f-sp').value,fa=$('f-area').value,tk=$('f-tanka').value,ff=$('f-fmt').value,fc=$('f-cost').value,fk=$('f-kyufu').value,so=$('f-sort').value;
-let r=S.filter(s=>(!fa||s.ar.includes(fa))&&hit(txt(s),fsp)&&(!tk||(tk==='mba'?s.t==='MBA':s.t==='短期講座'))&&(!ff||s.fmt.includes(ff))&&(!fk||s.ky)&&(!fc||(s.cost!=null&&(fc==='999'?s.cost>200:s.cost<=+fc))));
+let r=S.filter(s=>(!fa||s.ar.includes(fa))&&hit(txt(s),fsp)&&(!tk||(tk==='mba'?s.t==='MBA':s.t==='短期講座'))&&(!ff||ff.split('+').every(x=>s.fmt.includes(x)))&&(!fk||s.ky)&&(!fc||(s.cost!=null&&(fc==='999'?s.cost>200:s.cost<=+fc))));
 if(so==='cost')r=[...r].sort((a,b)=>(a.cost??1e9)-(b.cost??1e9));
 $('cnt').textContent=r.length;
 $('cards').innerHTML=r.length?r.map(card).join(''):'<div class="empty">条件に合うスクールがありません。条件をゆるめてください。</div>';
