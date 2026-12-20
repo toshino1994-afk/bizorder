@@ -107,6 +107,18 @@ it=json.load(open(src+'/news.json'))['items']
 fl=json.load(open(src+'/flash.json'))
 L=json.load(open(src+'/learn.json'))
 IND=('ret','dine','food')
+# 考え方(f)→ビジネス用語図解の1語ページ。無ければBizOrderの用語ページ(2026-12-20 タカさん指示)
+def _nz(x):return re.sub(r'[\s・･\-ー_/／]','',re.sub(r'[（(].*?[）)]','',x)).lower()
+FU={}
+try:
+  for t in json.load(open(src+'/yougo/terms.json',encoding='utf8')):
+    FU.setdefault(t['name'],f"/yougo/t/{t['id']}.html");FU.setdefault(_nz(t['name']),f"/yougo/t/{t['id']}.html")
+except Exception: pass
+for j,k in enumerate(L['kw']):
+  FU.setdefault(k['n'],f'/kw/{j}.html');FU.setdefault(_nz(k['n']),f'/kw/{j}.html')
+def fu(f):
+  if not f: return ''
+  return FU.get(f) or FU.get(_nz(f)) or FU.get(re.sub(r'[（(].*?[）)]','',f).strip()) or ''
 OV={'ret':[[5,5,3,0],[1,4,3,5],[5,2,2,3],[5,5,5,5],[1,0,2,4]]}
 COM=[[5,5,5,3],[4,1,5,5],[5,5,5,5],[5,5,5,5],[0,4,4,2]]
 SPEC={'ret':[2,5,5,5],'food':[0,0,1,1],'dine':[3,3,1,5]}
@@ -152,7 +164,7 @@ for x in it:
   if not sec: sec='biz' if x[0] in IND else 'gen'
   seen[key]=len(out)
   out.append({'id':hashlib.md5(key.encode()).hexdigest()[:8],'k':[x[0]],'p':pov(x),'c':sec,'h':x[3],'m':x[4],'d':x[5],'u':x[6],'s':x[7],
-   'sc':sum(x[8] or []),'w':n.get('w',''),'i':n.get('i',''),'f':n.get('f',''),'a':n.get('a',''),'q':n.get('q',''),'t':n.get('t',[])})
+   'sc':sum(x[8] or []),'w':n.get('w',''),'i':n.get('i',''),'f':n.get('f',''),'fu':fu(n.get('f','')),'a':n.get('a',''),'q':n.get('q',''),'t':n.get('t',[])})
 out.sort(key=lambda a:(a['d'],a['sc']),reverse=True)
 # 1面は finish() で選ぶ(案B:読みごたえ+同じ話題を報じた媒体の数)
 # 用語:kw_v2の影響に小売・外食・食品があるもの+記事に出る語
