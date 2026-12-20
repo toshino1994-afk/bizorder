@@ -215,6 +215,7 @@ footer{padding:24px 16px 40px;font-size:13px;color:var(--mute);text-align:justif
 <footer class="wrap"><div class="sis"><b>姉妹サイト</b><a href="https://bizorder.jp/">BizOrder<span>業界に合わせたビジネスニュース</span></a><a href="https://bizorder.jp/fresh/">BizFresh<span>外食・小売・食品のニュース</span></a><a href="https://bizorder.jp/kotoba/">ニュース用語図解<span>1日1分でニュースの言葉を覚える</span></a><a href="https://bizorder.jp/yougo/">ビジネス用語図解<span>ビジネスの言葉500語を図で覚える</span></a><a href="https://bizorder.jp/about.html">運営者情報・プライバシーポリシー・お問い合わせ</a></div>本ページにはプロモーション(広告)を含みます。広告には「PR」と表示し、広告の有無で掲載順や評価を変えることはありません。掲載情報は変わることがあります。必ず各校の公式サイトで最新情報をご確認ください。<br>学校関係者・講師の方へ:掲載内容の訂正、講師情報の掲載停止のご依頼は<a href="https://bizorder.jp/about.html">運営者情報のお問い合わせ</a>から受け付けています。確認のうえ速やかに対応します。</footer>
 
 <script src="fac.js"></script>
+<script>const __SL=["nucb", "kbs", "hub", "wbs", "kyoto", "kobe", "globis", "abs", "tsukuba", "tmu", "meiji", "ritsumeikan", "hosei", "chuo", "rikkyo", "doshisha", "kwansei", "mpd", "bbt", "sbi", "kaishi", "kit", "globis-tanka", "nucb-tanka", "hosei-manager", "kwansei-recurrent", "chuo-tanka", "bbt-opencollege", "kbs-seminar", "nikkei-bs", "keio-mcc"];</script>
 <script>
 {
 const T='公式に記載なし';
@@ -831,7 +832,7 @@ const v=x=>x==null||x===''||(Array.isArray(x)&&!x.length)?`<span class="tbd">${T
 const $=i=>document.getElementById(i);
 function card(s){
 return `<article class="card"><div class="tags"><span class="tag ${s.t==='MBA'?'mba':'short'}">${esc(s.t)}</span>${s.tanka?'<span class="tag short">単科あり</span>':''}${s.fmt.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
-<h3><a class="sn" href="#s-${S.indexOf(s)}">${esc(s.n)} <small>詳しく ›</small></a></h3><dl>
+<h3><a class="sn" href="/mba/s/${__SL[S.indexOf(s)]}.html">${esc(s.n)} <small>詳しく ›</small></a></h3><dl>
 <dt>1 得られるもの</dt><dd>${v(s.deg)}${s.cert?' / '+esc(s.cert):''}</dd>
 <dt>2 費用・給付金</dt><dd>${v(s.costT)}<br>給付金:${s.ky?esc(s.kyT):`<span class="tbd">${T}</span>`}</dd>
 <dt>3 受け方</dt><dd>${v(s.fmt)}</dd>
@@ -915,7 +916,7 @@ ${row(14,'サポート',sup(s))}
 <p class="src">出典:${esc(s.src||'各校の公式サイト・比較記事')}(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「公式に記載なし」は、公式サイトで公表されていない項目です。</p>`;
 $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';$('dClose').focus();}
 function close_(){$('detail').hidden=true;document.body.style.overflow='';}
-function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m)detail(+m[1]);else close_();}
+function route(){const m=location.hash.match(/^#s-(\d+)$/);if(m&&__SL[+m[1]]){location.replace('/mba/s/'+__SL[+m[1]]+'.html');return}close_();}
 $('dClose').addEventListener('click',()=>{const i=(location.hash.match(/^#s-(\d+)$/)||[])[1];history.replaceState(null,'',location.pathname+location.search+'#list');close_();const c=document.querySelector(`a.sn[href="#s-${i}"]`);c&&c.focus();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('detail').hidden)$('dClose').click();});
 addEventListener('hashchange',route);route();
@@ -925,5 +926,6 @@ const cu=(el,n)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.
 cu($('st-n'),S.length);cu($('st-a'),new Set(S.flatMap(s=>s.ar).filter(a=>a!=='オンライン')).size);
 }
 </script>
+<script>(function(){var K='mba-list',ids=['f-sp','f-area','f-tanka','f-fmt','f-cost','f-kyufu','f-sort'];function save(){try{var o={y:scrollY};ids.forEach(function(i){var x=document.getElementById(i);if(x)o[i]=x.value});sessionStorage.setItem(K,JSON.stringify(o))}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.sn');if(a)save()});var o=null;try{o=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}if(o){var ch=false;ids.forEach(function(i){var x=document.getElementById(i);if(x&&o[i]!=null&&x.value!==o[i]){x.value=o[i];ch=true}});if(ch){var f=document.getElementById('f-sort');f&&f.dispatchEvent(new Event('change'))}if(!location.hash&&o.y)requestAnimationFrame(function(){scrollTo(0,o.y)})}})();</script>
 </body>
 </html>

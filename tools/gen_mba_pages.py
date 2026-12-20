@@ -237,6 +237,25 @@ idx = ('<section class="wrap" id="schools" style="padding:10px 16px 30px"><h2 st
        + '</ul><h3 style="margin:14px 0 8px;font-size:17px">単科・短期講座</h3><ul class="links">' + ''.join(f'<li><a href="/{DIR}/s/{s["slug"]}.html">{e(s["n"])}</a></li>' for s in S if s['t']!='MBA')
        + f'</ul><p class="src" style="margin-top:10px">最終更新:{UPD}</p></section>\n')
 h = h.replace('<style>\n#prep{', idx + '<style>\n.links{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.links a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}.links a:hover{border-color:var(--acc);color:var(--acc)}\n#prep{', 1)
+# 「詳しく」は学校別ページへ移る(12/21 タカさん決定①)。詳細画面(#s-N)は学校ページ作りにだけ使う
+SL_JS = json.dumps([s['slug'] for s in S])
+old_a = '<a class="sn" href="#s-${S.indexOf(s)}">'
+assert h.count(old_a) == 1
+h = h.replace(old_a, '<a class="sn" href="/' + DIR + '/s/${__SL[S.indexOf(s)]}.html">', 1)
+old_r = "function route(){const m=location.hash.match(/^#s-(\\d+)$/);if(m)detail(+m[1]);else close_();}"
+assert h.count(old_r) == 1, 'route'
+h = h.replace(old_r, "function route(){const m=location.hash.match(/^#s-(\\d+)$/);if(m&&__SL[+m[1]]){location.replace('/" + DIR + "/s/'+__SL[+m[1]]+'.html');return}close_();}", 1)
+# 一覧に戻ったときに絞り込み・並び順・位置を戻す
+KEEP = ("<script>(function(){var K='mba-list',ids=['f-sp','f-area','f-tanka','f-fmt','f-cost','f-kyufu','f-sort'];"
+  "function save(){try{var o={y:scrollY};ids.forEach(function(i){var x=document.getElementById(i);if(x)o[i]=x.value});sessionStorage.setItem(K,JSON.stringify(o))}catch(e){}}"
+  "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.sn');if(a)save()});"
+  "var o=null;try{o=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}"
+  "if(o){var ch=false;ids.forEach(function(i){var x=document.getElementById(i);if(x&&o[i]!=null&&x.value!==o[i]){x.value=o[i];ch=true}});"
+  "if(ch){var f=document.getElementById('f-sort');f&&f.dispatchEvent(new Event('change'))}"
+  "if(!location.hash&&o.y)requestAnimationFrame(function(){scrollTo(0,o.y)})}})();</script>\n")
+h = h.replace('<script>\n{\nconst T=', '<script>const __SL=' + SL_JS + ';</script>\n<script>\n{\nconst T=', 1)
+assert 'const __SL=' in h, 'SL'
+h = h.replace('</body>', KEEP + '</body>', 1)
 assert 'id="schools"' in h and 'claude:' not in h
 (OUT/'index.html').write_text(h, encoding='utf-8')
 
