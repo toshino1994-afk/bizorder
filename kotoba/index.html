@@ -358,6 +358,7 @@ function render(){
       <button class="big sec" onclick="startFree()">5問を解く</button></div>
     </div>
     <div class="panel"><div class="h2 zh">あなたの図鑑 <span class="sub"><b style="color:var(--navy)">${c}</b>/${TERMS.length}語・<span style="color:#b8892a">★${m}</span></span><button class="qbtn" onclick="showHow()" aria-label="★の増え方">?</button></div>
+      ${Object.keys(S.cards).some(i=>!TERMS.some(w=>String(w.id)===String(i)))?`<p class="sub" style="margin:-4px 0 8px">2026年12月に言葉を入れ替えました(社会人向けの500語)。外した言葉は数に入りません。</p>`:""}
       <div class="tiles">${Object.keys(CATS).map(k=>{const all=TERMS.filter(w=>w.cat===k),col=all.filter(w=>S.cards[w.id]).length,got=all.filter(w=>S.cards[w.id]&&S.cards[w.id].box>=4).length,C=CATS[k].c;
         return `<button class="tile" onclick="zTab='${k}';zOnly=false;zMax=60;view='zukan';render()"><span class="seal" style="background:${C}">${CATS[k].e}</span><span class="tx"><span class="tn">${SHORT[k]||k}</span><span class="tc"><b>${col}</b>/${all.length}${got?`<i>★${got}</i>`:""}</span></span>
         <span class="tb"><i style="width:${col/all.length*100}%;background:${C};opacity:.35"></i><i style="width:${got/all.length*100}%;background:${C}"></i></span></button>`}).join("")}</div>

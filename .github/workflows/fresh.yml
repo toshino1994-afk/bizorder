@@ -34,11 +34,11 @@ jobs:
           python3 tools/gen_pages.py || git checkout -q -- ind kw sitemap.xml index.html
       - name: commit
         run: |
-          git diff --quiet fresh/data.json fresh/index.html ind kw sitemap.xml && { echo "変更なし"; exit 0; }
-          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新 $(TZ=Asia/Tokyo date '+%F %H:%M')" fresh/data.json fresh/index.html ind kw sitemap.xml
+          git diff --quiet fresh/data.json fresh/index.html ind kw sitemap.xml index.html && { echo "変更なし"; exit 0; }
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新 $(TZ=Asia/Tokyo date '+%F %H:%M')" fresh/data.json fresh/index.html ind kw sitemap.xml index.html
           for i in 1 2 3; do
             git push -q origin HEAD:main && exit 0
             sleep 10
-            git pull -q --rebase --depth 1 origin main || { git rebase --abort; git reset -q --hard origin/main; python3 tools/build_fresh.py . /tmp/candidates.json fresh/data.json; python3 tools/gen_pages.py || git checkout -q -- ind kw sitemap.xml index.html; git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新" fresh/data.json fresh/index.html ind kw sitemap.xml; }
+            git pull -q --rebase --depth 1 origin main || { git rebase --abort; git reset -q --hard origin/main; python3 tools/build_fresh.py . /tmp/candidates.json fresh/data.json; python3 tools/gen_pages.py || git checkout -q -- ind kw sitemap.xml index.html; git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "BizFresh 記事データ更新" fresh/data.json fresh/index.html ind kw sitemap.xml index.html; }
           done
           exit 1

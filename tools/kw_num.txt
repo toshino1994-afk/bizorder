@@ -356,7 +356,7 @@
 468|円の対ドル相場は、2026年9月末に1ドル=156円台。|日本銀行『通貨及び金融の調節に関する報告書』2026年12月@https://www.boj.or.jp/mopo/diet/d_report_2026/semi2612a.pdf
 469|ダウ平均は1896年に12銘柄で始まり、1928年に今の30銘柄になった。|S&P Dow Jones Indices『The Dow』@https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow/
 470|2026年度の国の一般会計予算(政府案)は122兆3,092億円。新たな国債の発行は29.6兆円。|財務省『ファイナンス』2026年3月号@https://www.mof.go.jp/public_relations/finance/202603/202603c.pdf
-472|2025年の輸出は110兆4,480億円、輸入は113兆987億円で、2兆6,507億円の赤字(速報)。|財務省『令和7年分貿易統計(速報)の概要』@https://www.customs.go.jp/toukei/shinbun/trade-st/gaiyo2025.pdf
+472|モノの貿易では、2025年の輸出は110兆4,480億円、輸入は113兆987億円で、2兆6,507億円の赤字(速報)。|財務省『令和7年分貿易統計(速報)の概要』@https://www.customs.go.jp/toukei/shinbun/trade-st/gaiyo2025.pdf
 476|能登半島地震の死者・行方不明者は594人(2025年5月13日時点)。|内閣府『令和7年版防災白書』@https://www.bousai.go.jp/kaigirep/hakusho/r07/honbun/t1_1s_01_00.html
 479|求人広告の掲載件数は年間約2,878万件(2025年)。|全国求人情報協会『求人広告掲載件数』2025年@https://www.zenkyukyo.or.jp/wp/wp-content/uploads/2026/02/5dd7a287f9e2438e16a351103968ef83.pdf
 480|全国の地価は前年より全用途平均で1.5%、商業地で2.9%上がった(2026年7月1日時点)。|国土交通省『令和8年都道府県地価調査』@https://www.mlit.go.jp/totikensangyo/content/002021832.pdf
