@@ -28,7 +28,7 @@ def head(title,desc,path,typ='article'):
 <title>{E(title)}</title><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="{typ}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/icons/icon-512.png"><meta property="og:site_name" content="BizOrder"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-v2.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-v2-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261213">
 <meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}{path}"><style>{CSS}</style></head><body><div class="wrap">
 '''
-FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん | <a href="/about.html">運営者情報・プライバシーポリシー</a> | <a href="/about.html#ads">広告について</a></p></div><script src="/share.js" defer></script></body></html>'
+FOOT='<p class="small">BizOrder(ビズオーダー)は、新聞・ニュースを業界ごとに読み、考えるための無料アプリです。運営:やまさん | <a href="/mba/">社会人MBA比較(ビジネススクール31校)</a> | <a href="/about.html">運営者情報・プライバシーポリシー</a> | <a href="/about.html#ads">広告について</a></p></div><script src="/share.js" defer></script></body></html>'
 def rel_articles(k,n=3):
     r=[a for a in A if k in a[3]+a[7]]
     r.sort(key=lambda a:a[5],reverse=True);out=[];seen=set()
@@ -199,6 +199,9 @@ rows=[('/',LAST),('/fresh/',LAST),('/kotoba/',LAST),('/yougo/',LAST),('/about.ht
 # /yougo/t/(1語1ページ。tools/gen_yougo_pages.py が作る)も、ファイルがあれば入れる。作り直しで翌朝に消えないように(2026-12-18 カルロス点検の必須)
 YG_LM='2026-12-19'  # tools/gen_yougo_pages.py の YG_LM と同じ日付
 if os.path.isdir('yougo/t'): rows+=[(f'/yougo/t/{n}.html',YG_LM) for n in sorted(int(f[:-5]) for f in os.listdir('yougo/t') if re.fullmatch(r'\d+\.html',f))]
+# /mba/(社会人MBA比較。tools/gen_mba_pages.py が作る)も、ファイルがあれば入れる。作り直しで消えないように(2026-12-20 クロ)
+MBA_LM='2026-12-20'
+if os.path.isdir('mba'): rows+=[('/mba/',MBA_LM)]+[(f'/mba/{d}/{x}',MBA_LM) for d in ('s','area') if os.path.isdir(f'mba/{d}') for x in sorted(os.listdir(f'mba/{d}')) if x.endswith('.html')]
 open('sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>\n' for p,d in rows)+'</urlset>\n')
 # ---- アプリ側の語数表記
 s=open('index.html',encoding='utf8').read()
