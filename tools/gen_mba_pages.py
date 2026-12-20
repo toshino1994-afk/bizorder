@@ -230,7 +230,7 @@ h = h.replace('</head>', jld({"@context":"https://schema.org","@type":"ItemList"
 h = h.replace('<small>BIZORDER</small><b>ビジネススクール比較</b>', f'<small>BIZORDER</small><b>{e(SITE)}</b>', 1)
 h = h.replace('<b>ビジネススクール比較<em>by BizOrder</em></b>', f'<b>{e(SITE)}<em>by {BRAND}</em></b>', 1)
 # 検索エンジン向け:学校別・地域別ページへの普通のリンク(JSなしでも読める)
-idx = ('<section class="wrap" id="schools" style="padding:10px 0 30px"><h2 style="font-size:clamp(22px,3.2vw,30px)">学校別・地域別のページ</h2>'
+idx = ('<section class="wrap" id="schools" style="padding:10px 16px 30px"><h2 style="font-size:clamp(22px,3.2vw,30px)">学校別・地域別のページ</h2>'
        '<p class="note">各校の学費・入試・コース・講師を1ページにまとめています。</p><h3 style="margin:14px 0 8px;font-size:17px">条件から探す</h3><ul class="links">' + ANGLE_LINKS + f'<li><a href="/{DIR}/c/">条件の一覧</a></li></ul>' + '<h3 style="margin:14px 0 8px;font-size:17px">地域から探す</h3><ul class="links">'
        + ''.join(f'<li><a href="/{DIR}/area/{v}.html">{e(k)}</a></li>' for k, v in AREA.items() if any(k in s['ar'] for s in S))
        + '</ul><h3 style="margin:14px 0 8px;font-size:17px">MBA(大学院)</h3><ul class="links">' + ''.join(f'<li><a href="/{DIR}/s/{s["slug"]}.html">{e(s["n"])}</a></li>' for s in S if s['t']=='MBA')
