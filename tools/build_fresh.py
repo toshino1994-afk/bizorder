@@ -93,8 +93,11 @@ def finish(items,flash):
   sb=[a for a in items if a.get('b') and ago(a['d'])<=0 and a['c'] not in('top','t2')]
   for a in sb: cnt[a['c']]=cnt.get(a['c'],0)+1
   short={c:n for c,n in cnt.items() if n<MINN}
-  for a in sb:
-    if a['c'] not in short: a['sec']=1
+  # 面に載せる短信は各面3本まで(タカさん 12/21):複数の媒体が報じた→3業界→新しい順。残りは速報へ。面の出し分けは上の絞る前の本数のまま
+  used={}
+  for a in sorted(sb,key=lambda a:(a.get('n',1),k3(a),a['d'],a.get('tm','')),reverse=True):
+    if a['c'] not in short and used.get(a['c'],0)<3:
+      a['sec']=1;used[a['c']]=used.get(a['c'],0)+1
   # 当日の記事が3本(MINN)に満たない面はタブを出さない(タカさん 12/14 1:07→1:17に7本から3本へ)。その面の記事は「この1週間」へ
   for a in main:
     if a['c'] in short and not a.get('wk'): a['wk']=1
@@ -146,6 +149,13 @@ SEC=[('pol','政治・外交','政府|首相|総理|国会|法案|閣議|与党|
 WIDE=re.compile(SEC[0][2]+'|日銀|金利|利上げ|為替|(?<![0-9０-９])円安|(?<![0-9０-９])円高|GDP|景気|関税|貿易|米大統領|トランプ|首脳会談|日米|日中|日韓')
 LINK=re.compile(REL.pattern+'|輸入(?:食品|品の価格|牛|豚|小麦|大豆|米)|ガソリン|電気代|光熱費|給付|減税|補助金|賃金|外国人労働|技能実習|育成就労|農|漁|畜産|牛肉|豚肉|鶏|水産|酒|たばこ|容器|包装|物流')
 def wide_ok(h,t): return bool(WIDE.search(h) and LINK.search(t))
+# 3業界以外の媒体の短信は、見出しの主題が小売・外食・食品のものだけ(タカさん 12/21)。料理・弁当・値上げなどの語1つでは通さない
+CORE=re.compile(r'小売|外食|飲食(?:店|業|チェーン)|食品|食料品|缶詰|惣菜|総菜|食肉|生鮮|酪農|乳業|スーパー(?![ァ-ヶー]|戦隊)|スーパーマーケット|コンビニ|百貨店|ドラッグストア|ホームセンター|家電量販|ディスカウント|100円ショップ|商業施設|ショッピングセンター|居酒屋|回転ずし|回転寿司|牛丼|ファストフード|ファミレス|ハンバーガー|ラーメン店'
+ r'|ドンキ|ドン・キホーテ|PPIH|(?<!ウム)イオン(?!化|電池|エンジン)|イトーヨーカ|西友|ライフコーポ|ヤオコー|(?<!ハイデル)ベルク|オーケー|(?<!ヨー)ロピア|業務スーパー|生協|ファミマ|ファミリーマート|セブン|ローソン|ユニクロ|しまむら|ニトリ|無印良品|ダイソー|コメ兵|コスモス薬品|ウエルシア|ツルハ(?!シ)|マツキヨ|スギ薬局|サンドラッグ'
+ r'|ワタミ|マクドナルド|吉野家|すき家|松屋|ゼンショー|すかいらーく|サイゼ|スシロー|くら寿司|はま寿司|ガスト(?!ロ)|コメダ|スターバックス|ドトール|ケンタッキー|モスバーガー'
+ r'|日清|味の素|キッコーマン|キリン|アサヒ(?!ロジ)|サントリー|サッポロビール|明治(?!安田|大学|時代|神宮|維新|生命)|森永|カルビー|山崎製パン|ハウス食品|ニチレイ|日本ハム|伊藤ハム|カゴメ|ヤクルト|ロッテ(?!ルダム)')
+NOTMAIN=re.compile(r'作り始め|編む|身なり|富裕層|無料配布|ローグライト|付録')  # 暮らし・ゲーム・雑誌の付録の記事
+def main_k3(h): return bool(CORE.search(h)) and not NOTMAIN.search(h)
 out=[];seen={}
 for x in it:
   t=x[3]+x[7]; n=x[9] or {}
@@ -184,7 +194,7 @@ nb=0
 for x in cand:
   inds=x['ind'].split(',')
   if x['u'] in seen: continue
-  if (not (set(inds)&set(IND)) or 'all' in inds) and not (REL.search(x['t']) or wide_ok(x['t'],x['t'])): continue
+  if (not (set(inds)&set(IND)) or 'all' in inds) and not main_k3(x['t']): continue
   sec=None
   for c,_,r in SEC:
     if re.search(r,x['t']): sec=c;break
