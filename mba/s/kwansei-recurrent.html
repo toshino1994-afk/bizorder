@@ -12,6 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mba/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/*shimekiri*/window.SK=(function(){
+/* 出願の締切日を文中から拾う。年がない日付は2027年度入試(2026/4〜2027/3)として読む */
+var D='(?:(20\\d\\d)\\/)?(\\d{1,2})\\/(\\d{1,2})',R='(?:〜(?:(20\\d\\d)\\/)?(?:(\\d{1,2})\\/)?(\\d{1,2}))?';
+function day(y,m,d){return Date.UTC(+y||(+m>=4?2026:2027),m-1,+d)}
+function ends(t){var o=[],m,a=new RegExp('出願(?:締切)?(?:は|[::])?\\s*'+D+R,'g'),b=new RegExp(D+R+'出願','g'),c=/出願(?:締切)?[::]/;
+ [a,b].forEach(function(re){while(m=re.exec(t)){var i=m.index+m[0].length,e=m[6]?day(m[4]||m[1],m[5]||m[2],m[6]):day(m[1],m[2],m[3]);o.push([i,e]);
+  if(re===a&&/締切/.test(m[0])){var n=new RegExp('^((?:\\([^)]*\\))?・)'+D),x;while(x=n.exec(t.slice(i))){i+=x[0].length;o.push([i,day(x[2],x[3],x[4])])}}}});
+ /* 「12/22締切」の形。年がない4〜9月は翌年の可能性があるので付けない */
+ var f=new RegExp(D+'締切(?!済)','g');while(m=f.exec(t)){if(!/〜$/.test(t.slice(0,m.index))&&(m[1]||+m[2]>=10||+m[2]<=3))o.push([m.index+m[0].length,day(m[1],m[2],m[3])])}
+ return o}
+function today(){var d=new Date(Date.now()+324e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function mark(t){var n=today();ends(t).filter(function(x){return x[1]<n&&!/^(\(締切済\)|で締切済)/.test(t.slice(x[0]))}).sort(function(p,q){return q[0]-p[0]}).forEach(function(x){t=t.slice(0,x[0])+'(締切済)'+t.slice(x[0])});return t}
+function next(s){var n=today(),l=[s.sched].concat((s.pg||[]).map(function(p){return p.sched})),r=8e15;l.forEach(function(t){if(t)ends(String(t)).forEach(function(x){if(x[1]>=n&&x[1]<r)r=x[1]})});return r}
+function walk(e){var w=document.createTreeWalker(e,4),k,u;while(k=w.nextNode()){if(k.parentNode.closest('script,style'))continue;u=mark(k.nodeValue);if(u!==k.nodeValue)k.nodeValue=u}}
+var o=new MutationObserver(run);function run(){o.disconnect();if(document.body)walk(document.body);o.observe(document.documentElement,{childList:true,subtree:true})}
+run();document.addEventListener('DOMContentLoaded',run);
+return {mark:mark,next:next}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BizOrder", "item": "https://bizorder.jp/"}, {"@type": "ListItem", "position": 2, "name": "社会人MBA比較", "item": "https://bizorder.jp/mba/"}, {"@type": "ListItem", "position": 3, "name": "関学 MBAレベル・リカレントプログラム", "item": "https://bizorder.jp/mba/s/kwansei-recurrent.html"}]}</script>
 <script>(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:'mba',transport_type:'beacon'})},true)})();</script>
 </head>
@@ -22,7 +39,7 @@
 
 <section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3><span class="tbd">公式に記載なし</span></section>
 <section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
-<tr><th><b>1</b>得られるもの</th><td>科目等履修(分野ごとに3〜4科目)</td></tr>
+<tr><th><b>1</b>得られるもの</th><td>履修証明書(分野ごとに3〜4科目をすべて修得した場合)</td></tr>
 <tr><th><b>2</b>費用・給付金</th><td>32万円(4科目8単位。3科目なら24万円。2025年度)<br>教育訓練給付金:<span class="tbd">公式に記載なし</span></td></tr>
 <tr><th><b>3</b>受け方</th><td>夜間・土日</td></tr>
 <tr><th><b>4</b>場所・校舎</th><td>大阪梅田キャンパス・西宮上ケ原キャンパス</td></tr>
@@ -30,7 +47,7 @@
 <tr><th><b>6</b>力を入れる分野</th><td>経営戦略・マーケティング・ファイナンス・会計<br><small class="src">公式サイトの看板講座・専任教員の専門をもとにした編集部の判断です</small></td></tr>
 <tr><th><b>7</b>講師</th><td><span class="tbd">公式に記載なし</span></td></tr>
 <tr><th><b>8</b>一緒に学ぶ人たち</th><td>正規生(社会人)と同じ教室<br></td></tr>
-<tr><th><b>9</b>修了後のキャリア</th><td>将来の本研究科への入学を考える人向け。本学の卒業生は受講料が半額</td></tr>
+<tr><th><b>9</b>修了後のキャリア</th><td>修得した単位は、本研究科に入学すると20単位まで認定される。本学の卒業生は受講料が半額</td></tr>
 <tr><th><b>10</b>入りやすさ</th><td>3年以上の実務経験、25歳以上など</td></tr>
 <tr><th><b>11</b>試験の形式</th><td>書類選考(検定料1.4万円)</td></tr>
 <tr><th><b>12</b>試験の日程</th><td>春学期から(2025年度は2月に出願)<br><small class="src">例年の傾向です。年度で変わるので、必ず公式の募集要項で確認してください。</small></td></tr>

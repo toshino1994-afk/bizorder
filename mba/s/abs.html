@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>青山学院大学(ABS)の学費・入試・講師|社会人MBA比較(BizOrder)</title>
-<meta name="description" content="青山学院大学(ABS)の学費(342万円)・受け方(夜間・土日)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。コース:MBA イブニングコース・MBA デイタイムコース。">
+<meta name="description" content="青山学院大学(ABS)の学費(約350万円)・受け方(夜間・土日)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。コース:MBA イブニングコース・MBA デイタイムコース。">
 <link rel="canonical" href="https://bizorder.jp/mba/s/abs.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="社会人MBA比較(BizOrder)"><meta property="og:title" content="青山学院大学(ABS)の学費・入試・講師|社会人MBA比較(BizOrder)"><meta property="og:description" content="青山学院大学(ABS)の学費(342万円)・受け方(夜間・土日)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。コース:MBA イブニングコース・MBA デイタイムコース。"><meta property="og:url" content="https://bizorder.jp/mba/s/abs.html"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="社会人MBA比較(BizOrder)"><meta property="og:title" content="青山学院大学(ABS)の学費・入試・講師|社会人MBA比較(BizOrder)"><meta property="og:description" content="青山学院大学(ABS)の学費(約350万円)・受け方(夜間・土日)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。コース:MBA イブニングコース・MBA デイタイムコース。"><meta property="og:url" content="https://bizorder.jp/mba/s/abs.html"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mba/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/*shimekiri*/window.SK=(function(){
+/* 出願の締切日を文中から拾う。年がない日付は2027年度入試(2026/4〜2027/3)として読む */
+var D='(?:(20\\d\\d)\\/)?(\\d{1,2})\\/(\\d{1,2})',R='(?:〜(?:(20\\d\\d)\\/)?(?:(\\d{1,2})\\/)?(\\d{1,2}))?';
+function day(y,m,d){return Date.UTC(+y||(+m>=4?2026:2027),m-1,+d)}
+function ends(t){var o=[],m,a=new RegExp('出願(?:締切)?(?:は|[::])?\\s*'+D+R,'g'),b=new RegExp(D+R+'出願','g'),c=/出願(?:締切)?[::]/;
+ [a,b].forEach(function(re){while(m=re.exec(t)){var i=m.index+m[0].length,e=m[6]?day(m[4]||m[1],m[5]||m[2],m[6]):day(m[1],m[2],m[3]);o.push([i,e]);
+  if(re===a&&/締切/.test(m[0])){var n=new RegExp('^((?:\\([^)]*\\))?・)'+D),x;while(x=n.exec(t.slice(i))){i+=x[0].length;o.push([i,day(x[2],x[3],x[4])])}}}});
+ /* 「12/22締切」の形。年がない4〜9月は翌年の可能性があるので付けない */
+ var f=new RegExp(D+'締切(?!済)','g');while(m=f.exec(t)){if(!/〜$/.test(t.slice(0,m.index))&&(m[1]||+m[2]>=10||+m[2]<=3))o.push([m.index+m[0].length,day(m[1],m[2],m[3])])}
+ return o}
+function today(){var d=new Date(Date.now()+324e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function mark(t){var n=today();ends(t).filter(function(x){return x[1]<n&&!/^(\(締切済\)|で締切済)/.test(t.slice(x[0]))}).sort(function(p,q){return q[0]-p[0]}).forEach(function(x){t=t.slice(0,x[0])+'(締切済)'+t.slice(x[0])});return t}
+function next(s){var n=today(),l=[s.sched].concat((s.pg||[]).map(function(p){return p.sched})),r=8e15;l.forEach(function(t){if(t)ends(String(t)).forEach(function(x){if(x[1]>=n&&x[1]<r)r=x[1]})});return r}
+function walk(e){var w=document.createTreeWalker(e,4),k,u;while(k=w.nextNode()){if(k.parentNode.closest('script,style'))continue;u=mark(k.nodeValue);if(u!==k.nodeValue)k.nodeValue=u}}
+var o=new MutationObserver(run);function run(){o.disconnect();if(document.body)walk(document.body);o.observe(document.documentElement,{childList:true,subtree:true})}
+run();document.addEventListener('DOMContentLoaded',run);
+return {mark:mark,next:next}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BizOrder", "item": "https://bizorder.jp/"}, {"@type": "ListItem", "position": 2, "name": "社会人MBA比較", "item": "https://bizorder.jp/mba/"}, {"@type": "ListItem", "position": 3, "name": "青山学院大学(ABS)", "item": "https://bizorder.jp/mba/s/abs.html"}]}</script>
 <script>(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:'mba',transport_type:'beacon'})},true)})();</script>
 </head>
@@ -19,11 +36,11 @@
 <div class="top"><div class="wrap"><b><a href="/mba/" style="color:inherit">社会人MBA比較</a><em>by BizOrder</em></b><a href="/mba/#list">比較表</a><a href="/mba/#fac">講師</a><a href="/mba/#prep">予備校</a><a href="https://bizorder.jp/">BizOrder ›</a></div></div>
 <main class="wrap"><nav class="crumb"><a href="https://bizorder.jp/">BizOrder</a> › <a href="/mba/">社会人MBA比較</a> › 青山学院大学(ABS)</nav><div id="dBody" style="padding:14px 0 30px"><div><div class="tags" style="margin-bottom:8px"><span class="tag mba">MBA</span><span class="tag">夜間</span><span class="tag">土日</span></div><h1 id="dTitle" style="font-size:clamp(24px,3.6vw,34px)">青山学院大学(ABS)</h1><p style="margin:6px 0 0"><a href="https://www.aoyamabs.jp/" target="_blank" rel="noopener">公式サイト ›</a></p></div>
 <section class="box"><h3>このスクールの概要</h3><div class="ov"><p><span>理念・目指すところ</span>社会的責任を果たす創造的リーダーを育てる</p><p><span>育てたい人物像</span>地球市民として行動できる創造的なリーダー</p><div><span style="color:var(--mute);font-size:13px">特徴</span><ul class="ft"><li>必修9分野で基礎から学べる</li><li>体験型の「青山アクション・ラーニング」</li><li>EFMD認証。海外校との交流や寄附講座が多い</li></ul></div></div></section>
-<section class="box"><h3>学科・コース別の特徴と入試(2コース)</h3><div class="pgs"><article class="pg"><h3>青山学院大学(ABS) MBA イブニングコース</h3><div class="tags"><span class="tag">平日夜・土曜</span><span class="tag">2年</span><span class="tag">青山</span></div><dl><dt>向いている人</dt><dd>実務経験3年以上で、在職中の人</dd><dt>特徴</dt><dd>必修9科目で基礎を固め、修士論文の代わりに実践型の「青山アクション・ラーニング」</dd><dt>試験の形式</dt><dd>書類+面接(日曜のみ)</dd><dt>試験の日程</dt><dd>2027年度:1期 8/31〜9/8出願・10/3〜4面接/2期 11/2〜11出願・12/5〜6面接/3期 1/8〜19出願・2/6〜7面接</dd></dl></article><article class="pg"><h3>青山学院大学(ABS) MBA デイタイムコース</h3><div class="tags"><span class="tag">平日昼</span><span class="tag">2年</span><span class="tag">青山</span></div><dl><dt>向いている人</dt><dd>仕事を離れて学びたい人(実務経験は不問・3年以上が望ましい)</dd><dt>特徴</dt><dd>イブニングと同じカリキュラムを昼間に学ぶ</dd><dt>試験の形式</dt><dd>書類+面接</dd><dt>試験の日程</dt><dd>イブニングと同じ3期</dd></dl></article></div><p class="src" style="margin:8px 0 0">出典:公式サイト・募集要項(2026年12月時点)。一部は予備校の比較記事。年度で変わるので、必ず公式の募集要項で確認してください。</p></section>
+<section class="box"><h3>学科・コース別の特徴と入試(2コース)</h3><div class="pgs"><article class="pg"><h3>青山学院大学(ABS) MBA イブニングコース</h3><div class="tags"><span class="tag">平日夜・土曜</span><span class="tag">2年</span><span class="tag">青山</span></div><dl><dt>向いている人</dt><dd>実務経験3年以上で、在職中の人</dd><dt>特徴</dt><dd>必修9科目で基礎を固め、修士論文の代わりに実践型の「青山アクション・ラーニング」</dd><dt>試験の形式</dt><dd>書類+面接(日曜のみ)</dd><dt>試験の日程</dt><dd>2027年度:1期 8/31〜9/8出願(締切済)・10/3〜4面接/2期 11/2〜11出願(締切済)・12/5〜6面接/3期 1/8〜19出願・2/6〜7面接</dd></dl></article><article class="pg"><h3>青山学院大学(ABS) MBA デイタイムコース</h3><div class="tags"><span class="tag">平日昼</span><span class="tag">2年</span><span class="tag">青山</span></div><dl><dt>向いている人</dt><dd>仕事を離れて学びたい人(実務経験は不問・3年以上が望ましい)</dd><dt>特徴</dt><dd>イブニングと同じカリキュラムを昼間に学ぶ</dd><dt>試験の形式</dt><dd>書類+面接</dd><dt>試験の日程</dt><dd>イブニングと同じ3期</dd></dl></article></div><p class="src" style="margin:8px 0 0">出典:公式サイト・募集要項(2026年12月時点)。一部は予備校の比較記事。年度で変わるので、必ず公式の募集要項で確認してください。</p></section>
 <section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3><ul class="ft"><li>必修9分野で基礎から学び直せ、経営の未経験者も入りやすい</li><li>体験型の「青山アクション・ラーニング」で学びを実践につなげる</li><li>社会的責任・SDGsを重視。女性の比率が高め</li></ul><p class="src" style="margin:8px 0 0">面接や志望理由書では、この特色と自分の経験・やりたいことを結びつけると「なぜこの学校か」が伝わりやすくなります。</p></section>
 <section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
 <tr><th><b>1</b>得られるもの</th><td>MBA(学位)</td></tr>
-<tr><th><b>2</b>費用・給付金</th><td>342万円(2年。2026年度入学:1年次186.8万円+2年次154.8万円)<br>教育訓練給付金:専門実践(イブニングコース・最大128万円)</td></tr>
+<tr><th><b>2</b>費用・給付金</th><td>約350万円(2年。2027年度入学:1年次187.8万円+2年次161.8万円)<br>教育訓練給付金:専門実践(イブニングコース・最大128万円)</td></tr>
 <tr><th><b>3</b>受け方</th><td>夜間・土日</td></tr>
 <tr><th><b>4</b>場所・校舎</th><td>東京・青山キャンパス(表参道駅から徒歩5分)</td></tr>
 <tr><th><b>5</b>時間</th><td>夜間/土日</td></tr>

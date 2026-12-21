@@ -45,6 +45,7 @@ src = (SRC/'index.html').read_text(encoding='utf-8')
 styles = re.findall(r'<style>(.*?)</style>', src, re.S)
 css = '\n'.join(styles)
 stack_js = re.search(r'<script>new MutationObserver.*?</script>', src).group(0)
+sk_js = re.search(r'<script>/\*shimekiri\*/.*?</script>', src, re.S).group(0)
 footer = re.search(r'<footer class="wrap">.*?</footer>', src, re.S).group(0)
 
 # ---- JSでデータと詳細画面を取り出す ----
@@ -73,7 +74,7 @@ FUJI_AD = '<section class="box"><h3>ビジネス誌を定期購読で読む<span
 
 
 def page(title, desc, url, crumb, body):
-    return (head(title, desc, url, f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/{DIR}/style.css">\n{stack_js}\n' + jld(crumbs(crumb)) + '\n')
+    return (head(title, desc, url, f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/{DIR}/style.css">\n{stack_js}\n{sk_js}\n' + jld(crumbs(crumb)) + '\n')
             + '</head>\n<body>\n' + topbar() + '\n' + body + '\n' + footer + '\n</body>\n</html>\n')
 
 def courses(s): return '・'.join(s['pg'])

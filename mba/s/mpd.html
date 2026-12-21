@@ -12,6 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mba/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/*shimekiri*/window.SK=(function(){
+/* 出願の締切日を文中から拾う。年がない日付は2027年度入試(2026/4〜2027/3)として読む */
+var D='(?:(20\\d\\d)\\/)?(\\d{1,2})\\/(\\d{1,2})',R='(?:〜(?:(20\\d\\d)\\/)?(?:(\\d{1,2})\\/)?(\\d{1,2}))?';
+function day(y,m,d){return Date.UTC(+y||(+m>=4?2026:2027),m-1,+d)}
+function ends(t){var o=[],m,a=new RegExp('出願(?:締切)?(?:は|[::])?\\s*'+D+R,'g'),b=new RegExp(D+R+'出願','g'),c=/出願(?:締切)?[::]/;
+ [a,b].forEach(function(re){while(m=re.exec(t)){var i=m.index+m[0].length,e=m[6]?day(m[4]||m[1],m[5]||m[2],m[6]):day(m[1],m[2],m[3]);o.push([i,e]);
+  if(re===a&&/締切/.test(m[0])){var n=new RegExp('^((?:\\([^)]*\\))?・)'+D),x;while(x=n.exec(t.slice(i))){i+=x[0].length;o.push([i,day(x[2],x[3],x[4])])}}}});
+ /* 「12/22締切」の形。年がない4〜9月は翌年の可能性があるので付けない */
+ var f=new RegExp(D+'締切(?!済)','g');while(m=f.exec(t)){if(!/〜$/.test(t.slice(0,m.index))&&(m[1]||+m[2]>=10||+m[2]<=3))o.push([m.index+m[0].length,day(m[1],m[2],m[3])])}
+ return o}
+function today(){var d=new Date(Date.now()+324e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function mark(t){var n=today();ends(t).filter(function(x){return x[1]<n&&!/^(\(締切済\)|で締切済)/.test(t.slice(x[0]))}).sort(function(p,q){return q[0]-p[0]}).forEach(function(x){t=t.slice(0,x[0])+'(締切済)'+t.slice(x[0])});return t}
+function next(s){var n=today(),l=[s.sched].concat((s.pg||[]).map(function(p){return p.sched})),r=8e15;l.forEach(function(t){if(t)ends(String(t)).forEach(function(x){if(x[1]>=n&&x[1]<r)r=x[1]})});return r}
+function walk(e){var w=document.createTreeWalker(e,4),k,u;while(k=w.nextNode()){if(k.parentNode.closest('script,style'))continue;u=mark(k.nodeValue);if(u!==k.nodeValue)k.nodeValue=u}}
+var o=new MutationObserver(run);function run(){o.disconnect();if(document.body)walk(document.body);o.observe(document.documentElement,{childList:true,subtree:true})}
+run();document.addEventListener('DOMContentLoaded',run);
+return {mark:mark,next:next}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BizOrder", "item": "https://bizorder.jp/"}, {"@type": "ListItem", "position": 2, "name": "社会人MBA比較", "item": "https://bizorder.jp/mba/"}, {"@type": "ListItem", "position": 3, "name": "事業構想大学院大学", "item": "https://bizorder.jp/mba/s/mpd.html"}]}</script>
 <script>(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:'mba',transport_type:'beacon'})},true)})();</script>
 </head>
@@ -23,7 +40,7 @@
 <section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3><ul class="ft"><li>学位はMBAではなく「事業構想修士」</li><li>論文の代わりに事業構想計画書を書き、新規事業を立ち上げる準備ができる</li><li>全国5校舎で同じ学び</li></ul><p class="src" style="margin:8px 0 0">面接や志望理由書では、この特色と自分の経験・やりたいことを結びつけると「なぜこの学校か」が伝わりやすくなります。</p></section>
 <section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
 <tr><th><b>1</b>得られるもの</th><td>事業構想修士(専門職)※MBAではない</td></tr>
-<tr><th><b>2</b>費用・給付金</th><td>340万円(入学金20万円+授業料年160万円×2年)<br>教育訓練給付金:教育訓練給付金が使える(諸条件あり)</td></tr>
+<tr><th><b>2</b>費用・給付金</th><td>340万円(入学金20万円+授業料年160万円×2年)<br>教育訓練給付金:専門実践(最大128万円)</td></tr>
 <tr><th><b>3</b>受け方</th><td>オンライン</td></tr>
 <tr><th><b>4</b>場所・校舎</th><td>東京(南青山)・仙台・名古屋・大阪・福岡の5校舎</td></tr>
 <tr><th><b>5</b>時間</th><td>2年。対面とオンラインのハイフレックス(一定の対面参加を推奨)</td></tr>
@@ -35,7 +52,7 @@
 <tr><th><b>11</b>試験の形式</th><td>書類選考・筆記(小論文)・面接</td></tr>
 <tr><th><b>12</b>試験の日程</th><td>10月・12月・1月・2月(2027年度入学)。2月の後期選考は地域校のみ<br><small class="src">例年の傾向です。年度で変わるので、必ず公式の募集要項で確認してください。</small></td></tr>
 <tr><th><b>13</b>学び方</th><td>修士論文の代わりに「事業構想計画書」をつくる。事業の根っこから発想し、構想を練り、実行できる計画に落とし込む。対面とオンラインを選べるハイフレックス<ul class="ft" style="margin-top:8px;font-size:13px;color:var(--mute)"><li><b>ハイフレックス</b>:同じ授業を、教室でもオンラインでも受けられる形</li><li><b>修士論文</b>:自分で問いを立て、調べて、答えをまとめる論文。書くための時間がかなり要る</li></ul></td></tr>
-<tr><th><b>14</b>サポート</th><td>学習の支え:全国5校舎で同じカリキュラム。所属校舎を選べる<br>キャリア支援:<span class="tbd">公式に記載なし</span><br>費用の支え:教育訓練給付金が使える(諸条件あり)</td></tr>
+<tr><th><b>14</b>サポート</th><td>学習の支え:全国5校舎で同じカリキュラム。所属校舎を選べる<br>キャリア支援:<span class="tbd">公式に記載なし</span><br>費用の支え:専門実践教育訓練給付金(最大128万円)。在学中の教育ローンの金利を大学が負担する制度も</td></tr>
 </tbody></table></section>
 <p class="src">出典:公式サイト(2026年12月時点)。公式サイトと照らし合わせて随時更新しています。「公式に記載なし」は、公式サイトで公表されていない項目です。</p><p class="lead">事業構想大学院大学の学費・入試・講師を、14の項目でまとめました(2026年12月時点)。</p><section class="box"><h3>ほかのスクールと比べる</h3><ul class="links"><li><a href="/mba/#list">31件(MBA22校+単科・短期講座)の比較表を見る</a></li><li><a href="/mba/area/tokyo.html">東京で通えるスクール</a></li><li><a href="/mba/area/miyagi.html">宮城で通えるスクール</a></li><li><a href="/mba/area/aichi.html">愛知で通えるスクール</a></li><li><a href="/mba/area/osaka.html">大阪で通えるスクール</a></li><li><a href="/mba/area/fukuoka.html">福岡で通えるスクール</a></li><li><a href="/mba/area/online.html">オンラインで受けられるスクール</a></li></ul><h3 style="margin-top:14px">近くのスクール</h3><ul class="links"><li><a href="/mba/s/nucb.html">名古屋商科大学ビジネススクール(NUCB)</a></li><li><a href="/mba/s/hub.html">一橋大学(HUB)</a></li><li><a href="/mba/s/wbs.html">早稲田大学ビジネススクール(WBS)</a></li><li><a href="/mba/s/globis.html">グロービス経営大学院</a></li><li><a href="/mba/s/abs.html">青山学院大学(ABS)</a></li><li><a href="/mba/s/tsukuba.html">筑波大学 ビジネス科学</a></li><li><a href="/mba/s/tmu.html">東京都立大学 都立大ビジネススクール</a></li><li><a href="/mba/s/meiji.html">明治大学ビジネススクール(MBS)</a></li><li><a href="/mba/s/ritsumeikan.html">立命館大学ビジネススクール</a></li><li><a href="/mba/s/hosei.html">法政大学ビジネススクール(イノベーション・マネジメント研究科)</a></li></ul><p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">ビジネス用語図解</a>(500語を図で解説)へ。</p></section><section class="box"><h3>ビジネス誌を定期購読で読む<span class="pr">PR</span></h3><p class="src" style="margin:0 0 6px">各校とは関係のない広告です(Fujisan.co.jp)。</p><ul class="links"><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIV7W+5B45YQ+13X8+5ZU2A" rel="nofollow sponsored noopener" target="_blank">週刊ダイヤモンド</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIV7W+5B45YQ+13X8+5ZU2A" alt="" style="position:absolute"></li><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIV7W+5B45YQ+13X8+609HU" rel="nofollow sponsored noopener" target="_blank">PRESIDENT(プレジデント)</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIV7W+5B45YQ+13X8+609HU" alt="" style="position:absolute"></li></ul></section></div></main>
 <footer class="wrap"><div class="sis"><b>姉妹サイト</b><a href="https://bizorder.jp/">BizOrder<span>業界に合わせたビジネスニュース</span></a><a href="https://bizorder.jp/fresh/">BizFresh<span>外食・小売・食品のニュース</span></a><a href="https://bizorder.jp/kotoba/">ニュース用語図解<span>1日1分でニュースの言葉を覚える</span></a><a href="https://bizorder.jp/yougo/">ビジネス用語図解<span>ビジネスの言葉500語を図で覚える</span></a><a href="https://bizorder.jp/about.html">運営者情報・プライバシーポリシー・お問い合わせ</a></div>本ページにはプロモーション(広告)を含みます。広告には「PR」と表示し、広告の有無で掲載順や評価を変えることはありません。掲載情報は変わることがあります。必ず各校の公式サイトで最新情報をご確認ください。<br>学校関係者・講師の方へ:掲載内容の訂正、講師情報の掲載停止のご依頼は<a href="https://bizorder.jp/about.html">運営者情報のお問い合わせ</a>から受け付けています。確認のうえ速やかに対応します。</footer>

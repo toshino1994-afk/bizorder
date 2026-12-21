@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日経ビジネススクールの学費・入試・講師|社会人MBA比較(BizOrder)</title>
-<meta name="description" content="日経ビジネススクールの学費(1講座 約4万〜10万円)・受け方(オンライン)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。">
+<meta name="description" content="日経ビジネススクールの学費(講座により約5千円〜110万円)・受け方(オンライン)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。">
 <link rel="canonical" href="https://bizorder.jp/mba/s/nikkei-bs.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="社会人MBA比較(BizOrder)"><meta property="og:title" content="日経ビジネススクールの学費・入試・講師|社会人MBA比較(BizOrder)"><meta property="og:description" content="日経ビジネススクールの学費(1講座 約4万〜10万円)・受け方(オンライン)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。"><meta property="og:url" content="https://bizorder.jp/mba/s/nikkei-bs.html"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="社会人MBA比較(BizOrder)"><meta property="og:title" content="日経ビジネススクールの学費・入試・講師|社会人MBA比較(BizOrder)"><meta property="og:description" content="日経ビジネススクールの学費(講座により約5千円〜110万円)・受け方(オンライン)・場所・入試と日程・講師を、ほかの社会人MBA・ビジネススクールと同じ14項目で比較。"><meta property="og:url" content="https://bizorder.jp/mba/s/nikkei-bs.html"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mba/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/*shimekiri*/window.SK=(function(){
+/* 出願の締切日を文中から拾う。年がない日付は2027年度入試(2026/4〜2027/3)として読む */
+var D='(?:(20\\d\\d)\\/)?(\\d{1,2})\\/(\\d{1,2})',R='(?:〜(?:(20\\d\\d)\\/)?(?:(\\d{1,2})\\/)?(\\d{1,2}))?';
+function day(y,m,d){return Date.UTC(+y||(+m>=4?2026:2027),m-1,+d)}
+function ends(t){var o=[],m,a=new RegExp('出願(?:締切)?(?:は|[::])?\\s*'+D+R,'g'),b=new RegExp(D+R+'出願','g'),c=/出願(?:締切)?[::]/;
+ [a,b].forEach(function(re){while(m=re.exec(t)){var i=m.index+m[0].length,e=m[6]?day(m[4]||m[1],m[5]||m[2],m[6]):day(m[1],m[2],m[3]);o.push([i,e]);
+  if(re===a&&/締切/.test(m[0])){var n=new RegExp('^((?:\\([^)]*\\))?・)'+D),x;while(x=n.exec(t.slice(i))){i+=x[0].length;o.push([i,day(x[2],x[3],x[4])])}}}});
+ /* 「12/22締切」の形。年がない4〜9月は翌年の可能性があるので付けない */
+ var f=new RegExp(D+'締切(?!済)','g');while(m=f.exec(t)){if(!/〜$/.test(t.slice(0,m.index))&&(m[1]||+m[2]>=10||+m[2]<=3))o.push([m.index+m[0].length,day(m[1],m[2],m[3])])}
+ return o}
+function today(){var d=new Date(Date.now()+324e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function mark(t){var n=today();ends(t).filter(function(x){return x[1]<n&&!/^(\(締切済\)|で締切済)/.test(t.slice(x[0]))}).sort(function(p,q){return q[0]-p[0]}).forEach(function(x){t=t.slice(0,x[0])+'(締切済)'+t.slice(x[0])});return t}
+function next(s){var n=today(),l=[s.sched].concat((s.pg||[]).map(function(p){return p.sched})),r=8e15;l.forEach(function(t){if(t)ends(String(t)).forEach(function(x){if(x[1]>=n&&x[1]<r)r=x[1]})});return r}
+function walk(e){var w=document.createTreeWalker(e,4),k,u;while(k=w.nextNode()){if(k.parentNode.closest('script,style'))continue;u=mark(k.nodeValue);if(u!==k.nodeValue)k.nodeValue=u}}
+var o=new MutationObserver(run);function run(){o.disconnect();if(document.body)walk(document.body);o.observe(document.documentElement,{childList:true,subtree:true})}
+run();document.addEventListener('DOMContentLoaded',run);
+return {mark:mark,next:next}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BizOrder", "item": "https://bizorder.jp/"}, {"@type": "ListItem", "position": 2, "name": "社会人MBA比較", "item": "https://bizorder.jp/mba/"}, {"@type": "ListItem", "position": 3, "name": "日経ビジネススクール", "item": "https://bizorder.jp/mba/s/nikkei-bs.html"}]}</script>
 <script>(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:'mba',transport_type:'beacon'})},true)})();</script>
 </head>
@@ -23,7 +40,7 @@
 <section class="box" style="border-left:4px solid var(--gold)"><h3>このスクールならでは(他校との違い)</h3><span class="tbd">公式に記載なし</span></section>
 <section class="box"><h3>14の項目でみる</h3><table class="ax"><tbody>
 <tr><th><b>1</b>得られるもの</th><td>なし</td></tr>
-<tr><th><b>2</b>費用・給付金</th><td>1講座 約4万〜10万円(例:1日講座4.4万円、新規事業推進コース9.9万円。税込)<br>教育訓練給付金:<span class="tbd">公式に記載なし</span></td></tr>
+<tr><th><b>2</b>費用・給付金</th><td>講座により約5千円〜110万円(例:管理会計8.8万円、MBA Essentials 春コース8.8万円)<br>教育訓練給付金:<span class="tbd">公式に記載なし</span></td></tr>
 <tr><th><b>3</b>受け方</th><td>オンライン</td></tr>
 <tr><th><b>4</b>場所・校舎</th><td>オンライン中心</td></tr>
 <tr><th><b>5</b>時間</th><td>公開講座・オンライン講座・オンデマンド講座(2026年12月時点、オンデマンドと個人の新規申込は一時停止中)</td></tr>

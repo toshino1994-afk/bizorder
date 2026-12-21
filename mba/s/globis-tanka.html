@@ -12,6 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mba/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>/*shimekiri*/window.SK=(function(){
+/* 出願の締切日を文中から拾う。年がない日付は2027年度入試(2026/4〜2027/3)として読む */
+var D='(?:(20\\d\\d)\\/)?(\\d{1,2})\\/(\\d{1,2})',R='(?:〜(?:(20\\d\\d)\\/)?(?:(\\d{1,2})\\/)?(\\d{1,2}))?';
+function day(y,m,d){return Date.UTC(+y||(+m>=4?2026:2027),m-1,+d)}
+function ends(t){var o=[],m,a=new RegExp('出願(?:締切)?(?:は|[::])?\\s*'+D+R,'g'),b=new RegExp(D+R+'出願','g'),c=/出願(?:締切)?[::]/;
+ [a,b].forEach(function(re){while(m=re.exec(t)){var i=m.index+m[0].length,e=m[6]?day(m[4]||m[1],m[5]||m[2],m[6]):day(m[1],m[2],m[3]);o.push([i,e]);
+  if(re===a&&/締切/.test(m[0])){var n=new RegExp('^((?:\\([^)]*\\))?・)'+D),x;while(x=n.exec(t.slice(i))){i+=x[0].length;o.push([i,day(x[2],x[3],x[4])])}}}});
+ /* 「12/22締切」の形。年がない4〜9月は翌年の可能性があるので付けない */
+ var f=new RegExp(D+'締切(?!済)','g');while(m=f.exec(t)){if(!/〜$/.test(t.slice(0,m.index))&&(m[1]||+m[2]>=10||+m[2]<=3))o.push([m.index+m[0].length,day(m[1],m[2],m[3])])}
+ return o}
+function today(){var d=new Date(Date.now()+324e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+function mark(t){var n=today();ends(t).filter(function(x){return x[1]<n&&!/^(\(締切済\)|で締切済)/.test(t.slice(x[0]))}).sort(function(p,q){return q[0]-p[0]}).forEach(function(x){t=t.slice(0,x[0])+'(締切済)'+t.slice(x[0])});return t}
+function next(s){var n=today(),l=[s.sched].concat((s.pg||[]).map(function(p){return p.sched})),r=8e15;l.forEach(function(t){if(t)ends(String(t)).forEach(function(x){if(x[1]>=n&&x[1]<r)r=x[1]})});return r}
+function walk(e){var w=document.createTreeWalker(e,4),k,u;while(k=w.nextNode()){if(k.parentNode.closest('script,style'))continue;u=mark(k.nodeValue);if(u!==k.nodeValue)k.nodeValue=u}}
+var o=new MutationObserver(run);function run(){o.disconnect();if(document.body)walk(document.body);o.observe(document.documentElement,{childList:true,subtree:true})}
+run();document.addEventListener('DOMContentLoaded',run);
+return {mark:mark,next:next}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BizOrder", "item": "https://bizorder.jp/"}, {"@type": "ListItem", "position": 2, "name": "社会人MBA比較", "item": "https://bizorder.jp/mba/"}, {"@type": "ListItem", "position": 3, "name": "グロービス 単科生", "item": "https://bizorder.jp/mba/s/globis-tanka.html"}]}</script>
 <script>(function(){if(window.gtag)return;var id='G-ECQHBXRWXS';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)gtag('event','ad_click',{ad_name:a.dataset.ad||'',ad_place:'mba',transport_type:'beacon'})},true)})();</script>
 </head>
@@ -30,9 +47,9 @@
 <tr><th><b>6</b>力を入れる分野</th><td>経営戦略・マーケティング・ファイナンス・会計・人と組織・リーダーシップ<br>短い「ナノ単科」もある(例:生成AIの科目は6週間・0.5単位・4万円、オンライン)<br><small class="src">公式サイトの看板講座・専任教員の専門をもとにした編集部の判断です</small></td></tr>
 <tr><th><b>7</b>講師</th><td>本科と同じ実務家教員<br><a href="https://mba.globis.ac.jp/faculty/" target="_blank" rel="noopener">公式の教員紹介 ›</a></td></tr>
 <tr><th><b>8</b>一緒に学ぶ人たち</th><td><a href="https://mba.globis.ac.jp/student/" target="_blank" rel="noopener">在校生・修了生の声 ›</a></td></tr>
-<tr><th><b>9</b>修了後のキャリア</th><td>本科への入学前に試す人が多い(本科出願者の約9割が単科経験者)</td></tr>
-<tr><th><b>10</b>入りやすさ</th><td>入試がなく、もっとも入りやすい</td></tr>
-<tr><th><b>11</b>試験の形式</th><td>入試なし(申し込みで受講)</td></tr>
+<tr><th><b>9</b>修了後のキャリア</th><td>本科への入学前に試す人が多い(本科入学者の98%が単科から受講を始めている)</td></tr>
+<tr><th><b>10</b>入りやすさ</th><td>応募審査だけで受けられる。原則1年以上の社会人経験があり、本科進学も考えている人が対象</td></tr>
+<tr><th><b>11</b>試験の形式</th><td>筆記・面接なし。フォームで応募し、職務経験と志望動機(各400字程度)で審査</td></tr>
 <tr><th><b>12</b>試験の日程</th><td>年4期(1月・4月・7月・10月期)。科目ごとに申し込む<br><small class="src">例年の傾向です。年度で変わるので、必ず公式の募集要項で確認してください。</small></td></tr>
 <tr><th><b>13</b>学び方</th><td>本科と同じ、ケースを使った討論中心の授業を1科目から受けられる<br>短い「ナノ単科」もある(例:生成AIの科目は6週間・0.5単位・4万円、オンライン)</td></tr>
 <tr><th><b>14</b>サポート</th><td>学習の支え:キャンパスかオンラインかを選べる<br>キャリア支援:<span class="tbd">公式に記載なし</span><br>費用の支え:<span class="tbd">公式に記載なし</span></td></tr>
