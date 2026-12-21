@@ -154,7 +154,7 @@ main{padding:18px 0 40px}
 </style>
 <section id="fac" class="wrap">
 <h2>講師を専門とスクールで探す</h2>
-<p class="note">「専門」か「スクール」を選ぶと、当てはまる講師が出ます(両方選ぶと絞り込めます)。各校の公式サイトに載っている主に専任の教員で、2026年12月時点です。氏名のリンクから、その講師の公式プロフィール(経歴・研究)を開けます。経歴は公式ページを編集部が短くまとめたものです。正確な内容はリンク先でご確認ください。掲載の訂正・停止はページ下のお問い合わせから受け付けています。</p>
+<p class="note">「専門」か「スクール」を選ぶと、当てはまる講師が出ます(両方選ぶと絞り込めます)。各校の公式サイトに載っている主に専任の教員で、2026年12月時点です。氏名のリンクから、その講師の公式プロフィール(経歴・研究)を開けます。経歴は公式ページや大学の教員データベース、一部は研究者データベース(researchmap)を編集部が短くまとめたものです。正確な内容はリンク先でご確認ください。掲載の訂正・停止はページ下のお問い合わせから受け付けています。</p>
 <div class="bar"><select id="f-fsp" aria-label="専門分野で絞り込む" style="font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"></select><select id="f-fsc" aria-label="スクールで絞り込む" style="font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);flex:1 1 260px"></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th>学校</th><th>氏名・役職</th><th>専門</th><th>経歴</th></tr></thead><tbody id="facBody"></tbody></table></div>
 </section>
@@ -643,7 +643,7 @@ Arif Iqball|教授|
 '慶應ビジネス・スクール 短期セミナー':{fac:{url:'https://www.kbs.keio.ac.jp/faculty/index.html',sum:'KBSの教員'}}
 };
 S.forEach(s=>{const x=X[s.n];if(!x)return;const{fac,...r}=x;Object.assign(s,r);if(fac)s.fac={...(s.fac||{}),...fac,list:fac.list||s.fac?.list||[]};});
-{const nn=x=>String(x).replace(/[\s　]/g,'');Object.entries(window.FAC||{}).forEach(([k,a])=>{const s=S.find(z=>z.n===k);if(!s)return;s.fac=s.fac||{};const L0=s.fac.list||[];const m=new Map(L0.map(f=>[nn(f.n),f]));a.forEach(([n,pos,sp,car,u])=>{const f=m.get(nn(n));if(f){if(!f.sp&&sp)f.sp=sp;if(!f.car&&car)f.car=car;if(u&&!f.u)f.u=u;if(!f.pos&&pos)f.pos=pos}else{const g={n,pos:pos||'',sp:sp||'',car:car||null,u:u||''};L0.push(g);m.set(nn(n),g)}});s.fac.list=L0;});}
+{const nn=x=>String(x).replace(/[\s　]/g,'');Object.entries(window.FAC||{}).forEach(([k,a])=>{const s=S.find(z=>z.n===k);if(!s)return;s.fac=s.fac||{};const L0=s.fac.list||[];const m=new Map(L0.map(f=>[nn(f.n),f]));a.forEach(([n,pos,sp,car,u,ov])=>{const f=m.get(nn(n));if(f){if(!f.sp&&sp)f.sp=sp;if(car&&(ov||!f.car))f.car=car;if(u&&!f.u)f.u=u;if(!f.pos&&pos)f.pos=pos}else{const g={n,pos:pos||'',sp:sp||'',car:car||null,u:u||''};L0.push(g);m.set(nn(n),g)}});s.fac.list=L0;});}
 const AG='予備校の比較記事(アガルート)';
 const D={
 '名古屋商科大学ビジネススクール(NUCB)':{url:'https://mba.nucba.ac.jp/',mis:'生涯学び続けるリーダーの国際的な学びの場',who:'事業戦略・全社戦略を担い、変革を起こせる人',ft:['国内で唯一、三大国際認証をすべて取得','全授業がケースメソッドの討論型','教員の約8割が実務経験者'],car:'公式の進路統計はなし。修了生は製造・医薬・IT・コンサル・士業など多様(修了生の声より)',entry:'入りやすい部類。倍率は例年1.3倍程度(比較記事の試算)',exam:'課題エッセイ3題(各約1,000字)+面接。給費生はケースの筆記も',sched:'4月・9月入学の年2回。選考日は複数ある',src:AG},
@@ -883,7 +883,7 @@ const pf=s=>PO[s.n]||s.ar[0]||'オンライン';
 const G={};S.filter(s=>s.fac?.list?.length).forEach(s=>{(G[pf(s)]??=[]).push(s.n)});
 $('f-fsc').innerHTML='<option value="">スクールを選ぶ</option>'+ORD.filter(p=>G[p]).map(p=>`<optgroup label="${p==='オンライン'?'オンライン中心':p}">${G[p].map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`).join('');}
 const F=S.flatMap(s=>(s.fac?.list||[]).map(f=>({...f,sc:s.n})));
-function drawFac(){const q=$('f-fsc').value,k=$('f-fsp').value;if(!q&&!k){$('facBody').innerHTML='<tr><td colspan="4" style="color:var(--mute)">専門かスクールを選ぶと、ここに講師が出ます</td></tr>';return}const r=F.filter(f=>(!q||f.sc===q)&&hit([f.sp,f.car||''].join(' '),k));$('facBody').innerHTML=r.length?r.map(f=>`<tr><td>${esc(f.sc)}</td><td>${fn(f)}<br><small>${esc(f.pos)}</small></td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td><td>${f.car?esc(f.car):'<span class="tbd">-</span>'}</td></tr>`).join(''):'<tr><td colspan="4">該当する講師がいません</td></tr>';}
+function drawFac(){const q=$('f-fsc').value,k=$('f-fsp').value;if(!q&&!k){$('facBody').innerHTML='<tr><td colspan="4" style="color:var(--mute)">専門かスクールを選ぶと、ここに講師が出ます</td></tr>';return}const r=F.filter(f=>(!q||f.sc===q)&&hit(f.sp||f.car||'',k));$('facBody').innerHTML=r.length?r.map(f=>`<tr><td>${esc(f.sc)}</td><td>${fn(f)}<br><small>${esc(f.pos)}</small></td><td>${f.sp?esc(f.sp):'<span class="tbd">-</span>'}</td><td>${f.car?esc(f.car):'<span class="tbd">-</span>'}</td></tr>`).join(''):'<tr><td colspan="4">該当する講師がいません</td></tr>';}
 $('f-fsc').addEventListener('change',drawFac);$('f-fsp').addEventListener('change',drawFac);drawFac();
 draw();
 function detail(i){const s=S[i];if(!s){close_();return}
