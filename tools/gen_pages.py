@@ -124,6 +124,9 @@ def nxt(j):
 os.makedirs('kw',exist_ok=True)
 cats=list(dict.fromkeys(t['c'] for t in KW))
 urls=[]
+# 検索に出さない語(関連ニュースも検索の表示も0。tools/kw_noindex.txt)はsitemapにも入れない
+NOIDX={int(l.split()[0]) for l in open('tools/kw_noindex.txt',encoding='utf8') if l.strip() and not l.startswith('#')} if os.path.exists('tools/kw_noindex.txt') else set()
+KW_LM='2026-12-21'  # 用語ページの文を最後に直した日。sitemapの更新日は、これと載せている記事の新しい方(毎日「今日」にしない)
 for j,t in enumerate(KW):
     p=f'/kw/{j}.html'
     title=f'{t["n"]}とは?意味とビジネスへの影響 | BizOrder'
@@ -138,7 +141,8 @@ for j,t in enumerate(KW):
     h+=quiz(j)+nxt(j)
     if same: h+='<h2>同じ分野の用語</h2><div class="rel">'+''.join(f'<a href="{i}.html">{E(x["n"])}</a>' for i,x in same)+'</div>\n'
     h+=f'<div class="nav"><span>{("<a href=\"%d.html\">‹ %s</a>"%(j-1,E(KW[j-1]["n"]))) if j else ""}</span>{("<a href=\"%d.html\">%s ›</a>"%(j+1,E(KW[j+1]["n"]))) if j<len(KW)-1 else ""}</div>\n'+(QJS if RICH.get(j,{}).get('q') else '')+FOOT
-    open(f'kw/{j}.html','w',encoding='utf8').write(h);urls.append((p,LAST))
+    open(f'kw/{j}.html','w',encoding='utf8').write(h)
+    if j not in NOIDX: urls.append((p,max([KW_LM]+[a[5] for a in ra])))
 h=head(f'ニュース用語{len(KW)}語の解説一覧 | BizOrder',f'新聞・ニュースでよく出る経済・ビジネス用語{len(KW)}語を、意味とビジネスへの影響でわかりやすく解説。','/kw/','website')
 h+=f'<a class="top" href="../">← BizOrder トップへ</a>\n<h1>ニュース用語{len(KW)}語の解説</h1><p class="lead">意味とビジネスへの影響を、短く。</p>\n'
 for c in cats:
