@@ -112,6 +112,7 @@ footer{padding:24px 16px 40px;font-size:13px;color:var(--mute);text-align:justif
 .bk .buy{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.bk .buy a{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;text-decoration:none;color:var(--ink);min-height:32px}
 .bk .buy a:hover{border-color:var(--acc);color:var(--acc)}
 
+#faq{padding:34px 16px 40px}#faq h2{font-size:clamp(24px,3.5vw,34px)}#faq details{border-bottom:1px solid var(--line);padding:10px 0}#faq details p{margin:8px 0 0}#faq a{overflow-wrap:anywhere}
 
 .sn{color:var(--ink);text-decoration:none}.sn:hover{color:var(--acc)}.sn small{font:13px system-ui,sans-serif;color:var(--acc);white-space:nowrap}
 #detail{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;overscroll-behavior:contain}#detail[hidden]{display:none}
