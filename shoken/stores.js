@@ -5,7 +5,7 @@ let SIX = null, sSeq = 0, sNow = [], sPop = null, sAdd = null, sReady = false; c
 S.sadd = S.sadd.filter(x => Array.isArray(x) && x.length === 4 && ST[x[0]] && isFinite(x[2]) && isFinite(x[3]));
 const sKey = x => `${x[0]},${x[2]},${x[3]}`, sName = x => x[1] || '店名の登録なし', sBadge = k => `<i class="sb" style="background:${ST[k][2]}" aria-hidden="true">${ST[k][1]}</i>`;
 const sDist = d => d < 1000 ? n0(Math.round(d / 10) * 10) + 'm' : (d / 1000).toFixed(1) + 'km';
-function sLoad(m) { return sch[m] || (sch[m] = (SIX.f.includes(m) ? J(`data/s/${m}.json?v=${SIX.t}`) : Promise.resolve([])).catch(e => { delete sch[m]; throw e; })); }
+function sLoad(m) { return sch[m] || (sch[m] = (SIX.f.includes(m) ? J(`data/s/${m}.json?v=${SIX.v || SIX.t}`) : Promise.resolve([])).catch(e => { delete sch[m]; throw e; })); }
 async function drawStores() {
   const my = ++sSeq, { lat, lon, r } = S;
   try { if (!SIX) SIX = await fetch('data/s/index.json', { cache: 'no-cache' }).then(q => { if (!q.ok) throw 0; return q.json(); }); const L = (await Promise.all(around(lat, lon, r).map(sLoad))).flat(); if (my !== sSeq) return;
