@@ -1,10 +1,10 @@
 name: 商圏日販マップの店舗データ更新
-# 毎月1回、①OpenStreetMap ②All the Places(各チェーンの公式一覧を集めた無料データ) ③重要チェーンの公式一覧 から店を取り直して main に置く。公開リポジトリなので無料。
-# ②③は、取れないチェーンだけ前のデータを使う。
+# 毎月1回、①OpenStreetMap ②All the Places(各チェーンの公式一覧を集めた無料データ) ③重要チェーンの公式一覧 ④食品営業の許可・届出の公開データ(コスモス・業務スーパーなど10チェーン) から店を取り直して main に置く。公開リポジトリなので無料。
+# ②〜④は、取れないチェーンだけ前のデータを使う。
 # 取れないとき・店数が5%をこえて減ったときは、何も変えずに失敗で終わる(前のデータのまま動く)。
 on:
   schedule:
-    - cron: "47 18 2 * *"   # JST 毎月3日 3:47
+    - cron: "47 18 2-4 * *"   # JST 毎月3日 3:47。元データの混雑で失敗したときだけ、4日・5日の同じ時刻にやり直す(今月分が済んでいれば何もしない)
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,13 +19,23 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - run: python3 tools/fetch_shoken_stores.py /tmp/stores_raw.json
-      - run: python3 tools/fetch_shoken_atp.py || echo 前回のデータを使う
-      - run: sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; python3 tools/fetch_shoken_official.py || echo 前回のデータを使う
-      - run: python3 tools/build_shoken_stores.py /tmp/stores_raw.json
-      - name: commit
+      - id: done
         run: |
-          git add shoken/data/s tools/shoken_atp.json tools/shoken_official.json
+          if [ "${{ github.event_name }}" = schedule ] && python3 -c "import json,sys,time;t=json.load(open('shoken/data/s/index.json'))['t'];sys.exit(0 if t[:7]==time.strftime('%Y-%m') and t[8:]>='02' else 1)"; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo 今月分は済み; fi
+      - if: steps.done.outputs.skip != '1'
+        run: python3 tools/fetch_shoken_stores.py /tmp/stores_raw.json
+      - if: steps.done.outputs.skip != '1'
+        run: python3 tools/fetch_shoken_atp.py || echo 前回のデータを使う
+      - if: steps.done.outputs.skip != '1'
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; python3 tools/fetch_shoken_official.py || echo 前回のデータを使う
+      - if: steps.done.outputs.skip != '1'
+        run: python3 tools/fetch_shoken_food.py || echo 前回のデータを使う
+      - if: steps.done.outputs.skip != '1'
+        run: python3 tools/build_shoken_stores.py /tmp/stores_raw.json
+      - name: commit
+        if: steps.done.outputs.skip != '1'
+        run: |
+          git add shoken/data/s tools/shoken_atp.json tools/shoken_official.json tools/shoken_food.json
           git diff --cached --quiet && { echo "変更なし"; exit 0; }
           git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "商圏日販マップ 店舗データ更新 $(TZ=Asia/Tokyo date '+%F')"
           for i in 1 2 3; do git push -q origin HEAD:main && exit 0; sleep 10; git pull -q --rebase origin main; done
