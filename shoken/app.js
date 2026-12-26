@@ -25,6 +25,7 @@ $('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビ
 const KEY = 'shoken-v1';
 const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', mon: '', own: {}, name: '' };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && (!Array.isArray(S[k]) || Array.isArray(o[k]))) S[k] = o[k]; } catch (e) {}
+const HERE = '現在地'; if (S.name === HERE) S.name = '';   // 開き直したときは、もう現在地とは限らない
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let CITY, COMP, PREF, SP, SPI, STN = [], chunk = {}, cur = null, online = true;
 const NF = 13, RS = [500, 1000, 1500, 2000, 3000, 5000];
@@ -397,6 +398,32 @@ $('sf').addEventListener('submit', async e => {
   for (const x of r) { const b = document.createElement('button'); b.type = 'button'; b.textContent = x[0]; b.onclick = () => pick(x); $('hits').append(b); }
 });
 function pick(x) { $('hits').innerHTML = ''; $('q').blur(); move(x[1], x[2], x[0], true); }
+// 現在地。押したときだけ端末に聞く。場所は計算と地図の表示に使い、BizOrderには送らない
+// 「許可しない」のあとにもう一度押したとき:ブラウザが許可の画面を出さずに断ったら、1回だけ開き直して聞き直す(iPhone)。それでも断られたら、許可のしかたを出す
+const AGAIN = 'shoken-here', UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const reask = () => { try { sessionStorage.setItem(AGAIN, '1'); } catch (e) { return false; } location.reload(); return true; };
+function howto() {
+  const st = IOS ? (/CriOS|FxiOS|EdgiOS/.test(UA) ? ['iPhoneの「設定」→「アプリ」→ お使いのブラウザを開く', '「位置情報」を「許可しない」以外にする'] : ['iPhoneの「設定」→「アプリ」→「Safari」→「位置情報」を「確認」にする', '「設定」→「プライバシーとセキュリティ」→「位置情報サービス」をオンにし、その中の「SafariのWebサイト」を「許可しない」以外にする'])
+    : /Android/.test(UA) ? ['画面の上、アドレスの左のマークを押す', '「権限」→「位置情報」を許可にする'] : ['画面の上、アドレスの左のマークを押す', '「位置情報」を許可にする'];
+  $('hh2').innerHTML = `<b>位置情報が「許可しない」になっています</b><p>ブラウザが許可の画面を出さない設定です。次の手順で変えられます。</p><ol>${st.map(x => `<li>${x}</li>`).join('')}</ol><button type="button" class="btn">変えたので、もう一度試す</button>`;
+  $('hh2').hidden = false; $('hh2').querySelector('button').onclick = () => { if (!reask()) here(false); };
+}
+function here(again) {
+  const b = $('here'), t0 = Date.now(), end = t => { b.disabled = false; say(t); }; b.disabled = true; $('hh2').hidden = true; $('hits').innerHTML = ''; $('q').blur(); say('現在地を調べています…');
+  navigator.geolocation.getCurrentPosition(async p => {
+    const { latitude: la, longitude: lo, accuracy: ac } = p.coords;
+    if (!(la > 20 && la < 46 && lo > 122 && lo < 154)) return end('現在地が日本の外のようです。住所か駅名で探してください。');
+    $('q').value = ''; await move(la, lo, HERE, true); b.disabled = false;
+    if (ac > 300) say(`現在地は約${ac < 1000 ? n0(Math.ceil(ac / 100) * 100) + 'm' : (ac / 1000).toFixed(1) + 'km'}ずれている場合があります。違うときは、地図を押してピンを直してください。`);
+  }, e => {
+    if (e.code !== 1) return end('現在地がわかりませんでした。もう一度押すか、住所で探してください。');
+    if (Date.now() - t0 > 600) return end('位置情報が許可されませんでした。使うときは、もう一度「現在地にピンを刺す」を押してください。');   // いま画面で断った
+    if (IOS && !again && reask()) return;
+    end(''); howto();
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+}
+if (!navigator.geolocation) $('here').hidden = true;
+$('here').addEventListener('click', () => here(false));
 document.addEventListener('click', e => { if (!e.target.closest('#sf')) $('hits').innerHTML = ''; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('hits').innerHTML = ''; });
 
@@ -425,6 +452,7 @@ for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('in
     $('chk').innerHTML = [...SP.groups.map(g => g[0]), ...SP.daily].map(n => `<label><input type="checkbox" value="${n}"${S.off.includes(n) ? '' : ' checked'}><span>${n}${sub(n)}</span></label>`).join('');
     $('chk').addEventListener('change', e => { S.off = [...$('chk').querySelectorAll('input:not(:checked)')].map(x => x.value); save(); goal(); });
     rbtn(); const mapReady = initMap().catch(e => { $('bg').textContent = '地図を表示できませんでした。'; console.error(e); }); await calc(); await mapReady;
+    let ag = null; try { ag = sessionStorage.getItem(AGAIN); sessionStorage.removeItem(AGAIN); } catch (e) {} if (ag && navigator.geolocation) here(true);
   } catch (e) { say('データを読み込めませんでした。ページを開き直してください。'); throw e; }
 })();
 function localStorageHas() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
