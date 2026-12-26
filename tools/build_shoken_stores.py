@@ -3,7 +3,7 @@
 使い方:python3 tools/build_shoken_stores.py /tmp/stores_raw.json [--check]
 種類:0=食品スーパー 1=ディスカウントストア 2=コンビニ 3=ドラッグストア。分け方を変えるときは DS・CV・DR を直す
 店数が前回より5%をこえて減ったら、止めて更新しない(元データのこわれを防ぐ)"""
-import collections, hashlib, json, math, os, re, sys, unicodedata
+import collections, datetime, hashlib, json, math, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from shoken_chains import C as CH, OFF
 OUT = os.path.join(os.path.dirname(__file__), '..', 'shoken', 'data', 's')
 END = r'(?=$|[\s・(].*|.*店$)'
@@ -94,6 +94,45 @@ def official(keep):
     print('合計', *[sum(r[i] for r in REP) for i in range(1, 7)])
     return keep
 
+# 食品営業許可・届出の公開データ(fetch_shoken_food.py)との突き合わせ。(まとまり, 種類, 今の店の見分け方, 1=公開データに無く店名もあやしい店は消す)
+FOOD = [('コスモス', 3, r'コスモス', 1), ('業務スーパー', 1, r'業務用?スーパー', 0), ('サンドラッグ', 3, r'サンドラッグ', 0), ('クスリのアオキ', 3, r'(クスリ|くすり|薬)のアオキ', 0), ('ゲンキー', 3, r'ゲンキー|GENKY', 0), ('薬王堂', 3, r'薬王堂', 0), ('ダイレックス', 1, r'ダイレックス', 0), ('サツドラ', 3, r'サツドラ|サッポロドラッグ', 0), ('キリン堂', 3, r'キリン堂', 0), ('ザグザグ', 3, r'ザグザグ', 0)]
+HEAD = {'コスモス': 'ドラッグコスモス', 'サツドラ': 'サツドラ'}
+def food(keep):
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shoken_food.json')
+    if not os.path.exists(f): return keep
+    F = json.load(open(f))['s']; day = datetime.date.today().isoformat()
+    for g, k, rx, drop in FOOD:
+        rx = re.compile(rx, re.I); L = [x for x in F if x[0] == g and x[3] and not (x[7] and x[7] < day) and not re.search(r'フードサービス|調剤|事務|倉庫|センター|店内(?!$)', x[1])]
+        if g == 'コスモス': L = [x for x in L if re.search(r'ドラッ?[グク]|ドラック|薬品', x[1])]
+        bn = lambda n: re.sub(r'[\s・()（）\-]|店内?$|薬局', '', rx.split(nf(n))[-1]).replace('薬品', '').replace('ヶ', 'ケ').replace('ケ', 'が').replace('ノ', 'の').replace('之', 'の')
+        W = []
+        for x in sorted(L, key=lambda x: (x[5] != '', x[1])):   # 同じ店の二重の届出を1つに
+            if x[5] in ('1', '2', '3'): continue   # 町の中心までしか分からない場所は使わない
+            if any((bn(x[1]) == bn(w[1]) and far(x[3], x[4], w[3], w[4]) < 5000) or far(x[3], x[4], w[3], w[4]) < 80 for w in W): continue
+            W.append(x)
+        M = [q for q in keep if q[0] == k and rx.search(q[1])]; ids = {id(q) for q in M}; keep = [q for q in keep if id(q) not in ids]; use = set(); rest = []; add = []
+        def pick(x, ok):
+            c = sorted((far(x[3], x[4], q[2], q[3]), j) for j, q in enumerate(M) if j not in use and abs(x[3] - q[2]) < .06 and abs(x[4] - q[3]) < .07)
+            return next((j for m, j in c if ok(m, M[j])), None)
+        for x in W:   # 1回目=店名が同じ(5km以内)
+            j = pick(x, lambda m, q: m < 5000 and bn(q[1]) and bn(q[1]) == bn(x[1]))
+            if j is None: rest.append(x)
+            else: use.add(j)
+        for x in rest:   # 2回目=近い店(500m以内)
+            j = pick(x, lambda m, q: m < 500)
+            nm = re.sub(r'\s+', ' ', (HEAD.get(g, g) + ' ' + re.sub(r'^\s*薬品', '', rx.split(nf(x[1]))[-1]).strip())).strip()
+            nm = nm if nm.endswith('店') else re.sub('店内$', '店', nm)
+            if j is None: add.append([k, nm[:40], x[3], x[4], chain(nm)])
+            else:
+                use.add(j)
+                if not bn(M[j][1]): M[j][1] = nm[:40]   # 店名のない登録に店名を入れる
+        out = [j for j, q in enumerate(M) if drop and j not in use and (not q[1].endswith('店') or re.search(r'ハーモニー|ガーデン|B&D|ファミリー|はず店', q[1]))]
+        # 公開データに無い店のうち、公開データの店のすぐ近くにあるものは同じ店の二重の登録とみて外す
+        out += [j for j, q in enumerate(M) if j not in use and j not in out and any(far(q[2], q[3], x[3], x[4]) < (300 if drop or not bn(q[1]) else 100) for x in W)]
+        M = [q for j, q in enumerate(M) if j not in out]; keep += M + add
+        print('公開データ', g, '届出', len(W), '一致', len(use), '足した', len(add), '外した', len(out), '計', len(M) + len(add))
+    return keep
+
 def fix(keep):   # 当サイトで確かめた開店・閉店(tools/shoken_stores_fix.json)を足し引きする
     F = json.load(open(os.path.join(os.path.dirname(__file__), 'shoken_stores_fix.json')))
     for x in F['del']:
@@ -128,7 +167,7 @@ def main(raw, check):
         if any(same(q) for q in near): dup += 1; continue
         if k == 9: s[0] = 0
         grid[gx, gy].append(s); keep.append(s)
-    keep = fix(official(keep))
+    keep = fix(food(official(keep)))
     m = collections.defaultdict(list)
     for k, n, la, lo, _ in keep: m[f'{int(la * 1.5):02d}{int(lo - 100):02d}'].append([k, n, round(la * 1e5), round(lo * 1e5)])
     cnt = [sum(x[0] == k for x in keep) for k in range(4)]

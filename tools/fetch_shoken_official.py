@@ -2,7 +2,7 @@
 """商圏日販マップの店舗データ④:All the Places に入っていない重要チェーンを、公式の店舗一覧(店名と住所だけ)から取る。
 場所は国土交通省「位置参照情報」(番地の代表点)で出し、見つからない住所だけ国土地理院の住所検索で調べる。結果=tools/shoken_official.json
 チェーンごとに、取れない・前回より1割をこえて減ったときは、前回の結果をそのまま残す
-業務スーパー・サンドラッグ・コスモスは、サイトの規約で複製・転載が禁じられているため、公式の一覧を使わない(2026-12-26確認)"""
+業務スーパー・サンドラッグ・コスモスは、サイトの規約で複製・転載が禁じられているため、公式サイトの一覧を使わない(2026-12-26確認)。サンドラッグとオーケーは環境省が公開する一覧を使う"""
 import collections, csv, html, io, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request, zipfile
 OUT = os.path.join(os.path.dirname(__file__), 'shoken_official.json')
 UA = {'User-Agent': 'bizorder.jp shoken-map (https://bizorder.jp/about.html)', 'Accept-Language': 'ja'}
@@ -17,14 +17,26 @@ PREF = '(?:北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県
 
 def lopia(): return [(nf(n), nf(a)) for n, a in re.findall(r'<dt>([^<]+)</dt><dd>([^<]+)<', T('https://lopia.jp/shops/')) if re.match(PREF, nf(a))]
 def biga(): return [(nf(n), nf(a)) for n, a in re.findall(r"<a href='shop/[^']*'>([^<]+)</a></td><td class='medium'>[^<]*<br />([^<]+)<", T('https://www.biga.co.jp/shop/'))]
-def ok():   # 公式サイトが2026/12/25から閉鎖中。環境省「選ぼう!3Rキャンペーン」2025年の実施店舗一覧(PDF)を使う
-    open('/tmp/ok.pdf', 'wb').write(get('https://www.re-style.env.go.jp/img/3r-campaign/2025/pdf/ok-corporation.pdf'))
-    t = subprocess.run(['pdftotext', '-layout', '/tmp/ok.pdf', '-'], capture_output=True, text=True).stdout; R = []
-    for l in t.splitlines():
-        m = re.match(r'^\s*\d+\s+(オーケー.*?店)\s+\d{3}-?\d{4}\s+(' + PREF + r'.*?)\s+0\d+-\d+-\d+', nf(l) and unicodedata.normalize('NFKC', l))
-        if m: R.append((nf(m.group(1)), nf(m.group(2))))
-    return R
-SRC = {'オーケー': (1, ok, 120), 'ビッグ・エー': (1, biga, 250), 'ロピア': (1, lopia, 120)}
+def moe(label, head):   # 環境省「選ぼう!3Rキャンペーン」の実施店舗一覧(PDF・毎年10月)。いちばん新しい年のページから、チェーンの名前でファイルを探す
+    def f():
+        y = int(time.strftime('%Y', time.gmtime(time.time() + 32400)))
+        for y in (y, y - 1):
+            b = f'https://www.re-style.env.go.jp/3r-campaign/{y}/'
+            try: h = T(b)
+            except Exception: continue
+            m = next((m for m in re.finditer(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', h, re.S) if re.search(label, nf(m.group(2)) + ''.join(re.findall(r'alt="([^"]*)"', m.group(2))))), None)
+            if not m: continue
+            open('/tmp/moe.pdf', 'wb').write(get(urllib.parse.urljoin(b, m.group(1))))
+            t = subprocess.run(['pdftotext', '-layout', '/tmp/moe.pdf', '-'], capture_output=True, text=True).stdout; R = []; bad = []
+            for l in t.splitlines():
+                l = nf(l); q = re.match(r'^\d+\s+(.+?)\s+(?:〒\s*)?\d{3}-?\d{4}\s+(' + PREF + r'.*?)(?:\s+0\d+-\d+-\d+.*|\s+\d+月\d+日.*|)$', l)
+                if q: n = nf(q.group(1)); R.append((n if re.search(head, n) else head + ' ' + n, nf(q.group(2))))
+                elif re.match(r'^\d+\s', l): bad.append(l)
+            print(label, y, '年', len(R), '読めない行', len(bad), bad[:6], flush=True)
+            return R
+        return []
+    return f
+SRC = {'オーケー': (1, moe('オーケー', 'オーケー'), 150), 'サンドラッグ': (3, moe('^サンドラッグ', 'サンドラッグ'), 800), 'ビッグ・エー': (1, biga, 250), 'ロピア': (1, lopia, 120)}
 
 # ---- 住所→場所
 KD = {c: i for i, c in enumerate('〇一二三四五六七八九')}
