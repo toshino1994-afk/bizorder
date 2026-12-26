@@ -4,8 +4,8 @@ const PROD = /(^|\.)bizorder\.jp$/.test(location.hostname), SK = PROD ? '../shok
 const $ = i => document.getElementById(i), E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }), n0 = x => Math.round(x).toLocaleString('ja-JP');
 let pick = null;
-const KEY = 'chirashi-v6', S = { mode: 'area', lat: 35.3276, lon: 139.3495, r: 10000, name: '平塚駅', ch: ['ビッグ・エー', 'コモディイイダ', '食品館あおば', 'フレッセイ', 'タイヨー・ビッグハウス'], day: '', cat: '', cmp: false, home: '', fav: [], my: [], fc: [] };
-try { if (PROD) { const o = JSON.parse(localStorage.getItem('shoken-v1') || 'null'); if (o && isFinite(o.lat) && isFinite(o.lon)) Object.assign(S, { home: o.name || '選んだ場所', lat: o.lat, lon: o.lon,  name: o.name || '選んだ場所' }); } const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && Array.isArray(o[k]) === Array.isArray(S[k])) S[k] = o[k]; } catch (e) {}
+const KEY = 'chirashi-v7', S = { mode: 'area', lat: 35.3276, lon: 139.3495, r: 10000, name: '平塚駅', ch: ['ビッグ・エー', 'コモディイイダ', '食品館あおば', 'フレッセイ', 'タイヨー・ビッグハウス'], day: '', cat: '', cmp: false, home: '', fav: [], my: [], fc: [] };
+try { if (PROD) { const o = JSON.parse(localStorage.getItem('shoken-v1') || 'null'); if (o && isFinite(o.lat) && isFinite(o.lon)) Object.assign(S, { lat: o.lat, lon: o.lon,  name: o.name || '選んだ場所' }); } const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && Array.isArray(o[k]) === Array.isArray(S[k])) S[k] = o[k]; } catch (e) {}
 { const q = new URLSearchParams(location.search), m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(q.get('p') || ''), r = +q.get('r'); if (m) { S.mode = 'area'; S.lat = +m[1]; S.lon = +m[2]; S.name = (q.get('n') || '選んだ場所').slice(0, 30); if (r >= 100 && r <= 10000) S.r = r; } const t = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(q.get('s') || ''); if (t) { S.mode = 'area'; if (!m) { S.lat = +t[1]; S.lon = +t[2]; S.name = (q.get('sn') || '選んだ店').slice(0, 40); } pick = { n: (q.get('sn') || '店名の登録なし').slice(0, 40), la: +t[1], lo: +t[2] }; } if (m || t) S.home = S.name; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let HIST = null, D, SEA, CHN, LNK, small = 0, PREF, CITY, STN, SIX, map, all = false, near = [], word = '', seq = 0, labs = []; const chunk = {};
@@ -44,6 +44,7 @@ const cheap = g => { const u = g.map(unitOf); if (new Set(g.map(o => o[0])).size
 const price = (o, c) => { const u = unitOf(o), one = o[7] === 1; return `<div class="pr"><b>${n0(o[9])}</b>円 <small>税込${tax(c, o[9], o[10] === '酒')}円</small></div>${u[0] && !(one || o[8] === 'g' && o[7] === 100) ? `<small class="sub">${u[0]}あたり${u[1] < 100 ? (Math.round(u[1] * 10) / 10) : n0(u[1])}円</small>` : ''}`; };
 const span = o => o[1] === o[2] ? day(o[1]) + '限り' : `${day(o[1])}〜${day(o[2])}`, C = id => D.chains.find(c => c.id === id);
 function draw() {
+  if (S.day !== 'all' && (!S.day || S.day < TODAY)) S.day = TODAY;
   save(); document.body.classList.toggle('first', !S.home); $('hn').textContent = S.home ? S.name : ''; const area = S.mode === 'area', P = picked(); $('area').hidden = !area; $('chain').hidden = area; for (const b of $('tab').children) b.setAttribute('aria-pressed', b.dataset.m === S.mode);
   drawFc(); if (area) drawArea(); else { drawChain(); $('rest').hidden = false; }
   // 日付:今日から登録のある日まで
@@ -88,7 +89,7 @@ function drawFc() {
   const open = !S.home || ed, reg = D.chains.filter(c => !c.my).map(c => c.name), w = kana($('fcq').value.trim()); $('fch').classList.toggle('open', open);
   $('fct').textContent = open ? 'お気に入りのチェーンを選ぶ' : 'お気に入りのチェーン';
   const L = open ? CHN.filter(c => !w || kana(c[0]).includes(w)).sort((x, y) => reg.includes(y[0]) - reg.includes(x[0]) || y[1] - x[1]).slice(0, w ? 24 : reg.length + 5).map(c => c[0]) : S.fc;
-  $('fcl').innerHTML = (open ? [...new Set([...S.fc, ...L])] : L).map(n => `<button type="button" data-c="${E(n)}" ${open ? `aria-pressed="${S.fc.includes(n)}"` : `aria-label="${E(n)}の特売だけを見る"`}>${reg.includes(n) ? '<i class="dot on"></i>' : ''}${E(n)}</button>`).join('') || '<p class="sub">見つかりませんでした。</p>';
+  $('fcl').innerHTML = (open ? [...new Set([...S.fc, ...L])] : L).map(n => `<button type="button" data-c="${E(n)}" ${open ? `aria-pressed="${S.fc.includes(n)}"` : `aria-label="${E(n)}の特売だけを見る"`}>${reg.includes(n) ? '<i class="dot on"></i>' : ''}${E(n)}</button>`).join('') || (open ? '<p class="sub">見つかりませんでした。</p>' : '');
   const no = S.fc.filter(n => !reg.includes(n)); $('fcm').textContent = open ? `${S.fc.length}/5 選択中。赤い丸は、特売の価格を見られるチェーンです。${no.length ? no.join('・') + 'は公式チラシへのリンクだけです。' : ''}` : S.fc.length ? '名前を押すと、そのチェーンだけの特売を見られます' : 'よく行くチェーンを選ぶと、いつも先頭に並びます';
   $('fcgo').hidden = !S.fc.length; $('fcgo').textContent = S.fc.length > 1 ? `選んだ${S.fc.length}つの特売を見くらべる` : 'このチェーンの特売を見る'; $('fce').hidden = !S.home; $('fce').textContent = ed ? '閉じる' : S.fc.length ? '選び直す' : 'チェーンを選ぶ';
 }
