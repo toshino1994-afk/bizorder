@@ -1,0 +1,17 @@
+name: 試し fill
+on:
+  push:
+    branches: [kuro/shoken-fill]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && python3 tools/ov3.py
+      - run: |
+          git add tools/fill_out.json
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "試し:fill"
+          git push -q origin HEAD:kuro/shoken-fill
