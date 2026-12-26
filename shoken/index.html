@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商圏分析マップ|人口・昼間人口・必要な日販がわかる無料ツール</title>
+<meta name="description" content="住所か地図のピンで場所を選ぶだけ。半径内の人口・世帯数・年齢構成と食料品の支出額を、2025年国勢調査と家計調査から計算。目標シェアと必要な日販もわかる無料の商圏分析マップ。">
+<meta name="robots" content="noindex,nofollow"><meta property="og:title" content="商圏分析マップ"><meta property="og:description" content="場所と半径を選ぶだけ。商圏の人口・昼間人口・年齢・食料品の支出と、必要な日販・シェアがわかる無料のサイト。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/shoken/"><meta property="og:image" content="https://bizorder.jp/shoken/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://bizorder.jp/shoken/"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+:root{color-scheme:light;--ink:#1a2238;--navy:#24365e;--sub:#5d6575;--line:#e5e7eb;--red:#8f2a2a;--paper:#f3f5fa;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;overflow-x:clip}
+a{color:var(--navy)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #b8892a;outline-offset:2px}
+h1,h2,.num{font-family:var(--serif);font-weight:900}
+h2{font-size:22px;line-height:1.4;border-bottom:1px solid var(--navy);padding-bottom:6px;margin-bottom:12px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;line-height:1.4}
+th{font-size:13px;color:var(--sub);font-weight:600;vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+.sub{font-size:14px;color:var(--sub)}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+td+td{white-space:nowrap}
+@media(max-width:480px){table{font-size:13px}th,td{padding:8px 2px}.kpi b{font-size:26px!important}.kpi em{display:inline-block;font-size:13px!important}}
+</style></head><body>
+<style>
+.top{padding-top:18px}.top h1{font-size:26px;line-height:1.25}.top p{font-size:14px;color:var(--sub);margin:2px 0 8px}
+.top nav{display:flex;gap:4px 18px;flex-wrap:wrap;border-top:3px double var(--navy);border-bottom:1px solid var(--line)}
+.top nav a{font-weight:700;font-size:15px;text-decoration:none;padding:9px 0}
+.find{display:grid;gap:10px;padding-block:14px}
+.find form{display:flex;gap:8px;position:relative}.find input[type=search]{flex:1;height:48px;padding:0 14px;border:1px solid var(--navy);border-radius:10px;font-size:16px;background:#fff}
+.btn{height:48px;padding:0 20px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+.btn.w{background:#fff;color:var(--navy)}
+.rad{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rad button{height:44px;padding:0 12px;border:1px solid #c5cad6;border-radius:999px;background:#fff;font-weight:600;font-size:14px}
+.rad button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rad label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.rad input{width:92px;height:44px;border:1px solid var(--navy);border-radius:10px;padding:0 10px;font-size:16px;text-align:right}
+#hits{position:absolute;top:52px;left:0;right:0;z-index:1100;background:#fff;border:1px solid var(--navy);border-radius:10px;overflow:auto;max-height:320px;box-shadow:0 8px 24px #1a223833}
+#hits:empty{display:none}#hits button{display:block;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:#fff}#hits button:hover{background:var(--paper)}
+#msg{font-size:14px;color:var(--red);font-weight:600}#msg:empty{display:none}
+.main{display:grid;gap:24px}
+.mapbox{position:relative}#map{height:min(56vh,460px);border:1px solid var(--navy);border-radius:10px;background:#eef1f6;z-index:0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--sub);padding-top:6px}.leg i{display:inline-block;width:18px;height:12px;margin-right:4px;vertical-align:-1px}
+.leg label{display:flex;align-items:center;gap:6px;min-height:32px;color:var(--ink);font-weight:600}.leg input{width:18px;height:18px;accent-color:var(--navy)}
+.pin{width:30px;height:40px}.lab{white-space:nowrap;font-size:12px;font-weight:600;color:#38435c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important}.lab.st{color:var(--red)}
+.maplibregl-map{font:inherit}.maplibregl-ctrl-group button{width:40px;height:40px}#ph{position:absolute;top:10px;right:10px;z-index:2;height:40px;padding:0 14px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:14px}
+@media(min-width:960px){.find{grid-template-columns:minmax(0,1fr) auto;align-items:start}.main{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:32px}.mapbox{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 90px);max-height:820px;min-height:420px}}
+</style>
+<header class="wrap top"><h1>商圏分析マップ</h1><p>場所と半径を選ぶと、必要な日販とシェア、人口、食料品の支出がわかります</p>
+<nav aria-label="ページ内"><a href="#goal">① シェアと日販</a><a href="#area">② 商圏の人口</a><a href="#food">③ 食料品の支出</a><a href="#about">計算の方法</a></nav></header>
+<div class="wrap find"><form id="sf" role="search"><input type="search" id="q" aria-label="住所・駅名・建物名" placeholder="住所・駅名・建物名(例:横浜ランドマークタワー)" autocomplete="off"><button class="btn">探す</button><div id="hits"></div></form>
+<div class="rad" id="rad" role="group" aria-label="半径"></div><p id="msg" role="status"></p></div>
+<main class="wrap main">
+<div class="mapbox"><div id="map" aria-label="地図。押した場所にピンが移動します"></div><button type="button" id="ph" hidden>航空写真にする</button>
+<div class="leg"><label><input type="checkbox" id="heat">人口の色</label><span id="lg"></span><span id="bg"></span></div></div>
+<div>
+<style>
+section{margin-bottom:36px}
+.place{font-weight:700;margin-bottom:12px}.place small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi div{padding:10px 0;border-bottom:1px solid var(--line)}.kpi span{display:block;font-size:14px;color:var(--sub)}.kpi b{font-size:30px;line-height:1.25}.kpi em{font-style:normal;font-size:15px;font-weight:600;margin-left:3px}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 7.4em;gap:10px;align-items:center;padding:6px 0;font-size:15px;line-height:1.35}
+.bar small{display:block;font-size:13px;color:var(--sub)}.bar .t{height:20px;background:var(--paper);position:relative}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--navy)}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}.bar .v{text-align:right;font-variant-numeric:tabular-nums}.bar .v b{font-size:16px}
+.key{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 0;align-items:center}.key i{flex:none;width:16px;height:10px;margin:0 5px 0 14px}.key i:first-child{margin-left:0}.k1{background:var(--navy)}.key .k2{height:6px;background:#c08a4e}.key .k3{width:2px;height:14px;background:var(--red)}
+.bar .cy{grid-column:2;height:6px;margin-top:-8px;background:#c08a4e}.bar .cv{grid-column:3;margin-top:-10px;text-align:right;font-size:13px;color:#8a5a22;font-variant-numeric:tabular-nums}
+</style>
+<p class="place" id="place"></p>
+<style>
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 10px}.chk label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.chk label{align-items:flex-start!important;padding:6px 0;line-height:1.4}.chk small{display:block;font-size:13px;color:var(--sub);line-height:1.4}.chk input{margin-top:1px;width:20px;height:20px;accent-color:var(--navy);flex:none}
+.goal{display:grid;gap:14px;margin:14px 0}.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;border:1px solid var(--navy);border-radius:10px;overflow:hidden}.mode button{min-height:48px;padding:6px 4px;border:0;background:#fff;color:var(--navy);font-weight:700;font-size:15px}.mode button[aria-pressed=true]{background:var(--navy);color:#fff}.g[hidden]{display:none}
+.g{background:var(--navy);color:#fff;border-radius:12px;padding:16px}.g.b{background:var(--red)}
+.g label{font-weight:700;font-size:15px;display:block}.g .in{display:flex;align-items:center;gap:8px;margin:6px 0 12px;font-weight:700}.g input{width:100%;height:50px;border:0;border-radius:8px;padding:0 12px;font-size:22px;font-weight:700;text-align:right;background:#fff;color:var(--ink)}
+.g output{display:block;font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.2;overflow-wrap:anywhere}.g p{font-size:14px;line-height:1.6;margin-top:6px}
+.g :focus-visible{outline-color:#fff}
+tr.now td{background:var(--paper);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+</style>
+<section id="goal"><h2>① シェアと日販</h2><p class="sub">自分の店で売る項目にチェックを入れてください。その支出だけで計算します。結果は目安です。競合店の強さは入っていません。</p>
+<div class="chk" id="chk"></div><p class="lead" style="margin-top:10px" id="mk"></p>
+<div class="mode" id="mode" role="group" aria-label="計算のしかた"><button type="button" data-m="sh">シェアから日販を出す</button><button type="button" data-m="ds">日販からシェアを出す</button></div>
+<div class="goal"><div class="g" id="gs"><label for="sh">目標のシェアを入れる</label><div class="in"><input id="sh" type="text" inputmode="decimal" autocomplete="off"><span>%</span></div><span>必要な日販</span><output id="o1" for="sh"></output><p id="p1"></p></div>
+<div class="g b" id="gd" hidden><label for="ds">目標の日販を入れる</label><div class="in"><input id="ds" type="text" inputmode="decimal" autocomplete="off"><span style="white-space:nowrap">万円</span></div><span>必要なシェア</span><output id="o2" for="ds"></output><p id="p2"></p></div></div>
+<h3 id="rh">半径を変えたときの比較</h3><p class="sub" id="rs"></p><table id="rt"><thead><tr><th>半径</th><th>人口</th><th>世帯数</th><th id="r1"></th></tr></thead><tbody></tbody></table>
+<h3>項目ごとの日販の目安</h3><p class="sub" id="cs"></p><table id="ct"><thead><tr><th>項目</th><th>1世帯あたり・1日</th><th>日販の目安</th></tr></thead><tbody></tbody></table></section>
+<section id="area"><h2>② 商圏の人口</h2><p class="sub">国勢調査をもとにした推計です。半径が小さいほど誤差が大きくなります。</p><div class="kpi" id="kpi"></div>
+<h3>夜間人口と昼間人口</h3><div id="dn"></div><p class="dr" id="dt"></p><p class="sub">昼間人口は、通勤・通学で出入りする人を足し引きした数です。買い物客や観光客は入りません。</p>
+<h3>年齢の3区分</h3><p class="key" data-n="1"></p><div id="age3"></div>
+<h3>年齢別の人数</h3><p class="key"></p><div id="age8"></div>
+<h3>世帯の人数</h3><p class="key"></p><div id="hh"></div></section>
+<style>
+.two{display:grid;gap:8px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}.sel{display:grid;gap:4px;margin:10px 0}.sel label{font-size:14px;font-weight:600}.sel select{height:46px;border:1px solid var(--navy);border-radius:10px;padding:0 10px;background:#fff;font-size:16px;width:100%}
+.lead{font-size:16px;margin-bottom:6px}.dr{margin:8px 0 4px;font-size:15px;font-weight:600}.kpi small{display:block;font-size:13px;color:var(--sub);line-height:1.5}.lead b{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--red);white-space:nowrap}
+#items tr.s td{font-size:13px;color:var(--sub);border-bottom-style:dotted}#items tr.s td:first-child{padding-left:18px}
+#items .m{display:block;height:4px;background:var(--navy);margin-top:3px}#items tfoot td{font-weight:700;border-top:2px solid var(--navy)}
+#flead small,#mk small{display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.5}#items td b{font-size:18px}#items .s td b{font-size:14px;font-weight:600}
+.lnk{background:none;border:0;color:var(--navy);font-weight:700;text-decoration:underline;padding:10px 0;font-size:15px}
+</style>
+<section id="food"><h2>③ 食料品の支出</h2><p class="lead" id="flead"></p>
+<div class="sel"><label for="regp">支出のもとにする地域</label><div class="two"><select id="regp" aria-label="都道府県"></select><select id="reg" aria-label="市区町村"></select></div><p class="sub" id="rn"></p></div>
+<div class="mode" id="unit" role="group" aria-label="表の金額"><button type="button" data-u="hh">1世帯あたり</button><button type="button" data-u="all">商圏全体</button></div>
+<table id="items"><thead><tr><th>項目</th><th id="ih">1世帯あたり・月</th><th>食料の中の割合</th><th>消費支出の中の割合</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<button class="lnk" id="more" aria-expanded="false">細かい項目も見る</button>
+<h3>消費支出の全体(1世帯・月)</h3><div id="major"></div></section>
+<aside class="ads" data-place="mid" hidden></aside>
+</div></main>
+<style>
+.about{background:var(--paper);padding:28px 0;margin-top:8px}.about h2{border-color:#c5cad6}.about ul{padding-left:1.3em;font-size:15px;max-width:52em}.about li{margin:4px 0}.about .c{display:grid;gap:8px 40px}@media(min-width:860px){.about .c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ads{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:28px;font-size:14px}.ads small{display:block;color:var(--sub);font-size:13px}
+.sis{padding-top:26px}.sis a{display:grid;grid-template-columns:11em minmax(0,1fr) auto;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5}.sis b{color:var(--navy)}
+.foot{font-size:13px;color:var(--sub);padding-top:18px;padding-bottom:40px;line-height:1.9}
+</style>
+<section class="about" id="about" style="margin-bottom:0"><div class="wrap"><h2>計算の方法</h2><div class="c"><div><h3>人口と世帯</h3><ul>
+<li>2025年(令和7年)国勢調査の町丁・字ごとの実数を使っています。</li>
+<li>町の数字を、約250m四方のマスに分けています。分け方は2020年の人口の分布に合わせた推計です。</li>
+<li>円にかかるマスは、かかった面積の分だけ数えます。</li>
+<li>半径が小さいほど、誤差が大きくなります。500m以上がおすすめです。</li>
+<li>世帯数は一般世帯の数です。寮や施設の世帯は入りません。</li>
+<li>年齢の割合は、年齢がわからない人を除いて計算しています。</li>
+<li>平均年齢と人口の増減は、町丁・字ごとの2025年と2020年の国勢調査の数字から計算した推計です。町の名前や区域が変わった所は、市区町村の増減を使っています。</li>
+<li>夜間人口は、そこに住んでいる人の数です(2025年)。</li>
+<li>昼間人口=夜間人口-通勤・通学で出ていく人+働きに来る人・通学に来る人。小さい範囲の数字は公表されていないため推計です。</li>
+<li>出ていく人の割合は、2020年国勢調査の約500mのマスの数字です。来る人は、2020年の市区町村ごとの人数を、2021年の事業所の従業者数に合わせて分けました。学生は、学校などで働く人の数に合わせています。</li>
+<li>昼間人口は、2025年の住民に、2020年に届け出のあった勤め先・学校の場所を当てはめています。その日に実際に出勤した人数ではありません。2015年と2020年の昼夜の比は、人口2万人を超える市区町村の約93%で差が3ポイント以内でした(当サイトの計算)。2025年の勤め先・学校の結果は、2027年5月までに公表される予定です。</li><li>15歳未満の通学は、家の近くとみなしています。</li></ul></div>
+<div><h3>支出と日販</h3><ul>
+<li>2025年平均の家計調査の、1世帯あたりの支出を使っています(消費税込み)。</li>
+<li>2人以上の世帯は、県庁所在市と政令指定都市はその市の数字です。</li><li>ほかの市町村は推計です。県庁所在市の数字に、2024年の全国家計構造調査でわかった地域の差を掛けています。人口15万人以上の市はその市、ほかは県内の地域(総務省の区分)との差です。東京23区は、23区全体の数字です。</li>
+<li>1人の世帯は、地方ごとの数字です。市ごとの数字は公表されていません。</li>
+<li>商圏の支出=2人以上の世帯数×支出+1人の世帯数×支出。</li>
+<li>日販=商圏の支出(月)×12÷365×シェア。</li>
+<li>市ごとの調査は世帯数が少なく、年によって動きます。目安として使ってください。</li>
+<li>商圏の外から来るお客さまと、昼だけいる人の買い物は入りません。</li><li>競合店の数や強さは入っていません。売上の予測ではありません。</li></ul></div></div>
+<h3>出典</h3><p class="sub">総務省統計局「令和7年国勢調査 小地域集計」「令和2年国勢調査 小地域集計・地域メッシュ統計」「令和2年国勢調査 従業地・通学地集計(不詳補完結果を含む)」「令和3年経済センサス‐活動調査 地域メッシュ統計」「家計調査 2025年平均」「令和6年全国家計構造調査」(e-Stat)、国土交通省「国土数値情報(駅別乗降客数・行政区域)」、町丁・字の境界はGeolonia「e-stat-boundary-2020」(CC BY 4.0)、市区町村の境界はスマートニュース メディア研究所「japan-topography」。いずれも加工して作成しています。地図の背景はOpenFreeMap(© OpenMapTiles、データ © OpenStreetMap contributors)、航空写真は国土地理院の地理院タイル、住所の検索は国土地理院、建物名の検索はOpenStreetMapのNominatimを使います。国が作成・保証した数字ではありません。</p></div></section>
+<div class="wrap"><aside class="ads" data-place="foot" hidden style="margin-top:24px"></aside><div class="sis" id="sis"><h2>姉妹サイト</h2></div>
+<footer class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder<br>選んだ場所と入力した数字は、この端末の中だけに保存します。検索した言葉は、国土地理院とOpenStreetMapに送られます。地図と航空写真は、OpenFreeMapと国土地理院から読みこみます。利用状況を知るため、Googleアナリティクス(Cookieを使用)で計測しています。</footer></div>
+<script src="lib/maplibre-gl.js"></script><script src="app.js"></script></body></html>
