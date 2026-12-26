@@ -25,6 +25,7 @@ $('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビ
 const KEY = 'shoken-v1';
 const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', mon: '', own: {}, name: '' };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && (!Array.isArray(S[k]) || Array.isArray(o[k]))) S[k] = o[k]; } catch (e) {}
+const HERE = '現在地'; if (S.name === HERE) S.name = '';   // 開き直したときは、もう現在地とは限らない
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let CITY, COMP, PREF, SP, SPI, STN = [], chunk = {}, cur = null, online = true;
 const NF = 13, RS = [500, 1000, 1500, 2000, 3000, 5000];
@@ -397,6 +398,17 @@ $('sf').addEventListener('submit', async e => {
   for (const x of r) { const b = document.createElement('button'); b.type = 'button'; b.textContent = x[0]; b.onclick = () => pick(x); $('hits').append(b); }
 });
 function pick(x) { $('hits').innerHTML = ''; $('q').blur(); move(x[1], x[2], x[0], true); }
+// 現在地。押したときだけ端末に聞く。場所は計算と地図の表示に使い、BizOrderには送らない
+if (!navigator.geolocation) $('here').hidden = true;
+$('here').addEventListener('click', () => {
+  const b = $('here'), end = t => { b.disabled = false; say(t); }; b.disabled = true; $('hits').innerHTML = ''; $('q').blur(); say('現在地を調べています…');
+  navigator.geolocation.getCurrentPosition(async p => {
+    const { latitude: la, longitude: lo, accuracy: ac } = p.coords;
+    if (!(la > 20 && la < 46 && lo > 122 && lo < 154)) return end('現在地が日本の外のようです。住所か駅名で探してください。');
+    $('q').value = ''; await move(la, lo, HERE, true); b.disabled = false;
+    if (ac > 300) say(`現在地は約${ac < 1000 ? n0(Math.ceil(ac / 100) * 100) + 'm' : (ac / 1000).toFixed(1) + 'km'}ずれている場合があります。違うときは、地図を押してピンを直してください。`);
+  }, e => end(e.code === 1 ? '位置情報の使用が許可されていません。スマホやブラウザの設定で許可するか、住所で探してください。' : '現在地がわかりませんでした。もう一度押すか、住所で探してください。'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+});
 document.addEventListener('click', e => { if (!e.target.closest('#sf')) $('hits').innerHTML = ''; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('hits').innerHTML = ''; });
 
