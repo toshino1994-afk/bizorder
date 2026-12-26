@@ -1,0 +1,22 @@
+name: 商圏日販マップの店舗データ更新
+# 試作中:作業用の枝 kuro/shoken-stores に push したときだけ動く。結果は枝 stores-raw に置く。公開リポジトリなので無料。
+on:
+  push:
+    branches: [kuro/shoken-stores]
+    paths: ["tools/fetch_shoken_stores.py"]
+permissions:
+  contents: write
+concurrency:
+  group: shoken-stores
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_shoken_stores.py /tmp/stores_raw.json
+      - name: publish to stores-raw branch
+        run: |
+          mkdir /tmp/out && cd /tmp/out && git init -q -b stores-raw && cp /tmp/stores_raw.json . && git add .
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "stores raw"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stores-raw
