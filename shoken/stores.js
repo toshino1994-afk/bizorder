@@ -33,7 +33,8 @@ function sOpen(i) {
 }
 function storeLayer() {   // 地図の準備ができたら app.js から呼ばれる
   ST.forEach((s, k) => { const c = document.createElement('canvas'); c.width = c.height = 52; const g = c.getContext('2d'); g.beginPath(); g.arc(26, 26, 23, 0, 7); g.fillStyle = s[2]; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '700 27px "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s[1], 26, 27.5); map.addImage('st' + k, g.getImageData(0, 0, 52, 52), { pixelRatio: 2 }); });
-  map.addSource('st', { type: 'geojson', data: fc([]), attribution: '店舗 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+  // 道路地図があるときは、地図の側にOpenStreetMapの出典が出るので重ねない
+  map.addSource('st', { type: 'geojson', data: fc([]), ...(plain ? { attribution: '店舗 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } : {}) });
   map.addLayer({ id: 'st', type: 'symbol', source: 'st', layout: { 'icon-image': ['concat', 'st', ['to-string', ['get', 'k']]], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 11, .32, 13, .55, 15, .9, 17, 1.1] } });
   map.on('mousemove', e => { map.getCanvas().style.cursor = sAdd ? 'crosshair' : sHit(e).length ? 'pointer' : ''; }); sShow();
 }
