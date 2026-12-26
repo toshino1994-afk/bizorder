@@ -212,10 +212,20 @@ try:
   import html as _h, os as _os
   ip=_os.path.join(_os.path.dirname(_os.path.abspath(sys.argv[3] if len(sys.argv)>3 else 'data.json')),'index.html')
   NM=dict(top='1面',gen='総合',pol='政治・外交',eco='経済・政策',gm='グローバル市場',shop='出店・新業態',prod='新商品・販促',num='月次・決算',ma='M&A・経営',trd='業界・トレンド',com='値上げ・価格',reg='地域')
-  ls=sorted([a for a in out if a.get('u') and a.get('h')],key=lambda a:(a.get('d',''),a.get('sc',0)),reverse=True)[:30]
+  # 2026-12-26 SEO:小売→外食→食品の順に、当サイトの要約と「業界への影響」つきの記事を5本ずつ(直近7日・新しい順)。残りは見出しだけ15本
   day=(fl.get('updated') or '')[:10]
-  li=''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a> <small>(%s・%s)</small></li>'%(_h.escape(a['u'],True),_h.escape(a['h']),_h.escape(a.get('m','')),_h.escape(NM.get(a.get('c'),'ニュース'))) for a in ls)
-  blk='<!--SEO--><section id="seo" class="w" aria-label="きょうの見出し"><h2>きょうの見出し(%s)</h2><ul>%s</ul></section><!--/SEO-->'%(_h.escape(day),li)
+  import datetime as _d2
+  lim=(_d2.date.fromisoformat(day)-_d2.timedelta(days=7)).isoformat() if day else ''
+  al=sorted([a for a in out if a.get('u') and a.get('h')],key=lambda a:(a.get('d',''),a.get('sc',0)),reverse=True)
+  E_=lambda x:_h.escape(str(x or ''),True);used=set();blk=''
+  for k,n in (('ret','小売'),('dine','外食'),('food','食品')):
+    ar=[a for a in al if not a.get('b') and a.get('s') and k in a.get('k',[]) and a['id'] not in used and a.get('d','')>=lim][:5]
+    if not ar: continue
+    used|={a['id'] for a in ar}
+    blk+='<h2>%s業界の最新ニュース</h2>'%n+''.join('<h3><a href="%s" rel="noopener" target="_blank">%s</a></h3><p>%s</p>%s<p><small>%s・%s</small></p>'%(E_(a['u']),E_(a['h']),E_(a['s']),('<p><b>業界への影響:</b>%s</p>'%E_(a['i']) if a.get('i') else ''),E_(a.get('m')),E_(a.get('d'))) for a in ar)
+  ls=[a for a in al if a['id'] not in used][:15]
+  li=''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a> <small>(%s・%s)</small></li>'%(E_(a['u']),E_(a['h']),E_(a.get('m')),E_(NM.get(a.get('c'),'ニュース'))) for a in ls)
+  blk='<!--SEO--><section id="seo" class="w" aria-label="小売・外食・食品の最新ニュース"><p>BizFreshは、小売・外食・食品のニュースを毎日まとめる無料のサイトです(%s更新)。要約と「業界への影響」は当サイトの文章です。</p>%s<h2>そのほかの見出し</h2><ul>%s</ul><p><a href="/ind/ret.html">小売業界の今週のまとめ</a> ・ <a href="/ind/dine.html">外食業界</a> ・ <a href="/ind/food.html">食品業界</a></p></section><!--/SEO-->'%(E_(day),blk,li)
   s=open(ip,encoding='utf-8').read()
   s2=re.sub(r'<!--SEO-->.*?<!--/SEO-->',lambda m:blk,s,flags=re.S)
   if s2!=s: open(ip,'w',encoding='utf-8').write(s2)
