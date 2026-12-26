@@ -23,10 +23,10 @@ $('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビ
 
 // ---------- 状態 ----------
 const KEY = 'shoken-v1';
-const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', munit: 'hh', mon: '', own: {}, name: '' };
+const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', mon: '', own: {}, name: '' };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && (!Array.isArray(S[k]) || Array.isArray(o[k]))) S[k] = o[k]; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-let CITY, COMP, PREF, SP, SPI, STN = [], chunk = {}, cur = null, open = false, online = true;
+let CITY, COMP, PREF, SP, SPI, STN = [], chunk = {}, cur = null, online = true;
 const NF = 13, RS = [500, 1000, 1500, 2000, 3000, 5000];
 const say = t => { $('msg').textContent = t || ''; };
 
@@ -156,9 +156,9 @@ function draw() {
   // 1世帯あたり と 商圏全体 の切り替え(この表だけ)
   const whole = S.unit === 'all', amt = v => whole ? `<b>${yen(v).replace(/円$/, '')}</b>円` : `<b>${n0(v / per)}</b>円`;
   for (const b of $('unit').children) b.setAttribute('aria-pressed', String((b.dataset.u === 'all') === whole)); $('ih').textContent = whole ? '商圏全体・月' : '1世帯あたり・月';
-  const tr = (n, c, mx) => { const v = mk(sp, n, a); return `<tr class="${c}"><td>${n}${c ? '' : `<span class="m" style="width:${mx ? v / mx * 100 : 0}%"></span>`}</td><td>${amt(v)}</td><td>${pc(food ? v / food : 0)}</td><td>${pc(all ? v / all : 0)}</td></tr>`; };
+  const tr = (n, c, mx, k) => { const v = mk(sp, n, a); return `<tr class="${c}"><td>${NM(n, k)}${c ? '' : `<span class="m" style="width:${mx ? v / mx * 100 : 0}%"></span>`}</td><td>${amt(v)}</td><td>${pc(food ? v / food : 0)}</td><td>${pc(all ? v / all : 0)}</td></tr>`; };
   const mx = Math.max(...SP.groups.map(g => mk(sp, g[0], a)));
-  $('items').tBodies[0].innerHTML = SP.groups.map(g => tr(g[0], '', mx) + (open ? g[1].map(x => tr(x, 's')).join('') : '')).join('');
+  $('items').tBodies[0].innerHTML = SP.groups.map(g => tr(g[0], '', mx, g[1].length) + (XG.has(g[0]) ? g[1].map(x => tr(x, 's')).join('') : '')).join('');
   $('items').tFoot.innerHTML = `<tr><td>食料の合計</td><td>${amt(food)}</td><td>100%</td><td>${pc(all ? food / all : 0)}</td></tr>`;
   const mj = SP.major.map(n => [n, mk(sp, n, a) / per]), mjm = Math.max(...mj.map(x => x[1]), 1), tot = all / per;
   $('major').innerHTML = mj.map(x => bar(x[0], '', x[1], tot, mjm, '円')).join('') + `<p class="sub">合計 ${n0(tot)}円。2人以上の世帯は${E(sp.q.kind === 'proxy' ? sp.q.by : sp.two[1])}、1人の世帯は${E(sp.one[1])}の数字です。</p>`;
@@ -188,7 +188,7 @@ function goal() {
 
 // ---------- 直近12か月の表・自店のシェア・エクセル ----------
 // 2人以上の世帯=家計調査のその月の数字。1人の世帯は月の数字がないので、年平均を2人以上の世帯と同じ月ごとの動きで割りふる
-let MON = null, mopen = false; const XG = new Set();   // XG=内訳を開いている項目
+let MON = null, tab = 'a'; const XG = new Set();   // XG=内訳を開いている項目
 const mkey = m => m[0] + '-' + String(m[1]).padStart(2, '0'), mname = m => `${m[0]}年${m[1]}月`;
 function mval(sp, n, k, a) { const i = SPI[n], base = sp.q.base || sp.two, b = base[2][i], r = k < 0 ? 1 : b ? MON.two[SP.two.indexOf(base)][k][i] / b : 0; return r * mk(sp, n, a); }   // 商圏全体・その月。k=-1は12か月の平均
 const TOP = () => [...SP.groups.map(g => g[0]), ...SP.daily];
@@ -197,15 +197,15 @@ const NM = (n, k) => k ? `<button type="button" class="xb" data-g="${n}" aria-ex
 const LAB = n => n === '食料' ? '食料の合計' : n;
 const ownv = (k, n) => { const o = S.own[k]; if (!o || o[n] === undefined || o[n] === '') return null; const v = parseFloat(String(o[n]).normalize('NFKC').replace(/,/g, '')); return isFinite(v) && v >= 0 ? v : null; };
 const shp = x => x > 1 ? '100%超' : pc(x, x < .1 ? 2 : 1);
+const XN = () => SP.groups.filter(g => g[1].length).length;
 function drawM() {
-  if (!mopen || !MON || !cur) return; const a = cur.a, sp = spend(), per = a.hh || 1, all = S.munit === 'all', M = MON.months, f = v => all ? yen(v).replace(/円$/, '') : n0(v / per);
-  for (const b of $('munit').children) b.setAttribute('aria-pressed', String((b.dataset.u === 'all') === all));
-  $('mnote').textContent = `${sp.q.name}・${all ? '商圏全体' : '1世帯あたり'}・1か月の金額(円)。左が新しい月です。項目名を押すと、内訳が開きます。1人の世帯は月ごとの公表がないため、年の平均を同じ月ごとの動きで割りふった推計です。${sp.q.kind === 'ratio' ? `${sp.q.by}の月ごとの数字から推計しています。` : ''}`;
+  $('mall').textContent = XG.size < XN() ? '＋ 内訳をすべて開く' : '− 内訳をすべて閉じる';
+  if (tab === 'a' || !MON || !cur) return; const a = cur.a, sp = spend(), per = a.hh || 1, all = S.unit === 'all', M = MON.months, f = v => all ? yen(v).replace(/円$/, '') : n0(v / per);
+  $('mnote').textContent = `${sp.q.name}・${all ? '商圏全体' : '1世帯あたり'}・1か月の金額(円)。左が新しい月です。1人の世帯は月ごとの公表がないため、年の平均を同じ月ごとの動きで割りふった推計です。${sp.q.kind === 'ratio' ? `${sp.q.by}の月ごとの数字から推計しています。` : ''}`;
   $('mt').innerHTML = `<thead><tr><th>項目</th>${M.map(m => `<th>${m[0]}年<br>${m[1]}月</th>`).join('')}<th>12か月の<br>平均</th></tr></thead><tbody>${rowsM().map(([n, c, k]) => `<tr class="${['', 's', 'sum'][c]}"><td>${NM(n, k)}</td>${M.map((m, k) => `<td>${f(mval(sp, n, k, a))}</td>`).join('')}<td>${f(mval(sp, n, -1, a))}</td></tr>`).join('')}</tbody>`;
   if (S.mon !== 'avg' && !M.some(m => mkey(m) === S.mon)) S.mon = mkey(M[0]);
   $('msel').innerHTML = M.map(m => `<option value="${mkey(m)}">${mname(m)}</option>`).join('') + '<option value="avg">12か月の平均</option>'; $('msel').value = S.mon;
   $('ot').innerHTML = `<thead><tr><th>項目</th><th>自店の売上<br>(万円・月)</th><th>商圏の支出<br>(月)</th><th>自店の<br>シェア</th></tr></thead><tbody>${rowsM().filter(r => r[1] !== 2).map(([n, c, k]) => `<tr class="${c ? 's' : ''}" data-n="${n}"><td>${NM(n, k)}</td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="${n}の自店の売上(万円)" value="${E((S.own[S.mon] || {})[n] || '')}"></td><td></td><td></td></tr>`).join('')}</tbody><tfoot><tr><td>入れた項目の合計</td><td></td><td></td><td></td></tr></tfoot>`;
-  $('mall').textContent = XG.size < SP.groups.length ? '内訳をすべて開く' : '内訳をすべて閉じる';
   share();
 }
 function share() {
@@ -213,14 +213,16 @@ function share() {
   for (const tr of $('ot').tBodies[0].rows) { const n = tr.dataset.n, m = mval(sp, n, k, a), v = ownv(S.mon, n); tr.cells[2].textContent = yen(m); tr.cells[3].innerHTML = v === null ? '—' : m ? `<b>${shp(v * 1e4 / m)}</b>` : '—'; if (v !== null && !tr.className) { so += v * 1e4; sm += m; } }
   const f = $('ot').tFoot.rows[0]; f.cells[1].textContent = sm ? yen(so) : '—'; f.cells[2].textContent = sm ? yen(sm) : '—'; f.cells[3].innerHTML = sm ? `<b>${shp(so / sm)}</b>` : '—';
 }
-$('mopen').addEventListener('click', async () => {
-  mopen = !mopen; $('mopen').setAttribute('aria-expanded', String(mopen)); $('mp').hidden = !mopen; $('mopen').textContent = mopen ? '直近12か月の表をたたむ' : '直近12か月のデータを見る(自店のシェア・エクセル)';
-  if (!mopen) return; $('mnote').textContent = '読み込んでいます…';
-  try { if (!MON) { const r = await fetch('data/spend_m.json', { cache: 'no-cache' }); if (!r.ok) throw 0; MON = await r.json(); } drawM(); } catch (e) { $('mnote').textContent = 'データを読み込めませんでした。もう一度押してください。'; }
-});
-for (const id of ['mt', 'ot']) $(id).addEventListener('click', e => { const b = e.target.closest('.xb'); if (!b) return; const g = b.dataset.g; XG.has(g) ? XG.delete(g) : XG.add(g); drawM(); const f = $(id).querySelector(`.xb[data-g="${g}"]`); if (f) f.focus({ preventScroll: true }); });
-$('mall').addEventListener('click', () => { const all = XG.size < SP.groups.length; XG.clear(); if (all) for (const g of SP.groups) XG.add(g[0]); drawM(); });
-$('munit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.munit = b.dataset.u; save(); drawM(); } });
+async function loadM() { if (MON) return true; $('mst').textContent = '読み込んでいます…'; try { const r = await fetch('data/spend_m.json', { cache: 'no-cache' }); if (!r.ok) throw 0; MON = await r.json(); $('mst').textContent = ''; return true; } catch (e) { $('mst').textContent = 'データを読み込めませんでした。もう一度押してください。'; return false; } }
+async function setTab(t) {
+  tab = t; for (const b of $('tabs').children) { const on = b.dataset.t === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }
+  for (const x of ['a', 'm', 's']) $('t' + x).hidden = x !== t || (x !== 'a' && !MON); $('unit').hidden = t === 's'; if (t === 'a') $('mst').textContent = '';
+  if (t !== 'a' && await loadM() && tab === t) { $('t' + t).hidden = false; drawM(); }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
+$('tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (!d) return; e.preventDefault(); const t = ['a', 'm', 's'][(['a', 'm', 's'].indexOf(tab) + d) % 3]; setTab(t); $('tabs').querySelector(`[data-t=${t}]`).focus(); });
+for (const id of ['items', 'mt', 'ot']) $(id).addEventListener('click', e => { const b = e.target.closest('.xb'); if (!b) return; const g = b.dataset.g; XG.has(g) ? XG.delete(g) : XG.add(g); draw(); const f = $(id).querySelector(`.xb[data-g="${g}"]`); if (f) f.focus({ preventScroll: true }); });
+$('mall').addEventListener('click', () => { if (!cur) return; const all = XG.size < XN(); XG.clear(); if (all) for (const g of SP.groups) if (g[1].length) XG.add(g[0]); draw(); });
 $('msel').addEventListener('change', e => { S.mon = e.target.value; save(); drawM(); });
 $('ot').addEventListener('input', e => { const n = e.target.closest('tr').dataset.n, o = S.own[S.mon] || (S.own[S.mon] = {}); if (e.target.value.trim()) o[n] = e.target.value.trim(); else delete o[n]; save(); share(); });
 $('oclr').addEventListener('click', () => { delete S.own[S.mon]; save(); drawM(); });
@@ -261,8 +263,8 @@ function xlsx() {
     ['xl/styles.xml', `${X}<styleSheet xmlns="${SM}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.0"/></numFmts><fonts count="4"><font><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="14"/><color rgb="FF24365E"/><name val="游ゴシック"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF24365E"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF6CC"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD9DEEA"/></left><right style="thin"><color rgb="FFD9DEEA"/></right><top style="thin"><color rgb="FFD9DEEA"/></top><bottom style="thin"><color rgb="FFD9DEEA"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">${xf(0, 0, 0, 0)}${xf(0, 1, 2, 1, 'center')}${xf(3, 0, 0, 1)}${xf(164, 0, 3, 1)}${xf(10, 0, 0, 1)}${xf(0, 2, 0, 0)}${xf(3, 2, 0, 1)}${xf(10, 2, 0, 1)}${xf(0, 3, 0, 0)}</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
     ...sh.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, s[1]])]);
 }
-$('xl').addEventListener('click', () => {
-  if (!MON || !cur) return; const u = URL.createObjectURL(xlsx()), l = document.createElement('a'); l.href = u; l.download = `商圏日販マップ_${(S.name || $('place').firstChild.textContent.split(' ')[0]).replace(/[\\/:*?"<>|\s]/g, '').slice(0, 24)}_${S.r}m_${mkey(MON.months[0])}.xlsx`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+$('xl').addEventListener('click', async () => {
+  if (!cur || !await loadM()) return; const u = URL.createObjectURL(xlsx()), l = document.createElement('a'); l.href = u; l.download = `商圏日販マップ_${(S.name || $('place').firstChild.textContent.split(' ')[0]).replace(/[\\/:*?"<>|\s]/g, '').slice(0, 24)}_${S.r}m_${mkey(MON.months[0])}.xlsx`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
 });
 
 // ---------- 地図(OpenFreeMap。リアルサイズ・アドベンチャーと同じ) ----------
@@ -403,7 +405,6 @@ $('heat').addEventListener('change', showHeat);
 // 都道府県を選んだら、まず県庁所在市を選ぶ
 $('regp').addEventListener('change', e => { const v = e.target.value, c = cur && cur.t && CITY[cur.t[0]]; if (v === '=') S.reg = '=全国'; else if (c && c[0].startsWith(v)) S.reg = ''; else { const m = towns(v), b = SP.two.find(x => x[0] === regionOf(v + '000')); S.reg = m.has(v + b[1]) ? v + b[1] : m.keys().next().value; } save(); draw(); });
 $('reg').addEventListener('change', e => { S.reg = e.target.value; save(); draw(); });
-$('more').addEventListener('click', () => { open = !open; $('more').textContent = open ? '細かい項目をたたむ' : '細かい項目も見る'; $('more').setAttribute('aria-expanded', String(open)); draw(); });
 $('unit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.unit = b.dataset.u; save(); if (cur) draw(); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; save(); if (cur) goal(); } });
 for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('input', () => { S[id] = $(id).value; save(); if (cur) goal(); }); }
