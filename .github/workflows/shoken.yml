@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "37 3 4-16 * *"   # JST 12:37(毎月4〜16日)
   workflow_dispatch:
+    inputs:
+      check:
+        description: 確認だけする年(空なら更新)
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -20,7 +24,10 @@ jobs:
           ref: main
           fetch-depth: 1
       - name: update
-        run: python3 tools/update_shoken_spend.py
+        env:
+          CHECK: ${{ inputs.check }}
+        run: |
+          if [ -n "$CHECK" ]; then python3 tools/update_shoken_spend.py --check "$CHECK"; else python3 tools/update_shoken_spend.py; fi
       - name: commit
         run: |
           git diff --quiet shoken/data/spend.json && { echo "変更なし"; exit 0; }
