@@ -134,6 +134,28 @@ def food(keep):
         print('公開データ', g, '届出', len(W), '一致', len(use), '足した', len(add), '外した', len(out), '計', len(M) + len(add))
     return keep
 
+TIDY = re.compile('|'.join(f'(?:{x[2]})' for x in FOOD), re.I)
+def tidy(keep):   # 食品営業の届出を使うチェーンの仕上げ:店ではない登録を外す・店名の後ろの業者名や売場名を取る・同じ店名が近くに2つあれば1つにする
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shoken_food.json'); F = collections.defaultdict(list); rest = []; M = []; ng = []; dup = []
+    key = lambda n: re.sub(r'^.*(?=コスモス)', '', re.sub(r'[\s・]', '', nf(n)))
+    for q in keep: (M if TIDY.search(q[1]) else rest).append(q)
+    ok = []
+    for q in M:
+        n = q[1]
+        if re.search(r'ヤマト運輸|PC$|号車|自動車営業| 事業$|洋菓子|コスモス館', n): ng.append(n); continue
+        m = TIDY.search(n); t = re.sub(r'^(.*?(?<!商)店)(?:[\s(（].*|店|(?:青果|鮮魚|精肉|惣菜)部.*|大三ミート.*|AC・STORE)$', r'\1', n[m.end():]); q[1] = n[:m.end()] + t; ok.append(q)
+    if os.path.exists(f):
+        for x in json.load(open(f))['s']:
+            if x[3]: F[key(x[1])].append(x)
+    near = lambda q: min([far(q[2], q[3], x[3], x[4]) for x in F.get(key(q[1]), [])] or [9e9])   # 届出の場所に近いほうを残す
+    G = collections.defaultdict(list)
+    for q in sorted(ok, key=near):
+        g = G[q[0], key(q[1])]
+        if q[1].endswith('店') and any(far(q[2], q[3], w[2], w[3]) < 2500 for w in g): dup.append(q[1]); continue
+        g.append(q); rest.append(q)
+    print('仕上げ 店ではない登録', len(ng), ng, '/同じ店の二重', len(dup), dup)
+    return rest
+
 def fix(keep):   # 当サイトで確かめた開店・閉店(tools/shoken_stores_fix.json)を足し引きする
     F = json.load(open(os.path.join(os.path.dirname(__file__), 'shoken_stores_fix.json')))
     for x in F['del']:
@@ -168,7 +190,10 @@ def main(raw, check):
         if any(same(q) for q in near): dup += 1; continue
         if k == 9: s[0] = 0
         grid[gx, gy].append(s); keep.append(s)
-    keep = fix(food(official(keep)))
+    keep = fix(tidy(food(official(keep))))
+    return save(keep, d['t'][:10], dup, check)
+
+def save(keep, day, dup, check):
     m = collections.defaultdict(list)
     for k, n, la, lo, _ in keep: m[f'{int(la * 1.5):02d}{int(lo - 100):02d}'].append([k, n, round(la * 1e5), round(lo * 1e5)])
     cnt = [sum(x[0] == k for x in keep) for k in range(4)]
@@ -184,6 +209,6 @@ def main(raw, check):
         if f.endswith('.json'): os.remove(os.path.join(OUT, f))   # LICENSE.txt は残す
     for k, v in m.items(): v.sort(key=lambda x: (x[2], x[3], x[1])); json.dump(v, open(os.path.join(OUT, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     v = hashlib.md5(json.dumps(sorted(m.items()), ensure_ascii=False).encode()).hexdigest()[:8]   # 中身が変わったときだけ変わる印(古い表示が残らないように)
-    json.dump({'t': d['t'][:10], 'v': v, 'n': cnt, 'f': sorted(m)}, open(ix, 'w'), separators=(',', ':'))
+    json.dump({'t': day, 'v': v, 'n': cnt, 'f': sorted(m)}, open(ix, 'w'), separators=(',', ':'))
     return keep
 if __name__ == '__main__': main(sys.argv[1], '--check' in sys.argv)
