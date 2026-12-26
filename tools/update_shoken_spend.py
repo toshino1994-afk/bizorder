@@ -3,11 +3,12 @@
 - もと:e-Stat 家計調査 家計収支編 二人以上の世帯 第1-1表(都市階級・地方・都道府県庁所在市別)の月次
 - 月ごとの数字(直近12か月)は shoken/data/spend_m.json に書く。画面の「直近12か月のデータ」の表で使う
 - 使う数字:直近12か月の平均(季節の動きをならすため)。月の数字1つだけでは使わない
+- 月ごとの数字は shoken/data/month.json(新しい月が先)
 - 1人世帯(年1回)・地域の差(2024年)は変えない
 - おかしい数字のときは何も書きかえずに失敗で終わる
 使い方:python3 tools/update_shoken_spend.py [--check 2025] (--check=その年の1〜12月の平均が、公表された年平均と合うかを見るだけ)"""
 import io,json,os,re,sys,time,urllib.parse,urllib.request,zipfile,html
-F='shoken/data/spend.json';FM='shoken/data/spend_m.json';H='https://www.e-stat.go.jp'
+F='shoken/data/spend.json';FM='shoken/data/month.json';FM='shoken/data/spend_m.json';H='https://www.e-stat.go.jp'
 def get(u):
     for k in range(4):
         try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (BizOrder shoken monthly update)'}),timeout=60).read()
@@ -73,4 +74,4 @@ for t in S['two']:t[2]=[round(x) for x in avg[t[1]]]
 S['term']=f'{a[0]}年{a[1]}月〜{b[0]}年{b[1]}月の平均';S['last']=list(b)
 # 新しい月から順に。two は spend.json の two と同じ並び
 json.dump({'months':[list(u) for u in use[::-1]],'two':[[[round(x) for x in M[u][t[1]]] for u in use[::-1]] for t in S['two']]},open(FM,'w',encoding='utf8'),separators=(',',':'))
-json.dump(S,open(F,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print('更新',S['term'],'全国',S['two'][0][2][:2],'横浜市',next(t[2][:2] for t in S['two'] if t[1]=='横浜市'))
+json.dump(S,open(F,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));json.dump({'m':[list(u) for u in use[::-1]],'v':{t[1]:[[round(x) for x in M[u][t[1]]] for u in use[::-1]] for t in S['two']}},open(FM,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print('更新',S['term'],'全国',S['two'][0][2][:2],'横浜市',next(t[2][:2] for t in S['two'] if t[1]=='横浜市'))

@@ -114,6 +114,7 @@ function spend() {
   const two = q.two, z = two[0] ? ZONE(+two[0].slice(0, 2)) : ZONE2[two[1]] || '全国', one = SP.one.find(t => t[1] === z);
   return { two, one, q, get: n => [two[2][SPI[n]], one[2][SPI[n]]] };
 }
+const TERM = () => SP.term || '2025年の平均';   // 支出の期間。毎月 tools/update_shoken_spend.py が書きかえる
 const mk = (sp, n, a) => { const [x, y] = sp.get(n); return x * (a.hh - a.one) + y * a.one; };   // 商圏全体・月
 
 // ---------- 表示 ----------
@@ -150,7 +151,7 @@ function draw() {
   const home = c ? c[0].slice(0, 2) : '', pv = S.reg.startsWith('=') || (!S.reg && !c) ? '=' : S.reg ? S.reg.slice(0, 2) : home;
   $('regp').innerHTML = PREF.map((x, i) => { const v = String(i + 1).padStart(2, '0'); return o(v, x + (v === home ? '(この場所)' : '')); }).join('') + o('=', '全国・地方の平均'); $('regp').value = pv;
   opt.innerHTML = pv === '=' ? SP.two.filter(x => !x[0]).map(x => o('=' + x[1], x[1])).join('') : [...towns(pv)].map(([k, x]) => c && k === GK(c) ? [0, o('', source(x).opt + '(この場所)')] : [1, o(k, source(x).opt)]).sort((x, y) => x[0] - y[0]).map(x => x[1]).join('');
-  $('rn').textContent = { own: `${sp.q.by}の数字です。`, area: `${sp.q.name}の平均です。`, proxy: `${sp.q.name}の数字は、調査した世帯が少なすぎるため、${sp.q.by}の数字を使っています。`, ratio: `推計です。${sp.q.by}の2025年の数字に、2024年の調査でわかった${sp.q.zn ? `「${sp.q.zn}」(${sp.q.name}を含む地域)` : sp.q.name}との差(食料は${sp.q.by}より${Math.abs(sp.q.d) < .05 ? '差なし' : Math.abs(sp.q.d).toFixed(1) + '%' + (sp.q.d > 0 ? '多い' : '少ない')})を掛けました。調べたのは約${sp.q.n}世帯です。` }[sp.q.kind];
+  $('rn').textContent = { own: `${sp.q.by}の数字です(${TERM()})。`, area: `${sp.q.name}の平均です(${TERM()})。`, proxy: `${sp.q.name}の数字は、調査した世帯が少なすぎるため、${sp.q.by}の数字を使っています(${TERM()})。`, ratio: `推計です。${sp.q.by}の数字(${TERM()})に、2024年の調査でわかった${sp.q.zn ? `「${sp.q.zn}」(${sp.q.name}を含む地域)` : sp.q.name}との差(食料は${sp.q.by}より${Math.abs(sp.q.d) < .05 ? '差なし' : Math.abs(sp.q.d).toFixed(1) + '%' + (sp.q.d > 0 ? '多い' : '少ない')})を掛けました。調べたのは約${sp.q.n}世帯です。` }[sp.q.kind];
   opt.value = S.reg || (pv === '=' ? '=全国' : '');
   // 1世帯あたり と 商圏全体 の切り替え(この表だけ)
   const whole = S.unit === 'all', amt = v => whole ? `<b>${yen(v).replace(/円$/, '')}</b>円` : `<b>${n0(v / per)}</b>円`;
@@ -161,7 +162,20 @@ function draw() {
   $('items').tFoot.innerHTML = `<tr><td>食料の合計</td><td>${amt(food)}</td><td>100%</td><td>${pc(all ? food / all : 0)}</td></tr>`;
   const mj = SP.major.map(n => [n, mk(sp, n, a) / per]), mjm = Math.max(...mj.map(x => x[1]), 1), tot = all / per;
   $('major').innerHTML = mj.map(x => bar(x[0], '', x[1], tot, mjm, '円')).join('') + `<p class="sub">合計 ${n0(tot)}円。2人以上の世帯は${E(sp.q.kind === 'proxy' ? sp.q.by : sp.two[1])}、1人の世帯は${E(sp.one[1])}の数字です。</p>`;
-  goal();
+  goal(); months();
+}
+// 直近12か月の表(左ほど新しい)。月ごとの公表は2人以上の世帯だけ
+let MD = null, mopen = false;
+async function months() {
+  $('mbox').hidden = !mopen; if (!mopen || !cur) return;
+  if (!MD) { $('mh').textContent = '読み込んでいます…'; try { MD = await fetch('data/spend_m.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); } catch (e) { $('mh').textContent = 'データを読み込めませんでした。もう一度押してください。'; return; } }
+  const { two, q } = spend(), bi = SP.two.findIndex(t => t[1] === (q.kind === 'area' ? two[1] : q.by)), base = SP.two[bi][2], M = MD.two[bi];
+  const v = (m, n) => { const i = SPI[n]; return M[m][i] * (base[i] ? two[2][i] / base[i] : 1); };
+  $('mh').textContent = `直近12か月の支出(${q.kind === 'proxy' ? q.by : q.name})`;
+  $('mn').textContent = `2人以上の世帯の、1世帯あたりの金額(円)です。左ほど新しい月です。${q.kind === 'ratio' ? `${q.by}の月ごとの数字に、地域の差を掛けた推計です。` : ''}1人の世帯は月ごとの公表がないため、上の表とは金額が違います。月ごとの数字は、調査の世帯数が少ないため大きく動くことがあります。`;
+  $('mt').tHead.innerHTML = '<tr><th scope="col">項目</th>' + MD.months.map((m, i) => `<th scope="col"${i ? '' : ' class="n"'}>${m[0]}年<br>${m[1]}月</th>`).join('') + '</tr>';
+  const row = (n, c, l) => `<tr class="${c}"><td>${l || n}</td>${MD.months.map((_, m) => `<td${m ? '' : ' class="n"'}>${n0(v(m, n))}</td>`).join('')}</tr>`;
+  $('mt').tBodies[0].innerHTML = row('食料', 't', '食料の合計') + SP.groups.map(g => row(g[0], '') + (open ? g[1].map(x => row(x, 's')).join('') : '')).join('');
 }
 // 一般世帯の人数の目安(4人以上は全国平均の4.40人で計算)
 const hhPeople = a => a.v[9] + a.v[10] * 2 + a.v[11] * 3 + a.v[12] * 4.40;
@@ -170,7 +184,7 @@ const selItems = () => [...SP.groups.map(g => g[0]), ...SP.daily].filter(n => !S
 const DAYV = v => v * 12 / 365;
 function goal() {
   const a = cur.a, sp = spend(), it = selItems(), day = x => it.reduce((s, n) => s + DAYV(mk(sp, n, x)), 0), m = day(a), sh = numv('sh'), ds = numv('ds');
-  $('mk').innerHTML = `チェックした項目の支出 1世帯あたり1日<b>${n0(m / (a.hh || 1))}円</b><small>月にすると${n0(m / (a.hh || 1) * 365 / 12)}円</small>`;
+  $('mk').innerHTML = `チェックした項目の支出 1世帯あたり 月<b>${n0(m / (a.hh || 1) * 365 / 12)}円</b><small>1日あたり${n0(m / (a.hh || 1))}円</small>`;
   $('o1').textContent = sh === null ? '—' : yen(m * sh / 100);
   $('p1').textContent = sh === null ? 'シェアを数字で入れてください。' : `1世帯${n0(m / (a.hh || 1))}円 × ${n0(a.hh)}世帯 × ${sh}%。月にすると${yen(m * sh / 100 * 365 / 12)}です。`;
   const need = m ? ds * 1e4 / m : NaN;
@@ -324,6 +338,7 @@ $('heat').addEventListener('change', showHeat);
 $('regp').addEventListener('change', e => { const v = e.target.value, c = cur && cur.t && CITY[cur.t[0]]; if (v === '=') S.reg = '=全国'; else if (c && c[0].startsWith(v)) S.reg = ''; else { const m = towns(v), b = SP.two.find(x => x[0] === regionOf(v + '000')); S.reg = m.has(v + b[1]) ? v + b[1] : m.keys().next().value; } save(); draw(); });
 $('reg').addEventListener('change', e => { S.reg = e.target.value; save(); draw(); });
 $('more').addEventListener('click', () => { open = !open; $('more').textContent = open ? '細かい項目をたたむ' : '細かい項目も見る'; $('more').setAttribute('aria-expanded', String(open)); draw(); });
+$('mbtn').addEventListener('click', () => { mopen = !mopen; $('mbtn').textContent = mopen ? '直近12か月のデータを閉じる' : '直近12か月のデータを表示する'; $('mbtn').setAttribute('aria-expanded', String(mopen)); months(); });
 $('unit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.unit = b.dataset.u; save(); if (cur) draw(); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; save(); if (cur) goal(); } });
 for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('input', () => { S[id] = $(id).value; save(); if (cur) goal(); }); }
@@ -332,8 +347,8 @@ for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('in
 (async () => {
   try {
     say('データを読み込んでいます…');
-    const [c, s, st] = await Promise.all([J('data/city.json'), J('data/spend.json'), J('data/station.json').catch(() => []), fetch('data/config.json', { cache: 'no-cache' }).then(r => r.json()).then(x => { CONF = x; }).catch(() => {})]);
-    DN = c.dn; AG = c.ag; GR = c.gr; CITY = c.city; COMP = c.comp; PREF = c.pref; SP = s; STN = st; FILES = new Set(c.files); SPI = Object.fromEntries(s.names.map((n, i) => [n, i])); NAT.a = c.nat;
+    const [c, s, st] = await Promise.all([J('data/city.json'), fetch('data/spend.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('spend'); return r.json(); }), J('data/station.json').catch(() => []), fetch('data/config.json', { cache: 'no-cache' }).then(r => r.json()).then(x => { CONF = x; }).catch(() => {})]);
+    DN = c.dn; AG = c.ag; GR = c.gr; for (const e of document.querySelectorAll('.term')) e.textContent = s.term || '2025年の平均'; CITY = c.city; COMP = c.comp; PREF = c.pref; SP = s; STN = st; FILES = new Set(c.files); SPI = Object.fromEntries(s.names.map((n, i) => [n, i])); NAT.a = c.nat;
     const first = !localStorageHas(); S.off = first ? ['外食', ...SP.daily] : S.off;
     if (first) S.name = '横浜駅';
     const sub = n => { const g = SP.groups.find(x => x[0] === n); return g && g[1].length ? `<small>${g[1].join('・')}</small>` : ''; };
