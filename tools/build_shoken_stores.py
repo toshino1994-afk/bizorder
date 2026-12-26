@@ -129,6 +129,7 @@ def food(keep):
         out = [j for j, q in enumerate(M) if drop and j not in use and (not q[1].endswith('店') or re.search(r'ハーモニー|ガーデン|B&D|ファミリー|はず店', q[1]))]
         # 公開データに無い店のうち、公開データの店のすぐ近くにあるものは同じ店の二重の登録とみて外す
         out += [j for j, q in enumerate(M) if j not in use and j not in out and any(far(q[2], q[3], x[3], x[4]) < (300 if drop or not bn(q[1]) else 100) for x in W)]
+        if out: print('外した店', g, [[M[j][1], round(M[j][2], 4), round(M[j][3], 4)] for j in out])   # あとで理由を追えるように残す
         M = [q for j, q in enumerate(M) if j not in out]; keep += M + add
         print('公開データ', g, '届出', len(W), '一致', len(use), '足した', len(add), '外した', len(out), '計', len(M) + len(add))
     return keep

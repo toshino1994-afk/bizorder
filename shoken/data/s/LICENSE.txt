@@ -4,6 +4,7 @@ https://opendatacommons.org/licenses/odbl/1-0/
 All the Places (https://www.alltheplaces.xyz/) の店は CC0 1.0 です。
 Overture Maps Foundation (https://overturemaps.org/) の店は、出どころにより CDLA Permissive 2.0(Meta など)または Apache License 2.0(Foursquare)です。本文は下にあります。
 食品営業の許可・届出から足した店の出典:Japan Food Facilities(各自治体・厚生労働省が公開する食品営業許可オープンデータを加工して作成)https://food.japan-facilities.com/attribution.html (CC BY・公共データ利用規約 PDL1.0 など。元データごとの条件は左のページ)
+この中に、厚生労働省「食品衛生申請等システム」のオープンデータ(公共データ利用規約 PDL1.0)を加工したものを含みます。
 変更点:2026年12月に BizOrder (https://bizorder.jp/) が、店を4種類に分け、店名をそろえ、重なりと閉店した店を除き、場所を加工しました。
 Modified by BizOrder, December 2026: classified into four types, names normalized, duplicates removed, locations adjusted.
 
