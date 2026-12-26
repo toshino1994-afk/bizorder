@@ -96,7 +96,7 @@ page('nippan','日販とは?計算方法とコンビニ・スーパーの平均�
 <tr><td>ローソン</td><td class="n">約60万円</td><td>2026年2月期・ナチュラルローソンを含む('''+ext('https://www.lawson.co.jp/company/ir/financial/monthly/2025/2026_2.html','同社の月次情報')+'''の12か月を平均)</td></tr>
 <tr><td>ファミリーマート</td><td class="n">58.5万円</td><td>2026年2月期・全店平均('''+ext('https://diamond-rm.net/market/accounting/549162/','ダイヤモンド・チェーンストア')+''')</td></tr>
 <tr><td>まいばすけっと</td><td class="n">71.7万円</td><td>2026年2月期('''+ext('https://biz-journal.jp/company/post_396111.html','ビジネスジャーナル')+''')</td></tr>
-<tr><td>食品スーパー</td><td class="n">約300万〜400万円</td><td>売場1,200〜1,600㎡の店の中央値('''+ext('https://www.super.or.jp/wp/wp-content/uploads/2026/03/NSAJ-Supermarket-hakusho2026.pdf','スーパーマーケット白書2026')+''')</td></tr></tbody></table></div>
+<tr><td>食品スーパー</td><td class="n">約300万〜400万円</td><td>標準的な店の中央値('''+ext('https://www.super.or.jp/wp/wp-content/uploads/2026/03/NSAJ-Supermarket-hakusho2026.pdf','スーパーマーケット白書2026')+''')</td></tr></tbody></table></div>
 <p>会社によって、数え方(入れる店や商品)が少しずつ違います。1万円単位の差を比べるより、大きな違いと、前の年からの動きを見てください。</p>
 <h2 id="split">日販を客数と客単価に分ける</h2>
 <p>日販が下がったときは、まず2つに分けます。</p>
@@ -153,7 +153,7 @@ assert sum(len(v) for _,v in CK)==30,sum(len(v) for _,v in CK)
 
 # ---- ハフモデル
 page('huff','ハフモデルとは?計算式と計算例(3店舗で試せる計算機つき)','ハフモデルとは、店の大きさと距離から、お客さまがどの店を選ぶかを確率で出す方法です。計算式、修正ハフモデルとの違い、2店舗の計算例、使うときの注意を、その場で試せる計算機つきで説明します。',
-'''<p><b>ハフモデルとは、店の魅力(おもに売場の広さ)と店までの距離から、ある町の人がどの店を選ぶかを確率で出す方法です。</b>「大きい店ほど選ばれ、遠い店ほど選ばれにくい」という考えを式にしたものです。'''+ext('https://www.Wikipedia.org/wiki/Huff_model','1963年にデイビッド・ハフが発表しました')+'''。</p>
+'''<p><b>ハフモデルとは、店の魅力(おもに売場の広さ)と店までの距離から、ある町の人がどの店を選ぶかを確率で出す方法です。</b>「大きい店ほど選ばれ、遠い店ほど選ばれにくい」という考えを式にしたものです。'''+ext('https://en.wikipedia.org/wiki/Huff_model','1963年にデイビッド・ハフが発表しました')+'''。</p>
 [[TOC]]
 <h2 id="fx">計算式</h2>
 <p class="fx">ある店を選ぶ確率 = その店の(売場面積 ÷ 距離<sup>λ</sup>) ÷ 全部の店の(売場面積 ÷ 距離<sup>λ</sup>)の合計</p>
@@ -241,8 +241,8 @@ page('guide','商圏分析とは?やり方を5つの手順で解説(無料ツー
 <h3>日販の目安を出す</h3>
 <p>食料品の支出は、1世帯あたり1日1,665円でした(酒類を含み、外食と日用品を除く)。シェア5%を取る場合は、次のようになります。</p>
 <p class="fx">1,665円 × 48,953世帯 × 5% = 約408万円(1日)</p>
-<div class="tw"><table><thead><tr><th>半径</th><th class="n">世帯数</th><th class="n">シェア5%の日販</th></tr></thead><tbody><tr><td>500m</td><td class="n">8,695</td><td class="n">72万円</td></tr><tr><td>1km</td><td class="n">48,953</td><td class="n">408万円</td></tr><tr><td>2km</td><td class="n">193,908</td><td class="n">1,610万円</td></tr><tr><td>3km</td><td class="n">419,671</td><td class="n">3,554万円</td></tr></tbody></table></div>
-<p>半径を広げると金額は大きくなりますが、遠くなるほど同じシェアは取りにくくなります。広い半径の数字を、そのまま売上の見込みにしないでください。</p>
+<div class="tw"><table><thead><tr><th>半径</th><th class="n">世帯数</th><th class="n">1世帯1日の支出</th><th class="n">シェア5%の日販</th></tr></thead><tbody><tr><td>500m</td><td class="n">8,695</td><td class="n">1,655円</td><td class="n">72万円</td></tr><tr><td>1km</td><td class="n">48,953</td><td class="n">1,665円</td><td class="n">408万円</td></tr><tr><td>2km</td><td class="n">193,908</td><td class="n">1,661円</td><td class="n">1,610万円</td></tr><tr><td>3km</td><td class="n">419,671</td><td class="n">1,694円</td><td class="n">3,554万円</td></tr></tbody></table></div>
+<p>半径ごとに住む世帯の人数や割合が違うため、1世帯の支出も少し変わります。半径を広げると金額は大きくなりますが、遠くなるほど同じシェアは取りにくくなります。広い半径の数字を、そのまま売上の見込みにしないでください。</p>
 <p class="cta"><a href="'''+sl(find('中野','東京都'))+'''">中野駅の商圏を地図で見る</a></p>
 <h2 id="data">無料で使えるデータとツール</h2>
 <p>当サイトの商圏日販マップのほか、国のjSTAT MAP・RESAS・e-Statが無料で使えます。違いは<a href="tools.html">無料の商圏分析ツールの選び方</a>で比べています。</p>
