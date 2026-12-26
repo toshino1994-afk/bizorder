@@ -19,7 +19,7 @@ if (/(^|\.)bizorder\.jp$/.test(location.hostname)) {
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s); gtag('js', new Date()); gtag('config', id);
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[rel~="sponsored"]'); if (a) gtag('event', 'ad_click', { ad_name: a.dataset.ad || '', ad_place: 'shoken', transport_type: 'beacon' }); }, true);
 }
-$('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビジネスニュース', 'https://bizorder.jp/'], ['BizFresh', '外食・小売・食品のニュース', 'https://bizorder.jp/fresh/'], ['ニュース用語図解', 'ニュースに出る言葉を、1日5問で', 'https://bizorder.jp/kotoba/'], ['ビジネス用語図解', 'フレームワークから会計・IT・心理まで500語', 'https://bizorder.jp/yougo/'], ['社会人MBA比較', 'MBA・ビジネススクールの学費・入試・講師', 'https://bizorder.jp/mba/'], ['運営者のnote', 'AIと一緒にアプリを作る記録', 'https://note.com/yamasan_2013']].map(s => `<a href="${s[2]}" target="_blank" rel="noopener"><b>${s[0]}</b><span>${s[1]}</span><span>›</span></a>`).join(''));
+$('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビジネスニュース', 'https://bizorder.jp/'], ['BizFresh', '外食・小売・食品のニュース', 'https://bizorder.jp/fresh/'], ['ニュース用語図解', 'ニュースに出る言葉を、1日5問で', 'https://bizorder.jp/kotoba/'], ['ビジネス用語図解', 'フレームワークから会計・IT・心理まで500語', 'https://bizorder.jp/yougo/'], ['社会人MBA比較', 'MBA・ビジネススクールの学費・入試・講師', 'https://bizorder.jp/mba/'], ['教養図解', '歴史・思想・ことばを1日1話', 'https://bizorder.jp/kyoyo/'], ['運営者のnote', 'AIと一緒にアプリを作る記録', 'https://note.com/yamasan_2013']].map(s => `<a href="${s[2]}" target="_blank" rel="noopener"><b>${s[0]}</b><span>${s[1]}</span><span>›</span></a>`).join(''));
 
 // ---------- 状態 ----------
 const KEY = 'shoken-v1';

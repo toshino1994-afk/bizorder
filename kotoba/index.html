@@ -417,7 +417,7 @@ function render(){
   if(view!=="quiz")A.insertAdjacentHTML("beforeend",'<div class="foot"><a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">運営者</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://bizorder.jp/about.html" target="_blank" rel="noopener">お問い合わせ</a><br>運営:BizOrder</div>');
   window.scrollTo(0,0);
 }
-const SISTERS=[["ビジネス用語図解","フレームワークから会計・IT・心理まで500語","/yougo/"],["BizOrder","業界に合わせたビジネスニュース","/"],["BizFresh","外食・小売・食品のニュース","/fresh/"],["社会人MBA比較","MBA・ビジネススクールの学費・入試・講師","/mba/"],["商圏日販マップ","商圏の人口・支出と、必要な日販がわかる","/shoken/"],["運営者のnote","AIと一緒にアプリを作る記録","https://note.com/yamasan_2013"]];
+const SISTERS=[["ビジネス用語図解","フレームワークから会計・IT・心理まで500語","/yougo/"],["BizOrder","業界に合わせたビジネスニュース","/"],["BizFresh","外食・小売・食品のニュース","/fresh/"],["社会人MBA比較","MBA・ビジネススクールの学費・入試・講師","/mba/"],["商圏日販マップ","商圏の人口・支出と、必要な日販がわかる","/shoken/"],["教養図解","歴史・思想・ことばを1日1話","/kyoyo/"],["運営者のnote","AIと一緒にアプリを作る記録","https://note.com/yamasan_2013"]];
 function sisterHTML(){return `<div class="sis"><div class="h2">姉妹サイト</div>${SISTERS.map(s=>`<a class="sisr" href="${s[2].startsWith("http")?s[2]:"https://bizorder.jp"+s[2]}" target="_blank" rel="noopener"><b>${s[0]}</b><span>${s[1]}</span><i>›</i></a>`).join("")}</div>`}
 function quitQuiz(){view="home";quiz=null;render()}
 function confirmReset(){S={cards:{},offset:0,last:null,streak:0,best:0,done:{},hints:0};save();view="home";toast("最初からにしました");return true}
