@@ -1,0 +1,29 @@
+name: 商圏日販マップの支出データ更新
+# 家計調査(2人以上の世帯)の新しい月が出たら、直近12か月の平均に作り直して main に置く。
+# 公表は毎月5〜13日ごろ。毎日見て、新しい月がなければ何もしない。公開リポジトリなので無料。
+on:
+  schedule:
+    - cron: "37 3 4-16 * *"   # JST 12:37(毎月4〜16日)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: shoken
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: update
+        run: python3 tools/update_shoken_spend.py
+      - name: commit
+        run: |
+          git diff --quiet shoken/data/spend.json && { echo "変更なし"; exit 0; }
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "商圏日販マップ 支出データ更新 $(TZ=Asia/Tokyo date '+%F')" shoken/data/spend.json
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; sleep 10; git pull -q --rebase origin main; done
+          exit 1
