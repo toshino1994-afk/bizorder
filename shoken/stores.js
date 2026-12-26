@@ -26,10 +26,11 @@ function sShow() {
   $('strs').hidden = !S.sdel.length; $('strs').textContent = `消した店を戻す(${n0(S.sdel.length)}店)`;
 }
 function sHide(i) { const q = sNow[i]; if (!q) return; if (q.own) S.sadd = S.sadd.filter(x => sKey(x) !== sKey(q.x)); else S.sdel.push(sKey(q.x)); save(); drawStores(); }
-function sOpen(i) {
+function sOpen(i, back) {
   const q = sNow[i]; if (!q || !map) return; if (sPop) sPop.remove(); const el = document.createElement('div'); el.className = 'sp';
-  el.innerHTML = `<b>${E(sName(q.x))}</b><p>${sBadge(q.k)}${ST[q.k][0]}<br>ピンから${sDist(q.d)}</p><button type="button">この店を消す</button>`; el.querySelector('button').onclick = () => sHide(i);
-  sPop = new maplibregl.Popup({ offset: 14, maxWidth: '240px', locale: {} }).setLngLat([q.x[3] / 1e5, q.x[2] / 1e5]).setDOMContent(el).addTo(map);
+  el.innerHTML = `<b>${E(sName(q.x))}</b><p>${sBadge(q.k)}${ST[q.k][0]}<br>ピンから${sDist(q.d)}</p><button type="button">この店を消す</button>${back != null ? '<button type="button" class="bk">一覧に戻る</button>' : ''}`; el.querySelector('button').onclick = () => sHide(i);
+  if (back != null) el.querySelector('.bk').onclick = () => { if (sPop) { sPop.remove(); sPop = null; } scrollTo({ top: back, behavior: 'smooth' }); };   // スマホ:押した店の行まで戻る
+  sPop = new maplibregl.Popup({ offset: 14, maxWidth: '240px', locale: {}, focusAfterOpen: false }).setLngLat([q.x[3] / 1e5, q.x[2] / 1e5]).setDOMContent(el).addTo(map);
 }
 function storeLayer() {   // 地図の準備ができたら app.js から呼ばれる
   ST.forEach((s, k) => { const c = document.createElement('canvas'); c.width = c.height = 52; const g = c.getContext('2d'); g.beginPath(); g.arc(26, 26, 23, 0, 7); g.fillStyle = s[2]; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '700 27px "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s[1], 26, 27.5); map.addImage('st' + k, g.getImageData(0, 0, 52, 52), { pixelRatio: 2 }); });
@@ -46,8 +47,8 @@ function storeClick(e) {   // true=店を押した・店を足した(ピンは�
 function sEnd() { sAdd = null; $('stadd').hidden = true; }
 const toMap = () => { if (innerWidth < 960) $('map').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
 $('sk').innerHTML = ST.map((s, k) => `<option value="${k}">${s[0]}</option>`).join('');
-$('stf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; S.soff = S.soff.includes(k) ? S.soff.filter(x => x !== k) : [...S.soff, k]; save(); if (sPop) { sPop.remove(); sPop = null; } sShow(); $('stf').querySelector(`[data-k="${k}"]`).focus(); });
-$('stl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.more) { const k = +b.dataset.more; sMore.has(k) ? sMore.delete(k) : sMore.add(k); sShow(); return; } const i = +b.dataset.i; if (b.className === 'sx') return sHide(i); const q = sNow[i]; if (S.soff.includes(q.k)) { S.soff = S.soff.filter(x => x !== q.k); save(); sShow(); } if (map) { map.easeTo({ center: [q.x[3] / 1e5, q.x[2] / 1e5], zoom: Math.max(map.getZoom(), 15) }); sOpen(i); toMap(); } });
+$('stf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; S.soff = S.soff.includes(k) ? S.soff.filter(x => x !== k) : [...S.soff, k]; save(); if (sPop) { sPop.remove(); sPop = null; } sShow(); $('stf').querySelector(`[data-k="${k}"]`).focus({ preventScroll: true }); });
+$('stl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.more) { const k = +b.dataset.more; const close = sMore.has(k), y = b.getBoundingClientRect().top; close ? sMore.delete(k) : sMore.add(k); sShow(); const nb = $('stl').querySelector(`[data-more="${k}"]`); if (nb) { if (close) scrollBy({ top: nb.getBoundingClientRect().top - y, behavior: 'instant' }); nb.focus({ preventScroll: true }); } return; } const i = +b.dataset.i; if (b.className === 'sx') return sHide(i); const q = sNow[i]; if (S.soff.includes(q.k)) { S.soff = S.soff.filter(x => x !== q.k); save(); sShow(); } if (map) { map.easeTo({ center: [q.x[3] / 1e5, q.x[2] / 1e5], zoom: Math.max(map.getZoom(), 15) }); sOpen(i, innerWidth < 960 ? scrollY : null); toMap(); } });
 $('saf').addEventListener('submit', e => { e.preventDefault(); const n = $('sn').value.trim().slice(0, 40); if (!n) { $('sterr').textContent = '店の名前を入れてください。'; $('sn').focus(); return; } if (!map) return; $('sterr').textContent = ''; $('sn').blur(); sAdd = { n, k: +$('sk').value }; $('stadd').hidden = false; $('staddt').textContent = `「${n}」の場所を、地図で押してください`; toMap(); });
 $('stcan').addEventListener('click', sEnd);
 $('strs').addEventListener('click', () => { S.sdel = []; save(); drawStores(); });

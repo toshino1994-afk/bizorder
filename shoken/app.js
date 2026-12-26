@@ -221,7 +221,7 @@ async function setTab(t) {
   if (t !== 'a' && await loadM() && tab === t) { $('t' + t).hidden = false; drawM(); }
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
-$('tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (!d) return; e.preventDefault(); const t = ['a', 'm', 's'][(['a', 'm', 's'].indexOf(tab) + d) % 3]; setTab(t); $('tabs').querySelector(`[data-t=${t}]`).focus(); });
+$('tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (!d) return; e.preventDefault(); const t = ['a', 'm', 's'][(['a', 'm', 's'].indexOf(tab) + d) % 3]; setTab(t); $('tabs').querySelector(`[data-t=${t}]`).focus({ preventScroll: true }); });
 for (const id of ['items', 'mt', 'ot']) $(id).addEventListener('click', e => { const b = e.target.closest('.xb'); if (!b) return; const g = b.dataset.g; XG.has(g) ? XG.delete(g) : XG.add(g); draw(); const f = $(id).querySelector(`.xb[data-g="${g}"]`); if (f) f.focus({ preventScroll: true }); });
 $('mall').addEventListener('click', () => { if (!cur) return; const all = XG.size < XN(); XG.clear(); if (all) for (const g of SP.groups) if (g[1].length) XG.add(g[0]); draw(); });
 $('msel').addEventListener('change', e => { S.mon = e.target.value; save(); drawM(); });

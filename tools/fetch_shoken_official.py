@@ -24,7 +24,7 @@ def ok():   # 公式サイトが2026/12/25から閉鎖中。環境省「選ぼ�
         m = re.match(r'^\s*\d+\s+(オーケー.*?店)\s+\d{3}-?\d{4}\s+(' + PREF + r'.*?)\s+0\d+-\d+-\d+', nf(l) and unicodedata.normalize('NFKC', l))
         if m: R.append((nf(m.group(1)), nf(m.group(2))))
     return R
-SRC = {'オーケー': (1, ok, 120), 'ビッグ・エー': (1, biga, 250), 'ロピア': (0, lopia, 120)}
+SRC = {'オーケー': (1, ok, 120), 'ビッグ・エー': (1, biga, 250), 'ロピア': (1, lopia, 120)}
 
 # ---- 住所→場所
 KD = {c: i for i, c in enumerate('〇一二三四五六七八九')}

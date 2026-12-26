@@ -7,13 +7,13 @@ import collections, hashlib, json, math, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from shoken_chains import C as CH, OFF
 OUT = os.path.join(os.path.dirname(__file__), '..', 'shoken', 'data', 's')
 END = r'(?=$|[\s・(].*|.*店$)'
-DS = re.compile(r'^(MEGA\s*)?ドン[・.]?キホーテ|^ドンキ|^(スーパーセンター|メガセンター|スーパー)?\s*トライアル|^(ミスターマックス|MR\.?\s*MAX)|^ダイレックス|^ロヂャース|^ジェーソン|^ジャパン' + END + r'|^(ディスカウントスーパー)?(オーケー|OKストア)|^OK' + END + r'|^ビッグ[・\-]?(エー|A)|業務(用)?スーパー|^ザ[・\s]?ビッグ|^ラ[・\s]*ムー|^ディオ' + END + r'|^サンディ' + END + r'|^アコレ|^コストコ|^COSTCO|^(スーパーセンター)?PLANT|^ルミエール' + END + r'|^多慶屋|^エスポット|パレッテ|ビッグヨーサン|プライスカット|カウボーイ|ディスカウント|激安')
+DS = re.compile(r'^(MEGA\s*)?ドン[・.]?キホーテ|^ドンキ|^(スーパーセンター|メガセンター|スーパー)?\s*トライアル|^(ミスターマックス|MR\.?\s*MAX)|^ダイレックス|^ロヂャース|^ジェーソン|^ジャパン' + END + r'|^(ディスカウントスーパー)?(オーケー|OKストア)|^OK' + END + r'|^ビッグ[・\-]?(エー|A)|業務(用)?スーパー|^ザ[・\s]?ビッグ|^ラ[・\s]*ムー|^ディオ' + END + r'|^サンディ' + END + r'|^アコレ|^コストコ|^COSTCO|^(スーパーセンター)?PLANT|^ルミエール' + END + r'|^ロピア|^多慶屋|^エスポット|パレッテ|ビッグヨーサン|プライスカット|カウボーイ|ディスカウント|激安')
 NOTDR = re.compile(r'メガネ|眼鏡|跡地|予定地|^コスモス薬局|ドラッグトレイン|^ライフ')
 DR = re.compile(r'マツモトキヨシ|マツキヨ|(?<!調剤)ドラッグ|ドラック|どらっぐ|ウ[エェ]ルシア|WELCIA|ツルハ|^スギ薬局|ココカラ|^コスモス($|\s|.*店$)|コスモス薬品|クリエイト(SD|エス)|^クリエイト' + END + r'|カワチ|クスリ|くすり|薬のヒグチ|アインズ|^CREATE|ドテランド|スギヤマ|クスリ岩崎|ゲンキー|GENKY|キリン堂|トモズ|TOMOD|セイムス|サツドラ|ザグザグ|薬王堂|ウェルパーク|コクミン|セイジョー|ウォンツ|WANTS|フィットケア|杏林堂|ぱぱす|ライフォート|アカカベ|V\s*[・.]?\s*DRUG|DRUG', re.I)
 CV = re.compile(r'^(セブン-?イレブン|7[\s-]*ELEVEN|SEVEN|ファミリーマート|FAMILY\s?MART|ローソン|LAWSON|ナチュラルローソン|ミニストップ|MINI\s?STOP|セイコーマート|SEICOMART|デイリーヤマザキ|DAILY YAMAZAKI|ニューデイズ|スリーエフ|NEWDAYS|ポプラ' + END + ')', re.I)
 OLD = re.compile(r'サークルK|CIRCLE\s?K|サンクス|SUNKUS|セーブオン|ココストア|^AM/?PM', re.I)   # もう無いチェーン
 SM = re.compile(r'まいばすけっと|ミニピアゴ|MINIピアゴ|マックスバリュ')
-GMS = re.compile(r'^(イオン|AEON|イオンスタイル|アピタ|ピアゴ|イトーヨーカドー|ゆめタウン|イズミヤ|平和堂|西友|ライフ|ロピア)(?=$|\s|.*店$)')
+GMS = re.compile(r'^(イオン|AEON|イオンスタイル|アピタ|ピアゴ|イトーヨーカドー|ゆめタウン|イズミヤ|平和堂|西友|ライフ)(?=$|\s|.*店$)')
 nf = lambda s: re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', s or '')).strip()
 JA = re.compile(r'[ぁ-んァ-ヶ一-龠]')
 
