@@ -113,6 +113,7 @@ overflow:hidden;text-align:left;width:100%;color:var(--ink)}
 .modal .explain{font-size:14px;margin-top:6px;line-height:1.65}.modal .term{font-size:22px;padding-right:40px}.modal .tag{margin-bottom:4px}
 .modal .panel{position:relative;padding:14px 16px}.xclose{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:22px;line-height:1}
 .fsec{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.clr{font-weight:700;font-size:15px;color:var(--ok)}
 .flab2{font-weight:700;font-size:15px;color:var(--ink)}
 .zh{display:flex;align-items:center;gap:6px}.qbtn{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:14px;line-height:1;flex-shrink:0}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
@@ -351,11 +352,11 @@ function render(){
     A.innerHTML=head+`
     <div class="panel"><div class="h2">今日の5問 <span class="sub">${t.slice(5).replace("-","/")}</span></div>
       ${done?"":`<p class="sub" style="margin-bottom:10px">約1分。正解した言葉が図鑑に入ります。</p>`}
-      <button class="big" ${done?"disabled":""} onclick="start()">${done?"今日はクリア。また明日":"今日の5問をはじめる"}</button>
-      ${done?shareRow():""}
+      ${done?`<p class="clr">✓ 今日の5問はクリア。まだまだ解けます</p>`:`<button class="big" onclick="start()">今日の5問をはじめる</button>`}
       <div class="fsec"><span class="flab2">好きなだけ解く</span><span class="sub" style="font-size:12px">${(S.free&&S.free[t])?`今日 ${S.free[t]}問`:"5問ずつ何回でも"}</span></div>
       <div class="frow"><select id="fcat" onchange="fCat=this.value">${["all",...Object.keys(CATS)].map(k=>`<option value="${k}" ${fCat===k?"selected":""}>${k==="all"?"すべての分野":k}</option>`).join("")}</select>
-      <button class="big sec" onclick="startFree()">5問を解く</button></div>
+      <button class="big ${done?"":"sec"}" onclick="startFree()">${done?"続けて5問":"5問を解く"}</button></div>
+      ${done?shareRow():""}
     </div>
     <div class="panel"><div class="h2 zh">あなたの図鑑 <span class="sub"><b style="color:var(--navy)">${c}</b>/${TERMS.length}語・<span style="color:#b8892a">★${m}</span></span><button class="qbtn" onclick="showHow()" aria-label="★の増え方">?</button></div>
       ${Object.keys(S.cards).some(i=>!TERMS.some(w=>String(w.id)===String(i)))?`<p class="sub" style="margin:-4px 0 8px">2026年12月に言葉を入れ替えました(社会人向けの500語)。外した言葉は数に入りません。</p>`:""}
@@ -405,7 +406,7 @@ function render(){
       <div class="score"><b>${n}</b><span>/ ${quiz.length}問 正解</span></div>
       <p class="sub">${n===quiz.length?"全問正解です。":"まちがえた言葉は、明日また出ます。"} ${mode==="free"?"今日 "+S.free[today()]+"問":"連続"+S.streak+"日"}</p>
       <div class="sheet">${quiz.map((q,i)=>`<button class="srow" onclick="openCard(${q.w.id})"><span class="sn">${i+1}</span><span class="sw">${q.w.name}${newly.includes(q.w.id)?'<span class="newb">図鑑に追加</span>':""}</span><span class="sr ${results[i]?"o":"x"}">${results[i]?"正解":"不正解"}</span></button>`).join("")}</div>
-      ${mode==="free"?`<div class="row"><button class="big" onclick="startFree()">続けて5問</button></div>`:shareRow()}
+      <div class="row"><button class="big" onclick="startFree()">続けて5問</button></div>${mode==="free"?"":`<p class="sub" style="margin-top:6px;font-size:12px">何回でも解けます。答えは図鑑に残ります。</p>`+shareRow()}
       <div class="row"><button class="ghost dark" onclick="view='zukan';zMax=60;render()">図鑑を見る</button><button class="ghost dark" onclick="view='home';render()">ホームへ</button></div></div>`;
     document.querySelectorAll(".result-cards .card").forEach((el,i)=>el.style.animationDelay=(i*.15)+"s");
   }
