@@ -26,9 +26,12 @@ function sShow() {
   $('strs').hidden = !S.sdel.length; $('strs').textContent = `消した店を戻す(${n0(S.sdel.length)}店)`;
 }
 function sHide(i) { const q = sNow[i]; if (!q) return; if (q.own) S.sadd = S.sadd.filter(x => sKey(x) !== sKey(q.x)); else S.sdel.push(sKey(q.x)); save(); drawStores(); }
+// 姉妹サイト「商圏チラシ比較」の、この店のページへ(食品スーパーとディスカウントストアだけ)
+const sFlyer = q => E(`https://bizorder.jp/chirashi/?p=${S.lat},${S.lon}&r=${Math.min(S.r, 5000)}&n=${encodeURIComponent(S.name || '選んだ場所')}&s=${q.x[2] / 1e5},${q.x[3] / 1e5}&sn=${encodeURIComponent(sName(q.x))}`);
+const sKanto = q => { let b = '', m = 1e9; for (const c of CITY) { const d = (c[2] - q.x[2] / 1e5) ** 2 + ((c[3] - q.x[3] / 1e5) * .81) ** 2; if (d < m) { m = d; b = c[0]; } } const p = +b.slice(0, 2); return p >= 8 && p <= 14; };
 function sOpen(i, back) {
   const q = sNow[i]; if (!q || !map) return; if (sPop) sPop.remove(); const el = document.createElement('div'); el.className = 'sp';
-  el.innerHTML = `<b>${E(sName(q.x))}</b><p>${sBadge(q.k)}${ST[q.k][0]}<br>ピンから${sDist(q.d)}</p><button type="button">この店を消す</button>${back != null ? '<button type="button" class="bk">一覧に戻る</button>' : ''}`; el.querySelector('button').onclick = () => sHide(i);
+  el.innerHTML = `<b>${E(sName(q.x))}</b><p>${sBadge(q.k)}${ST[q.k][0]}<br>ピンから${sDist(q.d)}</p>${q.k < 2 && sKanto(q) ? `<a class="fl" href="${sFlyer(q)}" target="_blank" rel="noopener">チラシを見る</a>` : ''}<button type="button">この店を消す</button>${back != null ? '<button type="button" class="bk">一覧に戻る</button>' : ''}`; el.querySelector('button').onclick = () => sHide(i);
   if (back != null) el.querySelector('.bk').onclick = () => { if (sPop) { sPop.remove(); sPop = null; } scrollTo({ top: back, behavior: 'smooth' }); };   // スマホ:押した店の行まで戻る
   sPop = new maplibregl.Popup({ offset: 14, maxWidth: '240px', locale: {}, focusAfterOpen: false }).setLngLat([q.x[3] / 1e5, q.x[2] / 1e5]).setDOMContent(el).addTo(map);
 }
