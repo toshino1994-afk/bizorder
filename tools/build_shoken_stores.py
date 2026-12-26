@@ -48,6 +48,18 @@ def chain(n):   # 重なりを見つけるための、チェーンの名前
         if re.search(k if not r else r, n): return k
     return n[:4]
 
+def fix(keep):   # 当サイトで確かめた開店・閉店(tools/shoken_stores_fix.json)を足し引きする
+    F = json.load(open(os.path.join(os.path.dirname(__file__), 'shoken_stores_fix.json')))
+    far = lambda a, b, la, lo: math.hypot((a - la) * 110950, (b - lo) * 111320 * math.cos(math.radians(la)))
+    for x in F['del']:
+        n = len(keep); keep = [s for s in keep if not (x['n'] in s[1] and far(s[2], s[3], x['la'], x['lo']) < 150)]
+        print('直し・消す', x['n'], n - len(keep), '店')
+    for x in F['add']:
+        c = chain(x['n']); q = [s for s in keep if s[0] == x['k'] and far(s[2], s[3], x['la'], x['lo']) < 120 and (s[1] == x['n'] or (s[4] == c and not (s[1].endswith('店') and s[1] != x['n'])))]
+        if q: print('直し・もう登録がある', x['n'], '=', q[0][1])
+        else: keep.append([x['k'], x['n'], x['la'], x['lo'], c]); print('直し・足す', x['n'])
+    return keep
+
 def main(raw, check):
     d = json.load(open(raw)); L = []
     for ty, i, la, lo, t in d['e']:
@@ -71,6 +83,7 @@ def main(raw, check):
         if any(same(q) for q in near): dup += 1; continue
         if k == 9: s[0] = 0
         grid[gx, gy].append(s); keep.append(s)
+    keep = fix(keep)
     m = collections.defaultdict(list)
     for k, n, la, lo, _ in keep: m[f'{int(la * 1.5):02d}{int(lo - 100):02d}'].append([k, n, round(la * 1e5), round(lo * 1e5)])
     cnt = [sum(x[0] == k for x in keep) for k in range(4)]
