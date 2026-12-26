@@ -53,6 +53,38 @@ def arr(x1,y1,x2,y2,col=RED,sw=2):
     a=math.atan2(y2-y1,x2-x1);L=8
     p1=(x2-L*math.cos(a-0.45),y2-L*math.sin(a-0.45));p2=(x2-L*math.cos(a+0.45),y2-L*math.sin(a+0.45))
     return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2-4*math.cos(a):.1f}" y2="{y2-4*math.sin(a):.1f}" stroke="{col}" stroke-width="{sw}"/><path d="M{x2:.1f} {y2:.1f}L{p1[0]:.1f} {p1[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}Z" fill="{col}"/>'
+def _cls(c):
+    return 'h' if 'ぁ'<=c<='ん' else 'k' if 'ァ'<=c<='ー' else 'j' if '一'<=c<='龥' or c=='々' else 'a' if c.isalnum() or c in '%.,〜~+-' else 'x'
+def splitw(s):
+    """2行に分ける。数字・カタカナ語・漢字の途中では切らず、ひらがなの後ろ(助詞の切れ目)を優先"""
+    best=None
+    for i in range(2,len(s)-1):
+        a,b=_cls(s[i-1]),_cls(s[i]);d=abs(tw(s[:i],1)-tw(s[i:],1))
+        pen=30 if s[i] in '、。)」・ー' or s[i-1] in '(「' else 12 if s[i] in 'をもはがのとるたれてばんっゃゅょ洋' else 0 if s[i-1] in '、。)」・ ' or s[i] in '(「' else 0 if s[i-1] in 'をはがにでのとやもへ' and b!='h' else 1 if s[i-1] in 'をはがにでの' else 4.5 if a=='h' and b!='h' else 12 if a==b=='a' or a==b=='k' else 5 if a==b else 7 if b=='h' else 3
+        if best is None or d+pen<best[0]:best=(d+pen,i)
+    return [s[:best[1]].rstrip(),s[best[1]:].lstrip()] if best else [s]
+def bullets(items,maxw,size=12.5,minsz=11):
+    """枠の中の項目を行に分ける。1つだけなら「・」なし。戻り値:[(行のリスト,文字サイズ)]"""
+    ind=size if len(items)>1 else 0;out=[]
+    for s in items:
+        L=tw(s,size);w=maxw-ind
+        if L<=w:out.append(([s],size))
+        elif size*w/L>=minsz:out.append(([s],int(size*w/L*10)/10))
+        else:
+            ls=splitw(s);z=min(size,w/max(tw(l,1) for l in ls));out.append((ls,max(int(z*10)/10,8)))
+    return out
+def bh(rows):
+    return sum(len(ls) for ls,_ in rows)*15+max(len(rows)-1,0)*6
+def draw_bullets(cx,top,rows,size=12.5):
+    """かたまりを枠の左右中央に置く。複数なら「・」の位置をそろえ、折り返しは字下げ。topは上端"""
+    o=[];y=top+11.5;many=len(rows)>1
+    x=cx-(max([tw(l,z) for ls,z in rows for l in ls]+[0])+size)/2
+    for ls,z in rows:
+        if many:o.append(T(x,y,'・',size,INK))
+        for l in ls:
+            o.append(T(x+size,y,l,z,INK) if many else T(cx,y,l,z,INK,400,'middle'));y+=15
+        y+=6
+    return o
 def num(s):
     try:return float(s)
     except Exception:return 0.0
@@ -199,9 +231,9 @@ def f_seesaw(p):
     it=kv(p);(la,lb),(ra,rb)=it[0],it[1];o=[]
     o.append(f'<path d="M170 150L156 176H184Z" fill="{NAVY}"/>');o.append(f'<line x1="30" y1="138" x2="310" y2="162" stroke="{NAVY}" stroke-width="5" stroke-linecap="round"/>')
     for x,t,items,col,bg,yb in((10,la,lb,BLUE,'#e8f1fb',4),(176,ra,rb,RED,'#fdecec',4)):
-        its=[s for s in items.split(',') if s];h=34+len(its)*19
+        rows=bullets([s for s in items.split(',') if s],138);h=38+bh(rows)
         o.append(box(x,yb,154,h,bg,col));o.append(FT(x+77,yb+22,t,144,14,col,700,'middle'))
-        for k,s in enumerate(its):o.append(FT(x+8,yb+44+k*19,'・'+s,140,12.5,INK,anchor='start',minsz=9))
+        o+=draw_bullets(x+77,yb+30,rows)
     return o,186,False
 def f_matrix(p):
     q=p.split(';');xa=q[0].split(',');ya=q[1].split(',');cells=q[2:6];o=[]
@@ -251,14 +283,13 @@ def f_venn(p):
     o.append(TW(88,85,q[0],5,13.5,NAVY,700,'middle',17));o.append(TW(252,85,q[1],5,13.5,RED,700,'middle',17));o.append(TW(170,85,q[2],4,12.5,INK,700,'middle',16))
     return o,178,False
 def f_vs(p):
-    it=kv(p);o=[]
-    for k,(t,items) in enumerate(it[:2]):
-        x=6+k*172;col=[SUB,NAVY][k];bg=['#f3f4f6','#eef3ff'][k];its=[s for s in items.split(',') if s]
-        o.append(box(x,4,156,38+len(its)*22,bg,col));o.append(FT(x+78,28,t,146,14,col,700,'middle'))
-        for i,s in enumerate(its):o.append(FT(x+10,54+i*22,'・'+s,140,12.5,INK,anchor='start',minsz=9))
-    o.append(arr(160,60,180,60,RED,3))
-    n=max(len([s for s in it[0][1].split(',') if s]),len([s for s in it[1][1].split(',') if s]))
-    return o,48+n*22,False
+    it=kv(p)[:2];o=[];R=[bullets([s for s in items.split(',') if s],140) for _,items in it];mx=max(bh(r) for r in R);h=44+mx
+    for k,((t,_),rows) in enumerate(zip(it,R)):
+        x=6+k*172;col=[SUB,NAVY][k]
+        o.append(box(x,4,156,h,['#f3f4f6','#eef3ff'][k],col));o.append(FT(x+78,26,t,146,14,col,700,'middle'))
+        o+=draw_bullets(x+78,36+(mx-bh(rows))/2,rows)
+    o.append(arr(163,4+h/2,177.5,4+h/2,RED,3))
+    return o,h+8,False
 def f_hub(p):
     q=p.split(';');center=q[0];rows=[x.split(':',2) for x in q[1:] if x.count(':')>=2][:4];o=[]
     D={'+':('▲',RED,'#fdecec'),'-':('▼',BLUE,'#e8f1fb'),'~':('◆',GOLD,'#fbf5df')}
