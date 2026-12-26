@@ -46,7 +46,7 @@ td+td{white-space:nowrap}
 @media(min-width:960px){.find{grid-template-columns:minmax(0,1fr) auto;align-items:start}.main{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:32px}.mapbox{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 90px);max-height:820px;min-height:420px}}
 </style>
 <header class="wrap top"><h1>商圏日販マップ <small>by BizOrder</small></h1><p>場所と半径を選ぶと、必要な日販とシェア、人口、食料品の支出がわかります</p>
-<nav aria-label="ページ内"><a href="#goal">① シェアと日販</a><a href="#area">② 商圏の人口</a><a href="#food">③ 食料品の支出</a><a href="#about">計算の方法</a></nav></header>
+<nav aria-label="ページ内"><a href="#goal">① シェアと日販</a><a href="#area">② 商圏の人口</a><a href="#food">③ 食料品の支出</a><a href="#about">計算の方法</a><a href="#src">出典・元データ</a></nav></header>
 <div class="wrap find"><form id="sf" role="search"><input type="search" id="q" aria-label="住所・駅名・建物名" placeholder="住所・駅名・建物名(例:横浜ランドマークタワー)" autocomplete="off"><button class="btn">探す</button><div id="hits"></div></form>
 <div class="rad" id="rad" role="group" aria-label="半径"></div><p id="msg" role="status"></p></div>
 <main class="wrap main">
@@ -86,7 +86,8 @@ tr.now td{background:var(--paper);font-weight:700}
 <h3>夜間人口と昼間人口</h3><div id="dn"></div><p class="dr" id="dt"></p><p class="sub">昼間人口は、通勤・通学で出入りする人を足し引きした数です。買い物客や観光客は入りません。</p>
 <h3>年齢の3区分</h3><p class="key" data-n="1"></p><div id="age3"></div>
 <h3>年齢別の人数</h3><p class="key"></p><div id="age8"></div>
-<h3>世帯の人数</h3><p class="key"></p><div id="hh"></div></section>
+<h3>世帯の人数</h3><p class="key"></p><div id="hh"></div><p class="srcs"><b>出典・元データ</b><a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;toukei=00200521&amp;tstat=000001230925" target="_blank" rel="noopener">令和7年国勢調査 小地域集計(e-Stat)</a><a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;toukei=00200521&amp;tstat=000001136464&amp;tclass1=000001136472" target="_blank" rel="noopener">令和2年国勢調査 小地域集計(e-Stat)</a><a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;toukei=00200521&amp;tstat=000001136464&amp;tclass1=000001136469" target="_blank" rel="noopener">令和2年国勢調査 従業地・通学地集計(e-Stat)</a><a href="#src">すべての出典を見る</a></p>
+</section>
 <style>
 .two{display:grid;gap:8px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}.sel{display:grid;gap:4px;margin:10px 0}.sel label{font-size:14px;font-weight:600}.sel select{height:46px;border:1px solid var(--navy);border-radius:10px;padding:0 10px;background:#fff;font-size:16px;width:100%}
 .lead{font-size:16px;margin-bottom:6px}.dr{margin:8px 0 4px;font-size:15px;font-weight:600}.kpi small{display:block;font-size:13px;color:var(--sub);line-height:1.5}.lead b{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--red);white-space:nowrap}
@@ -95,7 +96,7 @@ tr.now td{background:var(--paper);font-weight:700}
 #flead small,#mk small{display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.5}#items td b{font-size:18px}#items .s td b{font-size:14px;font-weight:600}
 .lnks{display:flex;flex-wrap:wrap;gap:0 22px}.mw{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}#mt{width:max-content;min-width:100%}#mt th,#mt td{padding:8px 10px;white-space:nowrap}#mt th:first-child,#mt td:first-child{position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid var(--line)}#mt td:last-child,#mt th:last-child{border-left:1px solid var(--line);font-weight:600}#mt .sum td{font-weight:700;border-top:2px solid var(--navy)}#mt tr.s td,#ot tr.s td{font-size:13px;color:var(--sub)}#mt tr.s td:first-child,#ot tr.s td:first-child{padding-left:16px}
 #ot input{width:100%;max-width:120px;height:44px;border:1px solid var(--navy);border-radius:8px;padding:0 8px;font-size:16px;text-align:right;background:#fffbe6}#ot td:nth-child(2),#ot th:nth-child(2){width:30%}#ot tfoot td{font-weight:700;border-top:2px solid var(--navy)}#ot td b{font-size:17px;color:var(--red)}
-.lnk{background:none;border:0;color:var(--navy);font-weight:700;text-decoration:underline;padding:10px 0;font-size:15px}
+.srcs{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 18px}.srcs b{flex-basis:100%;font-size:13px;color:var(--sub)}.srcs a{padding:5px 0;overflow-wrap:anywhere}.lnk{background:none;border:0;color:var(--navy);font-weight:700;text-decoration:underline;padding:10px 0;font-size:15px}
 </style>
 <section id="food"><h2>③ 食料品の支出</h2><p class="lead" id="flead"></p>
 <div class="sel"><label for="regp">支出のもとにする地域</label><div class="two"><select id="regp" aria-label="都道府県"></select><select id="reg" aria-label="市区町村"></select></div><p class="sub" id="rn"></p></div>
@@ -110,7 +111,8 @@ tr.now td{background:var(--paper);font-weight:700}
 <table id="ot"></table><p class="sub" style="margin-top:8px">支出は消費税込みです。売上も税込みで入れてください。商圏の外から来るお客さまの分も入るため、高めに出ることがあります。</p>
 <div class="row"><button type="button" class="btn" id="xl">エクセルでダウンロード</button><button type="button" class="lnk" id="oclr">この月の入力を消す</button></div>
 <p class="sub" style="margin-top:6px">エクセルには、12か月の表・自店の売上・シェアが入ります。売上を入れると、シェアも自動で変わります。</p></div>
-<h3>消費支出の全体(1世帯・月)</h3><div id="major"></div></section>
+<h3>消費支出の全体(1世帯・月)</h3><div id="major"></div><p class="srcs"><b>出典・元データ</b><a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;toukei=00200561&amp;tstat=000000330001" target="_blank" rel="noopener">家計調査 家計収支編(e-Stat)</a><a href="https://www.stat.go.jp/data/zenkokukakei/2024/index.html" target="_blank" rel="noopener">令和6年全国家計構造調査(総務省統計局)</a><a href="#src">すべての出典を見る</a></p>
+</section>
 <aside class="ads" data-place="mid" hidden></aside>
 </div></main>
 <style>
