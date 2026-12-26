@@ -188,22 +188,24 @@ function goal() {
 
 // ---------- 直近12か月の表・自店のシェア・エクセル ----------
 // 2人以上の世帯=家計調査のその月の数字。1人の世帯は月の数字がないので、年平均を2人以上の世帯と同じ月ごとの動きで割りふる
-let MON = null, mopen = false;
+let MON = null, mopen = false; const XG = new Set();   // XG=内訳を開いている項目
 const mkey = m => m[0] + '-' + String(m[1]).padStart(2, '0'), mname = m => `${m[0]}年${m[1]}月`;
 function mval(sp, n, k, a) { const i = SPI[n], base = sp.q.base || sp.two, b = base[2][i], r = k < 0 ? 1 : b ? MON.two[SP.two.indexOf(base)][k][i] / b : 0; return r * mk(sp, n, a); }   // 商圏全体・その月。k=-1は12か月の平均
 const TOP = () => [...SP.groups.map(g => g[0]), ...SP.daily];
-const rowsM = () => [...SP.groups.flatMap(g => [[g[0], 0], ...(open ? g[1].map(x => [x, 1]) : [])]), ['食料', 2], ...SP.daily.map(x => [x, 0])];
+const rowsM = () => [...SP.groups.flatMap(g => [[g[0], 0, g[1].length], ...(XG.has(g[0]) ? g[1].map(x => [x, 1]) : [])]), ['食料', 2], ...SP.daily.map(x => [x, 0])];
+const NM = (n, k) => k ? `<button type="button" class="xb" data-g="${n}" aria-expanded="${XG.has(n)}">${n}</button>` : LAB(n);
 const LAB = n => n === '食料' ? '食料の合計' : n;
 const ownv = (k, n) => { const o = S.own[k]; if (!o || o[n] === undefined || o[n] === '') return null; const v = parseFloat(String(o[n]).normalize('NFKC').replace(/,/g, '')); return isFinite(v) && v >= 0 ? v : null; };
 const shp = x => x > 1 ? '100%超' : pc(x, x < .1 ? 2 : 1);
 function drawM() {
   if (!mopen || !MON || !cur) return; const a = cur.a, sp = spend(), per = a.hh || 1, all = S.munit === 'all', M = MON.months, f = v => all ? yen(v).replace(/円$/, '') : n0(v / per);
   for (const b of $('munit').children) b.setAttribute('aria-pressed', String((b.dataset.u === 'all') === all));
-  $('mnote').textContent = `${sp.q.name}・${all ? '商圏全体' : '1世帯あたり'}・1か月の金額(円)。左が新しい月です。1人の世帯は月ごとの公表がないため、年の平均を同じ月ごとの動きで割りふった推計です。${sp.q.kind === 'ratio' ? `${sp.q.by}の月ごとの数字から推計しています。` : ''}`;
-  $('mt').innerHTML = `<thead><tr><th>項目</th>${M.map(m => `<th>${m[0]}年<br>${m[1]}月</th>`).join('')}<th>12か月の<br>平均</th></tr></thead><tbody>${rowsM().map(([n, c]) => `<tr class="${['', 's', 'sum'][c]}"><td>${LAB(n)}</td>${M.map((m, k) => `<td>${f(mval(sp, n, k, a))}</td>`).join('')}<td>${f(mval(sp, n, -1, a))}</td></tr>`).join('')}</tbody>`;
+  $('mnote').textContent = `${sp.q.name}・${all ? '商圏全体' : '1世帯あたり'}・1か月の金額(円)。左が新しい月です。項目名を押すと、内訳が開きます。1人の世帯は月ごとの公表がないため、年の平均を同じ月ごとの動きで割りふった推計です。${sp.q.kind === 'ratio' ? `${sp.q.by}の月ごとの数字から推計しています。` : ''}`;
+  $('mt').innerHTML = `<thead><tr><th>項目</th>${M.map(m => `<th>${m[0]}年<br>${m[1]}月</th>`).join('')}<th>12か月の<br>平均</th></tr></thead><tbody>${rowsM().map(([n, c, k]) => `<tr class="${['', 's', 'sum'][c]}"><td>${NM(n, k)}</td>${M.map((m, k) => `<td>${f(mval(sp, n, k, a))}</td>`).join('')}<td>${f(mval(sp, n, -1, a))}</td></tr>`).join('')}</tbody>`;
   if (S.mon !== 'avg' && !M.some(m => mkey(m) === S.mon)) S.mon = mkey(M[0]);
   $('msel').innerHTML = M.map(m => `<option value="${mkey(m)}">${mname(m)}</option>`).join('') + '<option value="avg">12か月の平均</option>'; $('msel').value = S.mon;
-  $('ot').innerHTML = `<thead><tr><th>項目</th><th>自店の売上<br>(万円・月)</th><th>商圏の支出<br>(月)</th><th>自店の<br>シェア</th></tr></thead><tbody>${rowsM().filter(r => r[1] !== 2).map(([n, c]) => `<tr class="${c ? 's' : ''}" data-n="${n}"><td>${n}</td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="${n}の自店の売上(万円)" value="${E((S.own[S.mon] || {})[n] || '')}"></td><td></td><td></td></tr>`).join('')}</tbody><tfoot><tr><td>入れた項目の合計</td><td></td><td></td><td></td></tr></tfoot>`;
+  $('ot').innerHTML = `<thead><tr><th>項目</th><th>自店の売上<br>(万円・月)</th><th>商圏の支出<br>(月)</th><th>自店の<br>シェア</th></tr></thead><tbody>${rowsM().filter(r => r[1] !== 2).map(([n, c, k]) => `<tr class="${c ? 's' : ''}" data-n="${n}"><td>${NM(n, k)}</td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="${n}の自店の売上(万円)" value="${E((S.own[S.mon] || {})[n] || '')}"></td><td></td><td></td></tr>`).join('')}</tbody><tfoot><tr><td>入れた項目の合計</td><td></td><td></td><td></td></tr></tfoot>`;
+  $('mall').textContent = XG.size < SP.groups.length ? '内訳をすべて開く' : '内訳をすべて閉じる';
   share();
 }
 function share() {
@@ -216,6 +218,8 @@ $('mopen').addEventListener('click', async () => {
   if (!mopen) return; $('mnote').textContent = '読み込んでいます…';
   try { if (!MON) { const r = await fetch('data/spend_m.json', { cache: 'no-cache' }); if (!r.ok) throw 0; MON = await r.json(); } drawM(); } catch (e) { $('mnote').textContent = 'データを読み込めませんでした。もう一度押してください。'; }
 });
+for (const id of ['mt', 'ot']) $(id).addEventListener('click', e => { const b = e.target.closest('.xb'); if (!b) return; const g = b.dataset.g; XG.has(g) ? XG.delete(g) : XG.add(g); drawM(); const f = $(id).querySelector(`.xb[data-g="${g}"]`); if (f) f.focus({ preventScroll: true }); });
+$('mall').addEventListener('click', () => { const all = XG.size < SP.groups.length; XG.clear(); if (all) for (const g of SP.groups) XG.add(g[0]); drawM(); });
 $('munit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.munit = b.dataset.u; save(); drawM(); } });
 $('msel').addEventListener('change', e => { S.mon = e.target.value; save(); drawM(); });
 $('ot').addEventListener('input', e => { const n = e.target.closest('tr').dataset.n, o = S.own[S.mon] || (S.own[S.mon] = {}); if (e.target.value.trim()) o[n] = e.target.value.trim(); else delete o[n]; save(); share(); });
