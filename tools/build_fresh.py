@@ -225,7 +225,7 @@ try:
     blk+='<h2>%s業界の最新ニュース</h2>'%n+''.join('<h3><a href="%s" rel="noopener" target="_blank">%s</a></h3><p>%s</p>%s<p><small>%s・%s</small></p>'%(E_(a['u']),E_(a['h']),E_(a['s']),('<p><b>業界への影響:</b>%s</p>'%E_(a['i']) if a.get('i') else ''),E_(a.get('m')),E_(a.get('d'))) for a in ar)
   ls=[a for a in al if a['id'] not in used][:15]
   li=''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a> <small>(%s・%s)</small></li>'%(E_(a['u']),E_(a['h']),E_(a.get('m')),E_(NM.get(a.get('c'),'ニュース'))) for a in ls)
-  blk='<!--SEO--><section id="seo" class="w" aria-label="小売・外食・食品の最新ニュース"><p>BizFreshは、小売・外食・食品のニュースを毎日まとめる無料のサイトです(%s更新)。要約と「業界への影響」は当サイトの文章です。</p>%s<h2>そのほかの見出し</h2><ul>%s</ul><p><a href="/ind/ret.html">小売業界の今週のまとめ</a> ・ <a href="/ind/dine.html">外食業界</a> ・ <a href="/ind/food.html">食品業界</a></p></section><!--/SEO-->'%(E_(day),blk,li)
+  blk='<!--SEO--><section id="seo" class="w" aria-label="小売・外食・食品の最新ニュース"><p>BizFreshは、小売・外食・食品のニュースを毎日まとめる無料のサイトです(%s更新)。要約と「業界への影響」は当サイトの文章です。</p>%s<h2>そのほかの見出し</h2><ul>%s</ul><p>テーマ別に読む:<a href="/fresh/t/store.html">出店・閉店</a> ・ <a href="/fresh/t/super.html">スーパー業界</a> ・ <a href="/fresh/t/monthly.html">月次・既存店売上</a> ・ <a href="/fresh/t/price.html">値上げ・値下げ</a> ・ <a href="/fresh/t/ma.html">M&A・再編</a> ・ <a href="/fresh/t/chain.html">外食チェーン</a> ・ <a href="/fresh/t/cvs.html">コンビニ業界</a> ・ <a href="/shoken/">商圏分析(無料の地図)</a></p><p><a href="/ind/ret.html">小売業界の今週のまとめ</a> ・ <a href="/ind/dine.html">外食業界</a> ・ <a href="/ind/food.html">食品業界</a></p></section><!--/SEO-->'%(E_(day),blk,li)
   s=open(ip,encoding='utf-8').read()
   s2=re.sub(r'<!--SEO-->.*?<!--/SEO-->',lambda m:blk,s,flags=re.S)
   if s2!=s: open(ip,'w',encoding='utf-8').write(s2)

@@ -417,6 +417,10 @@ for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('in
     DN = c.dn; AG = c.ag; GR = c.gr; for (const e of document.querySelectorAll('.term')) e.textContent = s.term || '2025年の平均'; CITY = c.city; COMP = c.comp; PREF = c.pref; SP = s; STN = st; FILES = new Set(c.files); SPI = Object.fromEntries(s.names.map((n, i) => [n, i])); NAT.a = c.nat;
     const first = !localStorageHas(); S.off = first ? ['外食', ...SP.daily] : S.off;
     if (first) S.name = '横浜駅';
+    { // 場所つきのリンク:?p=緯度,経度&n=名前&r=半径(解説ページ・駅別ランキングから開く)
+      const q = new URLSearchParams(location.search), m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(q.get('p') || ''), r = +q.get('r');
+      if (m && +m[1] > 20 && +m[1] < 46 && +m[2] > 122 && +m[2] < 154) { S.lat = +m[1]; S.lon = +m[2]; S.name = (q.get('n') || '').slice(0, 30); S.reg = ''; if (r >= 100 && r <= 5000) S.r = r; }
+    }
     const sub = n => { const g = SP.groups.find(x => x[0] === n); return g && g[1].length ? `<small>${g[1].join('・')}</small>` : ''; };
     $('chk').innerHTML = [...SP.groups.map(g => g[0]), ...SP.daily].map(n => `<label><input type="checkbox" value="${n}"${S.off.includes(n) ? '' : ' checked'}><span>${n}${sub(n)}</span></label>`).join('');
     $('chk').addEventListener('change', e => { S.off = [...$('chk').querySelectorAll('input:not(:checked)')].map(x => x.value); save(); goal(); });

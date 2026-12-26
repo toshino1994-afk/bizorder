@@ -178,11 +178,13 @@ FRESH={'ret','food','dine'}
 FRL='<p><a href="/fresh/"><b>小売・食品・外食の見出しをもっと読む → BizFresh</b></a></p>\n'
 os.makedirs('ind',exist_ok=True)
 d0=(datetime.date.fromisoformat(LAST)-datetime.timedelta(days=7)).isoformat()
+_T={};exec(open('tools/themes_data.py',encoding='utf8').read(),_T)
+def th_l(d): return ''.join(f'<a href="/{t["d"]}/{t["s"]}.html">{E(t["n"])}</a>' for t in _T['TH'] if t['d']==d)
 for k,n in IND:
     b=L['ind'].get(k,{});p=f'/ind/{k}.html'
     arts=sorted([a for a in A if a[0]==k and a[5]>d0],key=lambda a:a[5],reverse=True)
     if len(arts)<5: arts=sorted([a for a in A if a[0]==k],key=lambda a:a[5],reverse=True)[:10]
-    h=head(f'{n}業界の最新ニュースと今週の動き | BizOrder',f'{n}業界の今週のニュース一覧と、業界の仕組み・大事な指標・最近の論点・用語をまとめました。',p)
+    h=head(f'{n}業界のニュース【毎日更新】今週の動き・課題・用語 | BizOrder',f'{n}業界の最新ニュースを毎日まとめて更新。今週の要点3つと業界への影響、業界のしくみ・大事な指標・最近の課題・用語まで、1ページで確認できます。',p)
     h+=f'<a class="top" href="../">← BizOrder トップへ</a> ・ <a href="index.html">業界一覧</a>\n<p><span class="cat">{E(n)}</span></p><h1>{E(n)}業界の今週のニュース</h1><p class="lead">{E(LAST)}更新・{len(arts)}本</p>\n'
     h=h.replace('</style>',ICSS+'</style>',1);pt=points(arts);sk={a[6] for a in pt}
     if len(pt)==3: h+='<h2>今週の要点3つ</h2><ol class="box pt">'+''.join(f'<li><a href="{E(a[6])}" target="_blank" rel="noopener"><b>{E(a[3])}</b></a><small>{E(a[4])} ・ {E(a[5])}</small><small>なぜ:{E(note(a)["w"])}</small><small>業界への影響:{E(note(a)["i"])}</small></li>' for a in pt)+'</ol>\n'+MIT
@@ -192,14 +194,23 @@ for k,n in IND:
     if b.get('is'): h+='<h2>最近の論点</h2><ul class="box">'+''.join(f'<li>{E(x)}</li>' for x in b['is'])+'</ul>\n'
     h+='<h2>今週の記事</h2>'+''.join(art_n(a,sk) for a in arts[:5])+'\n'+ad_box(k)+''.join(art_n(a,sk) for a in arts[5:])+'\n'+(FRL if k in FRESH else '')
     if b.get('t'): h+='<h2>業界の用語</h2><ul class="box">'+''.join(f'<li><b>{E(x[0])}</b>:{E(x[1])}</li>' for x in b['t'])+'</ul>\n'
+    if k in FRESH: h+='<h2>テーマ別に読む</h2><div class="rel">'+th_l('fresh/t')+'<a href="/shoken/">商圏分析(無料の地図)</a></div>\n'
+    h+='<h2>話題別に読む</h2><div class="rel">'+th_l('topic')+'</div>\n<h2>ほかの業界</h2><div class="rel">'+''.join(f'<a href="{x}.html">{E(y)}</a>' for x,y in IND if x!=k)+'</div>\n'
     h+=f'<p class="small">記事ごとに、ビジネスフレームワークへの当てはめまで読めるのは、<a href="../">BizOrderのアプリ</a>です。</p>\n'+FOOT
     open(f'ind/{k}.html','w',encoding='utf8').write(h);urls.append((p,LAST))
 h=head('業界別まとめ(19業界の今週のニュース) | BizOrder','自動車・小売・銀行・IT・医薬など19業界の今週のニュースと基本をまとめて確認できます。','/ind/','website')
 h+='<a class="top" href="../">← BizOrder トップへ</a>\n<h1>業界別まとめ</h1><p class="lead">19業界の今週のニュースと基本。</p><div class="rel">'+''.join(f'<a href="{k}.html">{E(n)}</a>' for k,n in IND)+'</div>\n'
 open('ind/index.html','w',encoding='utf8').write(h+FOOT);urls.append(('/ind/',LAST))
+# ---- テーマ別ニュース(/fresh/t/・/topic/)。設定は tools/themes_data.py(2026-12-26 タカさん決定)
+exec(open('tools/gen_themes.py',encoding='utf8').read())
 # ---- sitemap(固定ページ+fw+kw+ind。fwは既存ファイルから自動)
 fw=sorted([f for f in os.listdir('fw') if f.endswith('.html') and f!='index.html'],key=lambda f:int(f[:-5]))
-rows=[('/',LAST),('/fresh/',LAST),('/kotoba/',LAST),('/yougo/',LAST),('/shoken/','2026-12-26'),('/kyoyo/','2026-12-26'),('/about.html','2026-12-06'),('/fw/','2026-12-09')]+[(f'/fw/{f}','2026-12-06') for f in fw]+urls
+# フレームワークのページは、載せたニュースの実例がいちばん新しい日を更新日にする(実例は tools/seo_post.py が入れる)
+FWN={x['n']:i for i,x in enumerate(L['fw'])};FWLM={}
+for a in A:
+    i=FWN.get(note(a).get('f'))
+    if i is not None and note(a).get('a'): FWLM[i]=max(FWLM.get(i,'2026-12-26'),a[5])
+rows=[('/',LAST),('/fresh/',LAST),('/kotoba/',LAST),('/yougo/',LAST),('/shoken/','2026-12-26'),*[(f'/shoken/{x}','2026-12-26') for x in sorted(os.listdir('shoken')) if x.endswith('.html') and x!='index.html'],*TH_ROWS,('/kyoyo/','2026-12-26'),('/about.html','2026-12-06'),('/fw/','2026-12-09')]+[(f'/fw/{f}',FWLM.get(int(f[:-5]),'2026-12-26')) for f in fw]+urls
 # /yougo/t/(1語1ページ。tools/gen_yougo_pages.py が作る)も、ファイルがあれば入れる。作り直しで翌朝に消えないように(2026-12-18 カルロス点検の必須)
 YG_LM='2026-12-19'  # tools/gen_yougo_pages.py の YG_LM と同じ日付
 if os.path.isdir('yougo/t'): rows+=[(f'/yougo/t/{n}.html',YG_LM) for n in sorted(int(f[:-5]) for f in os.listdir('yougo/t') if re.fullmatch(r'\d+\.html',f))]
@@ -222,3 +233,6 @@ print('kw',len(KW),'ind',len(IND),'sitemap',len(rows))
 # ---- 用語ページの新構成(図解・クイズ等)を上書き(237行。データがあれば必ず実行=新構成が消えないように)
 if os.path.exists('tools/kw_v2_data.py'):
     import subprocess;subprocess.run([sys.executable,'tools/gen_kw_v2.py'],check=True)
+# ---- 検索向けの仕上げ(構造化データ・フレームワークのニュース実例)。いちばん最後に実行
+if os.path.exists('tools/seo_post.py'):
+    import subprocess;subprocess.run([sys.executable,'tools/seo_post.py'],check=True)
