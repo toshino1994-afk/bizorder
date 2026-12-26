@@ -311,7 +311,7 @@ const tags=a=>`${isNew(a)?'<span class="tg tr">新着</span>':''}<span class="pv
 const wake=a=>`<div class="wk"><h4>ワケを読む</h4><dl>
 ${a.w?`<div><dt>なぜ起きた</dt><dd>${esc(a.w)}</dd></div>`:''}
 ${a.i?`<div><dt>業界への効き方</dt><dd>${esc(a.i)}</dd></div>`:''}
-${a.f?`<div><dt>考え方:${a.fu?`<a class="fwl" href="${esc(a.fu)}" target="_blank" rel="noopener">${esc(a.f)}</a>`:esc(a.f)}</dt><dd>${esc(a.a)}${a.fu?`<br><a class="fwl" href="${esc(a.fu)}" target="_blank" rel="noopener">${esc(a.f)}を図で見る(${a.fu.startsWith('/yougo/')?'ビジネス用語図解':'BizOrder'}) ›</a>`:''}</dd></div>`:''}
+${a.f?`<div><dt>考え方:${a.fu?`<a class="fwl" href="${esc(a.fu)}" target="_blank" rel="noopener">${esc(a.f)}</a>`:esc(a.f)}</dt><dd>${esc(a.a)}${a.fu?`<br><a class="fwl" href="${esc(a.fu)}" target="_blank" rel="noopener">${esc(a.f)}を図で見る(${a.fu.startsWith('/yougo/')?'BizOrder用語図解':'BizOrder'}) ›</a>`:''}</dd></div>`:''}
 ${a.q?`<div><dt>考えてみる</dt><dd class="q">${esc(a.q)}</dd></div>`:''}
 </dl></div>`;
 const rd=a=>S.read[a.id]?'<span class="rd">読んだ</span>':'';

@@ -110,7 +110,7 @@ it=json.load(open(src+'/news.json'))['items']
 fl=json.load(open(src+'/flash.json'))
 L=json.load(open(src+'/learn.json'))
 IND=('ret','dine','food')
-# 考え方(f)→ビジネス用語図解の1語ページ。無ければBizOrderの用語ページ(2026-12-20 タカさん指示)
+# 考え方(f)→BizOrder用語図解の1語ページ。無ければBizOrderの用語ページ(2026-12-20 タカさん指示)
 def _nz(x):return re.sub(r'[\s・･\-ー_/／]','',re.sub(r'[（(].*?[）)]','',x)).lower()
 FU={}
 try:

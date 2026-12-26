@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ビジネス用語図解|500語を図とクイズで覚える</title>
+<title>BizOrder用語図解|ビジネス用語500語を図とクイズで覚える</title>
 <meta name="description" content="ビジネス用語500語を、1日5問のクイズと図で覚えて図鑑に集める無料サイト。SWOT・PDCA・マンダラートなどのフレームワークから、会計・営業・IT・心理まで。略語の意味、使い方、使用例3つつき。">
 <link rel="canonical" href="https://bizorder.jp/yougo/">
-<meta property="og:title" content="ビジネス用語図解|500語を図とクイズで覚える"><meta property="og:description" content="ビジネス用語500語を、1日5問のクイズと図で覚えて図鑑に集める無料サイト。SWOT・PDCA・マンダラートなどのフレームワークから、会計・営業・IT・心理まで。略語の意味、使い方、使用例3つつき。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/yougo/"><meta property="og:image" content="https://bizorder.jp/yougo/icon-512.png"><meta property="og:site_name" content="ビジネス用語図解"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="BizOrder用語図解|ビジネス用語500語を図とクイズで覚える"><meta property="og:description" content="ビジネス用語500語を、1日5問のクイズと図で覚えて図鑑に集める無料サイト。SWOT・PDCA・マンダラートなどのフレームワークから、会計・営業・IT・心理まで。略語の意味、使い方、使用例3つつき。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/yougo/"><meta property="og:image" content="https://bizorder.jp/yougo/icon-512.png"><meta property="og:site_name" content="BizOrder用語図解"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ビジネス用語"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="用語図解"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--ink:#1a2238;--navy:#24365e;--sub:#6b7280;--line:#e5e7eb;--ok:#2f7d4a;--ng:#8f2a2a;--paper:#f8f9fc;
 --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -281,7 +281,7 @@ const SHARE_URL="https://bizorder.jp/yougo/";
 function shareText(){
   const d=S.done[today()]||"", n=d.split("").filter(x=>x==="1").length;
   const r=d.split("").map(x=>x==="1"?"🟩":"🟥").join("");
-  return "ビジネス用語図解 "+(+today().slice(5,7))+"/"+(+today().slice(8))+"\n今日の5問:"+n+"/"+d.length+"問正解 "+r+"\n図鑑 "+caught()+"/"+TERMS.length+"語・連続"+S.streak+"日\n#ビジネス用語図解";
+  return "BizOrder用語図解 "+(+today().slice(5,7))+"/"+(+today().slice(8))+"\n今日の5問:"+n+"/"+d.length+"問正解 "+r+"\n図鑑 "+caught()+"/"+TERMS.length+"語・連続"+S.streak+"日\n#BizOrder用語図解";
 }
 function shareRow(){
   const txt=shareText(), full=txt+(SHARE_URL?"\n"+SHARE_URL:"");
@@ -404,7 +404,7 @@ function addHome(){
 let zTab="all", zOnly=true, zMax=60;
 function render(){
   const A=document.getElementById("app"), t=today();
-  const head=`<div class="top"><div class="logo"><button class="home" onclick="view='home';render()">ビジネス用語図解</button>${view==="quiz"?"":`<small>${t.slice(0,4)}年${+t.slice(5,7)}月${+t.slice(8)}日 ・ 1日1分でビジネスの言葉を覚える</small>`}</div><div class="streak">連続<b>${S.streak}日</b></div></div>`+(view==="quiz"?`<nav class="nav"><button onclick="quitQuiz()">‹ やめる</button><span class="navnote">${mode==="free"?"答えは図鑑に残ります":"今日の5問は最初からに"}</span><span class="qcount">${qi+1}/${quiz.length}<span class="dots">${quiz.map((_,i)=>`<span class="${i<results.length?(results[i]?"ok":"ng"):(i===qi?"now":"")}"></span>`).join("")}</span></span></nav>`:
+  const head=`<div class="top"><div class="logo"><button class="home" onclick="view='home';render()">BizOrder用語図解</button>${view==="quiz"?"":`<small>${t.slice(0,4)}年${+t.slice(5,7)}月${+t.slice(8)}日 ・ 1日1分でビジネスの言葉を覚える</small>`}</div><div class="streak">連続<b>${S.streak}日</b></div></div>`+(view==="quiz"?`<nav class="nav"><button onclick="quitQuiz()">‹ やめる</button><span class="navnote">${mode==="free"?"答えは図鑑に残ります":"今日の5問は最初からに"}</span><span class="qcount">${qi+1}/${quiz.length}<span class="dots">${quiz.map((_,i)=>`<span class="${i<results.length?(results[i]?"ok":"ng"):(i===qi?"now":"")}"></span>`).join("")}</span></span></nav>`:
   `<nav class="nav">${[["home","ホーム"],["zukan","図鑑"]].map(([v,l])=>`<button class="${(view===v||(v==="home"&&view==="result"))?"on":""}" onclick="view='${v}';zMax=60;render()">${l}</button>`).join("")}<a href="https://bizorder.jp/" target="_blank" rel="noopener">BizOrder ›</a></nav>`);
   if(view==="home"){
     const done=playedToday(), c=caught(), m=mastered();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ビジネス用語図解(/yougo/)の500語を 1語1ページ(/yougo/t/{id}.html)で書き出す。
+"""BizOrder用語図解(/yougo/)の500語を 1語1ページ(/yougo/t/{id}.html)で書き出す。
 使い方(リポジトリ直下): python3 tools/gen_yougo_pages.py   (何度実行しても同じ結果)
 - 元データ: yougo/terms.json(基本)+ yougo/detail.json(くわしい中身・本の広告)
 - 作り: /kw/ と同じ head()/FOOT を gen_pages.py から借りる。今の /yougo/ の画面は変えない
@@ -34,10 +34,10 @@ def quiz(qs):
 os.makedirs('yougo/t',exist_ok=True)
 for t in T:
     i=t['id'];d=DT.get(str(i),{});name=t['name'];p=f'/yougo/t/{i}.html'
-    title=f'{name}とは?意味・例・確認クイズ | ビジネス用語図解 | BizOrder'
+    title=f'{name}とは?意味・例・確認クイズ | BizOrder用語図解'
     desc=f'{name}とは、{t["one"]}。身近な例・よくある誤解・確認クイズ付きでやさしく解説します。'
     h=head(title,desc,p).replace('</style>',EXTRA+'</style>',1)
-    h+=f'<a class="top" href="/yougo/">← ビジネス用語図解 トップへ</a>\n<p><span class="cat">{E(t["cat"])}</span></p><h1>{E(name)}とは</h1>\n'
+    h+=f'<a class="top" href="/yougo/">← BizOrder用語図解 トップへ</a>\n<p><span class="cat">{E(t["cat"])}</span></p><h1>{E(name)}とは</h1>\n'
     h+=f'<div class="one">{E(t["one"])}</div>\n'
     ps=d.get('d') or [t.get('e','')]
     h+='<h2>くわしく</h2><div class="box">'+''.join(f'<p>{E(x)}</p>' for x in ps if x)+'</div>\n'

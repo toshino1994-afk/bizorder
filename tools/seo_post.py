@@ -42,7 +42,7 @@ for t in json.load(open('yougo/terms.json',encoding='utf8')):
     if not os.path.exists(p):continue
     s0=open(p,encoding='utf8').read();d=g('<meta name="description" content="([^"]*)"',s0)
     if 'application/ld+json' in s0 and M0 not in s0:continue
-    save(p,s0,put(s0,[bc(('BizOrder','/'),('ビジネス用語図解','/yougo/'),(t['name'],'/'+p)),{'@type':'DefinedTerm','name':t['name'],'description':d,'url':B+'/'+p,'inDefinedTermSet':{'@type':'DefinedTermSet','name':'ビジネス用語図解','url':B+'/yougo/'}}]))
+    save(p,s0,put(s0,[bc(('BizOrder','/'),('BizOrder用語図解','/yougo/'),(t['name'],'/'+p)),{'@type':'DefinedTerm','name':t['name'],'description':d,'url':B+'/'+p,'inDefinedTermSet':{'@type':'DefinedTermSet','name':'BizOrder用語図解','url':B+'/yougo/'}}]))
 for x in os.listdir('ind'):
     if x=='index.html' or not x.endswith('.html'):continue
     p='ind/'+x;s0=open(p,encoding='utf8').read();save(p,s0,put(s0,[bc(('BizOrder','/'),('業界別まとめ','/ind/'),(g('<h1>(.*?)</h1>',s0),'/'+p))]))

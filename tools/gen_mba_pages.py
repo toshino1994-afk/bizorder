@@ -94,7 +94,7 @@ for i, s in enumerate(S):
             f'<div id="dBody" style="padding:14px 0 30px">{d}{lead}'
             f'<section class="box"><h3>ほかのスクールと比べる</h3><ul class="links"><li><a href="/{DIR}/#list">31件(MBA22校+単科・短期講座)の比較表を見る</a></li>{areas}</ul>'
             f'<h3 style="margin-top:14px">近くのスクール</h3><ul class="links">' + ''.join(f'<li><a href="/{DIR}/s/{t["slug"]}.html">{e(t["n"])}</a></li>' for t in same) + '</ul>'
-            f'<p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">ビジネス用語図解</a>(500語を図で解説)へ。</p></section>' + FUJI_AD + '</div></main>')
+            f'<p class="src" style="margin:10px 0 0">経営の言葉がわからないときは <a href="https://bizorder.jp/yougo/">BizOrder用語図解</a>(500語を図で解説)へ。</p></section>' + FUJI_AD + '</div></main>')
     url = f'{BASE}s/{s["slug"]}.html'
     (OUT/'s'/f'{s["slug"]}.html').write_text(page(ttl(f'{s["n"]}の学費・入試・講師'), short_desc(s), url,
         [(BRAND,'https://bizorder.jp/'),(SITE,BASE),(s['n'],url)], body), encoding='utf-8')
