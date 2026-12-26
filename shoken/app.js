@@ -23,7 +23,7 @@ $('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビ
 
 // ---------- 状態 ----------
 const KEY = 'shoken-v1';
-const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', name: '' };
+const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', munit: 'hh', mon: '', own: {}, name: '' };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && (!Array.isArray(S[k]) || Array.isArray(o[k]))) S[k] = o[k]; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let CITY, COMP, PREF, SP, SPI, STN = [], chunk = {}, cur = null, open = false, online = true;
@@ -105,7 +105,7 @@ function source(c) {
   if (!q) return { two: b, name: n, kind: 'proxy', opt: `${n}(${b[1]}の数字で代用)`, by: b[1] };
   const T = b[2][SPI['消費支出']], F = b[2][SPI['食料']], f = q[2] / 1000, o = (T * q[1] / 1000 - F * f) / (T - F), other = new Set([...SP.major.filter(x => x !== '食料'), ...SP.daily]);
   const w = SP.names.map((x, i) => x === '消費支出' ? T * q[1] / 1000 : b[2][i] * (other.has(x) ? o : f)), zn = q === u ? '' : SP.zname[z];
-  return { two: [c[0], n, w], name: n, kind: 'ratio', n: q[0], d: q[2] / 10 - 100, zn, opt: zn ? `${n}(「${zn}」で推計)` : `${n}(推計)`, by: b[1] };
+  return { two: [c[0], n, w], name: n, base: b, kind: 'ratio', n: q[0], d: q[2] / 10 - 100, zn, opt: zn ? `${n}(「${zn}」で推計)` : `${n}(推計)`, by: b[1] };
 }
 function spend() {
   const c = cur.t && CITY[cur.t[0]];
@@ -162,20 +162,7 @@ function draw() {
   $('items').tFoot.innerHTML = `<tr><td>食料の合計</td><td>${amt(food)}</td><td>100%</td><td>${pc(all ? food / all : 0)}</td></tr>`;
   const mj = SP.major.map(n => [n, mk(sp, n, a) / per]), mjm = Math.max(...mj.map(x => x[1]), 1), tot = all / per;
   $('major').innerHTML = mj.map(x => bar(x[0], '', x[1], tot, mjm, '円')).join('') + `<p class="sub">合計 ${n0(tot)}円。2人以上の世帯は${E(sp.q.kind === 'proxy' ? sp.q.by : sp.two[1])}、1人の世帯は${E(sp.one[1])}の数字です。</p>`;
-  goal(); months();
-}
-// 直近12か月の表(左ほど新しい)。月ごとの公表は2人以上の世帯だけ
-let MD = null, mopen = false;
-async function months() {
-  $('mbox').hidden = !mopen; if (!mopen || !cur) return;
-  if (!MD) { $('mh').textContent = '読み込んでいます…'; try { MD = await fetch('data/spend_m.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); } catch (e) { $('mh').textContent = 'データを読み込めませんでした。もう一度押してください。'; return; } }
-  const { two, q } = spend(), bi = SP.two.findIndex(t => t[1] === (q.kind === 'area' ? two[1] : q.by)), base = SP.two[bi][2], M = MD.two[bi];
-  const v = (m, n) => { const i = SPI[n]; return M[m][i] * (base[i] ? two[2][i] / base[i] : 1); };
-  $('mh').textContent = `直近12か月の支出(${q.kind === 'proxy' ? q.by : q.name})`;
-  $('mn').textContent = `2人以上の世帯の、1世帯あたりの金額(円)です。左ほど新しい月です。${q.kind === 'ratio' ? `${q.by}の月ごとの数字に、地域の差を掛けた推計です。` : ''}1人の世帯は月ごとの公表がないため、上の表とは金額が違います。月ごとの数字は、調査の世帯数が少ないため大きく動くことがあります。`;
-  $('mt').tHead.innerHTML = '<tr><th scope="col">項目</th>' + MD.months.map((m, i) => `<th scope="col"${i ? '' : ' class="n"'}>${m[0]}年<br>${m[1]}月</th>`).join('') + '</tr>';
-  const row = (n, c, l) => `<tr class="${c}"><td>${l || n}</td>${MD.months.map((_, m) => `<td${m ? '' : ' class="n"'}>${n0(v(m, n))}</td>`).join('')}</tr>`;
-  $('mt').tBodies[0].innerHTML = row('食料', 't', '食料の合計') + SP.groups.map(g => row(g[0], '') + (open ? g[1].map(x => row(x, 's')).join('') : '')).join('');
+  goal(); drawM();
 }
 // 一般世帯の人数の目安(4人以上は全国平均の4.40人で計算)
 const hhPeople = a => a.v[9] + a.v[10] * 2 + a.v[11] * 3 + a.v[12] * 4.40;
@@ -198,6 +185,81 @@ function goal() {
   $('cs').textContent = `${bs ? `シェア${sh ?? '—'}%` : `日販${ds ?? '—'}万円`}を、どの項目でも同じ割合で取れた場合です。`;
   $('ct').tBodies[0].innerHTML = it.map(n => { const d = DAYV(mk(sp, n, a)); return `<tr><td>${n}</td><td>${n0(d / (a.hh || 1))}円</td><td>${rate === null ? '—' : yen(d * rate)}</td></tr>`; }).join('');
 }
+
+// ---------- 直近12か月の表・自店のシェア・エクセル ----------
+// 2人以上の世帯=家計調査のその月の数字。1人の世帯は月の数字がないので、年平均を2人以上の世帯と同じ月ごとの動きで割りふる
+let MON = null, mopen = false;
+const mkey = m => m[0] + '-' + String(m[1]).padStart(2, '0'), mname = m => `${m[0]}年${m[1]}月`;
+function mval(sp, n, k, a) { const i = SPI[n], base = sp.q.base || sp.two, b = base[2][i], r = k < 0 ? 1 : b ? MON.two[SP.two.indexOf(base)][k][i] / b : 0; return r * mk(sp, n, a); }   // 商圏全体・その月。k=-1は12か月の平均
+const TOP = () => [...SP.groups.map(g => g[0]), ...SP.daily];
+const rowsM = () => [...SP.groups.flatMap(g => [[g[0], 0], ...(open ? g[1].map(x => [x, 1]) : [])]), ['食料', 2], ...SP.daily.map(x => [x, 0])];
+const LAB = n => n === '食料' ? '食料の合計' : n;
+const ownv = (k, n) => { const o = S.own[k]; if (!o || o[n] === undefined || o[n] === '') return null; const v = parseFloat(String(o[n]).normalize('NFKC').replace(/,/g, '')); return isFinite(v) && v >= 0 ? v : null; };
+const shp = x => x > 1 ? '100%超' : pc(x, x < .1 ? 2 : 1);
+function drawM() {
+  if (!mopen || !MON || !cur) return; const a = cur.a, sp = spend(), per = a.hh || 1, all = S.munit === 'all', M = MON.months, f = v => all ? yen(v).replace(/円$/, '') : n0(v / per);
+  for (const b of $('munit').children) b.setAttribute('aria-pressed', String((b.dataset.u === 'all') === all));
+  $('mnote').textContent = `${sp.q.name}・${all ? '商圏全体' : '1世帯あたり'}・1か月の金額(円)。左が新しい月です。1人の世帯は月ごとの公表がないため、年の平均を同じ月ごとの動きで割りふった推計です。${sp.q.kind === 'ratio' ? `${sp.q.by}の月ごとの数字から推計しています。` : ''}`;
+  $('mt').innerHTML = `<thead><tr><th>項目</th>${M.map(m => `<th>${m[0]}年<br>${m[1]}月</th>`).join('')}<th>12か月の<br>平均</th></tr></thead><tbody>${rowsM().map(([n, c]) => `<tr class="${['', 's', 'sum'][c]}"><td>${LAB(n)}</td>${M.map((m, k) => `<td>${f(mval(sp, n, k, a))}</td>`).join('')}<td>${f(mval(sp, n, -1, a))}</td></tr>`).join('')}</tbody>`;
+  if (S.mon !== 'avg' && !M.some(m => mkey(m) === S.mon)) S.mon = mkey(M[0]);
+  $('msel').innerHTML = M.map(m => `<option value="${mkey(m)}">${mname(m)}</option>`).join('') + '<option value="avg">12か月の平均</option>'; $('msel').value = S.mon;
+  $('ot').innerHTML = `<thead><tr><th>項目</th><th>自店の売上<br>(万円・月)</th><th>商圏の支出<br>(月)</th><th>自店の<br>シェア</th></tr></thead><tbody>${rowsM().filter(r => r[1] !== 2).map(([n, c]) => `<tr class="${c ? 's' : ''}" data-n="${n}"><td>${n}</td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="${n}の自店の売上(万円)" value="${E((S.own[S.mon] || {})[n] || '')}"></td><td></td><td></td></tr>`).join('')}</tbody><tfoot><tr><td>入れた項目の合計</td><td></td><td></td><td></td></tr></tfoot>`;
+  share();
+}
+function share() {
+  const a = cur.a, sp = spend(), k = S.mon === 'avg' ? -1 : MON.months.findIndex(m => mkey(m) === S.mon); let so = 0, sm = 0;
+  for (const tr of $('ot').tBodies[0].rows) { const n = tr.dataset.n, m = mval(sp, n, k, a), v = ownv(S.mon, n); tr.cells[2].textContent = yen(m); tr.cells[3].innerHTML = v === null ? '—' : m ? `<b>${shp(v * 1e4 / m)}</b>` : '—'; if (v !== null && !tr.className) { so += v * 1e4; sm += m; } }
+  const f = $('ot').tFoot.rows[0]; f.cells[1].textContent = sm ? yen(so) : '—'; f.cells[2].textContent = sm ? yen(sm) : '—'; f.cells[3].innerHTML = sm ? `<b>${shp(so / sm)}</b>` : '—';
+}
+$('mopen').addEventListener('click', async () => {
+  mopen = !mopen; $('mopen').setAttribute('aria-expanded', String(mopen)); $('mp').hidden = !mopen; $('mopen').textContent = mopen ? '直近12か月の表をたたむ' : '直近12か月のデータを見る(自店のシェア・エクセル)';
+  if (!mopen) return; $('mnote').textContent = '読み込んでいます…';
+  try { if (!MON) { const r = await fetch('data/spend_m.json', { cache: 'no-cache' }); if (!r.ok) throw 0; MON = await r.json(); } drawM(); } catch (e) { $('mnote').textContent = 'データを読み込めませんでした。もう一度押してください。'; }
+});
+$('munit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.munit = b.dataset.u; save(); drawM(); } });
+$('msel').addEventListener('change', e => { S.mon = e.target.value; save(); drawM(); });
+$('ot').addEventListener('input', e => { const n = e.target.closest('tr').dataset.n, o = S.own[S.mon] || (S.own[S.mon] = {}); if (e.target.value.trim()) o[n] = e.target.value.trim(); else delete o[n]; save(); share(); });
+$('oclr').addEventListener('click', () => { delete S.own[S.mon]; save(); drawM(); });
+
+// エクセル(.xlsx)を、この端末の中で作る。外には何も送らない
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c; } return b => { let c = -1; for (const x of b) c = t[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }; })();
+function zip(files) {
+  const te = new TextEncoder(), out = [], cd = []; let off = 0; const D = new Date(), dt = (D.getHours() << 11) | (D.getMinutes() << 5), dd = ((D.getFullYear() - 1980) << 9) | ((D.getMonth() + 1) << 5) | D.getDate();
+  const hd = (sig, n, b, crc, extra) => { const u = new Uint8Array(sig === 0x04034b50 ? 30 : 46), v = new DataView(u.buffer); v.setUint32(0, sig, true); let p = 4; if (sig !== 0x04034b50) { v.setUint16(p, 20, true); p += 2; } v.setUint16(p, 20, true); v.setUint16(p + 2, 0x800, true); v.setUint16(p + 6, dt, true); v.setUint16(p + 8, dd, true); v.setUint32(p + 10, crc, true); v.setUint32(p + 14, b.length, true); v.setUint32(p + 18, b.length, true); v.setUint16(p + 22, n.length, true); if (extra !== undefined) v.setUint32(42, extra, true); return u; };
+  for (const [name, txt] of files) { const n = te.encode(name), b = te.encode(txt), c = CRC(b); out.push(hd(0x04034b50, n, b, c), n, b); cd.push(hd(0x02014b50, n, b, c, off), n); off += 30 + n.length + b.length; }
+  const cl = cd.reduce((s, x) => s + x.length, 0), e = new Uint8Array(22), v = new DataView(e.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, cl, true); v.setUint32(16, off, true);
+  return new Blob([...out, ...cd, e], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const CN = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+// セル:文字列 / {v:数, s:見た目, f:式}。見た目 0ふつう 1見出し 2金額 3入力欄 4割合 5太字 6太字の金額 7太字の割合 8題
+function sheetXml(rows, cols, fr) {
+  const cell = (c, r, i) => { const p = CN(i) + (r + 1); if (c === null || c === undefined || c === '') return ''; if (typeof c === 'string') c = { t: c }; const s = c.s ? ` s="${c.s}"` : ''; if (c.t !== undefined) return `<c r="${p}"${s} t="inlineStr"><is><t xml:space="preserve">${E(c.t)}</t></is></c>`; if (c.f) return typeof c.v === 'number' ? `<c r="${p}"${s}><f>${E(c.f)}</f><v>${c.v}</v></c>` : `<c r="${p}"${s} t="str"><f>${E(c.f)}</f><v></v></c>`; return c.v === null || c.v === undefined ? `<c r="${p}"${s}/>` : `<c r="${p}"${s}><v>${c.v}</v></c>`; };
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">${fr ? `<pane xSplit="1" ySplit="${fr}" topLeftCell="B${fr + 1}" activePane="bottomRight" state="frozen"/>` : ''}</sheetView></sheetViews><cols>${cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((c, j) => cell(c, i, j)).join('')}</row>`).join('')}</sheetData></worksheet>`;
+}
+function xlsx() {
+  const a = cur.a, sp = spend(), per = a.hh || 1, M = MON.months, L = SP.groups.flatMap(g => [[g[0], 0], ...g[1].map(x => [x, 1])]).concat([['食料', 2]], SP.daily.map(x => [x, 0])), R0 = 4, last = CN(M.length), T = { v: 0 };
+  const hdr = x => [{ t: '項目', s: 1 }, ...M.map(m => ({ t: mname(m), s: 1 })), { t: x, s: 1 }], nm = ([n, c]) => ({ t: (c === 1 ? '　' : '') + LAB(n), s: c === 1 ? 0 : 5 }), W = [24, ...M.map(() => 14), 15], place = $('place').firstChild.textContent;
+  const amt = d => L.map(([n, c]) => [nm([n, c]), ...M.map((m, k) => ({ v: Math.round(mval(sp, n, k, a) / d), s: c === 1 ? 2 : 6 })), null]).map((r, i) => { r[M.length + 1] = { f: `AVERAGE(B${R0 + 1 + i}:${last}${R0 + 1 + i})`, v: r.slice(1, M.length + 1).reduce((s, x) => s + x.v, 0) / M.length, s: L[i][1] === 1 ? 2 : 6 }; return r; });
+  const top = (t, s) => [[{ t, s: 8 }], [s], [], hdr(t.includes('売上') || t.includes('シェア') ? '12か月の合計' : '12か月の平均')], tot = i => L.findIndex(x => x[0] === '食料') === i, gi = L.map((x, i) => [x, i]).filter(([x]) => x[1] === 0 && !SP.daily.includes(x[0])).map(([, i]) => i);
+  const own = L.map(([n, c], i) => { const r = R0 + 1 + i, vs = M.map(m => tot(i) ? null : ownv(mkey(m), n)); return [nm([n, c]), ...vs.map((v, k) => tot(i) ? { f: `IF(COUNT(${gi.map(g => CN(k + 1) + (R0 + 1 + g)).join(',')})=0,"",SUM(${gi.map(g => CN(k + 1) + (R0 + 1 + g)).join(',')}))`, v: (t => t.length ? t.reduce((s, x) => s + x, 0) : null)(gi.map(g => ownv(mkey(M[k]), L[g][0])).filter(x => x !== null)), s: 6 } : { v, s: 3 }), { f: `IF(COUNT(B${r}:${last}${r})=0,"",SUM(B${r}:${last}${r}))`, v: tot(i) ? null : (t => t.length ? t.reduce((s, x) => s + x, 0) : null)(vs.filter(x => x !== null)), s: 6 }]; });
+  const tr = L.findIndex(x => x[0] === '食料'), tv = own[tr].slice(1, M.length + 1).map(x => x.v).filter(x => typeof x === 'number'); own[tr][M.length + 1].v = tv.length ? tv.reduce((s, x) => s + x, 0) : null;
+  const mall = amt(1), O = "'自店の売上'!", K = "'支出(商圏全体)'!";
+  // 合計のシェアは、売上を入れた項目・月の支出だけで割る
+  const shr = L.map(([n, c], i) => { const r = R0 + 1 + i, st = c === 1 ? 4 : 7; return [nm([n, c]), ...M.map((m, k) => { const p = CN(k + 1); if (tot(i)) { const num = gi.map(g => `N(${O}${p}${R0 + 1 + g})`).join('+'), den = gi.map(g => `IF(${O}${p}${R0 + 1 + g}="",0,${K}${p}${R0 + 1 + g})`).join('+'), q = gi.filter(g => ownv(mkey(m), L[g][0]) !== null), d = q.reduce((s, g) => s + mall[g][k + 1].v, 0); return { f: `IF(${O}${p}${r}="","",(${num})*10000/(${den}))`, v: d ? q.reduce((s, g) => s + ownv(mkey(m), L[g][0]), 0) * 1e4 / d : null, s: st }; } const v = ownv(mkey(m), n), d = mall[i][k + 1].v; return { f: `IF(${O}${p}${r}="","",IF(${K}${p}${r}=0,"",${O}${p}${r}*10000/${K}${p}${r}))`, v: v !== null && d ? v * 1e4 / d : null, s: st }; }), tot(i) ? null : (() => { const q = M.map((m, k) => k).filter(k => ownv(mkey(M[k]), n) !== null), d = q.reduce((s, k) => s + mall[i][k + 1].v, 0); return { f: `IF(COUNT(${O}B${r}:${last}${r})=0,"",SUM(${O}B${r}:${last}${r})*10000/SUMIF(${O}B${r}:${last}${r},"<>",${K}B${r}:${last}${r}))`, v: d ? q.reduce((s, k) => s + ownv(mkey(M[k]), n), 0) * 1e4 / d : null, s: st }; })()]; });
+  const info = [[{ t: '商圏日販マップ by BizOrder', s: 8 }], ['https://bizorder.jp/shoken/'], [], ['場所', place], ['半径', `${n0(S.r)}m`], ['世帯数', { v: Math.round(a.hh), s: 2 }], ['支出のもとにする地域', sp.q.name + (sp.q.kind === 'ratio' ? `(${sp.q.by}の数字から推計)` : sp.q.kind === 'proxy' ? `(${sp.q.by}の数字で代用)` : '')], [], [{ t: '使い方', s: 5 }], ['「自店の売上」シートの黄色い欄に、1か月の売上を万円で入れてください。「シェア」シートが自動で変わります。'], ['大きい項目(穀類など)と、その中の項目(米・パンなど)は、別々に入れてください。「食料の合計」は大きい項目だけを足します。'], [], [{ t: '数字の注意', s: 5 }], ['金額は消費税込みです。自店の売上も税込みで入れると、そろいます。'], ['商圏の外から来るお客さまの売上も入るため、シェアは実際より高めに出ることがあります。'], ['2人以上の世帯は家計調査のその月の数字、1人の世帯は2025年の平均を同じ月ごとの動きで割りふった推計です。'], ['市ごとの調査は世帯数が少なく、月によって大きく動きます。目安として使ってください。'], [], ['出典:総務省統計局「家計調査」「令和7年国勢調査」「令和6年全国家計構造調査」を加工して作成。国が作成・保証した数字ではありません。']];
+  const sh = [['説明', sheetXml(info, [24, 60])], ['支出(1世帯あたり)', sheetXml([...top('支出(1世帯あたり・1か月・円)', place), ...amt(per)], W, R0)], ['支出(商圏全体)', sheetXml([...top('支出(商圏全体・1か月・円)', place), ...mall], W, R0)], ['自店の売上', sheetXml([...top('自店の売上(1か月・万円)', '黄色い欄に入れてください。'), ...own], W, R0)], ['シェア', sheetXml([...top('自店のシェア(自店の売上÷商圏全体の支出)', place), ...shr], W, R0)]];
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', PK = 'http://schemas.openxmlformats.org/package/2006/', OD = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', SM = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const xf = (n, f, fl, b, al) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"${al ? ` applyAlignment="1"><alignment horizontal="${al}"/></xf>` : '/>'}`;
+  return zip([['[Content_Types].xml', `${X}<Types xmlns="${PK}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `${X}<Relationships xmlns="${PK}relationships"><Relationship Id="rId1" Type="${OD}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${X}<workbook xmlns="${SM}" xmlns:r="${OD}"><sheets>${sh.map((s, i) => `<sheet name="${s[0]}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${X}<Relationships xmlns="${PK}relationships">${sh.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${OD}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sh.length + 1}" Type="${OD}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `${X}<styleSheet xmlns="${SM}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.0"/></numFmts><fonts count="4"><font><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="14"/><color rgb="FF24365E"/><name val="游ゴシック"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF24365E"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF6CC"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD9DEEA"/></left><right style="thin"><color rgb="FFD9DEEA"/></right><top style="thin"><color rgb="FFD9DEEA"/></top><bottom style="thin"><color rgb="FFD9DEEA"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">${xf(0, 0, 0, 0)}${xf(0, 1, 2, 1, 'center')}${xf(3, 0, 0, 1)}${xf(164, 0, 3, 1)}${xf(10, 0, 0, 1)}${xf(0, 2, 0, 0)}${xf(3, 2, 0, 1)}${xf(10, 2, 0, 1)}${xf(0, 3, 0, 0)}</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sh.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, s[1]])]);
+}
+$('xl').addEventListener('click', () => {
+  if (!MON || !cur) return; const u = URL.createObjectURL(xlsx()), l = document.createElement('a'); l.href = u; l.download = `商圏日販マップ_${(S.name || $('place').firstChild.textContent.split(' ')[0]).replace(/[\\/:*?"<>|\s]/g, '').slice(0, 24)}_${S.r}m_${mkey(MON.months[0])}.xlsx`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+});
 
 // ---------- 地図(OpenFreeMap。リアルサイズ・アドベンチャーと同じ) ----------
 const COL = ['#fbe3c8', '#f6bd8b', '#e98a5b', '#cc5239', '#8f2a2a'], LIM = [50, 200, 500, 1000];
@@ -338,7 +400,6 @@ $('heat').addEventListener('change', showHeat);
 $('regp').addEventListener('change', e => { const v = e.target.value, c = cur && cur.t && CITY[cur.t[0]]; if (v === '=') S.reg = '=全国'; else if (c && c[0].startsWith(v)) S.reg = ''; else { const m = towns(v), b = SP.two.find(x => x[0] === regionOf(v + '000')); S.reg = m.has(v + b[1]) ? v + b[1] : m.keys().next().value; } save(); draw(); });
 $('reg').addEventListener('change', e => { S.reg = e.target.value; save(); draw(); });
 $('more').addEventListener('click', () => { open = !open; $('more').textContent = open ? '細かい項目をたたむ' : '細かい項目も見る'; $('more').setAttribute('aria-expanded', String(open)); draw(); });
-$('mbtn').addEventListener('click', () => { mopen = !mopen; $('mbtn').textContent = mopen ? '直近12か月のデータを閉じる' : '直近12か月のデータを表示する'; $('mbtn').setAttribute('aria-expanded', String(mopen)); months(); });
 $('unit').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.unit = b.dataset.u; save(); if (cur) draw(); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; save(); if (cur) goal(); } });
 for (const id of ['sh', 'ds']) { $(id).value = S[id]; $(id).addEventListener('input', () => { S[id] = $(id).value; save(); if (cur) goal(); }); }
