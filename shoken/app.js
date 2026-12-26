@@ -1,5 +1,5 @@
 'use strict';
-// 商圏分析マップ 本体。データは data/ の中。作り方は build.py・spend.py
+// 商圏日販マップ by BizOrder 本体。データは data/ の中。作り方は build.py・spend.py
 const $ = id => document.getElementById(id);
 const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
@@ -261,6 +261,8 @@ $('ri').addEventListener('change', () => { const v = numv('ri'); if (v === null 
 // ---------- 住所・駅の検索 ----------
 const KN = '〇一二三四五六七八九', BL = '-‐−–—ーｰ';
 const nz = s => s.normalize('NFKC').replace(/\s/g, '').replace(/^〒?\d{3}-?\d{4}/, '').replace(/([〇一二三四五六七八九十]+)(丁目|条)/g, (_, t, u) => { if (t.includes('十')) { const [a, b] = t.split('十'); return (a ? KN.indexOf(a) : 1) * 10 + (b ? KN.indexOf(b) : 0) + u; } return [...t].map(c => KN.indexOf(c)).join('') + u; }).replace(/大字|字(?=.)/g, '').replace(/[ヶヵがケ]/g, 'ケ').replace(/[之のノ]/g, 'ノ');
+// 同じ名前の駅を見分けるための地名
+function inCity(la, lo) { let b = null, m = 1e9; for (const c of CITY) { const d = (c[2] - la) ** 2 + ((c[3] - lo) * .81) ** 2; if (d < m) { m = d; b = c; } } return b ? `(${PREF[+b[0].slice(0, 2) - 1]}${b[1]}付近)` : ''; }
 async function local(q) {
   const s0 = nz(q), out = []; let s = s0, p = PREF.findIndex(x => s.startsWith(x)); if (p >= 0) s = s.slice(PREF[p].length);
   s = s.replace(/^[^市区町村]{1,4}郡/, '');
@@ -268,8 +270,8 @@ async function local(q) {
   let hit = inP.filter(([c]) => s.startsWith(nz(c[1])) || (/市.+区$/.test(c[1]) && s.startsWith(nz(c[1].replace(/^.+市/, ''))) && s0.length > 3));
   const exact = hit.filter(([c]) => s.startsWith(nz(c[1]))); if (exact.length) hit = exact;
   if (!hit.length && /市/.test(s)) { const c0 = s.slice(0, s.indexOf('市') + 1); hit = inP.filter(([c]) => nz(c[1]).startsWith(c0)); }
-  const st = s0.replace(/駅$/, ''); if (st) for (const x of STN) if (nz(x[0]) === st) out.push([x[0] + '駅', x[1], x[2]]);
-  if (st.length > 1 && !out.length && !hit.length) for (const x of STN) if (nz(x[0]).startsWith(st) && out.length < 6) out.push([x[0] + '駅', x[1], x[2]]);
+  const st = s0.replace(/駅$/, ''); if (st) for (const x of STN) if (nz(x[0]) === st) out.push([x[0] + '駅' + inCity(x[1], x[2]), x[1], x[2]]);
+  if (st.length > 1 && !out.length && !hit.length) for (const x of STN) if (nz(x[0]).startsWith(st) && out.length < 6) out.push([x[0] + '駅' + inCity(x[1], x[2]), x[1], x[2]]);
   for (const [c, i] of hit.slice(0, 20)) {
     const full = nz(c[1]), city0 = full.replace(/(市).+区$/, '$1'), short = full.replace(/^.+市(?=.+区$)/, ''); let rest = s.startsWith(full) ? s.slice(full.length) : s.startsWith(city0) ? s.slice(city0.length) : s.slice(short.length);
     const nm = PREF[+c[0].slice(0, 2) - 1] + c[1];

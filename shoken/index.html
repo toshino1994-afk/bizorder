@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>商圏分析マップ|人口・昼間人口・必要な日販がわかる無料ツール</title>
-<meta name="description" content="住所か地図のピンで場所を選ぶだけ。半径内の人口・世帯数・年齢構成と食料品の支出額を、2025年国勢調査と家計調査から計算。目標シェアと必要な日販もわかる無料の商圏分析マップ。">
-<meta name="robots" content="noindex,nofollow"><meta property="og:title" content="商圏分析マップ"><meta property="og:description" content="場所と半径を選ぶだけ。商圏の人口・昼間人口・年齢・食料品の支出と、必要な日販・シェアがわかる無料のサイト。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/shoken/"><meta property="og:image" content="https://bizorder.jp/shoken/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://bizorder.jp/shoken/"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffffff">
+<title>商圏日販マップ by BizOrder|商圏の人口と必要な日販がわかる無料ツール</title><meta name="apple-mobile-web-app-title" content="商圏日販マップ"><meta name="application-name" content="商圏日販マップ by BizOrder"><link rel="manifest" href="manifest.json">
+<meta name="description" content="住所か地図のピンで場所を選ぶだけ。半径内の人口・世帯数・年齢構成と食料品の支出額を、2025年国勢調査と家計調査から計算。目標シェアと必要な日販もわかる無料の商圏分析サイト「商圏日販マップ」。">
+<meta property="og:title" content="商圏日販マップ by BizOrder"><meta property="og:site_name" content="商圏日販マップ by BizOrder"><meta property="og:description" content="場所と半径を選ぶだけ。商圏の人口・昼間人口・年齢・食料品の支出と、必要な日販・シェアがわかる無料のサイト。"><meta property="og:type" content="website"><meta property="og:url" content="https://bizorder.jp/shoken/"><meta property="og:image" content="https://bizorder.jp/shoken/icon-512.png"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://bizorder.jp/shoken/"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 :root{color-scheme:light;--ink:#1a2238;--navy:#24365e;--sub:#5d6575;--line:#e5e7eb;--red:#8f2a2a;--paper:#f3f5fa;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -23,7 +23,7 @@ td+td{white-space:nowrap}
 @media(max-width:480px){table{font-size:13px}th,td{padding:8px 2px}.kpi b{font-size:26px!important}.kpi em{display:inline-block;font-size:13px!important}}
 </style></head><body>
 <style>
-.top{padding-top:18px}.top h1{font-size:26px;line-height:1.25}.top p{font-size:14px;color:var(--sub);margin:2px 0 8px}
+.top{padding-top:18px}.top h1{font-size:26px;line-height:1.25}.top h1 small{font-size:15px;color:var(--sub);white-space:nowrap}.top p{font-size:14px;color:var(--sub);margin:2px 0 8px}
 .top nav{display:flex;gap:4px 18px;flex-wrap:wrap;border-top:3px double var(--navy);border-bottom:1px solid var(--line)}
 .top nav a{font-weight:700;font-size:15px;text-decoration:none;padding:9px 0}
 .find{display:grid;gap:10px;padding-block:14px}
@@ -45,7 +45,7 @@ td+td{white-space:nowrap}
 .maplibregl-map{font:inherit}.maplibregl-ctrl-group button{width:40px;height:40px}#ph{position:absolute;top:10px;right:10px;z-index:2;height:40px;padding:0 14px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;font-size:14px}
 @media(min-width:960px){.find{grid-template-columns:minmax(0,1fr) auto;align-items:start}.main{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:32px}.mapbox{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 90px);max-height:820px;min-height:420px}}
 </style>
-<header class="wrap top"><h1>商圏分析マップ</h1><p>場所と半径を選ぶと、必要な日販とシェア、人口、食料品の支出がわかります</p>
+<header class="wrap top"><h1>商圏日販マップ <small>by BizOrder</small></h1><p>場所と半径を選ぶと、必要な日販とシェア、人口、食料品の支出がわかります</p>
 <nav aria-label="ページ内"><a href="#goal">① シェアと日販</a><a href="#area">② 商圏の人口</a><a href="#food">③ 食料品の支出</a><a href="#about">計算の方法</a></nav></header>
 <div class="wrap find"><form id="sf" role="search"><input type="search" id="q" aria-label="住所・駅名・建物名" placeholder="住所・駅名・建物名(例:横浜ランドマークタワー)" autocomplete="off"><button class="btn">探す</button><div id="hits"></div></form>
 <div class="rad" id="rad" role="group" aria-label="半径"></div><p id="msg" role="status"></p></div>
