@@ -23,7 +23,7 @@ $('sis').insertAdjacentHTML('beforeend', [['BizOrder', '業界に合わせたビ
 
 // ---------- 状態 ----------
 const KEY = 'shoken-v1';
-const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', mon: '', own: {}, name: '' };
+const S = { lat: 35.4658, lon: 139.6223, r: 1000, z: 14, reg: '', at: '', off: ['外食'], sh: '5', ds: '100', mode: 'sh', unit: 'hh', mon: '', own: {}, name: '', soff: [], sadd: [], sdel: [] };
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (typeof o[k] === typeof S[k] && (!Array.isArray(S[k]) || Array.isArray(o[k]))) S[k] = o[k]; } catch (e) {}
 const HERE = '現在地'; if (S.name === HERE) S.name = '';   // 開き直したときは、もう現在地とは限らない
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -300,14 +300,14 @@ async function initMap() {
   map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation(); map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
   const el = document.createElement('div'); el.innerHTML = '<svg width="30" height="40" viewBox="0 0 30 40" style="display:block"><path d="M15 39C12 30 1.5 24 1.5 14.5a13.5 13.5 0 0 1 27 0C28.5 24 18 30 15 39Z" fill="#8f2a2a" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14.5" r="5" fill="#fff"/></svg>';
   pin = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([S.lon, S.lat]).addTo(map);
-  pin.on('dragend', () => { const p = pin.getLngLat(); move(p.lat, p.lng, ''); }); map.on('click', e => move(e.lngLat.lat, e.lngLat.lng, ''));
+  pin.on('dragend', () => { const p = pin.getLngLat(); move(p.lat, p.lng, ''); }); map.on('click', e => { if (!storeClick(e)) move(e.lngLat.lat, e.lngLat.lng, ''); });
   map.on('load', () => {
     const top = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
     if (!plain) { map.addSource('photo', { type: 'raster', tiles: ['https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg'], tileSize: 256, maxzoom: 18, attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>' }); map.addLayer({ id: 'photo', type: 'raster', source: 'photo', layout: { visibility: 'none' } }, top); $('ph').hidden = false; }
     else base();
     map.addSource('heat', { type: 'geojson', data: fc([]) }); map.addLayer({ id: 'heat', type: 'fill', source: 'heat', paint: { 'fill-color': ['step', ['get', 'p'], COL[0], LIM[0], COL[1], LIM[1], COL[2], LIM[2], COL[3], LIM[3], COL[4]], 'fill-opacity': .42, 'fill-antialias': false } }, top);
     map.addSource('circle', { type: 'geojson', data: ring() }); map.addLayer({ id: 'cf', type: 'fill', source: 'circle', paint: { 'fill-color': '#24365e', 'fill-opacity': .07 } }, top); map.addLayer({ id: 'cl', type: 'line', source: 'circle', paint: { 'line-color': '#24365e', 'line-width': 3 } });
-    fit(); showHeat();
+    storeLayer(); fit(); showHeat();
   });
   map.on('moveend', () => { S.z = map.getZoom(); save(); showHeat(); if (plain) label(); });
 }
@@ -332,7 +332,7 @@ async function calc() {
   if (my !== seq) return;
   const rs = R.map(q => [q, sum(lat, lon, q)]); cur = { a: rs.find(x => x[0] === r)[1], rs, t: near(lat, lon) };
   const at = cur.t ? GK(CITY[cur.t[0]]) : ''; if (at !== S.at) { if (S.at) S.reg = ''; S.at = at; save(); }
-  say(cur.a.pop < 1 ? 'この円の中に、人の住むマスがありません。' : ''); draw(); if (plain && map) label();
+  say(cur.a.pop < 1 ? 'この円の中に、人の住むマスがありません。' : ''); draw(); drawStores(); if (plain && map) label();
 }
 function move(lat, lon, name, f) { S.lat = +lat.toFixed(6); S.lon = +lon.toFixed(6); S.name = name || ''; if (pin) pin.setLngLat([lon, lat]); showCircle(); save(); if (f) fit(); return calc(); }
 function setR(r) { S.r = r; showCircle(); rbtn(); save(); fit(); calc(); }

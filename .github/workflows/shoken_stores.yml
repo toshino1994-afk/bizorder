@@ -1,23 +1,29 @@
 name: 商圏日販マップの店舗データ更新
-# 試作中:作業用の枝 kuro/shoken-stores に push したときだけ動く。結果は枝 stores-raw に置く。公開リポジトリなので無料。
+# 毎月1回、OpenStreetMapから店の場所を取り直して main に置く。公開リポジトリなので無料。
+# 取れないとき・店数が5%をこえて減ったときは、何も変えずに失敗で終わる(前のデータのまま動く)。
 on:
-  push:
-    branches: [kuro/shoken-stores]
-    paths: ["tools/fetch_shoken_stores.py"]
+  schedule:
+    - cron: "47 18 2 * *"   # JST 毎月3日 3:47
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: shoken-stores
-  cancel-in-progress: true
 jobs:
-  fetch:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
       - run: python3 tools/fetch_shoken_stores.py /tmp/stores_raw.json
-      - name: publish to stores-raw branch
+      - run: python3 tools/build_shoken_stores.py /tmp/stores_raw.json
+      - name: commit
         run: |
-          mkdir /tmp/out && cd /tmp/out && git init -q -b stores-raw && cp /tmp/stores_raw.json . && git add .
-          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "stores raw"
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stores-raw
+          git add shoken/data/s
+          git diff --cached --quiet && { echo "変更なし"; exit 0; }
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "商圏日販マップ 店舗データ更新 $(TZ=Asia/Tokyo date '+%F')"
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; sleep 10; git pull -q --rebase origin main; done
+          exit 1
