@@ -129,6 +129,7 @@ overflow:hidden;text-align:left;width:100%;color:var(--ink)}
 .chip{padding:5px 11px;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:var(--ink);font-size:12px;font-weight:600}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .big.sec{background:#fff;color:var(--navy)}
+.frow select[disabled],.frow .big[disabled],.frow .big[disabled]:hover{background:#eef0f4;color:#6b7280;border-color:#d5d9e2;opacity:1;cursor:not-allowed}
 .share{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;text-align:left}
 .slab{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;margin-right:4px}
 .sbtn{flex:1 1 auto;white-space:nowrap;text-align:center;padding:9px 8px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:var(--ink);border:1px solid #d1d5db;line-height:1.3}
@@ -251,7 +252,9 @@ function buildFree(){
   const rest=shuffle(pool.filter(w=>S.cards[w.id]&&!due.includes(w)),r).sort((a,b)=>S.cards[a.id].box-S.cards[b.id].box);
   return [...due.slice(0,2),...miss.slice(0,1),...fresh,...due.slice(2),...rest].slice(0,DAILY).map((w,i)=>makeQ(w,r,i));
 }
-function startFree(){mode="free";quiz=buildFree();qi=0;answered=null;results=[];newly=[];hintShown=false;view="quiz";render()}
+function startFree(){ // 今日の5問が終わるまでは解けない
+  if(!playedToday()){view="home";quiz=null;render();toast("先に今日の5問を解いてください");return}
+  mode="free";quiz=buildFree();qi=0;answered=null;results=[];newly=[];hintShown=false;view="quiz";render()}
 function start(){mode="daily";quiz=buildToday();qi=0;answered=null;results=[];newly=[];hintShown=false;view="quiz";render()}
 
 function hint(){ // リワード広告の代わり(試作)
@@ -353,9 +356,9 @@ function render(){
     <div class="panel"><div class="h2">今日の5問 <span class="sub">${t.slice(5).replace("-","/")}</span></div>
       ${done?"":`<p class="sub" style="margin-bottom:10px">約1分。正解した言葉が図鑑に入ります。</p>`}
       ${done?`<p class="clr">✓ 今日の5問はクリア。まだまだ解けます</p>`:`<button class="big" onclick="start()">今日の5問をはじめる</button>`}
-      <div class="fsec"><span class="flab2">好きなだけ解く</span><span class="sub" style="font-size:12px">${(S.free&&S.free[t])?`今日 ${S.free[t]}問`:"5問ずつ何回でも"}</span></div>
-      <div class="frow"><select id="fcat" onchange="fCat=this.value">${["all",...Object.keys(CATS)].map(k=>`<option value="${k}" ${fCat===k?"selected":""}>${k==="all"?"すべての分野":k}</option>`).join("")}</select>
-      <button class="big ${done?"":"sec"}" onclick="startFree()">${done?"続けて5問":"5問を解く"}</button></div>
+      <div class="fsec"><span class="flab2">好きなだけ解く</span><span class="sub" style="font-size:12px">${!done?"今日の5問が終わると解けます":(S.free&&S.free[t])?`今日 ${S.free[t]}問`:"5問ずつ何回でも"}</span></div>
+      <div class="frow"><select id="fcat" aria-label="分野" ${done?"":"disabled"} onchange="fCat=this.value">${["all",...Object.keys(CATS)].map(k=>`<option value="${k}" ${fCat===k?"selected":""}>${k==="all"?"すべての分野":k}</option>`).join("")}</select>
+      <button class="big" ${done?"":"disabled"} onclick="startFree()">${done?"続けて5問":"5問を解く"}</button></div>
       ${done?shareRow():""}
     </div>
     <div class="panel"><div class="h2 zh">あなたの図鑑 <span class="sub"><b style="color:var(--navy)">${c}</b>/${TERMS.length}語・<span style="color:#b8892a">★${m}</span></span><button class="qbtn" onclick="showHow()" aria-label="★の増え方">?</button></div>
