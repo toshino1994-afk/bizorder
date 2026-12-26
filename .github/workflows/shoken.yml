@@ -30,7 +30,8 @@ jobs:
           if [ -n "$CHECK" ]; then python3 tools/update_shoken_spend.py --check "$CHECK"; else python3 tools/update_shoken_spend.py; fi
       - name: commit
         run: |
-          git diff --quiet shoken/data/spend.json && { echo "変更なし"; exit 0; }
-          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "商圏日販マップ 支出データ更新 $(TZ=Asia/Tokyo date '+%F')" shoken/data/spend.json
+          git add shoken/data/spend.json shoken/data/spend_m.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "変更なし"; exit 0; }
+          git -c user.name="bizorder-bot" -c user.email="bizorder-bot@users.noreply.github.com" commit -qm "商圏日販マップ 支出データ更新 $(TZ=Asia/Tokyo date '+%F')"
           for i in 1 2 3; do git push -q origin HEAD:main && exit 0; sleep 10; git pull -q --rebase origin main; done
           exit 1
